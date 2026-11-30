@@ -527,3 +527,6 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - Fix: tapping "Bus pass $30 · Go" only bought the pass and left you where you were. Now it buys the pass and takes the ride (3 energy). Test: t_bus.
 - (after v225) Fix: money history no longer shows the starting cash setup as $1,600 spent on day 1.
 - (after v225) Logic: you can't sign a record deal until 18 (Studio row says so). The "sign today" fake label contract advance is capped at $20,000 (it used fans x 0.3 with no cap).
+- (after v225) Saves get a second copy in the browser's database (IndexedDB) and the game asks the browser to keep its storage. If the browser wipes the normal saves, they're restored the next time you open the game. Test: t_fx226.
+- (after v225) Trap houses: a locked row on the Block tab explains how to get one (16+, a block that's yours or nobody's turf), Business tab points there, How to play entry "Trap houses".
+- (after v225) Fix: weekly recap could crash on an empty log line.

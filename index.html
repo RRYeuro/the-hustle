@@ -6327,12 +6327,12 @@ function wkRecap(force){
   if(!S||S.over)return;const w=S.wk0;if(!w)return;const away=S.day-w.day>14;
   const cash=Math.round(S.cash+(S.clean||0))-w.cash,dh=(S.heat||0)-w.heat,dr=(S.rep||0)-w.rep;
   const L=(S.log||[]).filter(l=>l.d>w.day),imp=[],big=[];
-  L.forEach(l=>{const t=l.t.replace(/^📱 /,'');if(IMPRX.test(t)){if(!imp.includes(t))imp.push(t)}else{const m=t.match(/\$([\d,]+)/);if(m)big.push([+m[1].replace(/,/g,''),t])}});
+  L.forEach(l=>{if(!l||l.t==null)return;const t=String(l.t).replace(/^📱 /,'');if(IMPRX.test(t)){if(!imp.includes(t))imp.push(t)}else{const m=t.match(/\$([\d,]+)/);if(m)big.push([+m[1].replace(/,/g,''),t])}});
   big.sort((a,b)=>b[0]-a[0]);const top=imp.slice(0,3);for(const b of big){if(top.length>=3)break;if(!top.includes(b[1]))top.push(b[1])}
   let goal='';try{const X=w6();if(X.wk&&!X.wk.done){const f=W6WK.find(x=>x[0]===X.wk.k);if(f)goal=`<p class="s" style="margin:0">🎯 This week's goal: ${X.wk.t}, ${Math.min(X.wk.need,w6WkProg(X.wk))} / ${X.wk.need}.</p>`}}catch(e){}
   S.wk0=wkSnap();S.recapPend=0;
   modal(`${ARTX('summary')?a2i('summary',64):''}<h2>${away?'While you were away':'Your week'}</h2><p style="font-size:20px;margin:4px 0;color:${cash>=0?'var(--money)':'var(--blood)'}"><b>${cash>=0?'+':'-'}${money(Math.abs(cash))}</b> <span class="s" style="color:var(--dim)">${away?'since you went in':'this week'}</span></p><p class="s" style="margin:0">Heat ${dh>0?'went up':dh<0?'cooled off':'held steady'}${dh?' by '+Math.abs(Math.round(dh)):''}. Rep ${dr>0?'up '+Math.round(dr):dr<0?'down '+Math.abs(Math.round(dr)):'held'}.</p>${window.l95line?l95line(Math.max(1,((S.wk0||{}).day||S.day-7)),S.day):''}${top.length?'<div class="s" style="margin:6px 0">'+top.map(t=>'• '+t).join('<br>')+'</div>':'<p class="s">A quiet one.</p>'}${goal}<div class="btns"><button class="btn go" id="wkok">Keep hustling</button><button class="btn" id="wkoff">Turn recap off</button></div>`);
-  $('wkok').onclick=close;$('wkoff').onclick=()=>{S.recapOff=1;close()};
+  if($('wkok'))$('wkok').onclick=close;if($('wkoff'))$('wkoff').onclick=()=>{S.recapOff=1;close()};
 }
 {const _ndB=nextDay;nextDay=function(){heatSync();const r=_ndB.apply(this,arguments);heatSync();try{if(S&&!S.over&&!S.recapOff&&!window.FF){if(!S.wk0){S.wk0=wkSnap()}
   else if(S.pr||S.inJail){if(weekTick()&&S.wk0.day<S.day)S.recapPend=1}
@@ -12953,6 +12953,29 @@ const _pp=panePrison;panePrison=function(){const h=_pp.apply(this,arguments);try
 const _r=render;render=function(){const r=_r.apply(this,arguments);try{const p=document.getElementById('pane');const th=S&&!S.ph?TH[tab]:null;if(p&&th&&!p.querySelector(':scope>.th224')){let k=0;try{const tp=document.createElement('template');tp.innerHTML=waveTop();k=tp.content.childNodes.length}catch(e){}
  const w=document.createElement('div');w.className='th224';w.dataset.th=th;let t=1;try{t=RK222.tier()}catch(e){}if(t===3)w.classList.add('t3');const kids=[...p.childNodes].slice(k);kids.forEach(n=>w.appendChild(n));if(w.childNodes.length)p.appendChild(w)}}catch(e){}return r};
 try{const T=TUT.find(x=>x[0]==='Rank looks');if(T)T[1]+=' School is written on notebook paper, Expenses are bills stuck on the fridge, Business is your ledger book (black and gold at Kingpin), and jail is your cell wall with a tally mark for every day down.'}catch(e){}
+})();
+</script>
+<script id="fx226js">
+/* fx226: (1) saves get a second copy in IndexedDB and ask the browser to keep storage, so if Safari or an in-app browser wipes
+   localStorage the runs come back on the next open. (2) Trap houses show a locked row on the Block tab so players know how to get one. */
+(function(){
+const OK=k=>/^(thuglife|tl-)/.test(k);
+let db=null;const ready=new Promise(res=>{try{const r=indexedDB.open('hustle-saves',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{db=r.result;res(db)};r.onerror=()=>res(null)}catch(e){res(null)}});
+function put(k,v){if(!db)return;try{db.transaction('kv','readwrite').objectStore('kv').put(v,k)}catch(e){}}
+let tm=null;function mirror(){clearTimeout(tm);tm=setTimeout(()=>{try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(OK(k))put(k,localStorage.getItem(k))}}catch(e){}},800)}
+const _sv=save;save=function(){const r=_sv.apply(this,arguments);mirror();return r};
+window.addEventListener('pagehide',()=>{try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(OK(k))put(k,localStorage.getItem(k))}}catch(e){}});
+ready.then(d=>{if(!d)return;try{const tx=d.transaction('kv','readonly'),st=tx.objectStore('kv'),keys=st.getAllKeys(),vals=st.getAll();
+ tx.oncomplete=()=>{let n=0;keys.result.forEach((k,i)=>{try{if(OK(k)&&localStorage.getItem(k)==null&&vals.result[i]!=null){localStorage.setItem(k,vals.result[i]);n++}}catch(e){}});
+  if(n){try{toast('Restored your saved runs',true)}catch(e){}try{if(!S||S.ph){if(typeof mainMenu==='function'&&!document.getElementById('modal').hidden)mainMenu()}}catch(e){}}
+  else mirror()}}catch(e){}});
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+window.FX226={ready,mirror};
+/* trap house hint when you have no block yet */
+try{const _pb=paneBlock;paneBlock=function(){let h=_pb.apply(this,arguments);try{const mine=BLOCKS.map((b,i)=>i).filter(myBlock);const young=S.age&&S.age<16;if((young||!mine.length)&&!/Trap house/.test(h)){
+ h=`<div class="row" style="opacity:.8"><div class="info"><div class="t">🧺 Trap house <span class="chip">🔒 ${young?'At 16':'Locked'}</span></div><div class="s">${young?`Trap houses open up at 16 (you're ${S.age}). You'll open one right here on the Block tab, on a block that's yours or nobody's turf.`:'You need a block that is yours or nobody\'s turf. Buy one from the crew that runs it or take it in a war (Circle tab, tap the gang). Then open a trap right here on the Block tab.'}</div></div></div>`+h}}catch(e){}return h}}catch(e){}
+try{const _bz=paneBiz;paneBiz=function(){const h=_bz.apply(this,arguments);try{if(!S.traps||!Object.keys(S.traps).length)return '<div class="s" style="padding:2px 4px 8px;color:var(--dim)">🧺 Looking for trap houses? They live on the Block tab, on a block that is yours or nobody\'s turf.</div>'+h}catch(e){}return h}}catch(e){}
+try{TUT.push(['Trap houses','A trap house needs a block you own. Take one from a crew first: buy it from them or win a war (Circle tab, tap the gang). A block nobody runs counts too. Stand on it and open the trap from the Block tab. Each trap gives you one more worker slot, and workers sell for you every day. You must be 16 or older.'])}catch(e){}
 })();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
