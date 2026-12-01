@@ -530,3 +530,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - (after v225) Saves get a second copy in the browser's database (IndexedDB) and the game asks the browser to keep its storage. If the browser wipes the normal saves, they're restored the next time you open the game. Test: t_fx226.
 - (after v225) Trap houses: a locked row on the Block tab explains how to get one (16+, a block that's yours or nobody's turf), Business tab points there, How to play entry "Trap houses".
 - (after v225) Fix: weekly recap could crash on an empty log line.
+- (after v225) Record deals: haggle and lawyer can each only be used once per offer, the advance is capped at 2.4x the label's base, you can't sign twice, and saves with a broken owed advance (over $150k) get repaired to the real max on the next stream day.
