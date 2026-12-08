@@ -13,7 +13,7 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 | skin12 | 14k | - |  |
 | skin22 | 3k | - |  |
 | skin46 | 11k | busted, devPanel, phoneMsg, plugPrice, w4Court, w4Verdict | ---------- callbacks: people remember ---------- |
-| skin50 | 5k | render | friends are contacts |
+| skin50 | 6k | render | friends are contacts |
 | skin63 | 1k | modal, render | stay where you were after tapping something: keep scroll spots across a redraw |
 | skin70 | 1k | - | thread buttons for recruited plug workers now come from the phone builder (skin91) |
 | skin91 | 2k | - |  |
