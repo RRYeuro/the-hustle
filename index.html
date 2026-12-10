@@ -6209,6 +6209,9 @@ function qtyModal(kind,g,to,bl){if(proStop())return;if(to==='js'&&stuckHome(true
   if(kind==='sell'&&!js&&S.inv[g.id]>0&&pcl<p*g.step*4){modal(`<h2>${plugName(S.at)} is tapped out</h2><p>${plugFem(S.at)?'She':'He'} already spent ${plugFem(S.at)?'her':'his'} money on product today and cannot take any more. Come back tomorrow, or serve the Js.</p><div class="btns"><button class="btn red" id="jj">Serve the Js</button><button class="btn" id="no">Okay</button></div>`);$('jj').onclick=()=>qtyModal(kind,g,'js');$('no').onclick=close;return}
   const U=(kind==='buy'&&window.l34U)?l34U(S.at,g):g.step;const max=kind==='buy'?Math.floor(fl(Math.min((S.smartBuy?S.cash*.85:S.cash)/p,(S.cap-used())/g.sp,stk,teenCap))/U+1e-9)*U:js?Math.min(S.inv[g.id],fl(jl/p)):Math.min(S.inv[g.id],fl(pcl/p));
   if(js&&max<g.step&&S.inv[g.id]>0){modal(`<h2>The Js are tapped out</h2><p>Nobody on ${BLOCKS[S.at]} got money left today. ${checkDay()?'They already spent their checks.':`Checks hit on the first of the month, ${daysToCheck()} day${daysToCheck()===1?'':'s'} from now.`}</p><div class="btns"><button class="btn go" id="pl">Sell to the plug instead</button><button class="btn" id="no">Cancel</button></div>`);$('pl').onclick=()=>qtyModal(kind,g,'plug');$('no').onclick=close;return}
+  if(max<g.step&&kind==='buy'){const need=Math.round(p*U),spc=U*g.sp,free=Math.max(0,S.cap-used()),cashOk=(S.smartBuy?S.cash*.85:S.cash)>=need,spOk=free>=spc,stOk=stk>=U;
+    const why=[];if(!cashOk)why.push(`<b>Money:</b> one ${l34N(U,g)} costs ${money(need)} and you have ${money(S.cash)}.`);if(!spOk)why.push(`<b>Space:</b> one ${l34N(U,g)} needs ${Math.ceil(spc)} stash space and you have ${Math.floor(free)} free. Drop, stash or sell something first.`);if(!stOk)why.push(`<b>Stock:</b> ${plugName(S.at)} only has ${amt(stk,g)} left, not a full ${l34N(U,g)}.`);if(g.step<U&&gAge()&&gAge()<18)why.push(`<b>Age:</b> big buys open up at 18.`);if(!why.length)why.push(`Can't afford it or hold it right now.`);
+    modal(`<h2>Can't buy ${g.name} yet</h2><p>${plugName(S.at)} ${U>g.step?`only sells ${g.name} by the ${l34N(U,g)}`:`sells ${g.name}`}.</p><p class="s" style="line-height:1.5">${why.join('<br>')}</p><div class="btns"><button class="btn go" id="ok">Got it</button></div>`);$('ok').onclick=close;return}
   if(max<g.step){say(kind==='buy'?(U>g.step?`${plugName(S.at)} only sells ${g.name} by the ${l34N(U,g)}. You can't afford one, can't hold one, or ${plugFem(S.at)?'she':'he'} is out. A Low plug sells smaller.`:`Can't afford ${g.name} or your stash is full.`):'Nothing to sell.');$('modal').hidden=true;return render()}
   const talked=S.talked[S.at], known=S.known.includes(S.at), of=S.offer[S.at][g.id], tkey=S.at+g.id;
   const tells=(S.known.includes(S.at)&&S.trust[S.at]>=70)||(S.gf&&S.gf.plug===S.at);
@@ -9172,9 +9175,9 @@ function roofGame(o,done){o=o||{};const CHW=window.chaseWho||null;window.chaseWh
   const slip=()=>{lives--;flash=12;if(lives<=0)return fin(false);const nx=plats.find(p=>p.x>wx+10);if(!nx)return fin(true);wx=nx.x+16;y=0;vy=0;gr=true;inv=60};
   window.__rfDbg={st:()=>({wx,y,lives,L,over,gr}),plats,obs,jump,rel,tp:()=>{wx=L-50}};
   const loop=t=>{if(over||!mgOn||!cv.isConnected)return;const dt=Math.min(3,(t-last)/16.7);last=t;const el2=t-t0;
-   wx+=v*dt;const onP=plats.some(p=>wx>=p.x-2&&wx<=p.x+p.w+2);
+   wx+=v*dt;const onP=plats.some(p=>wx>=p.x-2&&wx<=p.x+p.w+2),py=y;
    if(y<=0&&vy<=0&&onP&&y>-10){y=0;vy=0;gr=true;coy=8}
-   else{gr=false;const g=(held&&vy>0&&jh<14)?.3:.55;if(held&&vy>0)jh+=dt;y+=vy*dt;vy-=g*dt;coy-=dt}
+   else{gr=false;const g=(held&&vy>0&&jh<14)?.3:.55;if(held&&vy>0)jh+=dt;y+=vy*dt;vy-=g*dt;coy-=dt;if(vy<0&&py>=0&&y<0&&plats.some(p=>wx>=p.x-2&&wx<=p.x+p.w+2)){y=0;vy=0;gr=true;coy=8}}
    if(inv>0)inv-=dt;
    if(inv<=0)obs.forEach(o=>{if(!o.done&&Math.abs(wx-o.x)<15&&y<16){o.done=1;inv=45;lives--;flash=12;if(lives<=0)fin(false)}});
    if(over)return;
