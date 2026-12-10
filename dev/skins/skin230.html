@@ -1,0 +1,35 @@
+<script id="skin230js">
+/* skin230: hotkeys for the main game (tabs, next day, popups). Mini games keep their own keys. */
+(function(){if(window._sk230)return;window._sk230=1;
+const $=id=>document.getElementById(id);
+const typing=e=>{const t=e.target;return !!t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable)};
+const HK=[['B','Block tab'],['M','Move tab (map)'],['U','Business tab'],['P','Phone tab'],['O','More menu'],['N','Next day'],['K','Skip time'],['Esc or X','Close a popup'],['1 to 9','Pick the numbered button in a popup'],['Enter or Space','Confirm a popup that has one button'],['H or ?','Show this list']];
+const live=()=>{try{return typeof S!=='undefined'&&S&&!S.over&&!S.pickTraits}catch(e){return false}};
+const mini=()=>{try{return !!mgOn||!!window.mgOn}catch(e){return !!window.mgOn}};
+const tabBtn=t=>document.querySelector('[role="tab"][data-t="'+t+'"]');
+const btnsIn=()=>[...document.querySelectorAll('#mcard button')].filter(b=>!b.disabled&&b.offsetParent&&!b.classList.contains('xbtn')&&b.textContent.trim()!=='✕');
+const closeBtn=()=>{const x=document.querySelector('#mcard .xbtn,#mcard [aria-label="Close"],#mcard #spx,#mcard #x');if(x&&x.offsetParent)return x;
+ return btnsIn().find(b=>/^(✕|x|close|cancel|never mind|nvm|no|i'?m good|okay|ok|got it|bet|aight|back|leave it)$/i.test(b.textContent.trim().replace(/[.!]+$/,'')))||null};
+const byText=re=>[...document.querySelectorAll('button')].find(b=>!b.disabled&&b.offsetParent&&re.test(b.textContent.trim()));
+function help(){try{modal('<h2>Hotkeys</h2><div class="s" style="line-height:1.9;text-align:left">'+HK.map(h=>'<div><b style="display:inline-block;min-width:110px">'+h[0]+'</b>'+h[1]+'</div>').join('')+'</div><p class="s" style="color:var(--dim);margin-top:8px">Mini games show their own keys on the start card. Arrow keys move around the map.</p><div class="btns"><button class="btn go" id="hk230ok">Got it</button></div>');$('hk230ok').onclick=()=>{$('modal').hidden=true}}catch(e){}}
+window.l230help=help;
+window.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.repeat||typing(e))return;
+ if(!live()||mini())return;
+ const m=$('modal'),open=!!m&&!m.hidden,k=e.key,kl=(k||'').toLowerCase();
+ if(open){
+  if(k==='Escape'||kl==='x'){const c=closeBtn();if(c){e.preventDefault();c.click()}return}
+  if(/^[1-9]$/.test(k)){const B=btnsIn();if(B[+k-1]){e.preventDefault();B[+k-1].click()}return}
+  if((k==='Enter'||k===' ')&&!(e.target&&e.target.tagName==='BUTTON')){const B=btnsIn();if(B.length===1){e.preventDefault();B[0].click()}}
+  return}
+ if(document.querySelector('.tu73,#tu73,[data-tu73]'))return;
+ const T={b:'block',m:'move',u:'biz',p:'phone'}[kl];
+ if(T){const b=tabBtn(T);if(b){e.preventDefault();b.click()}return}
+ if(kl==='o'){const b=document.querySelector('.moretab');if(b){e.preventDefault();b.click()}return}
+ if(kl==='n'){const b=byText(/^next day$/i);if(b){e.preventDefault();b.click()}return}
+ if(kl==='k'){const b=byText(/skip time/i);if(b){e.preventDefault();b.click()}return}
+ if(kl==='h'||k==='?'){e.preventDefault();help()}
+});
+try{TUT.push(['Hotkeys','On a laptop: B Block, M Move, U Business, P Phone, O More, N next day, K skip time. In a popup press a number to pick that button, Enter or Space to confirm, Esc or X to close. Press H any time to see the list. Mini games show their own keys on the start card.'])}catch(e){}
+})();
+</script>

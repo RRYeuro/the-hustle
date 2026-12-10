@@ -64,6 +64,7 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 | skin82 | 4k | devPanel, lickDone, nextDay, render, spendEn, street |  |
 | skin83 | 2k | mainMenu | the menu's How to play button opens the list |
 | skin86 | 11k | devPanel, lick, lickDone, nextDay, openPlace, paneRob, safeGame | --- which lick is running --- |
+| skin230 | 3k | - | skin230: hotkeys for the main game (tabs, next day, popups). Mini games keep their own keys. |
 
 ## Map, places & moving
 
@@ -100,6 +101,8 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 | skin87 | 8k | bizMul, connectLand, devPanel, nextDay, render, shipRisk | Right Hand picks up loads |
 | skin88 | 4k | connectOrder, devPanel, endStory, nextDay, shipRisk, w6Path, wMax | loads home |
 | skin90 | 5k | - | deep copy + restore in place (keeps object identity so the real click still works) |
+| skin231 | 2k | busted, houseArrest | skin231: tougher cops. What you lose in an arrest now scales with your heat when they got you. |
+| skin232 | 20k | devPanel, render | ---------- story beats: one per few levels ---------- |
 
 ## Look, layout & art
 
@@ -141,8 +144,8 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 
 ## Functions wrapped by 4+ features (change these carefully)
 
-- devPanel (34): skin5, skin10, skin18, skin27, skin31, skin35, skin36, skin37, skin38, skin39, skin40, skin42, skin43, skin46, skin48, skin49, skin53, skin68, skin73, skin74, skin75, skin76, skin77, skin78, skin79, skin80, skin81, skin82, skin84, skin85, skin86, skin87, skin88, skin92
-- render (31): skin1, skin8, skin10, skin16, skin20, skin21, skin24, skin25, skin31, skin36, skin40, skin42, skin50, skin51, skin54, skin56, skin57, skin59, skin62, skin63, skin64, skin68, skin73, skin75, skin76, skin79, skin81, skin82, skin87, skin89, skin92
+- devPanel (35): skin5, skin10, skin18, skin27, skin31, skin35, skin36, skin37, skin38, skin39, skin40, skin42, skin43, skin46, skin48, skin49, skin53, skin68, skin73, skin74, skin75, skin76, skin77, skin78, skin79, skin80, skin81, skin82, skin84, skin85, skin86, skin87, skin88, skin92, skin232
+- render (32): skin1, skin8, skin10, skin16, skin20, skin21, skin24, skin25, skin31, skin36, skin40, skin42, skin50, skin51, skin54, skin56, skin57, skin59, skin62, skin63, skin64, skin68, skin73, skin75, skin76, skin79, skin81, skin82, skin87, skin89, skin92, skin232
 - nextDay (16): skin18, skin31, skin68, skin69, skin74, skin75, skin77, skin80, skin81, skin82, skin85, skin86, skin87, skin88, skin89, skin92
 - paneBlock (13): skin7, skin8, skin17, skin31, skin40, skin51, skin61, skin68, skin74, skin77, skin84, skin89, skin92
 - openPlace (12): skin24, skin27, skin33, skin34, skin36, skin38, skin42, skin58, skin59, skin60, skin77, skin86
@@ -151,3 +154,4 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 - lickDone (5): skin36, skin39, skin82, skin85, skin86
 - phoneMsg (4): skin3, skin45, skin46, skin75
 - paneMove (4): skin4, skin6, skin31, skin36
+- busted (4): skin27, skin31, skin46, skin231

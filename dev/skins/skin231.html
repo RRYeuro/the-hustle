@@ -1,0 +1,32 @@
+<script id="skin231js">
+/* skin231: tougher cops. What you lose in an arrest now scales with your heat when they got you. */
+(function(){if(window._sk231)return;window._sk231=1;
+const hl=()=>window.__bh||0;
+const takeDirty=x=>{x=Math.max(0,Math.min(S.cash,Math.round(x)));const d=Math.max(0,S.cash-(S.clean==null?0:S.clean));S.cash-=x;if(x>d)S.clean=Math.max(0,S.cash);return x};
+/* lawyers help less when you are famous to the cops */
+/* (lawyer odds are handled inside the busted wrapper below) */
+/* hot first-timers do not get house arrest */
+try{const _ha=houseArrest;houseArrest=function(){if(hl()>=60){try{prStart();say(`Locked up in ${S.pr.place}. ${S.pr.charge}. ${prLabel(S.pr.len)} to do. Too much heat for house arrest.`)}catch(e){return _ha.apply(this,arguments)}return}return _ha.apply(this,arguments)}}catch(e){console.error('sk231 ha',e)}
+try{const _b=busted;busted=function(){const h=Math.max(0,S.heat||0);window.__bh=h;let r,sv=null;if(h>=70&&(S.fx.lawyer||S.lawPay)&&Math.random()<.45){sv={l:S.fx.lawyer,p:S.lawPay};S.fx.lawyer=0;S.lawPay=0;say('Your lawyer tried, but with this much heat the DA is not budging.')}try{r=_b.apply(this,arguments)}finally{window.__bh=0;if(sv){S.fx.lawyer=sv.l;S.lawPay=sv.p}}
+ try{if(S.over)return r;
+  const tier=h>=85?3:h>=65?2:h>=40?1:0;
+  if(!tier){return r}
+  /* longer time when heat is high */
+  if(S.pr&&S.pr.len&&!S.pr.hx231){S.pr.hx231=1;S.pr.len=Math.round(S.pr.len*(1+Math.max(0,h-40)/90))}
+  /* extra money seized, dirty cash first */
+  const pct=[0,.08,.15,.25][tier],extra=takeDirty((S.cash||0)*pct);
+  /* your name takes a hit */
+  const rl=Math.round(h/8);S.rep=Math.max(0,(S.rep||0)-rl);
+  const bits=[];if(extra>0)bits.push(`They seized another ${money(extra)}`);bits.push(`−${rl} rep`);
+  /* a trap house gets raided */
+  if(tier>=2&&S.traps){const ks=Object.keys(S.traps).filter(k=>S.traps[k]);if(ks.length){const k=ks[Math.floor(Math.random()*ks.length)];S.traps[k]=0;(S.workers||[]).forEach(w=>{if(String(w.from)===String(k)){w.held=0;w.stash={}}});bits.push(`they raided your trap on ${BLOCKS[k]||'the block'}`)}}
+  /* the crew gets scared */
+  if(tier>=2&&S.soldiers>0&&Math.random()<.5){S.soldiers=Math.max(0,S.soldiers-1);bits.push('a soldier walked off scared')}
+  /* the cops know your face */
+  if(tier>=3)S.heat=Math.max(S.heat,45);
+  say(`Heavy case: the cops had a file on you. ${bits.join(', ')}.`);
+  S.hb231=(S.hb231||0)+1;
+ }catch(e){console.error('sk231',e)}return r}}catch(e){console.error('sk231 b',e)}
+try{TUT.push(['Heat and arrests','The hotter you are when twelve gets you, the worse it hits. Under 40 heat it is the normal loss: your stash, some cash and a strike. At 40+ they seize more cash, you lose rep, and at 65+ they can raid a trap house and scare a soldier off. At 60+ there is no house arrest and a lawyer has a harder time. At 85+ they stay on you after you are out. Keep heat low with laying low, bribes and laundering.'])}catch(e){}
+})();
+</script>

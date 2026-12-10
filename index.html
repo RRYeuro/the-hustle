@@ -12983,4 +12983,226 @@ try{const _bz=paneBiz;paneBiz=function(){const h=_bz.apply(this,arguments);try{i
 try{TUT.push(['Trap houses','A trap house needs a block you own. Take one from a crew first: buy it from them or win a war (Circle tab, tap the gang). A block nobody runs counts too. Stand on it and open the trap from the Block tab. Each trap gives you one more worker slot, and workers sell for you every day. You must be 16 or older.'])}catch(e){}
 })();
 </script>
+<script id="skin230js">
+/* skin230: hotkeys for the main game (tabs, next day, popups). Mini games keep their own keys. */
+(function(){if(window._sk230)return;window._sk230=1;
+const $=id=>document.getElementById(id);
+const typing=e=>{const t=e.target;return !!t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable)};
+const HK=[['B','Block tab'],['M','Move tab (map)'],['U','Business tab'],['P','Phone tab'],['O','More menu'],['N','Next day'],['K','Skip time'],['Esc or X','Close a popup'],['1 to 9','Pick the numbered button in a popup'],['Enter or Space','Confirm a popup that has one button'],['H or ?','Show this list']];
+const live=()=>{try{return typeof S!=='undefined'&&S&&!S.over&&!S.pickTraits}catch(e){return false}};
+const mini=()=>{try{return !!mgOn||!!window.mgOn}catch(e){return !!window.mgOn}};
+const tabBtn=t=>document.querySelector('[role="tab"][data-t="'+t+'"]');
+const btnsIn=()=>[...document.querySelectorAll('#mcard button')].filter(b=>!b.disabled&&b.offsetParent&&!b.classList.contains('xbtn')&&b.textContent.trim()!=='✕');
+const closeBtn=()=>{const x=document.querySelector('#mcard .xbtn,#mcard [aria-label="Close"],#mcard #spx,#mcard #x');if(x&&x.offsetParent)return x;
+ return btnsIn().find(b=>/^(✕|x|close|cancel|never mind|nvm|no|i'?m good|okay|ok|got it|bet|aight|back|leave it)$/i.test(b.textContent.trim().replace(/[.!]+$/,'')))||null};
+const byText=re=>[...document.querySelectorAll('button')].find(b=>!b.disabled&&b.offsetParent&&re.test(b.textContent.trim()));
+function help(){try{modal('<h2>Hotkeys</h2><div class="s" style="line-height:1.9;text-align:left">'+HK.map(h=>'<div><b style="display:inline-block;min-width:110px">'+h[0]+'</b>'+h[1]+'</div>').join('')+'</div><p class="s" style="color:var(--dim);margin-top:8px">Mini games show their own keys on the start card. Arrow keys move around the map.</p><div class="btns"><button class="btn go" id="hk230ok">Got it</button></div>');$('hk230ok').onclick=()=>{$('modal').hidden=true}}catch(e){}}
+window.l230help=help;
+window.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.repeat||typing(e))return;
+ if(!live()||mini())return;
+ const m=$('modal'),open=!!m&&!m.hidden,k=e.key,kl=(k||'').toLowerCase();
+ if(open){
+  if(k==='Escape'||kl==='x'){const c=closeBtn();if(c){e.preventDefault();c.click()}return}
+  if(/^[1-9]$/.test(k)){const B=btnsIn();if(B[+k-1]){e.preventDefault();B[+k-1].click()}return}
+  if((k==='Enter'||k===' ')&&!(e.target&&e.target.tagName==='BUTTON')){const B=btnsIn();if(B.length===1){e.preventDefault();B[0].click()}}
+  return}
+ if(document.querySelector('.tu73,#tu73,[data-tu73]'))return;
+ const T={b:'block',m:'move',u:'biz',p:'phone'}[kl];
+ if(T){const b=tabBtn(T);if(b){e.preventDefault();b.click()}return}
+ if(kl==='o'){const b=document.querySelector('.moretab');if(b){e.preventDefault();b.click()}return}
+ if(kl==='n'){const b=byText(/^next day$/i);if(b){e.preventDefault();b.click()}return}
+ if(kl==='k'){const b=byText(/skip time/i);if(b){e.preventDefault();b.click()}return}
+ if(kl==='h'||k==='?'){e.preventDefault();help()}
+});
+try{TUT.push(['Hotkeys','On a laptop: B Block, M Move, U Business, P Phone, O More, N next day, K skip time. In a popup press a number to pick that button, Enter or Space to confirm, Esc or X to close. Press H any time to see the list. Mini games show their own keys on the start card.'])}catch(e){}
+})();
+</script>
+<script id="skin231js">
+/* skin231: tougher cops. What you lose in an arrest now scales with your heat when they got you. */
+(function(){if(window._sk231)return;window._sk231=1;
+const hl=()=>window.__bh||0;
+const takeDirty=x=>{x=Math.max(0,Math.min(S.cash,Math.round(x)));const d=Math.max(0,S.cash-(S.clean==null?0:S.clean));S.cash-=x;if(x>d)S.clean=Math.max(0,S.cash);return x};
+/* lawyers help less when you are famous to the cops */
+/* (lawyer odds are handled inside the busted wrapper below) */
+/* hot first-timers do not get house arrest */
+try{const _ha=houseArrest;houseArrest=function(){if(hl()>=60){try{prStart();say(`Locked up in ${S.pr.place}. ${S.pr.charge}. ${prLabel(S.pr.len)} to do. Too much heat for house arrest.`)}catch(e){return _ha.apply(this,arguments)}return}return _ha.apply(this,arguments)}}catch(e){console.error('sk231 ha',e)}
+try{const _b=busted;busted=function(){const h=Math.max(0,S.heat||0);window.__bh=h;let r,sv=null;if(h>=70&&(S.fx.lawyer||S.lawPay)&&Math.random()<.45){sv={l:S.fx.lawyer,p:S.lawPay};S.fx.lawyer=0;S.lawPay=0;say('Your lawyer tried, but with this much heat the DA is not budging.')}try{r=_b.apply(this,arguments)}finally{window.__bh=0;if(sv){S.fx.lawyer=sv.l;S.lawPay=sv.p}}
+ try{if(S.over)return r;
+  const tier=h>=85?3:h>=65?2:h>=40?1:0;
+  if(!tier){return r}
+  /* longer time when heat is high */
+  if(S.pr&&S.pr.len&&!S.pr.hx231){S.pr.hx231=1;S.pr.len=Math.round(S.pr.len*(1+Math.max(0,h-40)/90))}
+  /* extra money seized, dirty cash first */
+  const pct=[0,.08,.15,.25][tier],extra=takeDirty((S.cash||0)*pct);
+  /* your name takes a hit */
+  const rl=Math.round(h/8);S.rep=Math.max(0,(S.rep||0)-rl);
+  const bits=[];if(extra>0)bits.push(`They seized another ${money(extra)}`);bits.push(`−${rl} rep`);
+  /* a trap house gets raided */
+  if(tier>=2&&S.traps){const ks=Object.keys(S.traps).filter(k=>S.traps[k]);if(ks.length){const k=ks[Math.floor(Math.random()*ks.length)];S.traps[k]=0;(S.workers||[]).forEach(w=>{if(String(w.from)===String(k)){w.held=0;w.stash={}}});bits.push(`they raided your trap on ${BLOCKS[k]||'the block'}`)}}
+  /* the crew gets scared */
+  if(tier>=2&&S.soldiers>0&&Math.random()<.5){S.soldiers=Math.max(0,S.soldiers-1);bits.push('a soldier walked off scared')}
+  /* the cops know your face */
+  if(tier>=3)S.heat=Math.max(S.heat,45);
+  say(`Heavy case: the cops had a file on you. ${bits.join(', ')}.`);
+  S.hb231=(S.hb231||0)+1;
+ }catch(e){console.error('sk231',e)}return r}}catch(e){console.error('sk231 b',e)}
+try{TUT.push(['Heat and arrests','The hotter you are when twelve gets you, the worse it hits. Under 40 heat it is the normal loss: your stash, some cash and a strike. At 40+ they seize more cash, you lose rep, and at 65+ they can raid a trap house and scare a soldier off. At 60+ there is no house arrest and a lawyer has a harder time. At 85+ they stay on you after you are out. Keep heat low with laying low, bribes and laundering.'])}catch(e){}
+})();
+</script>
+<script id="skin232js">
+/* skin232: story beats (by level), first-time tips, and the 13 season events. One popup at a time, never during a mini game, jail, or the tutorial. */
+(function(){if(window._sk232)return;window._sk232=1;
+const $=id=>document.getElementById(id);
+const rkv=()=>{try{return window.l48rk?l48rk():0}catch(e){return 0}};
+const sc=()=>[1,1.5,2.2,3.4,5,8][Math.min(5,rkv())]||1;
+const r10=x=>Math.max(10,Math.round(x/10)*10);
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const adult=()=>!S.age||S.age>=18;
+const rep=n=>{S.rep=Math.max(0,(S.rep||0)+n)};
+const heat=n=>{S.heat=cl((S.heat||0)+n,0,100)};
+const comm=n=>{S.comm=cl((S.comm??30)+n,0,100)};
+const stress=n=>{try{addStress(n)}catch(e){S.stress=cl((S.stress||0)+n,0,100)}};
+const par=n=>{if(S.par)S.par.trust=cl((S.par.trust||0)+n,0,100)};
+const gfr=n=>{if(S.gf)S.gf.rel=cl((S.gf.rel||0)+n,0,100)};
+const dirty=x=>{S.cash+=x};
+const clean=x=>{const c=(typeof cleanCash==='function'?cleanCash():0);S.cash+=x;S.clean=c+x};
+const spend=x=>{S.cash=Math.max(0,S.cash-x)};
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+const nm=()=>{try{return ($('who')&&$('who').textContent.trim())||'you'}catch(e){return 'you'}};
+const pn=()=>(S.par&&S.par.name)||'Pops';
+const mini=()=>{try{return !!mgOn||!!window.mgOn}catch(e){return !!window.mgOn}};
+const calOn=()=>{try{return !!(S&&S.cal)&&typeof calDate==='function'}catch(e){return false}};
+/* ---------- story beats: one per few levels ---------- */
+const BEATS=[
+ {lv:2,id:'b2',art:'sb_shoes',h:'Word travels',t:()=>`A kid from the neighborhood asks where you got the fresh shoes. Everybody can tell your pockets are different now.`,o:[
+  [`Brag a little`,()=>{rep(3);heat(4);return `You let it slide that you are getting money. Rep +3, heat +4.`}],
+  [`Say your cousin sent them`,()=>{heat(-2);return `Nobody pushed it. Heat -2.`}]]},
+ {lv:4,id:'b4',art:'sb_mirror',h:'The mirror',t:()=>`You catch yourself in a store window. Same face, but you stand different now. You have been going nonstop.`,o:[
+  [`Keep stacking`,()=>{const x=r10((200+Math.random()*300)*sc());dirty(x);stress(5);return `You kept grinding and found ${money(x)} in a day. Stress +5.`}],
+  [`Take a night off`,()=>{stress(-10);return `You slept like a rock. Stress -10.`}]]},
+ {lv:6,id:'b6',art:'sb_tahoe',h:'Man in a Tahoe',t:()=>`A black Tahoe slows down next to you. The window drops. "You the one moving product on this side? I been hearing about you."`,o:[
+  [`Shake his hand`,()=>{rep(5);heat(5);try{const k=(S.known||[])[0];if(k!=null)S.trust[k]=cl((S.trust[k]||0)+5,0,100)}catch(e){}return `He knows people. Rep +5, heat +5, a plug trusts you more.`}],
+  [`Say you do not know him`,()=>{heat(-3);rep(-1);return `The window went back up. Heat -3, rep -1.`}]]},
+ {lv:8,id:'b8',art:'sb_hurt',h:`Somebody got hurt`,t:()=>`A boy from your block got jumped leaving the corner store. His mama is standing outside and everybody is looking at you.`,o:[
+  [`Handle it ($500)`,()=>{const c=r10(500*sc());if(S.cash<c)return `You did not have ${money(c)}. They remember that.`;spend(c);rep(6);stress(6);return `You paid for the hospital and sent word. Rep +6, stress +6.`},c=>r10(500*sc())],
+  [`Stay out of it`,()=>{rep(-2);stress(-3);return `You kept your head down. Rep -2, stress -3.`}]]},
+ {lv:10,id:'b10',art:'sb_3am',h:`3 AM phone call`,t:()=>`Unknown number, 3 in the morning. "We need to talk about where all that money comes from."`,o:[
+  [`Pay a launderer`,()=>{const c=r10(1500*sc());if(S.cash<c)return `You could not cover ${money(c)}, so you hung up and sweated it out.`;spend(c);heat(-12);return `A quiet guy handled the paper trail for ${money(c)}. Heat -12.`},c=>r10(1500*sc())],
+  [`Ignore it`,()=>{heat(8);return `You ignored it. Heat +8.`}]]},
+ {lv:13,id:'b13',art:'sb_oldfriend',h:`Somebody from the old school`,t:()=>`A guy you went to school with shows up on your block, asking for work. He used to be quiet. Now he looks hungry.`,o:[
+  [`Put him on ($300)`,()=>{if(S.cash<300)return `You did not have $300 to start him off.`;spend(300);S.soldiers=(S.soldiers||0)+1;stress(3);return `He is yours now. +1 soldier, stress +3.`}],
+  [`Turn him away`,()=>{rep(-2);return `He walked off angry. Rep -2.`}]]},
+ {lv:15,id:'b15',art:'sb_table',h:`A seat at the table`,t:()=>`Your plug says some bigger people have been watching how you handle business. A dinner is set up, and you are invited.`,o:[
+  [`Go to the dinner`,()=>{rep(8);heat(6);return `Quiet room, loud money. Rep +8, heat +6.`}],
+  [`Decline politely`,()=>{heat(-4);rep(2);return `They respected it. Heat -4, rep +2.`}]]},
+ {lv:18,id:'b18',art:'sb_name',h:`The block gives you a name`,t:()=>`Kids on the block are using your name when they talk. Old heads nod at you. People say you are somebody now.`,o:[
+  [`Give back ($2,000)`,()=>{const c=r10(2000*sc());if(S.cash<c)return `You did not have ${money(c)} to give.`;spend(c);comm(15);heat(-8);return `The block loved it. Community +15, heat -8.`},c=>r10(2000*sc())],
+  [`Keep it quiet`,()=>{heat(2);return `You kept your head down. Heat +2.`}]]},
+ {lv:20,id:'b20',art:'sb_top',h:`Quiet at the top`,t:()=>`You made it to the top of the street. It is quiet up here. Nobody calls just to talk. You think about how long this can last.`,o:[
+  [`Plan the exit`,()=>{S.exitPlan232=1;stress(-15);return `You started thinking about getting out clean. Stress -15.`}],
+  [`Keep running it`,()=>{rep(10);heat(10);return `The throne is heavy. Rep +10, heat +10.`}]]}
+];
+/* ---------- first-time tips ---------- */
+const TIPS=[
+ {id:'t_sale',art:null,when:()=>(S.st&&S.st.sold>0),h:'Your first sale',t:`Cash from the block is dirty money. It spends fine on small stuff, but big buys like houses, lawyers and some rent need clean cash. Launder it, or work a real job. Dirty and clean cash show on the Block tab.`},
+ {id:'t_heat',when:()=>(S.heat||0)>=35,h:'Heat is climbing',t:`Heat is how much twelve knows your face. Over 40 and a bust hits harder: more cash seized, rep loss, and at 65+ a trap house can get raided. Lower it by laying low, paying for tips, or laundering.`},
+ {id:'t_dirty',when:()=>{try{return dirtyCash()>=4000}catch(e){return false}},h:'Dirty money is piling up',t:`Lots of dirty cash draws attention. Launder some through a business or a launderer so it turns clean. Clean cash is what you can use for the big stuff.`},
+ {id:'t_arrest',when:()=>(S.strikesTot||0)>=1,h:'Your first strike',t:`A strike means the cops have a file on you. Hit the strike limit and it is over. A lawyer can throw cases out, and laying low cools heat. Hot heat means worse arrests.`},
+ {id:'t_energy',when:()=>S.en!=null&&S.en<=15,h:'Running low on energy',t:`Almost every move costs energy. Sleep to refill, or push through and pay for it with stress. Big hustles need energy up front, so plan your day.`},
+ {id:'t_stress',when:()=>(S.stress||0)>=70,h:'Stress is high',t:`High stress makes you slower and sloppier in mini games. Kick it with family, your partner, working out, or just a night off.`},
+ {id:'t_rank',when:()=>rkv()>=1,h:'You ranked up',t:`New rank, new doors: Mid plugs open up, friends can be put on as runners (Phone, Dealer orders), and the Me tab shows the full ladder with what each rank unlocks.`},
+ {id:'t_keys',when:()=>S.day>=4&&!!window.matchMedia&&matchMedia('(pointer:fine)').matches,h:'On a laptop?',t:`Press H any time to see the hotkeys: B Block, M Move, U Business, P Phone, N next day. In popups press the number to pick that button.`}
+];
+/* ---------- season events (once a year each) ---------- */
+const mdIs=(m,d,a,b)=>{const x=m*100+d;return x>=a&&x<=b};
+const SEASON=[
+ {id:'s_july4',art:'se_july4',w:(m,d)=>mdIs(m,d,626,707),h:`Fourth of July cookout`,t:`Grills going on every block, fireworks all night. Everybody is outside with cash and nothing to do.`,o:[
+  [`Work the cookout (16+)`,()=>{const x=r10((500+Math.random()*900)*sc());dirty(x);heat(6);rep(2);if(Math.random()<.25){heat(10);return `Big sales night: +${money(x)}. Twelve rolled through, heat +16 total.`}return `Big sales night: +${money(x)}. Rep +2, heat +6.`},null,16],
+  [`Throw your own cookout ($300)`,()=>{const c=r10(300*sc());spend(c);rep(6);comm(5);stress(-10);return `You fed the block. Rep +6, community +5, stress -10.`},c=>r10(300*sc())],
+  [`Watch the fireworks, stay low`,()=>{stress(-8);heat(-4);return `Quiet night. Stress -8, heat -4.`}]]},
+ {id:'s_leagueb',art:'se_league',w:(m,d)=>mdIs(m,d,610,624),h:`Summer league finals`,t:`The summer league finals are tonight and the whole block has money on it. Somebody hands you a side bet.`,o:[
+  [`Bet $500 (18+)`,()=>{const c=r10(500*sc());if(Math.random()<.5){dirty(c);return `Your side won. +${money(c)}.`}spend(c);return `Your side lost. -${money(c)}.`},c=>r10(500*sc()),18],
+  [`Go big, $2,000 (18+)`,()=>{const c=r10(2000*sc());if(Math.random()<.45){dirty(c);rep(2);return `The whole gym went crazy. +${money(c)}, rep +2.`}spend(c);stress(6);return `You lost ${money(c)} and the gym went quiet. Stress +6.`},c=>r10(2000*sc()),18],
+  [`Just watch`,()=>{rep(1);stress(-4);return `Great game. Rep +1, stress -4.`}]]},
+ {id:'s_heatwave',art:'se_heatwave',w:(m,d)=>mdIs(m,d,714,810),h:`Heat wave`,t:`It is over 100 and nobody can stay inside. Everybody is outside, sweating, short tempered.`,o:[
+  [`Hand out water ($100)`,()=>{const c=r10(100*sc());spend(c);comm(4);rep(2);return `The block remembered. Community +4, rep +2.`},c=>r10(100*sc())],
+  [`Sell cold drinks (+$ clean)`,()=>{const x=r10(150*sc());clean(x);stress(3);return `Hot day, easy money. +${money(x)} clean, stress +3.`}],
+  [`Stay in the AC`,()=>{stress(-6);return `Nothing happened. Stress -6.`}]]},
+ {id:'s_backpack',art:'se_backpack',w:(m,d)=>mdIs(m,d,815,831),h:`Backpack giveaway`,t:`School starts soon and a lot of kids on the block do not have supplies. A church is collecting for a backpack giveaway.`,o:[
+  [`Fund backpacks ($400)`,()=>{const c=r10(400*sc());if(S.cash<c)return `You could not cover it.`;spend(c);rep(5);comm(8);par(3);return `You paid for the kids. Rep +5, community +8, family trust +3.`},c=>r10(400*sc())],
+  [`Pass`,()=>`You kept your money.`]]},
+ {id:'s_homecoming',art:'se_homecoming',w:(m,d)=>mdIs(m,d,928,1012),h:`Homecoming game`,t:`Friday night lights. The whole school and half the neighborhood is at the game.`,o:[
+  [`Go to the game`,()=>{rep(3);stress(-6);return `Good game, good night. Rep +3, stress -6.`}],
+  [`Work the parking lot (16+)`,()=>{const x=r10((300+Math.random()*500)*sc());dirty(x);heat(5);return `Parking lot customers: +${money(x)}, heat +5.`},null,16]]},
+ {id:'s_halloween',art:'se_halloween',w:(m,d)=>mdIs(m,d,1026,1101),h:`Halloween`,t:`Everybody is masked up tonight. Nobody can tell who is who. Kids are out for candy.`,o:[
+  [`Take the kids trick or treating`,()=>{comm(5);stress(-6);return `Wholesome night. Community +5, stress -6.`}],
+  [`Masked up night (18+)`,()=>{const x=r10((600+Math.random()*1400)*sc());dirty(x);heat(10);if(Math.random()<.2){S.hp=Math.max(1,S.hp-8);return `Easy money: +${money(x)}, heat +10. A scuffle cost you 8 health.`}return `Nobody knew your face: +${money(x)}, heat +10.`},null,18],
+  [`Stay in`,()=>{stress(-3);return `Quiet night. Stress -3.`}]]},
+ {id:'s_thanks',art:'se_thanks',w:(m,d)=>mdIs(m,d,1121,1130),h:`Thanksgiving turkey giveaway`,t:`The block does a turkey giveaway every Thanksgiving. There are never enough turkeys.`,o:[
+  [`Buy 30 turkeys ($600)`,()=>{const c=r10(600*sc());if(S.cash<c)return `You could not cover it.`;spend(c);rep(8);comm(10);par(5);return `Families lined up. Rep +8, community +10, family trust +5.`},c=>r10(600*sc())],
+  [`Eat at home`,()=>{stress(-10);par(5);return `A quiet dinner. Stress -10, family trust +5.`}]]},
+ {id:'s_xmas',art:'se_xmas',w:(m,d)=>mdIs(m,d,1220,1226),h:`Christmas`,t:`Christmas Eve. Everybody wants something. Somebody has to play Santa.`,o:[
+  [`Gifts for family ($500)`,()=>{const c=r10(500*sc());if(S.cash<c)return `You could not cover it.`;spend(c);par(10);gfr(8);stress(-8);return `Everyone smiled. Family trust +10, partner +8, stress -8.`},c=>r10(500*sc())],
+  [`Toy drive ($800)`,()=>{const c=r10(800*sc());if(S.cash<c)return `You could not cover it.`;spend(c);comm(12);rep(6);heat(-5);return `Kids on the block got toys. Community +12, rep +6, heat -5.`},c=>r10(800*sc())],
+  [`Spend nothing`,()=>{stress(6);return `You skipped it. It felt cold. Stress +6.`}]]},
+ {id:'s_nye',art:'se_nye',w:(m,d)=>mdIs(m,d,1227,1231)||mdIs(m,d,101,103),h:`New Year's Eve`,t:`The biggest night of the year. Everybody wants to party and nobody is thinking about tomorrow.`,o:[
+  [`Throw a big party ($1,500)`,()=>{const c=r10(1500*sc());if(S.cash<c)return `You could not cover it.`;spend(c);const x=r10((3000+Math.random()*4000)*sc());dirty(x);rep(6);heat(12);if(Math.random()<.15){S.hp=Math.max(1,S.hp-15);stress(10);return `Huge night: +${money(x)}, but shots were fired outside. -15 health, stress +10.`}return `Huge night: +${money(x)}. Rep +6, heat +12.`},c=>r10(1500*sc()),18],
+  [`Work the party (16+)`,()=>{const x=r10((1000+Math.random()*1500)*sc());dirty(x);heat(6);return `Busy night: +${money(x)}, heat +6.`},null,16],
+  [`Stay in`,()=>{stress(-5);return `Quiet New Year. Stress -5.`}]]},
+ {id:'s_snow',art:'se_snow',w:(m,d)=>mdIs(m,d,108,210),h:`Snow day`,t:`Schools and roads are shut. Everything is white and quiet. The whole neighborhood is outside.`,o:[
+  [`Shovel driveways (clean $)`,()=>{const x=r10(180*sc());clean(x);comm(4);stress(2);return `Honest money: +${money(x)} clean, community +4, stress +2.`}],
+  [`Stay in, lay low`,()=>{heat(-8);stress(-6);return `Nobody was out. Heat -8, stress -6.`}]]},
+ {id:'s_tax',art:'se_tax',w:(m,d)=>mdIs(m,d,215,315),h:`Tax refund season`,t:`Refund checks just hit. Everybody is suddenly flush for a week.`,o:[
+  [`Work the block hard`,()=>{try{S.jsLeft=BLOCKS.map((b,i)=>Math.round(jsLeftAt(i)*1.6+200*sc()))}catch(e){}stress(4);return `The Js are flush this week. Their budget is up 60%. Stress +4.`}],
+  [`Stay low`,()=>{heat(-5);return `You let it ride. Heat -5.`}]]},
+ {id:'s_springbreak',art:'se_springbreak',w:(m,d)=>mdIs(m,d,316,330),h:`Spring break`,t:`Everybody your age is leaving town for a week.`,o:[
+  [`Take a trip ($400)`,()=>{const c=r10(400*sc());if(S.cash<c)return `You could not cover it.`;spend(c);stress(-15);rep(2);return `Beach, sun, no phone. Stress -15, rep +2.`},c=>r10(400*sc())],
+  [`Stay and work`,()=>{const x=r10(300*sc());dirty(x);stress(3);return `Block was empty, easy sales: +${money(x)}. Stress +3.`}]]},
+ {id:'s_420',art:'se_420',w:(m,d)=>mdIs(m,d,415,425),h:`4/20`,t:`The one day everybody wants weed. Every block is asking.`,o:[
+  [`Ride the rush (18+)`,()=>{S.rush=S.rush||[];for(let b=0;b<6;b++)S.rush.push({bi:b,g:'loud',until:S.day+2});heat(5);return `Weed demand is up 50% everywhere for the next 2 turns. Heat +5.`},null,18],
+  [`Lay low, cops are out`,()=>{heat(-4);return `You stayed off the streets. Heat -4.`}]]}
+];
+/* ---------- engine ---------- */
+const ready=()=>{try{const m=$('modal');return !!m&&m.hidden&&!S.over&&!S.pr&&!S.inJail&&!window.FF&&!S.ha&&!mini()&&!document.querySelector('[data-tu73]')&&!document.querySelector('#mt31')&&S.day>=2}catch(e){return false}};
+const state=()=>{if(!S.sb232){S.sb232={};S.se232={};S.tp232={};BEATS.forEach(b=>{if(b.lv<(S.lvl||1)-3)S.sb232[b.id]=1});if(S.day>20)TIPS.forEach(t=>{if(t.id!=='t_keys')S.tp232[t.id]=1})}S.se232=S.se232||{};S.tp232=S.tp232||{};return S};
+const yr=()=>{try{const d=calDate(S.day);let y=d.getUTCFullYear();if(d.getUTCMonth()===0&&d.getUTCDate()<=7)y--;return y}catch(e){return 0}};
+const HOL={s_july4:[6,4],s_halloween:[9,31],s_thanks:[10,26],s_xmas:[11,25],s_nye:[11,31],s_420:[3,20]};
+const crossed=e=>{const h=HOL[e.id];if(!h||S.day<2)return false;try{const c=calDate(S.day).getTime(),p=calDate(S.day-1).getTime(),y=calDate(S.day).getUTCFullYear();for(const yy of [y-1,y]){const t=Date.UTC(yy,h[0],h[1]);if(t>p&&t<=c+864e5)return true}}catch(er){}return false};
+function pick232(){state();
+ /* 1) season event (only with the calendar, adults and teens) */
+ if(calOn()){const d=calDate(S.day),m=d.getUTCMonth(),dd=d.getUTCDate(),Y=yr();
+  if(S.day>=10){for(const e of SEASON){const k=e.id+':'+Y;if(S.se232[k])continue;if(e.w(m,dd)||crossed(e)){return{kind:'season',e,key:k}}}}}
+ /* 2) story beats */
+ for(const b of BEATS){if(S.sb232[b.id])continue;if((S.lvl||1)>=b.lv)return{kind:'beat',e:b,key:b.id}}
+ /* 3) tips, one every few turns */
+ if(S.tipD==null||S.day-S.tipD>=3){for(const t of TIPS){if(S.tp232[t.id])continue;let ok=false;try{ok=!!t.when()}catch(e){}if(ok)return{kind:'tip',e:t,key:t.id}}}
+ return null}
+function show232(p){state();const e=p.e;
+ if(p.kind==='tip'){S.tp232[p.key]=1;S.tipD=S.day;
+  modal(`<div class="sec" style="margin:0">Tip</div><h2>${e.h}</h2><p>${e.t}</p><div class="btns"><button class="btn go" id="tp232">Got it</button></div>`);$('tp232').onclick=()=>{$('modal').hidden=true};return}
+ if(p.kind==='beat')S.sb232[p.key]=1;else S.se232[p.key]=1;
+ const arts=(typeof ARTX==='function'&&e.art&&ARTX(e.art))?a2(e.art,340):'';
+ const txt=typeof e.t==='function'?e.t():e.t;
+ const lab=p.kind==='beat'?'Story':'Season';
+ const ag=S.age||18;
+ const html=e.o.map((o,i)=>{const c=o[2]?o[2]():0,min=o[3]||0,dis=(c&&S.cash<c)||(min&&ag<min);return `<button class="btn ${i?'':'go'}" data-s232="${i}" ${dis?'disabled':''}>${o[0]}${min&&ag<min?` (${min}+)`:''}</button>`}).join('');
+ modal(`${arts}<div class="sec" style="margin:0">${lab}</div><h2>${e.h}</h2><p>${txt}</p><div class="btns" style="flex-direction:column">${html}</div>`);
+ $('mcard').querySelectorAll('[data-s232]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const o=e.o[+b.dataset.s232];$('modal').hidden=true;let r='';try{r=o[1]()||''}catch(er){console.error('sk232',er)}try{if(r)say(r)}catch(er){}try{close()}catch(er){render()}})}
+window.l232show=show232;window.l232pick=pick232;
+let busy=0;
+const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(!busy&&S&&S.cash!=null&&ready()){const p=pick232();if(p){busy=1;let n=0;const go=()=>{if(ready()){busy=0;show232(p)}else if(++n<5)setTimeout(go,1500);else busy=0};setTimeout(go,900)}}}catch(e){console.error('sk232 r',e)}return r};
+/* dev menu */
+const SPEC=[...SEASON.map(e=>['s:'+e.id,e.h]),...BEATS.map(b=>['b:'+b.id,'Story L'+b.lv]),...TIPS.map(t=>['t:'+t.id,'Tip: '+t.h])];
+try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!mc.querySelector('[data-d232]')){const d=document.createElement('div');d.innerHTML=`<div class="sec">Seasons, story, tips, cops, hotkeys (new)</div><div class="btns">${SPEC.map(x=>`<button class="btn" data-d232="${x[0]}">${x[1]}</button>`).join('')}<button class="btn" data-d232="tipreset">Reset tips and story</button><button class="btn" data-d232="bust">Heavy bust (heat 90)</button><button class="btn" data-d232="keys">Hotkey list</button></div>`;const h2=mc.querySelector('h2');if(h2&&h2.parentNode)h2.parentNode.insertBefore(d,h2.nextSibling);else mc.appendChild(d)}}catch(e){console.error('sk232 dev',e)}return r}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d232]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d232;state();
+ if(k==='tipreset'){S.sb232={};S.se232={};S.tp232={};S.tipD=null;$('modal').hidden=true;say('Dev: tips, story and season events reset.');return render()}
+ if(k==='keys'){return window.l230help&&l230help()}
+ if(k==='bust'){$('modal').hidden=true;S.heat=90;S.cash=Math.max(S.cash,20000);try{window.noPrison=0;busted()}catch(er){console.error(er)}return render()}
+ const [t,id]=k.split(':');$('modal').hidden=true;
+ const e2=t==='s'?SEASON.find(x=>x.id===id):t==='b'?BEATS.find(x=>x.id===id):TIPS.find(x=>x.id===id);if(!e2)return;
+ setTimeout(()=>show232({kind:t==='s'?'season':t==='b'?'beat':'tip',e:e2,key:'dev:'+id}),50)},true);
+try{TUT.push(['Seasons and story','Holiday moments pop up once a year on the calendar: July 4th, Halloween, Thanksgiving, Christmas, New Year\'s and more. Each has choices that change your cash, rep, heat or stress. Story moments show up as you level, and short tips show the first time something big happens. Holiday events need the calendar, so you will see them in the regular life mode.'])}catch(e){}
+})();
+</script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
