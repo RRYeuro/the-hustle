@@ -5240,8 +5240,8 @@ function prePress(g){const bi=S.at,of=S.offer[bi][g.id],nm=plugName(bi),P=pPro(b
   addStress(6);
   if(Math.random()<odds){of.fake=false;of.real=Math.max(of.real,rnd(65,88));of.q=of.real;of.v=pick(VARS[g.id][tier(of.real)]);of.tip=.7;S.trust[bi]=Math.max(0,S.trust[bi]-20);S.rep+=2;
     say(`Pressed ${nm} about the fake ${g.name}. Got the real batch at 30% off.`);
-    modal(`<h2>${nm} folded</h2><p>You got in ${P.his||P.him} face about it. ${P.He} brought out the real batch and knocked 30% off so you'd leave ${P.him} alone. Trust −20, rep +2.</p><div class="btns"><button class="btn go" id="ok">Let me see it</button></div>`);$('ok').onclick=()=>qtyModal('buy',g);return}
-  const dmg=vcut(rnd(10,25));S.hp-=dmg;S.trust[bi]=Math.max(0,S.trust[bi]-15);say(`Pressed ${nm} and ${P.his||P.him} people ran you off. −${dmg} health.`);
+    modal(`<h2>${nm} folded</h2><p>You got in ${(P.him==='her'?'her':'his')} face about it. ${P.He} brought out the real batch and knocked 30% off so you'd leave ${P.him} alone. Trust −20, rep +2.</p><div class="btns"><button class="btn go" id="ok">Let me see it</button></div>`);$('ok').onclick=()=>qtyModal('buy',g);return}
+  const dmg=vcut(rnd(10,25));S.hp-=dmg;S.trust[bi]=Math.max(0,S.trust[bi]-15);say(`Pressed ${nm} and ${(P.him==='her'?'her':'his')} people ran you off. −${dmg} health.`);
   modal(`<h2 style="color:var(--blood)">Wrong move</h2><p>${nm}'s people stepped in and ran you off the block. −${dmg} health, trust −15.</p><div class="btns"><button class="btn go" id="ok">Continue</button></div>`);$('ok').onclick=close}
 function checkStash(g){S.cash-=75;S.fkKnown=S.fkKnown||{};
   if(S.fake[g.id]>0){S.fkKnown[g.id]=1;say(`Tested your ${g.name}: ${amt(S.fake[g.id],g)} of it is ${FAKE[g.id]}.`)}else say(`Tested your ${g.name}: it's all real.`);render()}
