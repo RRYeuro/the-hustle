@@ -26,6 +26,7 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 | skin31 | 23k | busted, devPanel, jsBudget, nextDay, paneBlock, paneMove, plugPrice, qtyModal, render | story ties: Lucky's ex or cousin's homeboy, and a plug you are dating, treat you like family |
 | skin40 | 4k | devPanel, paneBlock, render, teenStart | New player help: a first-day guide on the Block tab, teens start with plugs they can afford, and hidden rules say why. |
 | skin45 | 11k | modal, phoneMsg, say, w4Counsel, wCard | ---------- clean language ---------- |
+| skin48 | 5k | addXP, devPanel, paneCrew, teenStart, w5bOrderDay, w5bOrders | mark the rank-up so the ladder shows NEW for 2 days |
 | skin51 | 10k | paneBlock, plugActions, render, w4Phone | every plug you know is a contact |
 | skin55 | 6k | - | ---------- Contacts: one A-Z list, search, groups, contact cards ---------- |
 | skin65 | 2k | connectOrder | The connect texts like a person: chat bubbles and reply chips in the phone thread, a chat-style header and bubbles on the order screen. |
@@ -43,7 +44,6 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 | skin10 | 19k | act, cmResolve, crewHTML, custoPrice, devPanel, mdBody, placeAct, raid, render, serveCusto | random street events |
 | skin35 | 14k | cmResolve, devPanel, heist, paneLicks | Licks app: a door to the heists |
 | skin38 | 5k | devPanel, openPlace, paneBag | daily: respect from crews and your own crew's loyalty |
-| skin48 | 5k | addXP, devPanel, paneCrew, teenStart, w5bOrderDay, w5bOrders | mark the rank-up so the ladder shows NEW for 2 days |
 | skin49 | 5k | devPanel, paneSchool, w5bDealers, w5bOrders | runners are recruited, never handed out |
 | skin54 | 4k | render | who is this thread with |
 | skin57 | 2k | render | fold: apps that moved out of the phone live here (burners+licks: mall/map, trap: in person, crew/family/orders: Your Circle/Contacts) |
