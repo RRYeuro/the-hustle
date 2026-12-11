@@ -1,11 +1,6 @@
-# Art list (missing: 11)
+# Art list (missing: 10)
 
 Every prompt uses the game's own characters. Save with the key name. ATTACH characters-sheet.png with every prompt so Gemini uses our real characters and art style.
-
-## se_springbreak (Spring break)
-```
-A 2x2 comic collage, four equal panels with thin black borders, hood anime cartoon style like the game's character faces, no text, no letters, no logos, no brands anywhere. Use the attached character sheet as the exact reference for every named character (same faces, hair, clothes, art style), and keep the main character the same in every panel. Panel 1: a sunny beach boardwalk full of college kids. Panel 2: the main character (young man in a hoodie) in sunglasses holding a drink, Mya (brown skin, long braids, round glasses, blue blazer over grey hoodie) next to him. Panel 3: Smoke (dark skin, short curly hair, beard, green hoodie, sleepy eyes) dancing on the sand with a speaker. Panel 4: the main character (young man in a hoodie) spotting a plainclothes officer in the crowd and slowly turning away.
-```
 
 ## se_420 (4/20)
 ```
