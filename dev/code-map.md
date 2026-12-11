@@ -34,6 +34,7 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 | skin67 | 4k | - | skin67: multi-buy. Text-order screen: amount stepper per product, running total, one Buy all = one deal |
 | skin69 | 1k | nextDay | skin69: "you can order again" pings: plug drops reset, connects back from laying low, new runner orders |
 | skin78 | 4k | connectOrder, connectPrice, devPanel | 10% extra promised: bump the next order's price once |
+| skin233 | 4k | connectBuy, connectLand, devPanel, render, shipDay | skin233: plug/connect deliveries always show a popup: order placed (with catch odds), arrived, no room, caught. Nothing vanishes quietly. |
 
 ## Crew, workers & runners
 
@@ -144,8 +145,8 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 
 ## Functions wrapped by 4+ features (change these carefully)
 
-- devPanel (35): skin5, skin10, skin18, skin27, skin31, skin35, skin36, skin37, skin38, skin39, skin40, skin42, skin43, skin46, skin48, skin49, skin53, skin68, skin73, skin74, skin75, skin76, skin77, skin78, skin79, skin80, skin81, skin82, skin84, skin85, skin86, skin87, skin88, skin92, skin232
-- render (32): skin1, skin8, skin10, skin16, skin20, skin21, skin24, skin25, skin31, skin36, skin40, skin42, skin50, skin51, skin54, skin56, skin57, skin59, skin62, skin63, skin64, skin68, skin73, skin75, skin76, skin79, skin81, skin82, skin87, skin89, skin92, skin232
+- devPanel (36): skin5, skin10, skin18, skin27, skin31, skin35, skin36, skin37, skin38, skin39, skin40, skin42, skin43, skin46, skin48, skin49, skin53, skin68, skin73, skin74, skin75, skin76, skin77, skin78, skin79, skin80, skin81, skin82, skin84, skin85, skin86, skin87, skin88, skin92, skin232, skin233
+- render (33): skin1, skin8, skin10, skin16, skin20, skin21, skin24, skin25, skin31, skin36, skin40, skin42, skin50, skin51, skin54, skin56, skin57, skin59, skin62, skin63, skin64, skin68, skin73, skin75, skin76, skin79, skin81, skin82, skin87, skin89, skin92, skin232, skin233
 - nextDay (16): skin18, skin31, skin68, skin69, skin74, skin75, skin77, skin80, skin81, skin82, skin85, skin86, skin87, skin88, skin89, skin92
 - paneBlock (13): skin7, skin8, skin17, skin31, skin40, skin51, skin61, skin68, skin74, skin77, skin84, skin89, skin92
 - openPlace (12): skin24, skin27, skin33, skin34, skin36, skin38, skin42, skin58, skin59, skin60, skin77, skin86

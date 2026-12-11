@@ -1,0 +1,27 @@
+<script id="skin233js">
+/* skin233: plug/connect deliveries always show a popup: order placed (with catch odds), arrived, no room, caught. Nothing vanishes quietly. */
+(function(){if(window._sk233)return;window._sk233=1;
+const $=id=>document.getElementById(id);
+const q=()=>{S.dq233=S.dq233||[];return S.dq233};
+let landed=[];
+try{const _cl=connectLand;connectLand=function(pk){landed.push(pk);return _cl.apply(this,arguments)}}catch(e){}
+try{const _sd=shipDay;shipDay=function(){const before=(S.ship||[]).slice(),days=before.map(p=>p.day);landed=[];const r=_sd.apply(this,arguments);try{const now=S.ship||[];before.forEach((pk,i)=>{if(days[i]>S.day)return;const g=G(pk.g),a=amt(pk.n,g);
+ if(landed.indexOf(pk)>=0)q().push({t:'ok',c:pk.c,g:g.name,a});
+ else if(now.indexOf(pk)>=0)q().push({t:'room',c:pk.c,g:g.name,a});
+ else q().push({t:'lost',c:pk.c,g:g.name,a,m:money(pk.cost)})})}catch(e){console.error('sk233',e)}return r}}catch(e){}
+try{const _cb=connectBuy;connectBuy=function(C,g,n){const l0=(S.ship||[]).length,c0=S.cash;const r=_cb.apply(this,arguments);try{const ar=S.ship||[];if(ar.length>l0){const pk=ar[ar.length-1];show({t:'placed',c:C.name,g:g.name,a:amt(n,g),m:money(pk.cost),risk:Math.round(pk.risk*100),day:pk.day,C})}}catch(e){console.error('sk233 b',e)}return r}}catch(e){}
+const ready=()=>{try{const m=$('modal');return !!m&&m.hidden&&!S.over&&!S.pr&&!S.inJail&&!window.FF&&!S.ha&&!document.querySelector('[data-tu73]')&&!document.querySelector('#mt31')}catch(e){return false}};
+function show(d){
+ const H={ok:['📦 Delivery arrived',`${d.c} came through. <b>${d.a}</b> of ${d.g} is in your stash.`],
+  room:['📦 Package waiting',`${d.c} has your <b>${d.a}</b> of ${d.g} but your stash is full. Clear some space and it lands tomorrow. Your money is not lost.`],
+  lost:['🚨 Shipment got caught',`Your <b>${d.a}</b> of ${d.g} from ${d.c} got caught. You lost the product and the <b>${d.m}</b> you paid. Heat +12, stress up. Lower your heat or use a safer way (drop is the safest) to cut the odds.`],
+  placed:['✅ Order placed',`${d.c}: <b>${d.a}</b> of ${d.g} for <b>${d.m}</b>. It lands ${d.day-S.day<=0?'today':'in '+(d.day-S.day)+' days'}. Chance it gets caught: <b>${d.risk}%</b>. If it is caught you lose the product and the money.`]}[d.t];
+ modal(`<div class="sec" style="margin:0">Phone</div><h2>${H[0]}</h2><p>${H[1]}</p><div class="btns"><button class="btn go" id="dq233">Got it</button></div>`);$('dq233').onclick=()=>{$('modal').hidden=true;try{if(d.C)connReopen(d.C);else render()}catch(e){}}}
+let busy=0;
+const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(!busy&&S&&S.dq233&&S.dq233.length&&ready()){busy=1;let n=0;const go=()=>{if(ready()){busy=0;const d=S.dq233.shift();if(d)show(d)}else if(++n<6)setTimeout(go,1500);else busy=0};setTimeout(go,d0())}}catch(e){console.error('sk233 r',e)}return r};
+const d0=()=>900;
+try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!mc.querySelector('[data-d233]')){const d=document.createElement('div');d.innerHTML=`<div class="sec">Phone deliveries (new)</div><div class="btns"><button class="btn" data-d233="placed">Order placed popup</button><button class="btn" data-d233="ok">Arrived popup</button><button class="btn" data-d233="room">No room popup</button><button class="btn" data-d233="lost">Caught popup</button></div>`;const h2=mc.querySelector('h2');if(h2&&h2.parentNode)h2.parentNode.insertBefore(d,h2.nextSibling);else mc.appendChild(d)}}catch(e){console.error('sk233 dev',e)}return r}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d233]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d233;$('modal').hidden=true;setTimeout(()=>show({t:k,c:'Your connect',g:'Weed',a:'112g',m:'$2,400',risk:12,day:S.day+2}),50)},true);
+try{TUT.push(['Phone orders','When you order from a connect on your phone you get a popup with the cost, the day it lands and the chance it gets caught. Another popup shows when it arrives, when your stash is too full to take it (it waits a day, nothing is lost), or when it gets caught (you lose the product and the money). Keep heat low and use drop or mail for safer orders.'])}catch(e){}
+})();
+</script>
