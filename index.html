@@ -7109,7 +7109,7 @@ function ckReport(){try{ckState()}catch(e){}const done=CKL.filter(x=>{try{return
 $('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||b.onclick||!$('mcard').contains(b))return;sfx('tap');try{act(b.dataset.a,b)}catch(err){console.error(err)}});
 $('pane').onclick=e=>{sfx('tap');const pp=e.target.closest('.mapp');if(pp)return openPlace(pp.dataset.p);const m=e.target.closest('.mapb');if(m){if(m.dataset.a==='go')act('go',m);return}const b=e.target.closest('button[data-a]');if(b&&!b.disabled){let ak=null;try{ak=ACTART[b.dataset.a+(b.dataset.k?':'+b.dataset.k:'')]||ACTART[b.dataset.a]||null}catch(_){};const top=S&&S.log&&S.log[0];let pk=null;try{if(b.closest('#pane'))pk=artFor(b)}catch(_){}act(b.dataset.a,b);try{if(pk&&$('modal').hidden)setTimeout(()=>{try{if($('modal').hidden)artPop(pk)}catch(_){}},80)}catch(_){}const nw=S&&S.log&&S.log[0];if(nw&&nw!==top&&$('modal').hidden){if(ak&&ARTX(ak)&&!(ak===_apk&&Date.now()-_apt<2500)){_apk=ak;_apt=Date.now();modal(`${a2(ak,340)}<p>${esc(nw.t)}</p><div class="btns"><button class="btn go" id="apk">OK</button></div>`);$('apk').onclick=close}else toast(nw.t)}}};
 $('retire').onclick=()=>{modal(`${a2('retire',320)}<h2>Retire your career?</h2><p>This ends the run and shows your final score. You cannot undo it.</p><div class="btns"><button class="btn red" id="rok">Retire</button><button class="btn" id="rno">Keep playing</button></div>`);$('rok').onclick=()=>{$('modal').hidden=true;S.over=true;checkEnd()};$('rno').onclick=close};
-const BUILD='v225';
+const BUILD='v226';
 const DISCORD_INVITE='https://discord.gg/bVsvWzbGW';const OG_UNTIL=Infinity;
 
 
@@ -13242,6 +13242,6 @@ try{TUT.push(['Fronts from big plugs','Big plugs front the most but they chase i
 </script>
 <script id="skin235js">
 /* skin235: season event pictures */
-(function(){try{Object.assign(ART2,{"sb_oldfriend":"art/4ae296712814.jpg","se_july4": "art/ed4d76738650.jpg", "se_league": "art/2f64443f7466.jpg", "se_heatwave": "art/107052691a31.jpg", "se_backpack": "art/06d40c2496f5.jpg", "se_homecoming": "art/a9b9d6898936.jpg", "se_halloween": "art/8be759bc2acf.jpg", "se_xmas": "art/c7c4e502edbb.jpg", "se_nye": "art/132817b11fa9.jpg", "se_thanks": "art/54b598bcedbf.jpg", "se_snow": "art/85c187bbec6b.jpg", "se_tax": "art/451318ae1aeb.jpg"})}catch(e){console.error("sk235",e)}})();
+(function(){try{Object.assign(ART2,{"sb_table":"art/aa2277258752.jpg","sb_name":"art/7ccd4b222ef0.jpg","sb_top":"art/1ee9eb01261c.jpg","se_420":"art/c5ebe306f1f6.jpg","se_springbreak":"art/4252e5a2c8ea.jpg","sb_shoes":"art/e27e125512fe.jpg","sb_mirror":"art/3bba232a4048.jpg","sb_tahoe":"art/993efd7b9427.jpg","sb_3am":"art/49a5684cd49e.jpg","sb_hurt":"art/2d29dc0b33e9.jpg","sb_oldfriend":"art/4ae296712814.jpg","se_july4": "art/ed4d76738650.jpg", "se_league": "art/2f64443f7466.jpg", "se_heatwave": "art/107052691a31.jpg", "se_backpack": "art/06d40c2496f5.jpg", "se_homecoming": "art/a9b9d6898936.jpg", "se_halloween": "art/8be759bc2acf.jpg", "se_xmas": "art/c7c4e502edbb.jpg", "se_nye": "art/132817b11fa9.jpg", "se_thanks": "art/54b598bcedbf.jpg", "se_snow": "art/85c187bbec6b.jpg", "se_tax": "art/451318ae1aeb.jpg"})}catch(e){console.error("sk235",e)}})();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
