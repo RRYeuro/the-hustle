@@ -10,7 +10,7 @@ try{const _sd=shipDay;shipDay=function(){const before=(S.ship||[]).slice(),days=
  else if(now.indexOf(pk)>=0)q().push({t:'room',c:pk.c,g:g.name,a});
  else q().push({t:'lost',c:pk.c,g:g.name,a,m:money(pk.cost)})})}catch(e){console.error('sk233',e)}return r}}catch(e){}
 try{const _cb=connectBuy;connectBuy=function(C,g,n){const l0=(S.ship||[]).length,c0=S.cash;const r=_cb.apply(this,arguments);try{const ar=S.ship||[];if(ar.length>l0){const pk=ar[ar.length-1];show({t:'placed',c:C.name,g:g.name,a:amt(n,g),m:money(pk.cost),risk:Math.round(pk.risk*100),day:pk.day,C})}}catch(e){console.error('sk233 b',e)}return r}}catch(e){}
-const ready=()=>{try{const m=$('modal');return !!m&&m.hidden&&!S.over&&!S.pr&&!S.inJail&&!window.FF&&!S.ha&&!document.querySelector('[data-tu73]')&&!document.querySelector('#mt31')}catch(e){return false}};
+const ready=()=>{try{const m=$('modal');return !!m&&m.hidden&&!S.over&&!window.FF&&!S.ha&&!document.querySelector('[data-tu73]')&&!document.querySelector('#mt31')}catch(e){return false}};
 function show(d){
  const H={ok:['📦 Delivery arrived',`${d.c} came through. <b>${d.a}</b> of ${d.g} is in your stash.`],
   room:['📦 Package waiting',`${d.c} has your <b>${d.a}</b> of ${d.g} but your stash is full. Clear some space and it lands tomorrow. Your money is not lost.`],
