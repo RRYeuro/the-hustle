@@ -537,3 +537,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - (after v225) Fix: Buy on a big plug now explains why it fails (money, stash space, stock, age). Roof run lands on fast falls. New games only start knowing Low plugs. Friend menu shows why Put on is locked. Typo "in him face" fixed.
 - skin233: phone/connect deliveries now popup (order placed with catch odds, arrived, no room, caught); dev menu buttons + how-to-play entry. Reta3rd 'orders vanish' report [silent]
 - skin233: delivery popups also show while in prison/jail [silent]
+- skin234: Big plugs (Ms. Lee) chase fronts: texts, higher threat, small debts not shrugged off [silent]

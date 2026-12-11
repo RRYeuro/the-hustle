@@ -35,6 +35,7 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 | skin69 | 1k | nextDay | skin69: "you can order again" pings: plug drops reset, connects back from laying low, new runner orders |
 | skin78 | 4k | connectOrder, connectPrice, devPanel | 10% extra promised: bump the next order's price once |
 | skin233 | 4k | connectBuy, connectLand, devPanel, render, shipDay | skin233: plug/connect deliveries always show a popup: order placed (with catch odds), arrived, no room, caught. Nothing vanishes quietly. |
+| skin234 | 1k | debtDay, plugThreat |  |
 
 ## Crew, workers & runners
 

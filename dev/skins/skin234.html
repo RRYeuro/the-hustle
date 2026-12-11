@@ -1,0 +1,8 @@
+<script id="skin234js">
+/* skin234: Big plugs (Ms. Lee included) now chase a front like the other big plugs: nagging texts, real threat of people being sent, small debts are not shrugged off. */
+(function(){if(window._sk234)return;window._sk234=1;
+try{const _pt=plugThreat;plugThreat=function(bi,owe){let t=_pt.apply(this,arguments);try{if(PINFO[bi].lvl==='Big'&&PCARE[bi]==='amount')t=Math.max(t,Math.min(.85,.4+owe/5000))}catch(e){}return t}}catch(e){}
+try{const _dd=debtDay;debtDay=function(){try{if(S.debt&&!S.pr&&!S.inJail)S.debt.forEach(d=>{const bi=d.bi;if(PINFO[bi].lvl!=='Big'||d.ran||S.day<=d.due||d.n234===S.day)return;d.n234=S.day;const nm=plugName(bi);if(d.late<2)phoneMsg(nm,pick(['"Today was the day. Where is it?"','"I fronted you. Do not make me ask twice."','"The clock is running on you."']))})}catch(e){console.error('sk234',e)}return _dd.apply(this,arguments)}}catch(e){}
+try{TUT.push(['Fronts from big plugs','Big plugs front the most but they chase it hardest. Miss the deadline and you get texts, the debt grows, and after about 3 days late they count you as a runner and send people. Pay early and your trust and limit go up.'])}catch(e){}
+})();
+</script>

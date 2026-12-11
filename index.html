@@ -4657,7 +4657,7 @@ function debtDay(){if(!S.debt||!S.debt.length)return;S.debt.slice().forEach(d=>{
     if(S.day>d.due){d.late++;d.owe=Math.min(Math.round(d.princ*2.2),Math.round(d.owe*1.05));S.trust[bi]=Math.max(0,(S.trust[bi]||0)-4);
       if(d.late===1){const h=plugHist(bi);if(d.part)h.short++;else h.late++;say(`${nm} is waiting on your money. The debt is growing.`)}
       if(d.late>=3&&!d.ran){S.pk[bi]=S.pk[bi]||{};S.pk[bi].ran=(S.pk[bi].ran||0)+1;
-        const small={Low:150,Mid:400,Big:1000}[l];
+        const small={Low:150,Mid:400,Big:150}[l];
         if(PCARE[bi]==='amount'&&d.owe<small){S.debt=S.debt.filter(x=>x!==d);S.trust[bi]=0;S.pk[bi].ban=S.day+12;say(`${nm} shrugged it off. "That ain't worth my time." But ${PCARE[bi]==='amount'?'they':'he'} will not serve you for a while.`)}
         else{d.ran=1;S.trust[bi]=0;S.pk[bi].ban=S.day+999;say(`${nm} counts you as a runner now. ${PCARE[bi]==='principle'?'It ain\'t about the money to '+nm+'. You played '+nm+'.':'You owe '+money(Math.round(d.owe*1.25))+' and '+nm+' wants it.'} Do not come back without it.`)}}
       if(d.ran&&Math.random()<plugThreat(bi,d.owe)*(hasT('nosey')?.1:.14)*(S.at===bi?2.2:1)&&!S.inJail)debtHit(bi,S.at===bi)}})}
@@ -13230,6 +13230,14 @@ const d0=()=>900;
 try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!mc.querySelector('[data-d233]')){const d=document.createElement('div');d.innerHTML=`<div class="sec">Phone deliveries (new)</div><div class="btns"><button class="btn" data-d233="placed">Order placed popup</button><button class="btn" data-d233="ok">Arrived popup</button><button class="btn" data-d233="room">No room popup</button><button class="btn" data-d233="lost">Caught popup</button></div>`;const h2=mc.querySelector('h2');if(h2&&h2.parentNode)h2.parentNode.insertBefore(d,h2.nextSibling);else mc.appendChild(d)}}catch(e){console.error('sk233 dev',e)}return r}}catch(e){}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d233]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d233;$('modal').hidden=true;setTimeout(()=>show({t:k,c:'Your connect',g:'Weed',a:'112g',m:'$2,400',risk:12,day:S.day+2}),50)},true);
 try{TUT.push(['Phone orders','When you order from a connect on your phone you get a popup with the cost, the day it lands and the chance it gets caught. Another popup shows when it arrives, when your stash is too full to take it (it waits a day, nothing is lost), or when it gets caught (you lose the product and the money). Keep heat low and use drop or mail for safer orders.'])}catch(e){}
+})();
+</script>
+<script id="skin234js">
+/* skin234: Big plugs (Ms. Lee included) now chase a front like the other big plugs: nagging texts, real threat of people being sent, small debts are not shrugged off. */
+(function(){if(window._sk234)return;window._sk234=1;
+try{const _pt=plugThreat;plugThreat=function(bi,owe){let t=_pt.apply(this,arguments);try{if(PINFO[bi].lvl==='Big'&&PCARE[bi]==='amount')t=Math.max(t,Math.min(.85,.4+owe/5000))}catch(e){}return t}}catch(e){}
+try{const _dd=debtDay;debtDay=function(){try{if(S.debt&&!S.pr&&!S.inJail)S.debt.forEach(d=>{const bi=d.bi;if(PINFO[bi].lvl!=='Big'||d.ran||S.day<=d.due||d.n234===S.day)return;d.n234=S.day;const nm=plugName(bi);if(d.late<2)phoneMsg(nm,pick(['"Today was the day. Where is it?"','"I fronted you. Do not make me ask twice."','"The clock is running on you."']))})}catch(e){console.error('sk234',e)}return _dd.apply(this,arguments)}}catch(e){}
+try{TUT.push(['Fronts from big plugs','Big plugs front the most but they chase it hardest. Miss the deadline and you get texts, the debt grows, and after about 3 days late they count you as a runner and send people. Pay early and your trust and limit go up.'])}catch(e){}
 })();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
