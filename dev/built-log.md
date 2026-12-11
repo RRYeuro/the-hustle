@@ -538,3 +538,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - skin233: phone/connect deliveries now popup (order placed with catch odds, arrived, no room, caught); dev menu buttons + how-to-play entry. Reta3rd 'orders vanish' report [silent]
 - skin233: delivery popups also show while in prison/jail [silent]
 - skin234: Big plugs (Ms. Lee) chase fronts: texts, higher threat, small debts not shrugged off [silent]
+- skin235: 11 season event pictures wired (ART2); art list now 11 missing [silent]
