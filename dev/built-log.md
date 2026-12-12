@@ -540,3 +540,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - skin234: Big plugs (Ms. Lee) chase fronts: texts, higher threat, small debts not shrugged off [silent]
 - skin235: 11 season event pictures wired (ART2); art list now 11 missing [silent]
 - v226: all 22 season/story pictures in, art list empty, version bumped
+- skin236: partner pronouns follow the partner (playing as Val), studio opens the Rap tab without travel [silent]
