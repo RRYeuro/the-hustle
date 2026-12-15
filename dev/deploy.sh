@@ -18,7 +18,7 @@ sed -i "s/const CACHE='hustle-[0-9a-f]*'/const CACHE='hustle-$H'/" $R/sw.js
 git -C $R add -A
 git -C $R commit -q -m "$MSG
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_0114ktvoKANi5fD5UtBz3Qjb"
 git -C $R -c push.negotiate=true push -q origin HEAD:main
 git -C $R log --oneline -1

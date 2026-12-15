@@ -4722,7 +4722,7 @@ function linkup(fromDM){
 }
 /* ---------- lawyer + store relationships ---------- */
 const RL=()=>S.rl||(S.rl={law:0,store:0,d:{}});
-const vcut=d=>Math.round(d*(S.vest?.65:1));
+const vcut=d=>Math.round(d*(S.vest?(S.vest>=2?.5:.65):1));
 const netWorth=()=>Math.round(S.cash+GOODS.reduce((a,g)=>a+(S.inv[g.id]||0)*(S.paid[g.id]||0),0)+(S.car&&CARS[S.car]?CARS[S.car].cost:0)+Object.keys(S.guns||{}).reduce((a,k)=>a+(GUNS[k]?GUNS[k].cost:0),0)+(S.owner||[]).filter(o=>o==='me').length*15000);
 const relLbl=v=>v>=80?'Ride or die':v>=60?'Tight':v>=40?'Cool':v>=20?'Familiar':'Strangers';
 const relRow=(who,v,pk)=>`<div class="row" style="padding:8px 12px;flex-wrap:wrap">${pk?artFace(pk,64):''}<div class="info" style="flex:1 1 180px"><div class="t">${who} <span class="chip ${v>=40?'mine':''}">${relLbl(v)}</span></div><div class="s">Relationship ${Math.round(v)}/100</div><div class="bar"><i style="width:${v}%;background:var(--money)"></i></div></div></div>`;
@@ -13250,6 +13250,79 @@ try{TUT.push(['Fronts from big plugs','Big plugs front the most but they chase i
 try{const _ops=openPlace;openPlace=function(id){if(id==='studio'&&S&&S.rapOn&&!S.over){tab='rap';close();render();return}return _ops.apply(this,arguments)}}catch(e){}
 window.gfx=function(){let f=true;try{f=(S.gf&&S.gf.plug!=null&&typeof plugFem==='function')?!!plugFem(S.gf.plug):(typeof PR==='function'?PR().he==='she':true)}catch(e){}
  return {she:f?'she':'he',She:f?'She':'He',her:f?'her':'him',Her:f?'Her':'Him',hers:f?'her':'his',wife:f?'wife':'husband',Wife:f?'Wife':'Husband'}};
+})();
+</script>
+<script id="skin237js">
+/* skin237: Raj the gas station dealer is a phone contact once he trusts you (relationship 60+). Text him to order imports, they land next day. Same stock is sold in person at the store. */
+(function(){if(window._sk237)return;window._sk237=1;
+const $=id=>document.getElementById(id),E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),pk=a=>a[Math.floor(Math.random()*a.length)];
+const X=()=>S.rj237||(S.rj237={q:[],hi:0,chat:-9,dq:[]});
+const rel=()=>((S.rl||{}).store||0),unlocked=()=>rel()>=60,young=()=>{try{return !!(gAge()&&gAge()<18)}catch(e){return false}};
+const heat=n=>{S.heat=Math.min(100,(S.heat||0)+n)};
+const SPEC=['micro','baby','rifle','draco','shotgun','revolver'];
+const spKey=()=>SPEC[Math.floor((S.day||0)/7)%SPEC.length];
+const spCost=k=>Math.round(GUNS[k].cost*.85/50)*50;
+function item(k){const g=S.guns||{};
+ if(k==='vest')return {k,n:'Imported vest',c:2500,r:60,sub:'Gunfire and fights hurt 35% less.',have:()=>(S.vest||0)>=1,give(){S.vest=Math.max(S.vest||0,1)}};
+ if(k==='sw')return {k,n:'Glizzy w/ Switch',c:5800,r:65,sub:'Full auto. Raj always has one. Unc only gets them now and then.',have:()=>!!g.switchy,give(){S.guns=S.guns||{};S.guns.switchy=1;heat(GUNS.switchy.heat)},h:GUNS.switchy.heat};
+ if(k==='ak')return {k,n:'Imported AK',c:9000,r:75,sub:'Full auto, straight from overseas.',have:()=>!!g.ak,give(){S.guns=S.guns||{};S.guns.ak=1;heat(GUNS.ak.heat)},h:GUNS.ak.heat};
+ if(k==='plate')return {k,n:'Plate carrier',c:(S.vest||0)===1?4500:6500,r:80,sub:'Heavy armor. Gunfire and fights hurt 50% less.'+((S.vest||0)===1?' Trade-in for your old vest.':''),have:()=>(S.vest||0)>=2,give(){S.vest=2}};
+ if(k.indexOf('sp:')===0){const s=k.slice(3);if(!GUNS[s])return null;return {k,n:GUNS[s].name,c:spCost(s),r:60,sub:'This week only, 15% off. '+GUNS[s].sub,have:()=>!!g[s],give(){S.guns=S.guns||{};S.guns[s]=1;heat(GUNS[s].heat)},h:GUNS[s].heat,sp:1}}
+ return null}
+const KEYS=()=>['vest','sp:'+spKey(),'sw','ak','plate'];
+const Q=()=>X().q;
+const pend=k=>Q().some(o=>o.k===k);
+function canBuy(it){return !!it&&!young()&&rel()>=it.r&&!it.have()&&!pend(it.k)&&S.cash>=it.c}
+function reasonOff(it){return young()?'18+':rel()<it.r?'🔒 Relationship '+it.r:it.have()?'Owned':pend(it.k)?'On the way':S.cash<it.c?'Need '+money(it.c):''}
+/* damage from a vest: plate carrier takes 50% */
+/* phone thread */
+const say237=t=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'Raj',t:(window.l45cl?l45cl(t):t)});S.inbox=S.inbox.slice(0,150)};
+function ropts(){const o=[],B=(t,k,says,dis,cls)=>o.push(`<button class="mth-opt ${cls||''}" data-r237="${k}" data-says="${E(says)}" ${dis?'disabled':''}>${t}</button>`);
+ const q=Q();
+ if(q.length)o.push(`<div class="s" style="padding:4px 2px;color:var(--dim)">On the way: ${q.map(x=>E((item(x.k)||{n:'order'}).n)).join(', ')}. Lands ${q[0].day<=S.day?'today':'tomorrow'}.</div>`);
+ B('What you got in?','stock','What you got in right now?',false);
+ KEYS().forEach(k=>{const it=item(k);if(!it)return;const off=!canBuy(it);
+  B(off?`${E(it.n)} · ${reasonOff(it)}`:`Order ${E(it.n)} · ${money(it.c)}`,'buy:'+k,`Send me the ${it.n}.`,off,off?'':'hot')});
+ B(X().chat===S.day?'Already talked today':'Check in','chat','What up Raj. Just checking in.',X().chat===S.day);
+ return `<div class="mth-kt">Text Raj</div>${o.join('')}`}
+const _lf=window.l50friend;
+window.l50friend=function(n){try{if(n==='Raj'&&unlocked())return ropts()}catch(e){console.error('sk237',e)}return _lf?_lf.apply(this,arguments):''};
+/* contact + face */
+try{const _mc=window._MC;window._MC=function(){const o=_mc?_mc():[];try{if(unlocked()&&!o.some(x=>x.n==='Raj'))o.push({n:'Raj',sub:'Plug · Corner store imports'})}catch(e){}return o}}catch(e){}
+try{const _ax=window._AVX;window._AVX=function(n,sz){const r=_ax?_ax(n,sz):null;try{if(n==='Raj'&&unlocked()&&typeof ARTX==='function'&&ARTX('raj'))return {pic:`<img src="${ARTX('raj')}" alt="" style="width:${sz||46}px;height:${sz||46}px;border-radius:50%;object-fit:cover;object-position:top;flex:none">`,ic:'&#128668;'}}catch(e){}return r}}catch(e){}
+function stockText(){const l=KEYS().map(k=>item(k)).filter(it=>it&&rel()>=it.r&&!it.have()).map(it=>`${it.n} ${money(it.c)}`);return l.length?pk(['I got ','Right now I got ','Just came in: '])+l.join(', ')+'. Say the word and my cousin brings it tomorrow.':'Nothing new for you right now. You already got what I got. Check back next week.'}
+/* clicks */
+document.addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('[data-r237]');if(!b||b.disabled)return;const k=b.dataset.r237;
+ if(k.indexOf('here:')===0){e.preventDefault();e.stopPropagation();const it=item(k.slice(5));if(!it||young()||rel()<it.r||it.have()||S.cash<it.c)return;S.cash-=it.c;it.give();say(`Bought the ${it.n} from Raj.${it.h?` Heat +${it.h}.`:''}`);try{close()}catch(_){}try{save()}catch(_){}try{openPlace('store')}catch(_){render()}return}
+ const n=window._mth;if(n!=='Raj')return;
+ let msg='',buy=null;
+ if(k==='stock')msg=stockText();
+ else if(k==='chat'){if(X().chat===S.day)return;X().chat=S.day;relUp('store',4);msg=pk(['All good. Slow day at the register. Stay safe out there.','My cousin says hi. Keep your head down.','Appreciate you checking in. Real ones do that.'])}
+ else if(k.indexOf('buy:')===0){const it=item(k.slice(4));if(!canBuy(it))return;S.cash-=it.c;Q().push({k:it.k,day:S.day+1});buy=it;msg=pk(['Bet. '+money(it.c)+' got it. My cousin brings it tomorrow.','Say less. It lands tomorrow. Keep your phone on.','Good. Tomorrow. Do not text me about it, just be home.'])}
+ setTimeout(()=>{try{say237(msg);if(buy)say(`Ordered the ${buy.n} from Raj for ${money(buy.c)}. It lands tomorrow.`);try{save()}catch(_){}render()}catch(er){console.error('sk237 c',er)}},700)},true);
+/* daily: intro text, deliveries */
+function showD(d){const it=item(d.k)||{n:'your order'};const face=(typeof ARTX==='function'&&ARTX('raj'))?`<img src="${ARTX('raj')}" alt="" style="width:64px;height:64px;border-radius:8px;object-fit:cover;object-position:top;align-self:center">`:'';
+ modal(`${face}<div class="sec" style="margin:0">Raj</div><h2>📦 Your order landed</h2><p>Raj's cousin dropped off the <b>${E(it.n)}</b>.${it.h?` Heat +${it.h}.`:''}</p><div class="btns"><button class="btn go" id="dq237">Got it</button></div>`);$('dq237').onclick=()=>{$('modal').hidden=true;render()}}
+const ready=()=>{try{const m=$('modal');return !!m&&m.hidden&&!S.over&&!window.FF&&!S.ha&&!document.querySelector('[data-tu73]')&&!document.querySelector('#mt31')}catch(e){return false}};
+function dayTick(){const x=X();
+ if(unlocked()&&!x.hi){x.hi=1;try{phoneMsg('Raj',"This Raj. I got your number off the counter. Anything you need from back home, text me. My cousin delivers.")}catch(e){}}
+ if(!x.q.length)return;if(S.pr||S.inJail)return;
+ const keep=[];x.q.forEach(o=>{if(o.day>S.day){keep.push(o);return}const it=item(o.k);if(!it){return}it.give();x.dq.push({k:o.k})});x.q=keep}
+try{const _sd=shipDay;shipDay=function(){const r=_sd.apply(this,arguments);try{dayTick()}catch(e){console.error('sk237 d',e)}return r}}catch(e){}
+let busy=0;
+try{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(!busy&&S&&S.rj237&&S.rj237.dq.length&&ready()){busy=1;let n=0;const go=()=>{if(ready()){busy=0;const d=S.rj237.dq.shift();if(d)showD(d)}else if(++n<6)setTimeout(go,1500);else busy=0};setTimeout(go,900)}}catch(e){console.error('sk237 r',e)}return r}}catch(e){}
+/* the store: same stock in person, no wait */
+try{const _sb=storeBody;storeBody=function(row,b){let h=_sb.apply(this,arguments);try{if(unlocked()){h+=row('Raj has your number','Text him from the phone to order imports. They land the next day. Or buy here, no wait.','<span class="s">Phone</span>');
+  KEYS().forEach(k=>{if(k==='vest'||k==='ak')return;const it=item(k);if(!it)return;const off=young()||rel()<it.r||it.have()||S.cash<it.c;h+=row(it.n,it.sub,it.have()?'<span class="chip mine">Owned</span>':rel()<it.r?`<span class="s">Relationship ${it.r}</span>`:`<button class="btn" data-r237="here:${it.k}" ${off?'disabled':''}>${money(it.c)}</button>`)})}}catch(e){console.error('sk237 sb',e)}return h}}catch(e){}
+/* dev + tutorial */
+try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!mc.querySelector('[data-d237]')){const d=document.createElement('div');d.innerHTML=`<div class="sec">Raj the dealer (new)</div><div class="btns"><button class="btn" data-d237="r60">Raj to 60 (phone contact)</button><button class="btn" data-d237="r80">Raj to 80 (all stock)</button><button class="btn" data-d237="land">Land his orders now</button></div>`;const h2=mc.querySelector('h2');if(h2&&h2.parentNode)h2.parentNode.insertBefore(d,h2.nextSibling)}}catch(e){console.error('sk237 dev',e)}return r}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d237]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d237;$('modal').hidden=true;
+ if(k==='r60'||k==='r80'){S.rl=S.rl||{law:0,store:0,d:{}};S.rl.store=k==='r60'?60:80;try{dayTick()}catch(er){}say('Dev: Raj relationship '+S.rl.store)}
+ if(k==='land'){Q().forEach(o=>o.day=S.day);try{dayTick()}catch(er){}}
+ render()},true);
+try{TUT.push(['Raj the dealer','Get Raj (the Corner store) to relationship 60 by chatting, tipping and selling to him. Then he texts you and becomes a phone contact. Text him to order: imported vest, this week\'s gun special (15% off, new every week), a Glizzy w/ Switch any time, the Imported AK (75+) and the Plate carrier (80+, 50% less damage). Orders land the next day, and you can also buy in person with no wait. 18+.'])}catch(e){}
+window.l237={item,cat:KEYS,canBuy,ropts,dayTick,X};
 })();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>

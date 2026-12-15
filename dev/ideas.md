@@ -8,3 +8,7 @@ Last cleaned: Dec 10 (every line checked against the game code).
 
 ## From tester feedback (Reta3rd, Dec 10)
 - (built Dec 10: hotkeys, tougher cops, deeper tutorial tips, story beats, season events. Still open: a bigger UI cleanup that Reta3rd called clunky, once he says what feels worst.)
+
+## Reta3rd feedback (Dec 12): story depth + losses
+- Story mode wants more depth: story beats tied to your character and the people around you, not just events.
+- Losses (getting robbed, busted, stolen from, debts) feel like random rng. Make them character-related: caused by who you crossed, who you front to, your rep and choices, with a warning or a reason you can point to.

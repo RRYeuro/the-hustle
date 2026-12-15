@@ -541,3 +541,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - skin235: 11 season event pictures wired (ART2); art list now 11 missing [silent]
 - v226: all 22 season/story pictures in, art list empty, version bumped
 - skin236: partner pronouns follow the partner (playing as Val), studio opens the Rap tab without travel [silent]
+- skin237: Raj (Corner store) is a phone contact at relationship 60+: text him to order imported vest, weekly 15% off gun special, Glizzy w/ Switch anytime, Imported AK (75+), Plate carrier (80+, 50% less damage, S.vest=2). Orders land next day with a popup, held while in jail. Same stock sold in person at the store. Dev menu section + how-to entry. [silent, change 4 toward next bump]
