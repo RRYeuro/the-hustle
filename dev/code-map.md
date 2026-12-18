@@ -38,6 +38,7 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 | skin234 | 1k | debtDay, plugThreat |  |
 | skin236 | 0k | openPlace | skin236: partner pronouns follow the partner (playing as Val: partner is a guy). Used by the love/date texts. |
 | skin244 | 8k | - |  |
+| skin246 | 0k | - |  |
 
 ## Crew, workers & runners
 
