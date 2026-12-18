@@ -1,0 +1,62 @@
+<script id="skin238js">
+/* skin238: losses have reasons. Raids, ambushes and busts say WHY they happened (tied to your heat sources, your crew, your block, your beef) and how to avoid the next one. Then the person closest to you reacts the next day. */
+(function(){if(window._sk238)return;window._sk238=1;
+const $=id=>document.getElementById(id),E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),pk=a=>a[Math.floor(Math.random()*a.length)];
+const safe=(f,d)=>{try{return f()}catch(e){return d}};
+function topHeat(){const m={};(S.hlog||[]).forEach(e=>{if(e.d>S.day-7)for(const k in e.m)m[k]=(m[k]||0)+e.m[k]});const a=Object.entries(m).filter(x=>x[0]!=='other').sort((x,y)=>y[1]-x[1]);return a[0]&&a[0][1]>=3?a[0][0]:''}
+const crewSnitch=()=>safe(()=>(S.crewM||[]).filter(m=>m.snitch),[]);
+const lowLoy=()=>safe(()=>(S.crewM||[]).filter(m=>m.loy<35),[]);
+/* why it happened */
+function whyRaid(){const w=[],t=[];const th=topHeat(),H=safe(()=>HOMES[S.home],{})||{};
+ const sn=crewSnitch();
+ if(sn.length){const kn=sn.filter(m=>m.known);w.push(kn.length?`${kn[0].name} has been talking to twelve.`:'Somebody close to you has been talking to twelve.');t.push('Pay your crew and watch loyalty. Use "Find the leak" on the Crew tab.')}
+ else if(lowLoy().length){w.push(`${lowLoy()[0].name} on your crew is unhappy (loyalty ${lowLoy()[0].loy}) and loose lips come with that.`);t.push('Keep crew loyalty above 35 with pay and respect.')}
+ if(S.heat>=40){w.push(`Your heat is ${Math.round(S.heat)}${th?`, mostly from ${th}`:''}. Over 40 the police start paying attention.`);t.push(th?`Cut back on ${th} for a few days, or lay low.`:'Lay low or pay down your heat.')}
+ if(S.home==='sec8'){w.push('Your neighbors are close and they call everything in.');t.push('A place with thicker walls cuts raids a lot.')}
+ else if((H.raid||0)>=.08){w.push(`${H.name||'Your place'} is easy to hit.`);t.push('A nicer place or a safe house cuts raid odds.')}
+ if((S.comm??30)<30){w.push(`The block does not have your back (community love ${Math.round(S.comm??30)}).`);t.push('A cookout or a good deed raises community love and cuts raids.')}
+ if(!w.length)w.push('Bad luck this time, but your name was already out there.');
+ return {w,t}}
+function whyAmbush(c){const d=safe(()=>cdef(c.id),{name:'They'}),w=[],t=[];const b=Math.round(c.beef||0);
+ w.push(`You have ${b} beef with ${d.name}. That is why they were waiting for you.`);
+ if(safe(()=>S.owner&&S.owner[S.at]==='me',false))w.push(`You hold ${BLOCKS[S.at]}, and they want it.`);
+ else w.push(`Beef comes from selling on their turf, taking their blocks or hitting their people.`);
+ t.push(`Pay respects to ${d.name} on their block, throw a cookout, or keep a lookout and a vest on you.`);
+ if(!(S.vest))t.push('A vest cuts the damage. Raj has them.');
+ return {w,t}}
+function whyBust(h,top,carry){const w=[],t=[];w.push(`Your heat was ${Math.round(h)}${top?`, mostly from ${top}`:''}${carry>0?` and you were carrying ${carry} stash space of product`:''}.`);
+ t.push(top?`Ease off ${top}. Lay low when heat tops 50.`:'Lay low when heat tops 50.');if(carry>20)t.push('Keep less on you. Fronted product at a worker or trap house is not in your pockets.');
+ return {w,t}}
+const box=(r,k)=>`<p class="s" style="margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--heat);background:rgba(255,255,255,.04);border-radius:4px"><b>Why this happened:</b> ${r.w.map(E).join(' ')}<br><b>Next time:</b> ${r.t.map(E).join(' ')}</p>`;
+function inject(r,rx,k){setTimeout(()=>{try{const mc=$('mcard');if(!mc||$('modal').hidden||mc.querySelector('[data-why238]'))return;if(!rx.test(mc.innerText))return;queueReact(k);const p=mc.querySelector('p');if(!p)return;const d=document.createElement('div');d.dataset.why238='1';d.innerHTML=box(r);p.parentNode.insertBefore(d,p.nextSibling)}catch(e){console.error('sk238 inj',e)}},30)}
+try{const _rd=raid;raid=function(){const r=whyRaid();S.lw238={k:'raid',d:S.day};const o=_rd.apply(this,arguments);inject(r,/kicking in the door/i,'raid');return o}}catch(e){}
+try{const _am=ambush;ambush=function(c){const r=whyAmbush(c);S.lw238={k:'ambush',d:S.day};const o=_am.apply(this,arguments);inject(r,/ran up on you/i,'ambush');return o}}catch(e){}
+try{const _bu=busted;busted=function(){const h=S.heat,top=topHeat(),carry=safe(()=>Math.round(used()),0);const o=_bu.apply(this,arguments);try{const r=whyBust(h,top,carry);say('Why: '+r.w.join(' ')+' Next time: '+r.t.join(' '));S.lw238={k:'bust',d:S.day,why:r};queueReact('bust')}catch(e){}return o}}catch(e){}
+/* the person closest to you reacts the next day */
+function closest(){
+ const g=S.gf&&S.gf.name?{n:S.gf.name,t:'gf',rel:S.gf.rel||0}:null;
+ if(g)return g;
+ if(S.home==='family'&&S.par&&S.par.name)return {n:S.par.name,t:'par'};
+ const c=safe(()=>(S.crewM||[]).filter(m=>!m.snitch).sort((a,b)=>b.loy-a.loy)[0],null);
+ if(c&&c.loy>=50)return {n:c.name,t:'crew',m:c};
+ return null}
+function queueReact(k){safe(()=>{S.rx238=S.rx238||[];if(S.rx238.length>=2)return;const p=closest();if(!p)return;S.rx238.push({k,d:S.day+1,p})})}
+const TXT={
+ gf:{raid:['I heard what happened at your place. Are you okay? I am worried about you.','They kicked your door in? Baby, this is getting too real.'],ambush:['I heard somebody ran up on you. Are you hurt? Please be careful.','Why are these people after you? I need you to tell me the truth.'],bust:['I heard you got picked up. I was up all night. We need to talk.','Every time you get locked up I lose sleep. Please be careful.']},
+ par:{raid:['Mijo/mija, the neighbors saw police at your place. I am not mad, I am scared.','Whatever you are into, it is coming to the house. Be careful.'],ambush:['Somebody said you got jumped. Come home so I can see you.'],bust:['I got a call about you. Come home. We will figure it out.']},
+ crew:{raid:['They hit you? Say the word and we handle it. I got you.','I heard. Nobody on my side talked. Stay low a few days.'],ambush:['I heard they ran up on you. I got your back on that block.','They came for you? We pull up together next time.'],bust:['Heard you got picked up. Stay solid, I will hold things down.']}};
+function react(r){const p=r.p;const L=(TXT[p.t]||{})[r.k]||(TXT[p.t]||{}).bust;if(!L)return;const t=pk(L).replace('Mijo/mija',(window.isF&&isF())?'Mija':'Mijo');
+ try{phoneMsg(p.n,t)}catch(e){}
+ if(p.t==='gf'&&S.gf){const warm=(S.gf.rel||0)>=60;S.gf.rel=Math.max(0,Math.min(100,(S.gf.rel||0)+(warm?2:-3)));safe(()=>addStress(warm?-3:3))}
+ else if(p.t==='par')safe(()=>addStress(2));
+ else if(p.t==='crew'&&p.m){p.m.loy=Math.min(100,(p.m.loy||0)+3)}}
+function reactTick(){const q=S.rx238;if(!q||!q.length)return;if(S.pr||S.inJail)return;S.rx238=q.filter(r=>{if(r.d>S.day)return true;react(r);return false})}
+try{const _sd=shipDay;shipDay=function(){const r=_sd.apply(this,arguments);try{reactTick()}catch(e){console.error('sk238 t',e)}return r}}catch(e){}
+/* dev + tutorial */
+try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!mc.querySelector('[data-d238]')){const d=document.createElement('div');d.innerHTML=`<div class="sec">Loss reasons (new)</div><div class="btns"><button class="btn" data-d238="raid">Raid popup</button><button class="btn" data-d238="amb">Ambush popup</button><button class="btn" data-d238="bust">Bust</button><button class="btn" data-d238="react">Next-day reaction</button></div>`;const h2=mc.querySelector('h2');if(h2&&h2.parentNode)h2.parentNode.insertBefore(d,h2.nextSibling)}}catch(e){console.error('sk238 dev',e)}return r}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d238]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d238;$('modal').hidden=true;
+ setTimeout(()=>{try{if(k==='raid')raid();else if(k==='amb'){const c=(S.crews||[]).find(x=>x.alive!==false)||S.crews[0];if(c){c.beef=Math.max(c.beef||0,40);ambush(c)}}else if(k==='bust')busted();else if(k==='react'){S.rx238=[{k:'raid',d:S.day,p:closest()||{n:'Your cousin',t:'crew'}}];reactTick();render()}}catch(er){console.error(er)}},50)},true);
+try{TUT.push(['Why you got hit','Every raid, ambush and bust now tells you why it happened (your heat and where it came from, a talkative crew member, thin-walled neighbors, beef you built up) and what to change. The next day the person closest to you, your girlfriend, your parent or your most loyal crew member, texts you about it. A girlfriend you are close to supports you. One you are not close to pulls away.'])}catch(e){}
+window.l238={whyRaid,whyAmbush,whyBust,closest,reactTick};
+})();
+</script>

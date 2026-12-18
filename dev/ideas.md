@@ -12,4 +12,3 @@ Last cleaned: Dec 10 (every line checked against the game code).
 ## Reta3rd feedback (Dec 12): story depth + losses
 - Story mode wants more depth: story beats tied to your character and the people around you, not just events.
 - Losses (getting robbed, busted, stolen from, debts) feel like random rng. Make them character-related: caused by who you crossed, who you front to, your rep and choices, with a warning or a reason you can point to.
-- Cook friend (Ricky): meet a friend who knows how to cook rock so you can get it cooked without needing your own place at all.
