@@ -143,6 +143,7 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 | skin76 | 3k | devPanel, render, sfx | popups slide in + panel reveal |
 | skin92 | 14k | devPanel, nextDay, paneBlock, render, serveCusto, skipTime | skin92: UI set. Block fold, phone tab count, day recap, break down (bag up), tap sizes |
 | skin235 | 0k | - | skin235: season event pictures |
+| skin242 | 3k | - |  |
 
 ## Other
 

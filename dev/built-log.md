@@ -551,3 +551,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - skin241 Story moments (gf/crew/parent choices that come back later) (change 12)
 - Revamp: 96 faces + 12 guns replaced with new Gemini art (change 13, art partly in: drug packages still old)
 - Revamp: all 36 drug package pictures replaced (change 14)
+- skin242 shop thumbnails + 57 shop/property pictures (change 15)
