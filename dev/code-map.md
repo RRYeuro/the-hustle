@@ -70,6 +70,7 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 | skin83 | 2k | mainMenu | the menu's How to play button opens the list |
 | skin86 | 11k | devPanel, lick, lickDone, nextDay, openPlace, paneRob, safeGame | --- which lick is running --- |
 | skin230 | 3k | - | skin230: hotkeys for the main game (tabs, next day, popups). Mini games keep their own keys. |
+| skin243 | 0k | - | skin243: keyboard controls for the haggle mini-game (1/2/3 or Left/Down/Right = Calm/Real/Firm) |
 
 ## Map, places & moving
 

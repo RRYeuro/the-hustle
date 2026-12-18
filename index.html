@@ -13629,4 +13629,12 @@ setTimeout(go,1500);
 window.l242={pass,count:Object.keys(M).length};
 })();
 </script>
+<script id="skin243js">
+/* skin243: keyboard controls for the haggle mini-game (1/2/3 or Left/Down/Right = Calm/Real/Firm) */
+(function(){if(window._sk243)return;window._sk243=1;
+const MAP={'1':0,'ArrowLeft':0,'a':0,'2':1,'ArrowDown':1,'s':1,'3':2,'ArrowRight':2,'d':2};
+document.addEventListener('keydown',function(e){try{const k=e.key in MAP?e.key:(e.key||'').toLowerCase();if(!(k in MAP)&&!/^[1-9]$/.test(e.key))return;if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;let b=document.querySelector('#mcard [data-ln="'+MAP[k]+'"]');if(!b&&/^[1-9]$/.test(e.key)){const L=document.querySelectorAll('#mcard [data-k]');b=L[+e.key-1]}if(!b||b.disabled)return;e.preventDefault();b.click()}catch(x){}});
+window.l243={map:MAP};
+})();
+</script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
