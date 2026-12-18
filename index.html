@@ -7853,6 +7853,7 @@ const inbox=(f,t)=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t});S.inbox=S
 const room=g=>Math.max(0,Math.floor((S.cap-used()-cartSp())/g.sp));
 const slots=()=>{const a=[];if(adult())a.push({k:'home',n:'Closet grow',cost:200,en:5,days:4,y:60,loc:'your closet'});(b5().re||[]).forEach(p=>a.push({k:'p'+p.id,n:p.n+' grow',cost:1500,en:10,days:6,y:400,loc:'your '+p.n.toLowerCase(),prop:1}));return a};
 const hasProp=()=>(b5().re||[]).length>0;
+const canCook=()=>hasProp()||(!!S.home&&!['family','couch','gfplace'].includes(S.home)&&!!HOMES[S.home]);window._canCook=canCook;
 const dirty=()=>{try{return dirtyCash()}catch(e){return S.cash}};
 function row(t,s,btns){return `<div class="row" style="flex-wrap:wrap"><div class="info" style="flex:1 1 200px;min-width:0"><div class="t">${t}</div><div class="s">${s}</div>${btns?`<div class="mk-b">${btns}</div>`:''}</div></div>`}
 const B=(k,l,c,dis)=>`<button class="btn ${c||''}" data-mk="${k}" ${dis?'disabled':''}>${l}</button>`;
@@ -7866,7 +7867,7 @@ function section(){if(!adult())return '';const m=M();let h=`<div class="sec">Mak
  if(m.learn){const w=S.inv.loud||0,sn=S.inv.snow||0;
   h+=row('🍪 Edibles','100g of weed and $60 of ingredients make 40 packs worth about $35 each. 3 energy.',B('edib','Cook up a batch','go',w<100||S.cash<60));
   h+=row('🧴 Wax press','200g of weed makes about 40g of wax at roughly $80 a gram. A mini game decides the quality. 6 energy.',B('wax','Start pressing','go',w<200));
-  h+=row('🧪 Cook rock','10g of coke becomes about 12g of rock, but you need your own property and a steady hand. It can go bad. Big heat. 8 energy.',B('cook','Start cooking','go',sn<10||!hasProp()))}
+  h+=row('🧪 Cook rock','10g of coke becomes about 12g of rock, but you need your own place (rent one or own one, not your family house or a couch) and a steady hand. It can go bad. Big heat. 8 energy.',B('cook','Start cooking','go',sn<10||!canCook()))}
  else h+=row('📖 More to learn','Edibles, wax and a real grow house unlock when Javi shows you the ropes.','');
  const pk=Object.keys(PN).filter(k=>m.pk[k]>0);
  if(pk.length)h+=`<div class="sec">Your product</div>`+pk.map(k=>row(`${PN[k]}: ${m.pk[k]}${PU[k]}`,`About ${money(PR[k])} each${k==='edib'?' (a pack)':' per gram'}. Dirty cash, some heat.`,B('sell:'+k,'Sell it all','go'))).join('');
@@ -7923,7 +7924,7 @@ function act(a){const m=M(),parts=a.split(':'),k=parts[0];
  if(k==='learn'){if(m.learn)return;if(S.cash<500)return say('Javi wants $500.');S.cash-=500;m.learn=1;inbox('Javi',`Good. Edibles, wax, grow houses. Check your Business tab, everything is in Make it. Get a property for the big grows.`);say('Javi showed you the ropes. Edibles, wax and grow houses are unlocked in Make it.');return}
  if(k==='edib'){if((S.inv.loud||0)<100||S.cash<60)return;if(spendEn(3)===false)return;S.inv.loud-=100;S.cash-=60;m.pk.edib+=40;S.heat=Math.min(100,S.heat+1);say('Cooked 40 packs of edibles.');return}
  if(k==='wax'){if((S.inv.loud||0)<200)return;tut('Wax press','Hold the button to build pressure and let go inside the green band. Three rounds. Go over 100 and you blow it. Better pressing means more wax. Space or Enter also works.',()=>{if(spendEn(6)===false)return;S.inv.loud-=200;pressGame(a=>{const g=Math.round(40*(.6+.8*a));m.pk.wax+=g;S.heat=Math.min(100,S.heat+3);say(`Pressed ${g}g of wax.`);render()})});return}
- if(k==='cook'){if((S.inv.snow||0)<10||!hasProp())return;tut('Cook','Keep the temperature in the green band for 12 seconds. Use Cool and Heat, or the left and right arrow keys. Too hot or too cold and the batch is ruined. This draws heavy heat and a bad batch can happen.',()=>{if(spendEn(8)===false)return;S.inv.snow-=10;S.heat=Math.min(100,S.heat+8);
+ if(k==='cook'){if((S.inv.snow||0)<10||!canCook())return;tut('Cook','Keep the temperature in the green band for 12 seconds. Use Cool and Heat, or the left and right arrow keys. Too hot or too cold and the batch is ruined. This draws heavy heat and a bad batch can happen.',()=>{if(spendEn(8)===false)return;S.inv.snow-=10;S.heat=Math.min(100,S.heat+8);
   if(Math.random()<.15){say('The batch went bad. Fumes, a mess, and ten grams of coke gone.');S.heat=Math.min(100,S.heat+4);render();return}
   cookGame(s=>{const g=s>0?Math.round(12*(.4+.6*s)):0;m.pk.rock+=g;say(g?`Cooked ${g}g of rock.`:'The batch was ruined.');render()})});return}
  if(k==='sell'){const x=parts[1],n=m.pk[x];if(!n)return;if(spendEn(2)===false)return;const p=Math.round(n*PR[x]*(.9+Math.random()*.25));S.cash+=p;m.pk[x]=0;const h=x==='edib'?n/20:x==='wax'?n/8:Math.min(15,n/3);S.heat=Math.min(100,S.heat+Math.max(1,Math.round(h)));say(`Sold ${n}${PU[x]} of ${PN[x].toLowerCase()} for ${money(p)} dirty.`);return}
