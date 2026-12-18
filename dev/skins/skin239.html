@@ -14,7 +14,8 @@ const TECH={
  motel:{n:'Motel rotation',sub:'A different motel room every week. Low heat, pays every day.',spd:1,dh:-1,rr:0,setup:500,daily:60,min:0},
  front:{n:'Front business',sub:'A barbershop front covers it. Slowest and quietest.',spd:.8,dh:-3,rr:0,setup:4000,daily:0,min:1},
  coded:{n:'Coded text menu',sub:'Customers order in slang by text. Quiet, until somebody leaks the code.',spd:1.1,dh:-2,rr:0,setup:0,daily:0,min:0}};
-const H=()=>S.h239||(S.h239=[]);
+const H=()=>S.h239||(S.h239=[]);const OP={};const op=k=>OP[k]?' open':'';const SUM='style="padding:10px 4px;cursor:pointer;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:12px;color:var(--dim);list-style:none"';
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.sec239)OP[d.dataset.sec239]=d.open},true);
 const szOf=t=>Math.max(0,Math.min(2,(t&&t.sz)||0));
 const hands=(bi,k)=>H().filter(h=>h.ti===bi&&(!k||h.k===k));
 const crewBy=n=>safe(()=>crewList().find(m=>m.name===n),null);
@@ -37,20 +38,20 @@ try{const _pt=paneTraps;paneTraps=function(){let h=_pt.apply(this,arguments);try
 /* house modal */
 function houseModal(bi){const t=S.traps&&S.traps[bi];if(!t)return;const sz=szOf(t),cap=SZ[sz],fr=freeHands(bi,t),cur=techKey(bi,t);
  const w=S.workers.find(x=>x.id===t.w);
- let h=`<div class="sec" style="margin:0">${E(BLOCKS[bi])} trap house</div><h2>${cap.n} house</h2><p class="s" style="color:var(--dim)">Main worker: ${w?E(w.name):'nobody (put someone on it with Worker)'}. Helpers only work while somebody is on the house. Gang spots ${cap.g-fr.g}/${cap.g} · hired spots ${cap.h-fr.h}/${cap.h}.</p>`;
+ let h=`<div class="sec" style="margin:0">${E(BLOCKS[bi])} trap house</div><h2>${cap.n} house</h2><div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0"><span class="chip">${TECH[cur].n}</span><span class="chip">Gang ${cap.g-fr.g}/${cap.g}</span><span class="chip">Hired ${cap.h-fr.h}/${cap.h}</span></div><p class="s" style="color:var(--dim);margin:2px 0 6px">Main worker: ${w?E(w.name):'nobody. Put someone on it with Worker.'} Helpers only work while somebody is on the house.</p>`;
  if(sz<2){h+=`<div class="btns" style="margin:4px 0">`+[1,2].filter(z=>z>sz).map(z=>{const c=SZ[z].add-SZ[sz].add;return `<button class="btn green" data-t239="grow:${bi}:${z}" ${S.cash>=c?'':'disabled'}>Expand to ${SZ[z].n} ${money(c)}</button>`}).join('')+`</div>`}
- h+=`<div class="sec">How you sell</div>`;
+ h+=`<details${op('tech')} data-sec239="tech"><summary ${SUM}>How you sell · ${E(TECH[cur].n)} ▾</summary>`;
  h+=Object.keys(TECH).map(k=>{const T=TECH[k],why=techOk(bi,t,k),on=cur===k,paid=(t.tp||{})[k];const cost=on||paid||!T.setup?'':` · setup ${money(T.setup)}`;
   const sp=T.spd>1?'faster':T.spd<1?'slower':'normal speed',he=T.dh>0?`heat +${T.dh}`:T.dh<0?`heat ${T.dh}`:'normal heat',ri=T.rr>0?', raid risk up':'',dy=T.daily?`, ${money(T.daily)}/day`:'';
   return `<div class="row" style="padding:6px 10px"><div class="info"><div class="t">${E(T.n)}${on?' <span class="chip mine">Using</span>':''}</div><div class="s">${E(T.sub)}<br>${sp}, ${he}${ri}${dy}${cost}${why?`<br><span style="color:var(--blood)">${E(why)}</span>`:''}</div></div>${on?'':`<button class="btn" data-t239="tech:${bi}:${k}" ${why||(!paid&&S.cash<T.setup)?'disabled':''}>${why?'Locked':'Use'}</button>`}</div>`}).join('');
- h+=`<div class="sec">Your gang here (${cap.g-fr.g}/${cap.g})</div>`;
+ h+=`</details><details${op('gang')} data-sec239="gang"><summary ${SUM}>Your gang here · ${cap.g-fr.g}/${cap.g} ▾</summary>`;
  hands(bi,'gang').forEach(x=>{const m=crewBy(x.name);h+=`<div class="row" style="padding:6px 10px">${safe(()=>faceImg(x.name,'c',34),'')}<div class="info"><div class="t">${E(x.name)}</div><div class="s">Gang · loyalty ${m?m.loy:'?'} · free labor</div></div><button class="btn" data-t239="rmg:${bi}:${E(x.name)}">Pull off</button></div>`});
  if(fr.g>0){const free=safe(()=>crewOk().filter(m=>!H().some(x=>x.name===m.name)),[]);
   h+=free.length?free.map(m=>`<div class="row" style="padding:6px 10px">${safe(()=>faceImg(m.name,'c',34),'')}<div class="info"><div class="t">${E(m.name)}</div><div class="s">Trap skill ${(m.sk&&m.sk.trap)||0} · loyalty ${m.loy}</div></div><button class="btn green" data-t239="gang:${bi}:${E(m.name)}">Put on house</button></div>`).join(''):`<div class="s" style="color:var(--dim);padding:4px 10px">No free crew right now. Crew members on a job or hurt cannot work the house.</div>`}
- h+=`<div class="sec">Hired hands (${cap.h-fr.h}/${cap.h})</div><div class="s" style="color:var(--dim);padding:0 10px">They work for the money. They do not care how you treat anybody, and they will work for you even if they hate you. They quit only if you cannot pay.</div>`;
+ h+=`</details><details${op('hire')} data-sec239="hire"><summary ${SUM}>Hired hands · ${cap.h-fr.h}/${cap.h} ▾</summary><div class="s" style="color:var(--dim);padding:0 10px">They work for the money. They do not care how you treat anybody, and they will work for you even if they hate you. They quit only if you cannot pay.</div>`;
  hands(bi,'hire').forEach(x=>{h+=`<div class="row" style="padding:6px 10px">${safe(()=>faceImg(x.name,'c',34),'')}<div class="info"><div class="t">${E(x.name)} <span class="chip">${TIER[x.tier].n}</span></div><div class="s">Hustle ${x.hustle} · ${money(wage(x))}/day</div></div><button class="btn" data-t239="rmh:${bi}:${E(x.id)}">Let go</button></div>`});
  if(fr.h>0)h+=pool().map(c=>`<div class="row" style="padding:6px 10px;flex-wrap:wrap">${safe(()=>faceImg(c.name,'c',34),'')}<div class="info"><div class="t">${E(c.name)}</div><div class="s">Hustle ${c.hustle}</div></div><div class="btns" style="flex-basis:100%">${['sw','st','pr'].map(k=>`<button class="btn" data-t239="hire:${bi}:${c.id}:${k}">${TIER[k].n} ${money(Math.round((40+c.hustle*25)*TIER[k].pct/100))}/d</button>`).join('')}</div></div>`).join('');
- h+=`<div class="s" style="color:var(--dim);padding:6px 10px">${['sw','st','pr'].map(k=>`<b>${TIER[k].n}</b>: ${TIER[k].sub}`).join('<br>')}</div><div class="btns"><button class="btn" id="h239x">Done</button></div>`;
+ h+=`</details><div class="s" style="color:var(--dim);padding:6px 10px">${['sw','st','pr'].map(k=>`<b>${TIER[k].n}</b>: ${TIER[k].sub}`).join('<br>')}</div><div class="btns"><button class="btn" id="h239x">Done</button></div>`;
  modal(h);$('h239x').onclick=()=>{close();render()}}
 /* clicks */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-t239]');if(!b||b.disabled)return;e.preventDefault();e.stopPropagation();
@@ -60,11 +61,11 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(k==='open'){const z=+p[2],cost=safe(()=>trapCost(),4000)+SZ[z].add;if(S.cash<cost||(S.age&&S.age<16))return;if(safe(()=>proStop(),false))return;S.cash-=cost;S.traps[bi]={w:null,g:null,sz:z};say(`Opened a ${SZ[z].n.toLowerCase()} trap house on ${BLOCKS[bi]}. It fits ${SZ[z].g} gang and ${SZ[z].h} hired hands.`);render();return}
  if(!t)return;
  if(k==='grow'){const z=+p[2],c=SZ[z].add-SZ[szOf(t)].add;if(S.cash<c)return;S.cash-=c;t.sz=z;say(`Expanded the ${BLOCKS[bi]} trap to a ${SZ[z].n.toLowerCase()} house.`);houseModal(bi);return}
- if(k==='tech'){const key=p[2],T=TECH[key];if(!T||techOk(bi,t,key))return;t.tp=t.tp||{};if(!t.tp[key]&&T.setup){if(S.cash<T.setup)return;S.cash-=T.setup;t.tp[key]=1}t.tech=key;say(`The ${BLOCKS[bi]} trap now runs ${T.n.toLowerCase()}.`);houseModal(bi);return}
- if(k==='gang'){const m=crewBy(p[2]);const fr=freeHands(bi,t);if(!m||fr.g<=0||m.busy||m.hurt>=S.day)return;m.busy={r:'t239',until:9e9};m.last=S.day;H().push({k:'gang',ti:bi,name:m.name});say(`${m.name} is working the ${BLOCKS[bi]} trap now.`);houseModal(bi);return}
- if(k==='rmg'){const m=crewBy(p[2]);if(m&&m.busy&&m.busy.r==='t239')m.busy=null;S.h239=H().filter(h=>!(h.k==='gang'&&h.name===p[2]));houseModal(bi);return}
- if(k==='hire'){const c=pool().find(x=>x.id===p[2]),tier=p[3];const fr=freeHands(bi,t);if(!c||!TIER[tier]||fr.h<=0)return;H().push({k:'hire',ti:bi,id:c.id,name:c.name,hustle:c.hustle,tier});S.p239.c=S.p239.c.filter(x=>x!==c);say(`Hired ${c.name} at ${TIER[tier].n.toLowerCase()} pay (${money(wage(H()[H().length-1]))}/day).`);houseModal(bi);return}
- if(k==='rmh'){S.h239=H().filter(h=>!(h.k==='hire'&&h.id===p[2]));houseModal(bi);return}
+ if(k==='tech'){OP.tech=1;const key=p[2],T=TECH[key];if(!T||techOk(bi,t,key))return;t.tp=t.tp||{};if(!t.tp[key]&&T.setup){if(S.cash<T.setup)return;S.cash-=T.setup;t.tp[key]=1}t.tech=key;say(`The ${BLOCKS[bi]} trap now runs ${T.n.toLowerCase()}.`);houseModal(bi);return}
+ if(k==='gang'){OP.gang=1;const m=crewBy(p[2]);const fr=freeHands(bi,t);if(!m||fr.g<=0||m.busy||m.hurt>=S.day)return;m.busy={r:'t239',until:9e9};m.last=S.day;H().push({k:'gang',ti:bi,name:m.name});say(`${m.name} is working the ${BLOCKS[bi]} trap now.`);houseModal(bi);return}
+ if(k==='rmg'){OP.gang=1;const m=crewBy(p[2]);if(m&&m.busy&&m.busy.r==='t239')m.busy=null;S.h239=H().filter(h=>!(h.k==='gang'&&h.name===p[2]));houseModal(bi);return}
+ if(k==='hire'){OP.hire=1;const c=pool().find(x=>x.id===p[2]),tier=p[3];const fr=freeHands(bi,t);if(!c||!TIER[tier]||fr.h<=0)return;H().push({k:'hire',ti:bi,id:c.id,name:c.name,hustle:c.hustle,tier});S.p239.c=S.p239.c.filter(x=>x!==c);say(`Hired ${c.name} at ${TIER[tier].n.toLowerCase()} pay (${money(wage(H()[H().length-1]))}/day).`);houseModal(bi);return}
+ if(k==='rmh'){OP.hire=1;S.h239=H().filter(h=>!(h.k==='hire'&&h.id===p[2]));houseModal(bi);return}
  }catch(er){console.error('sk239 click',er)}},true);
 /* crew jobs: a crew member on a house never resolves a normal job */
 try{const _cr=cmResolve;cmResolve=function(m){if(m&&m.busy&&m.busy.r==='t239'){m.busy.until=9e9;return}return _cr.apply(this,arguments)}}catch(e){}
