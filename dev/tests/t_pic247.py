@@ -1,5 +1,5 @@
 from playwright.sync_api import sync_playwright
-T=['Count it','First paycheck','Broke','Late night','You got the job','Block party','Narcan saved','Parole check-in','Corner store','Retire your career?','Meet the connect']
+T=['Fresh haircut','Count it','First paycheck','Broke','Late night','You got the job','Block party','Narcan saved','Parole check-in','Corner store','Retire your career?','Meet the connect']
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':393,'height':852});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('http://localhost:8765/index.html');pg.wait_for_timeout(1500)
