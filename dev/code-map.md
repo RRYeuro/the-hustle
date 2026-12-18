@@ -147,7 +147,7 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 | skin235 | 0k | - | skin235: season event pictures |
 | skin242 | 3k | - |  |
 | skin245 | 2k | modal, render |  |
-| skin246 | 1k | - | skin246: faceless main-character scene pictures for the g_ and ev_ popups (hooded main character from behind; prison yard in a uniform). |
+| skin246 | 2k | - | skin246: faceless main-character scene pictures for the g_ and ev_ popups (hooded main character from behind; prison yard in a uniform). |
 
 ## Other
 
