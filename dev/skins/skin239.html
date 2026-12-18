@@ -53,6 +53,27 @@ function houseModal(bi){const t=S.traps&&S.traps[bi];if(!t)return;const sz=szOf(
  if(fr.h>0)h+=pool().map(c=>`<div class="row" style="padding:6px 10px;flex-wrap:wrap">${safe(()=>faceImg(c.name,'c',34),'')}<div class="info"><div class="t">${E(c.name)}</div><div class="s">Hustle ${c.hustle}</div></div><div class="btns" style="flex-basis:100%">${['sw','st','pr'].map(k=>`<button class="btn" data-t239="hire:${bi}:${c.id}:${k}">${TIER[k].n} ${money(Math.round((40+c.hustle*25)*TIER[k].pct/100))}/d</button>`).join('')}</div></div>`).join('');
  h+=`</details><div class="s" style="color:var(--dim);padding:6px 10px">${['sw','st','pr'].map(k=>`<b>${TIER[k].n}</b>: ${TIER[k].sub}`).join('<br>')}</div><div class="btns"><button class="btn" id="h239x">Done</button></div>`;
  modal(h);$('h239x').onclick=()=>{close();render()}}
+/* map markers + popup */
+try{const _cm=cityMap;cityMap=function(){let g=_cm.apply(this,arguments);try{let mk='';Object.entries(S.traps||{}).forEach(([bi,t])=>{bi=+bi;if(!t||!DIST[bi])return;const [x,y,w,h]=DIST[bi],cx=x+w-38,cy=y+h-14,w1=S.workers.find(z=>z.id===t.w),on=!!w1,held=(w1&&w1.held)||0;
+  mk+=`<g class="mapt" data-t239m="${bi}" style="cursor:pointer"><circle cx="${cx}" cy="${cy}" r="11" fill="#221e27" stroke="${held>0?'#5fd38a':on?'#f5b72a':'#7a7280'}" stroke-width="2"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="12">🧺</text><text x="${cx+9}" y="${cy+12}" text-anchor="middle" font-size="7" font-weight="700" fill="#efe9e1">${SZ[szOf(t)].n[0]}</text></g>`});
+  if(mk)g=g.replace('</svg>',mk+'</svg>')}catch(e){console.error('sk239 map',e)}return g}}catch(e){}
+function trapPop(bi){const t=S.traps&&S.traps[bi];if(!t)return;const w=S.workers.find(z=>z.id===t.w),wi=w?S.workers.indexOf(w):-1,sz=SZ[szOf(t)],tk=techKey(bi,t),T=TECH[tk],hs=hands(bi);
+ const goods=safe(()=>trapGoods(t).map(id=>G(id).name).join(', '),'');
+ const names=hs.map(x=>`${E(x.name)}${x.k==='hire'?' ('+TIER[x.tier].n.toLowerCase()+')':' (gang)'}`).join(', ');
+ modal(`<div class="sec" style="margin:0">${E(BLOCKS[bi])}</div><h2>🧺 ${sz.n} trap house</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0"><span class="chip">${E(T.n)}</span><span class="chip">Gang ${hs.filter(x=>x.k==='gang').length}/${sz.g}</span><span class="chip">Hired ${hs.filter(x=>x.k==='hire').length}/${sz.h}</span>${(t.up||0)?`<span class="chip mine">Fortified ${t.up}</span>`:''}</div>
+  <p class="s" style="margin:4px 0">${w?`Run by <b>${E(w.name)}</b> (${wi>=0?'level '+wLv(w):''}). ${goods?'Selling: '+E(goods)+'.':'<span style="color:var(--blood)">Nothing to sell. Give '+(wHer(w)?'her':'him')+' product.</span>'}`:'<span style="color:var(--blood)">Nobody is running it.</span>'}</p>
+  ${names?`<p class="s" style="margin:4px 0;color:var(--dim)">Helpers: ${names}</p>`:''}
+  <p class="s" style="margin:6px 0"><b>${money((w&&w.held)||0)}</b> waiting to collect.</p>
+  <div class="btns" style="flex-wrap:wrap">${w&&w.held>0?`<button class="btn green" data-t239p="collect:${bi}">Collect ${money(w.held)}</button>`:''}${w?`<button class="btn" data-t239p="stash:${bi}">Give product</button>`:''}<button class="btn" data-t239p="worker:${bi}">${w?'Change worker':'Put a worker on it'}</button><button class="btn" data-t239p="house:${bi}">Staff and style</button><button class="btn" data-t239p="close">Close</button></div>`)}
+document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('[data-t239m]'),b=e.target.closest&&e.target.closest('[data-t239p]');
+ if(m){e.preventDefault();e.stopPropagation();trapPop(+m.dataset.t239m);return}
+ if(!b)return;e.preventDefault();e.stopPropagation();const p=b.dataset.t239p.split(':'),k=p[0],bi=+p[1],t=S.traps&&S.traps[bi];
+ try{if(k==='close'){close();return}if(!t)return;const w=S.workers.find(z=>z.id===t.w),wi=w?S.workers.indexOf(w):-1;
+  if(k==='collect'&&w&&w.held>0){S.cash+=w.held;say(`Collected ${money(w.held)} from ${w.name}.`);w.held=0;render();trapPop(bi);return}
+  if(k==='stash'&&wi>=0){wStashModal(wi);return}
+  if(k==='worker'){assignModal(bi);return}
+  if(k==='house'){houseModal(bi);return}}catch(er){console.error('sk239 pop',er)}},true);
 /* clicks */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-t239]');if(!b||b.disabled)return;e.preventDefault();e.stopPropagation();
  const p=b.dataset.t239.split(':'),k=p[0],bi=+p[1];const t=S.traps&&S.traps[bi];

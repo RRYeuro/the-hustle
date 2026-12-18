@@ -89,7 +89,7 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 | skin80 | 2k | devPanel, jsBudget, nextDay |  |
 | skin81 | 9k | bizMul, devPanel, nextDay, render | majors |
 | skin85 | 5k | devPanel, lickDone, nextDay, rapTour | block rep follows real rep |
-| skin239 | 17k | cmResolve, devPanel, paneTraps, runTraps | pool of strangers to hire |
+| skin239 | 20k | cityMap, cmResolve, devPanel, paneTraps, runTraps | pool of strangers to hire |
 
 ## Law, heat & beef
 
