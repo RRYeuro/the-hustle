@@ -89,6 +89,7 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 | skin80 | 2k | devPanel, jsBudget, nextDay |  |
 | skin81 | 9k | bizMul, devPanel, nextDay, render | majors |
 | skin85 | 5k | devPanel, lickDone, nextDay, rapTour | block rep follows real rep |
+| skin239 | 16k | cmResolve, devPanel, paneTraps, runTraps | pool of strangers to hire |
 
 ## Law, heat & beef
 
@@ -150,7 +151,7 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 
 ## Functions wrapped by 4+ features (change these carefully)
 
-- devPanel (38): skin5, skin10, skin18, skin27, skin31, skin35, skin36, skin37, skin38, skin39, skin40, skin42, skin43, skin46, skin48, skin49, skin53, skin68, skin73, skin74, skin75, skin76, skin77, skin78, skin79, skin80, skin81, skin82, skin84, skin85, skin86, skin87, skin88, skin92, skin232, skin233, skin237, skin238
+- devPanel (39): skin5, skin10, skin18, skin27, skin31, skin35, skin36, skin37, skin38, skin39, skin40, skin42, skin43, skin46, skin48, skin49, skin53, skin68, skin73, skin74, skin75, skin76, skin77, skin78, skin79, skin80, skin81, skin82, skin84, skin85, skin86, skin87, skin88, skin92, skin232, skin233, skin237, skin238, skin239
 - render (34): skin1, skin8, skin10, skin16, skin20, skin21, skin24, skin25, skin31, skin36, skin40, skin42, skin50, skin51, skin54, skin56, skin57, skin59, skin62, skin63, skin64, skin68, skin73, skin75, skin76, skin79, skin81, skin82, skin87, skin89, skin92, skin232, skin233, skin237
 - nextDay (16): skin18, skin31, skin68, skin69, skin74, skin75, skin77, skin80, skin81, skin82, skin85, skin86, skin87, skin88, skin89, skin92
 - paneBlock (13): skin7, skin8, skin17, skin31, skin40, skin51, skin61, skin68, skin74, skin77, skin84, skin89, skin92
@@ -161,4 +162,5 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 - lickDone (5): skin36, skin39, skin82, skin85, skin86
 - phoneMsg (4): skin3, skin45, skin46, skin75
 - paneMove (4): skin4, skin6, skin31, skin36
+- cmResolve (4): skin10, skin35, skin42, skin239
 - raid (4): skin10, skin27, skin36, skin238
