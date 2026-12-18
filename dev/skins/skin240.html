@@ -1,0 +1,56 @@
+<script id="skin240js">
+/* skin240: payback. Rival crews now poach your people: a crew member, a trap worker or a regular. You get a row on the Block tab and 3 days to answer: hit back with soldiers, buy them back, or let them go (and eat the penalty). Hits and buy-backs move the rival beef and the block pressure. */
+(function(){if(window._sk240)return;window._sk240=1;
+const $=id=>document.getElementById(id),E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),pk=a=>a[Math.floor(Math.random()*a.length)];
+const safe=(f,d)=>{try{return f()}catch(e){return d}};
+const V=()=>{if(!S.pb240||typeof S.pb240!=='object')S.pb240={q:[],last:0,won:0,lost:0};return S.pb240};
+const alive=()=>(S.crews||[]).filter(c=>c&&c.alive);
+const rname=c=>safe(()=>cdef(c.id).name,'a rival crew');
+const comp=bi=>safe(()=>N97.get(bi).comp,50);
+const bump=(bi,d)=>safe(()=>N97.bump(bi,{comp:d}));
+const COST={crew:1500,wk:1200,cu:400};
+function spend(p){const c0=cleanCash(),d=Math.max(0,S.cash-c0),fd=Math.min(p,d),fc=p-fd;S.cash-=p;if(fc>0)S.clean=Math.max(0,c0-fc);safe(()=>{if(window.L95){L95.post('crew',-fd,'Bought someone back from rivals',false);L95.post('crew',-fc,'Bought someone back from rivals',true)}})}
+function pickTarget(){const L=[];
+ safe(()=>crewList().forEach(m=>{if((m.loy||50)<65&&!m.gone240)L.push({k:'crew',id:m.name,n:m.name,bi:homeBlock()})}));
+ safe(()=>(S.workers||[]).forEach(w=>{if((w.loyal==null?5:w.loyal)<=5){const e=Object.entries(S.traps||{}).find(t=>t[1]&&t[1].w===w.id);if(e)L.push({k:'wk',id:w.id,n:w.name,bi:+e[0]})}}));
+ safe(()=>{const c=(S.custos||[]).filter(x=>(x.loy||0)<60);if(c.length){const x=pk(c);L.push({k:'cu',id:x.name,n:x.name,bi:homeBlock()})}});
+ return L.length?pk(L):null}
+function find(g){if(g.k==='crew')return safe(()=>crewList().find(m=>m.name===g.id));if(g.k==='wk')return (S.workers||[]).find(w=>w.id===g.id);return (S.custos||[]).find(c=>c.name===g.id)}
+const what=g=>g.k==='crew'?'crew member':g.k==='wk'?'worker':'regular';
+function create(force){const v=V();if(v.q.length&&!force)return null;const L=alive();if(!L.length)return null;const t=pickTarget();if(!t)return null;
+ if(!force&&comp(t.bi)<50)return null;
+ const r=L.slice().sort((a,b)=>(b.str||0)-(a.str||0))[0];const g=Object.assign({rid:r.id,d:S.day,r:rname(r)},t);v.q.push(g);v.last=S.day;
+ S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'Street talk',t:`The ${g.r} are trying to take ${g.n}. Answer it from the Block tab within 3 days.`});S.inbox=S.inbox.slice(0,150);
+ return g}
+function penalty(g){const o=find(g);if(!o)return;
+ if(g.k==='crew'){o.loy=Math.max(0,(o.loy||50)-20)}
+ else if(g.k==='wk'){o.loyal=Math.max(0,(o.loyal==null?5:o.loyal)-2);const sk=Math.round((o.held||0)*.3);if(sk>0)o.held-=sk}
+ else{o.loy=Math.max(0,(o.loy||0)-25)}}
+function restore(g,big){const o=find(g);if(!o)return;
+ if(g.k==='crew')o.loy=Math.min(100,(o.loy||50)+(big?25:15));
+ else if(g.k==='wk')o.loyal=Math.min(10,(o.loyal==null?5:o.loyal)+1);
+ else o.loy=Math.min(100,(o.loy||0)+(big?20:12))}
+function expire(){const v=V();v.q=v.q.filter(g=>{if(S.day-g.d<3)return true;penalty(g);v.lost++;S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'Street talk',t:`You ignored it. ${g.n} is hanging with the ${g.r} now and cooled on you.`});return false})}
+function dayRun(){if(!S||S.over)return;const v=V();expire();if(S.day-v.last>=4&&Math.random()<.22)create(false)}
+function menu(i){const v=V(),g=v.q[i];if(!g)return;const r=alive().find(c=>c.id===g.rid)||{str:20},win=Math.round(Math.max(.4,Math.min(.85,.78-(r.str||10)/200))*100);const cost=COST[g.k];
+ modal(`<h2>🤏 The ${E(g.r)} want ${E(g.n)}</h2><p>Your ${what(g)} ${E(g.n)} is being courted by the ${E(g.r)} on ${E(BLOCKS[g.bi])}. Answer now or it costs you.</p><div class="r96">
+ <button class="btn" data-p240="hit" data-i="${i}" ${(S.soldiers||0)<2?'disabled':''}><b>Hit back with soldiers</b><small>${(S.soldiers||0)<2?'You need at least 2 soldiers.':`${win}% win. Win: ${E(g.n)} comes back loyal, rivals −10 on ${E(BLOCKS[g.bi])}, beef +15. Lose: a soldier gets hurt and beef +10.`}</small></button>
+ <button class="btn" data-p240="buy" data-i="${i}" ${S.cash<cost?'disabled':''}><b>Buy them back · ${money(cost)}</b><small>No blood. ${E(g.n)} stays and is a little more loyal.</small></button>
+ <button class="btn" data-p240="let" data-i="${i}"><b>Let it go</b><small>${g.k==='crew'?'Their loyalty drops 20.':g.k==='wk'?'They hold back 30% of what they carry and loyalty drops.':'Their loyalty drops 25 and they may stop buying.'}</small></button></div><div class="btns"><button class="btn" id="p240x">Close</button></div>`);const x=$('p240x');if(x)x.onclick=close}
+function act(k,i){const v=V(),g=v.q[i];if(!g)return;const r=alive().find(c=>c.id===g.rid);
+ if(k==='hit'){if((S.soldiers||0)<2)return;const win=Math.max(.4,Math.min(.85,.78-((r&&r.str)||10)/200));if(r)r.beef=Math.min(100,(r.beef||0)+(Math.random()<win?15:10));
+  if(Math.random()<win){restore(g,true);bump(g.bi,-10);v.won++;say(`Your soldiers got ${g.n} back from the ${g.r}. Word got around.`)}
+  else{S.soldiers=Math.max(0,S.soldiers-1);penalty(g);v.lost++;say(`The ${g.r} had more guys. A soldier got hurt and ${g.n} stayed with them.`)}}
+ if(k==='buy'){const c=COST[g.k];if(S.cash<c)return;spend(c);restore(g,false);say(`You paid ${money(c)} and ${g.n} is staying.`)}
+ if(k==='let'){penalty(g);v.lost++;say(`You let ${g.n} walk. The ${g.r} noticed.`)}
+ v.q.splice(i,1);close();render()}
+window.l240row=function(){if(!S||S.over)return '';const q=V().q;if(!q.length)return '';return q.map((g,i)=>`<button class="cf100 s2" data-p240m="${i}">🤏 The ${E(g.r)} are after ${E(g.n)} <span>answer · ${Math.max(0,3-(S.day-g.d))}d left</span></button>`).join('')};
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-p240m],[data-p240]');if(!t||t.disabled)return;e.preventDefault();e.stopPropagation();if(t.dataset.p240m!=null)menu(+t.dataset.p240m);else act(t.dataset.p240,+t.dataset.i)},true);
+try{const _pb=paneBlock;paneBlock=function(){const h=_pb.apply(this,arguments);try{const r=window.l240row();if(!r)return h;const i=h.indexOf('<div class="sec"');return i<0?r+h:h.slice(0,i)+r+h.slice(i)}catch(e){return h}}}catch(e){}
+try{const _sd=shipDay;shipDay=function(){const r=_sd.apply(this,arguments);try{dayRun()}catch(e){console.error('sk240',e)}return r}}catch(e){}
+try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!mc.querySelector('[data-d240]')){const d=document.createElement('div');d.innerHTML=`<div class="sec">Payback (new)</div><div class="btns"><button class="btn" data-d240="make">Rivals go after someone</button><button class="btn" data-d240="age">Run out the 3 day timer</button></div>`;mc.appendChild(d)}}catch(e){}return r}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d240]');if(!b)return;e.preventDefault();e.stopPropagation();if(b.dataset.d240==='make'){if(!create(true))say('Nobody to poach right now (needs a live rival crew and someone with low loyalty).');else say('Rivals are after someone. Check the Block tab.')}else{V().q.forEach(g=>g.d-=3);expire()}close();render()},true);
+try{TUT.push(['Payback','Rival crews now try to take your people: a crew member, a trap worker or a regular. When it happens you get a row on the Block tab and 3 days to answer. Hit back with soldiers (better odds against weaker crews), buy them back, or let them go and take the loyalty hit. Hitting back raises beef with that crew.'])}catch(e){}
+window.l240={create,menu,act,dayRun,V};
+})();
+</script>

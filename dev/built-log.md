@@ -547,3 +547,5 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - skin239: trap houses in small/medium/big (gang + hired spots, expand later), hired hands at sweatshop/standard/premium pay (cheap skims and talks, premium never does), 8 selling techniques per house (hand to hand, drive-thru, pizza front, ice cream truck, dead drop, motel rotation, front business, coded text menu) with speed/heat/raid/cost tradeoffs. House button on each trap, dev menu + how-to entry. [silent, change 7 toward next bump]
 - skin239: trap houses show as 🧺 markers on the city map (size letter, green ring when cash is waiting); tap for a popup with worker, helpers, style, cash, Collect / Give product / Change worker / Staff and style. [silent, change 9 toward next bump]
 - skin239: removed duplicate map pin/popup; the existing trap pin popup now carries a Staff and style row (change 10 of ~20)
+- skin240 Payback (rivals poach crew/workers/regulars, hit back/buy back/let go) (change 11)
+- skin241 Story moments (gf/crew/parent choices that come back later) (change 12)

@@ -1,0 +1,298 @@
+[
+ {
+  "title": "Faces grid 1",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "c:mateo",
+   "c:chuy",
+   "c:vinny",
+   "c:kim",
+   "c:tyler",
+   "c:lupe",
+   "c:pooh",
+   "c:lil mike",
+   "c:ray ray"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 3 rows grid (9 panels) of equal square face portrait (head and shoulders, facing the camera) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Mateo (he): deep brown skin, low fade, small gold chain, mean mug. Background: chain-link fence and basketball court\n2. Chuy (he): dark brown skin, twists, scar on eyebrow, laughing. Background: brick wall with spray paint tags\n3. Vinny (he): medium brown skin, afro, beanie, serious. Background: school yard fence\n4. Kim (she): light brown skin, side shave with curls, plain look, tired eyes. Background: apartment stairwell with graffiti\n5. Tyler (he): tan skin, braids, face tattoo near eye, smirk. Background: parking lot with parked cars\n6. Lupe (she): olive skin, short pixie, durag, half smile. Background: downtown street with neon signs\n7. Pooh (he): light tan skin, buzz cut with part, stud earrings, mean mug. Background: corner store storefront at night\n8. Lil Mike (he): warm brown skin, waves, bandana, laughing. Background: bus stop under a streetlight\n9. Ray Ray (he): deep brown skin, shaved head, hoop earrings, serious. Background: project buildings in daylight\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Faces grid 2",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "c:boo",
+   "c:kesha",
+   "c:dre dre",
+   "c:nae nae",
+   "c:smurf",
+   "c:bam",
+   "c:quez",
+   "c:tink",
+   "c:low low"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 3 rows grid (9 panels) of equal square face portrait (head and shoulders, facing the camera) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Boo (he): dark brown skin, cornrows, sunglasses on head, tired eyes. Background: gas station pumps at dusk\n2. Kesha (she): medium brown skin, long braids, headband, smirk. Background: laundromat window glow\n3. Dre Dre (he): light brown skin, twists, small gold chain, half smile. Background: park bench and trees\n4. Nae Nae (she): tan skin, twist-out, scar on eyebrow, mean mug. Background: chain-link fence and basketball court\n5. Smurf (he): olive skin, long dreads, beanie, laughing. Background: brick wall with spray paint tags\n6. Bam (he): light tan skin, braids, plain look, serious. Background: school yard fence\n7. Quez (he): warm brown skin, short dreads, face tattoo near eye, tired eyes. Background: apartment stairwell with graffiti\n8. Tink (she): deep brown skin, box braids, durag, smirk. Background: parking lot with parked cars\n9. Low Low (he): dark brown skin, waves, stud earrings, half smile. Background: downtown street with neon signs\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Faces grid 3",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "c:spank",
+   "c:smoke",
+   "c:duke",
+   "c:boog",
+   "c:moe",
+   "c:peso",
+   "c:juice",
+   "c:deuce",
+   "c:flaco"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 3 rows grid (9 panels) of equal square face portrait (head and shoulders, facing the camera) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Spank (he): medium brown skin, shaved head, bandana, mean mug. Background: row houses with porch lights\n2. Smoke (he): light brown skin, cornrows, hoop earrings, laughing. Background: alley with dumpsters\n3. Duke (he): tan skin, low fade, sunglasses on head, serious. Background: car wash lot\n4. Boog (he): olive skin, twists, headband, tired eyes. Background: gas station pumps at dusk\n5. Moe (he): light tan skin, afro, small gold chain, smirk. Background: laundromat window glow\n6. Peso (he): warm brown skin, long dreads, scar on eyebrow, half smile. Background: park bench and trees\n7. Juice (he): deep brown skin, braids, beanie, mean mug. Background: chain-link fence and basketball court\n8. Deuce (he): dark brown skin, short dreads, plain look, laughing. Background: brick wall with spray paint tags\n9. Flaco (he): medium brown skin, buzz cut with part, face tattoo near eye, serious. Background: school yard fence\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Faces grid 4",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "c:slim",
+   "c:rell",
+   "c:kiko",
+   "c:doe",
+   "c:big cal",
+   "c:tez",
+   "c:shorty",
+   "c:mac",
+   "c:dame"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 3 rows grid (9 panels) of equal square face portrait (head and shoulders, facing the camera) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Slim (he): light brown skin, waves, durag, tired eyes. Background: bus stop under a streetlight\n2. Rell (he): tan skin, shaved head, stud earrings, smirk. Background: project buildings in daylight\n3. Kiko (he): olive skin, cornrows, bandana, half smile. Background: overpass underpass with graffiti\n4. Doe (he): light tan skin, low fade, hoop earrings, mean mug. Background: row houses with porch lights\n5. Big Cal (he): warm brown skin, twists, sunglasses on head, laughing. Background: alley with dumpsters\n6. Tez (he): deep brown skin, afro, headband, serious. Background: car wash lot\n7. Shorty (he): dark brown skin, long dreads, small gold chain, tired eyes. Background: gas station pumps at dusk\n8. Mac (he): medium brown skin, braids, scar on eyebrow, smirk. Background: laundromat window glow\n9. Dame (he): light brown skin, short dreads, beanie, half smile. Background: park bench and trees\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Faces grid 5",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "c:peanut",
+   "c:rico",
+   "c:tay",
+   "c:jojo",
+   "c:nate",
+   "c:mook",
+   "c:ant",
+   "c:zo",
+   "c:benny"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 3 rows grid (9 panels) of equal square face portrait (head and shoulders, facing the camera) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Peanut (he): tan skin, buzz cut with part, plain look, mean mug. Background: parking lot with parked cars\n2. Rico (he): olive skin, waves, face tattoo near eye, laughing. Background: downtown street with neon signs\n3. Tay (he): light tan skin, shaved head, durag, serious. Background: corner store storefront at night\n4. Jojo (he): warm brown skin, cornrows, stud earrings, tired eyes. Background: bus stop under a streetlight\n5. Nate (he): deep brown skin, low fade, bandana, smirk. Background: project buildings in daylight\n6. Mook (he): dark brown skin, twists, hoop earrings, half smile. Background: overpass underpass with graffiti\n7. Ant (he): medium brown skin, afro, sunglasses on head, mean mug. Background: row houses with porch lights\n8. Zo (he): light brown skin, long dreads, headband, laughing. Background: alley with dumpsters\n9. Benny (he): tan skin, braids, small gold chain, serious. Background: car wash lot\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Faces grid 6",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "c:marcus",
+   "c:diego",
+   "c:lil kev",
+   "c:ty",
+   "c:bri",
+   "c:keke",
+   "c:trina",
+   "c:mari",
+   "c:jada"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 3 rows grid (9 panels) of equal square face portrait (head and shoulders, facing the camera) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Marcus (he): olive skin, short dreads, scar on eyebrow, tired eyes. Background: brick wall with spray paint tags\n2. Diego (he): light tan skin, buzz cut with part, beanie, smirk. Background: school yard fence\n3. Lil Kev (he): warm brown skin, waves, plain look, half smile. Background: apartment stairwell with graffiti\n4. Ty (he): deep brown skin, shaved head, face tattoo near eye, mean mug. Background: parking lot with parked cars\n5. Bri (she): dark brown skin, ponytail, durag, laughing. Background: downtown street with neon signs\n6. Keke (she): medium brown skin, long braids, stud earrings, serious. Background: corner store storefront at night\n7. Trina (she): light brown skin, long straight hair, bandana, tired eyes. Background: bus stop under a streetlight\n8. Mari (she): tan skin, twist-out, hoop earrings, smirk. Background: project buildings in daylight\n9. Jada (she): olive skin, side shave with curls, sunglasses on head, half smile. Background: overpass underpass with graffiti\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Faces grid 7",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "c:nae",
+   "c:lexi",
+   "c:tiana",
+   "c:rosa",
+   "c:mei",
+   "c:linh",
+   "c:sam",
+   "g:maria",
+   "g:sofia"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 3 rows grid (9 panels) of equal square face portrait (head and shoulders, facing the camera) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Nae (she): light tan skin, bun on top, headband, mean mug. Background: laundromat window glow\n2. Lexi (she): warm brown skin, short pixie, small gold chain, laughing. Background: park bench and trees\n3. Tiana (she): deep brown skin, box braids, scar on eyebrow, serious. Background: chain-link fence and basketball court\n4. Rosa (she): dark brown skin, bob cut, beanie, tired eyes. Background: brick wall with spray paint tags\n5. Mei (she): medium brown skin, curly puff, plain look, smirk. Background: school yard fence\n6. Linh (she): light brown skin, ponytail, face tattoo near eye, half smile. Background: apartment stairwell with graffiti\n7. Sam (he): tan skin, low fade, durag, mean mug. Background: parking lot with parked cars\n8. Maria (she): olive skin, long straight hair, stud earrings, laughing. Background: downtown street with neon signs\n9. Sofia (she): light tan skin, twist-out, bandana, serious. Background: corner store storefront at night\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Faces grid 8",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "g:jenny",
+   "g:emily",
+   "g:aaliyah",
+   "g:mei",
+   "g:priya",
+   "g:ashanti",
+   "g:kiana",
+   "g:dee",
+   "g:brianna"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 3 rows grid (9 panels) of equal square face portrait (head and shoulders, facing the camera) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Jenny (she): warm brown skin, side shave with curls, hoop earrings, tired eyes. Background: alley with dumpsters\n2. Emily (she): deep brown skin, bun on top, sunglasses on head, smirk. Background: car wash lot\n3. Aaliyah (she): dark brown skin, short pixie, headband, half smile. Background: gas station pumps at dusk\n4. Mei (she): medium brown skin, box braids, small gold chain, mean mug. Background: laundromat window glow\n5. Priya (she): light brown skin, bob cut, scar on eyebrow, laughing. Background: park bench and trees\n6. Ashanti (she): tan skin, curly puff, beanie, serious. Background: chain-link fence and basketball court\n7. Kiana (she): olive skin, ponytail, plain look, tired eyes. Background: brick wall with spray paint tags\n8. Dee (she): light tan skin, long braids, face tattoo near eye, smirk. Background: school yard fence\n9. Brianna (she): warm brown skin, long straight hair, durag, half smile. Background: apartment stairwell with graffiti\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Faces grid 9",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "g:tasha",
+   "g:jada",
+   "g:imani",
+   "g:shay",
+   "g:kayla",
+   "g:monae",
+   "g:destiny",
+   "g:tiara",
+   "b:carlos"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 3 rows grid (9 panels) of equal square face portrait (head and shoulders, facing the camera) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Tasha (she): deep brown skin, twist-out, stud earrings, mean mug. Background: project buildings in daylight\n2. Jada (she): dark brown skin, side shave with curls, bandana, laughing. Background: overpass underpass with graffiti\n3. Imani (she): medium brown skin, bun on top, hoop earrings, serious. Background: row houses with porch lights\n4. Shay (she): light brown skin, short pixie, sunglasses on head, tired eyes. Background: alley with dumpsters\n5. Kayla (she): tan skin, box braids, headband, smirk. Background: car wash lot\n6. Monae (she): olive skin, bob cut, small gold chain, half smile. Background: gas station pumps at dusk\n7. Destiny (she): light tan skin, curly puff, scar on eyebrow, mean mug. Background: laundromat window glow\n8. Tiara (she): warm brown skin, ponytail, beanie, laughing. Background: park bench and trees\n9. Carlos (he): deep brown skin, low fade, plain look, serious. Background: chain-link fence and basketball court\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Faces grid 10",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "b:tyler",
+   "b:kenji",
+   "b:diego",
+   "b:jake",
+   "b:omar",
+   "b:marcus",
+   "b:jay",
+   "b:tre",
+   "b:kevo"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 3 rows grid (9 panels) of equal square face portrait (head and shoulders, facing the camera) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Tyler (he): dark brown skin, twists, face tattoo near eye, tired eyes. Background: chain-link fence and basketball court\n2. Kenji (he): medium brown skin, afro, durag, smirk. Background: brick wall with spray paint tags\n3. Diego (he): light brown skin, long dreads, stud earrings, half smile. Background: school yard fence\n4. Jake (he): tan skin, braids, bandana, mean mug. Background: apartment stairwell with graffiti\n5. Omar (he): olive skin, short dreads, hoop earrings, laughing. Background: parking lot with parked cars\n6. Marcus (he): light tan skin, buzz cut with part, sunglasses on head, serious. Background: downtown street with neon signs\n7. Jay (he): warm brown skin, waves, headband, tired eyes. Background: corner store storefront at night\n8. Tre (he): deep brown skin, shaved head, small gold chain, smirk. Background: bus stop under a streetlight\n9. Kevo (he): dark brown skin, cornrows, scar on eyebrow, half smile. Background: project buildings in daylight\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Faces grid 11",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "b:dom",
+   "b:malik",
+   "b:andre",
+   "b:jalen",
+   "b:rico",
+   "b:zay"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 3 rows grid (6 panels) of equal square face portrait (head and shoulders, facing the camera) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Dom (he): medium brown skin, low fade, beanie, mean mug. Background: corner store storefront at night\n2. Malik (he): light brown skin, twists, plain look, laughing. Background: bus stop under a streetlight\n3. Andre (he): tan skin, afro, face tattoo near eye, serious. Background: project buildings in daylight\n4. Jalen (he): olive skin, long dreads, durag, tired eyes. Background: overpass underpass with graffiti\n5. Rico (he): light tan skin, braids, stud earrings, smirk. Background: row houses with porch lights\n6. Zay (he): warm brown skin, short dreads, bandana, half smile. Background: alley with dumpsters\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Guns grid 1",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "gun:pistol",
+   "gun:smitty",
+   "gun:glizzy",
+   "gun:revolver",
+   "gun:shotgun",
+   "gun:switchy",
+   "gun:baby",
+   "gun:micro",
+   "gun:rifle"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 3 rows grid (9 panels) of equal square item picture (one object, side view, no hands) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Pistol, compact black handgun. Background: park bench and trees\n2. Semi Smitty, full-size black semi-auto pistol. Background: chain-link fence and basketball court\n3. Semi Glizzy, Glock-style pistol with extended mag. Background: brick wall with spray paint tags\n4. Revolver, snub nose. Background: school yard fence\n5. Shotgun, pump action. Background: apartment stairwell with graffiti\n6. Glizzy with a switch, pistol with auto switch on the back. Background: parking lot with parked cars\n7. Baby Drako, small AK-style pistol. Background: downtown street with neon signs\n8. Micro ARP, small compact AR pistol. Background: corner store storefront at night\n9. Rifle, AR-15 style. Background: bus stop under a streetlight\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Guns grid 2",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "gun:draco",
+   "gun:ak",
+   "gun:hound"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 3 rows grid (3 panels) of equal square item picture (one object, side view, no hands) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Drako, AK pistol with a drum mag. Background: laundromat window glow\n2. Imported AK, wood stock AK-47. Background: park bench and trees\n3. Bloodhound, pistol with a long barrel and scope. Background: chain-link fence and basketball court\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Weed package sizes",
+  "r": 2,
+  "c": 3,
+  "keys": [
+   "pkg:loud:0",
+   "pkg:loud:1",
+   "pkg:loud:2",
+   "pkg:loud:3",
+   "pkg:loud:4",
+   "pkg:loud:5"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 2 rows grid (6 panels) of equal square item picture (one object, no hands) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Weed tiny bag (green buds), plain unmarked packaging. Background: bus stop under a streetlight\n2. Weed small bag (green buds), plain unmarked packaging. Background: project buildings in daylight\n3. Weed medium bag (green buds), plain unmarked packaging. Background: overpass underpass with graffiti\n4. Weed big bag (green buds), plain unmarked packaging. Background: row houses with porch lights\n5. Weed brick or bottle (green buds), plain unmarked packaging. Background: alley with dumpsters\n6. Weed case or boat (green buds), plain unmarked packaging. Background: car wash lot\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Xans package sizes",
+  "r": 2,
+  "c": 3,
+  "keys": [
+   "pkg:bars:0",
+   "pkg:bars:1",
+   "pkg:bars:2",
+   "pkg:bars:3",
+   "pkg:bars:4",
+   "pkg:bars:5"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 2 rows grid (6 panels) of equal square item picture (one object, no hands) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Xans tiny bag (pink-ish pill bars), plain unmarked packaging. Background: project buildings in daylight\n2. Xans small bag (pink-ish pill bars), plain unmarked packaging. Background: overpass underpass with graffiti\n3. Xans medium bag (pink-ish pill bars), plain unmarked packaging. Background: row houses with porch lights\n4. Xans big bag (pink-ish pill bars), plain unmarked packaging. Background: alley with dumpsters\n5. Xans brick or bottle (pink-ish pill bars), plain unmarked packaging. Background: car wash lot\n6. Xans case or boat (pink-ish pill bars), plain unmarked packaging. Background: gas station pumps at dusk\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Coke package sizes",
+  "r": 2,
+  "c": 3,
+  "keys": [
+   "pkg:snow:0",
+   "pkg:snow:1",
+   "pkg:snow:2",
+   "pkg:snow:3",
+   "pkg:snow:4",
+   "pkg:snow:5"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 2 rows grid (6 panels) of equal square item picture (one object, no hands) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Coke tiny bag (white powder), plain unmarked packaging. Background: chain-link fence and basketball court\n2. Coke small bag (white powder), plain unmarked packaging. Background: brick wall with spray paint tags\n3. Coke medium bag (white powder), plain unmarked packaging. Background: school yard fence\n4. Coke big bag (white powder), plain unmarked packaging. Background: apartment stairwell with graffiti\n5. Coke brick or bottle (white powder), plain unmarked packaging. Background: parking lot with parked cars\n6. Coke case or boat (white powder), plain unmarked packaging. Background: downtown street with neon signs\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Molly package sizes",
+  "r": 2,
+  "c": 3,
+  "keys": [
+   "pkg:kicks:0",
+   "pkg:kicks:1",
+   "pkg:kicks:2",
+   "pkg:kicks:3",
+   "pkg:kicks:4",
+   "pkg:kicks:5"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 2 rows grid (6 panels) of equal square item picture (one object, no hands) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Molly tiny bag (tan crystal), plain unmarked packaging. Background: park bench and trees\n2. Molly small bag (tan crystal), plain unmarked packaging. Background: chain-link fence and basketball court\n3. Molly medium bag (tan crystal), plain unmarked packaging. Background: brick wall with spray paint tags\n4. Molly big bag (tan crystal), plain unmarked packaging. Background: school yard fence\n5. Molly brick or bottle (tan crystal), plain unmarked packaging. Background: apartment stairwell with graffiti\n6. Molly case or boat (tan crystal), plain unmarked packaging. Background: parking lot with parked cars\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Percs package sizes",
+  "r": 2,
+  "c": 3,
+  "keys": [
+   "pkg:percs:0",
+   "pkg:percs:1",
+   "pkg:percs:2",
+   "pkg:percs:3",
+   "pkg:percs:4",
+   "pkg:percs:5"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 2 rows grid (6 panels) of equal square item picture (one object, no hands) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Percs tiny bag (blue pills), plain unmarked packaging. Background: park bench and trees\n2. Percs small bag (blue pills), plain unmarked packaging. Background: chain-link fence and basketball court\n3. Percs medium bag (blue pills), plain unmarked packaging. Background: brick wall with spray paint tags\n4. Percs big bag (blue pills), plain unmarked packaging. Background: school yard fence\n5. Percs brick or bottle (blue pills), plain unmarked packaging. Background: apartment stairwell with graffiti\n6. Percs case or boat (blue pills), plain unmarked packaging. Background: parking lot with parked cars\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Lean package sizes",
+  "r": 2,
+  "c": 3,
+  "keys": [
+   "pkg:phones:0",
+   "pkg:phones:1",
+   "pkg:phones:2",
+   "pkg:phones:3",
+   "pkg:phones:4",
+   "pkg:phones:5"
+  ],
+  "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 2 rows grid (6 panels) of equal square item picture (one object, no hands) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Lean tiny bag (purple liquid), plain unmarked packaging. Background: corner store storefront at night\n2. Lean small bag (purple liquid), plain unmarked packaging. Background: bus stop under a streetlight\n3. Lean medium bag (purple liquid), plain unmarked packaging. Background: project buildings in daylight\n4. Lean big bag (purple liquid), plain unmarked packaging. Background: overpass underpass with graffiti\n5. Lean brick or bottle (purple liquid), plain unmarked packaging. Background: row houses with porch lights\n6. Lean case or boat (purple liquid), plain unmarked packaging. Background: alley with dumpsters\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ }
+]

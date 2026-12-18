@@ -13496,4 +13496,121 @@ try{TUT.push(['Trap house size and staff','Trap houses come in small, medium and
 window.l239={SZ,TECH,TIER,houseModal,pool,techOk,freeHands};
 })();
 </script>
+<script id="skin240js">
+/* skin240: payback. Rival crews now poach your people: a crew member, a trap worker or a regular. You get a row on the Block tab and 3 days to answer: hit back with soldiers, buy them back, or let them go (and eat the penalty). Hits and buy-backs move the rival beef and the block pressure. */
+(function(){if(window._sk240)return;window._sk240=1;
+const $=id=>document.getElementById(id),E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),pk=a=>a[Math.floor(Math.random()*a.length)];
+const safe=(f,d)=>{try{return f()}catch(e){return d}};
+const V=()=>{if(!S.pb240||typeof S.pb240!=='object')S.pb240={q:[],last:0,won:0,lost:0};return S.pb240};
+const alive=()=>(S.crews||[]).filter(c=>c&&c.alive);
+const rname=c=>safe(()=>cdef(c.id).name,'a rival crew');
+const comp=bi=>safe(()=>N97.get(bi).comp,50);
+const bump=(bi,d)=>safe(()=>N97.bump(bi,{comp:d}));
+const COST={crew:1500,wk:1200,cu:400};
+function spend(p){const c0=cleanCash(),d=Math.max(0,S.cash-c0),fd=Math.min(p,d),fc=p-fd;S.cash-=p;if(fc>0)S.clean=Math.max(0,c0-fc);safe(()=>{if(window.L95){L95.post('crew',-fd,'Bought someone back from rivals',false);L95.post('crew',-fc,'Bought someone back from rivals',true)}})}
+function pickTarget(){const L=[];
+ safe(()=>crewList().forEach(m=>{if((m.loy||50)<65&&!m.gone240)L.push({k:'crew',id:m.name,n:m.name,bi:homeBlock()})}));
+ safe(()=>(S.workers||[]).forEach(w=>{if((w.loyal==null?5:w.loyal)<=5){const e=Object.entries(S.traps||{}).find(t=>t[1]&&t[1].w===w.id);if(e)L.push({k:'wk',id:w.id,n:w.name,bi:+e[0]})}}));
+ safe(()=>{const c=(S.custos||[]).filter(x=>(x.loy||0)<60);if(c.length){const x=pk(c);L.push({k:'cu',id:x.name,n:x.name,bi:homeBlock()})}});
+ return L.length?pk(L):null}
+function find(g){if(g.k==='crew')return safe(()=>crewList().find(m=>m.name===g.id));if(g.k==='wk')return (S.workers||[]).find(w=>w.id===g.id);return (S.custos||[]).find(c=>c.name===g.id)}
+const what=g=>g.k==='crew'?'crew member':g.k==='wk'?'worker':'regular';
+function create(force){const v=V();if(v.q.length&&!force)return null;const L=alive();if(!L.length)return null;const t=pickTarget();if(!t)return null;
+ if(!force&&comp(t.bi)<50)return null;
+ const r=L.slice().sort((a,b)=>(b.str||0)-(a.str||0))[0];const g=Object.assign({rid:r.id,d:S.day,r:rname(r)},t);v.q.push(g);v.last=S.day;
+ S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'Street talk',t:`The ${g.r} are trying to take ${g.n}. Answer it from the Block tab within 3 days.`});S.inbox=S.inbox.slice(0,150);
+ return g}
+function penalty(g){const o=find(g);if(!o)return;
+ if(g.k==='crew'){o.loy=Math.max(0,(o.loy||50)-20)}
+ else if(g.k==='wk'){o.loyal=Math.max(0,(o.loyal==null?5:o.loyal)-2);const sk=Math.round((o.held||0)*.3);if(sk>0)o.held-=sk}
+ else{o.loy=Math.max(0,(o.loy||0)-25)}}
+function restore(g,big){const o=find(g);if(!o)return;
+ if(g.k==='crew')o.loy=Math.min(100,(o.loy||50)+(big?25:15));
+ else if(g.k==='wk')o.loyal=Math.min(10,(o.loyal==null?5:o.loyal)+1);
+ else o.loy=Math.min(100,(o.loy||0)+(big?20:12))}
+function expire(){const v=V();v.q=v.q.filter(g=>{if(S.day-g.d<3)return true;penalty(g);v.lost++;S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'Street talk',t:`You ignored it. ${g.n} is hanging with the ${g.r} now and cooled on you.`});return false})}
+function dayRun(){if(!S||S.over)return;const v=V();expire();if(S.day-v.last>=4&&Math.random()<.22)create(false)}
+function menu(i){const v=V(),g=v.q[i];if(!g)return;const r=alive().find(c=>c.id===g.rid)||{str:20},win=Math.round(Math.max(.4,Math.min(.85,.78-(r.str||10)/200))*100);const cost=COST[g.k];
+ modal(`<h2>🤏 The ${E(g.r)} want ${E(g.n)}</h2><p>Your ${what(g)} ${E(g.n)} is being courted by the ${E(g.r)} on ${E(BLOCKS[g.bi])}. Answer now or it costs you.</p><div class="r96">
+ <button class="btn" data-p240="hit" data-i="${i}" ${(S.soldiers||0)<2?'disabled':''}><b>Hit back with soldiers</b><small>${(S.soldiers||0)<2?'You need at least 2 soldiers.':`${win}% win. Win: ${E(g.n)} comes back loyal, rivals −10 on ${E(BLOCKS[g.bi])}, beef +15. Lose: a soldier gets hurt and beef +10.`}</small></button>
+ <button class="btn" data-p240="buy" data-i="${i}" ${S.cash<cost?'disabled':''}><b>Buy them back · ${money(cost)}</b><small>No blood. ${E(g.n)} stays and is a little more loyal.</small></button>
+ <button class="btn" data-p240="let" data-i="${i}"><b>Let it go</b><small>${g.k==='crew'?'Their loyalty drops 20.':g.k==='wk'?'They hold back 30% of what they carry and loyalty drops.':'Their loyalty drops 25 and they may stop buying.'}</small></button></div><div class="btns"><button class="btn" id="p240x">Close</button></div>`);const x=$('p240x');if(x)x.onclick=close}
+function act(k,i){const v=V(),g=v.q[i];if(!g)return;const r=alive().find(c=>c.id===g.rid);
+ if(k==='hit'){if((S.soldiers||0)<2)return;const win=Math.max(.4,Math.min(.85,.78-((r&&r.str)||10)/200));if(r)r.beef=Math.min(100,(r.beef||0)+(Math.random()<win?15:10));
+  if(Math.random()<win){restore(g,true);bump(g.bi,-10);v.won++;say(`Your soldiers got ${g.n} back from the ${g.r}. Word got around.`)}
+  else{S.soldiers=Math.max(0,S.soldiers-1);penalty(g);v.lost++;say(`The ${g.r} had more guys. A soldier got hurt and ${g.n} stayed with them.`)}}
+ if(k==='buy'){const c=COST[g.k];if(S.cash<c)return;spend(c);restore(g,false);say(`You paid ${money(c)} and ${g.n} is staying.`)}
+ if(k==='let'){penalty(g);v.lost++;say(`You let ${g.n} walk. The ${g.r} noticed.`)}
+ v.q.splice(i,1);close();render()}
+window.l240row=function(){if(!S||S.over)return '';const q=V().q;if(!q.length)return '';return q.map((g,i)=>`<button class="cf100 s2" data-p240m="${i}">🤏 The ${E(g.r)} are after ${E(g.n)} <span>answer · ${Math.max(0,3-(S.day-g.d))}d left</span></button>`).join('')};
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-p240m],[data-p240]');if(!t||t.disabled)return;e.preventDefault();e.stopPropagation();if(t.dataset.p240m!=null)menu(+t.dataset.p240m);else act(t.dataset.p240,+t.dataset.i)},true);
+try{const _pb=paneBlock;paneBlock=function(){const h=_pb.apply(this,arguments);try{const r=window.l240row();if(!r)return h;const i=h.indexOf('<div class="sec"');return i<0?r+h:h.slice(0,i)+r+h.slice(i)}catch(e){return h}}}catch(e){}
+try{const _sd=shipDay;shipDay=function(){const r=_sd.apply(this,arguments);try{dayRun()}catch(e){console.error('sk240',e)}return r}}catch(e){}
+try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!mc.querySelector('[data-d240]')){const d=document.createElement('div');d.innerHTML=`<div class="sec">Payback (new)</div><div class="btns"><button class="btn" data-d240="make">Rivals go after someone</button><button class="btn" data-d240="age">Run out the 3 day timer</button></div>`;mc.appendChild(d)}}catch(e){}return r}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d240]');if(!b)return;e.preventDefault();e.stopPropagation();if(b.dataset.d240==='make'){if(!create(true))say('Nobody to poach right now (needs a live rival crew and someone with low loyalty).');else say('Rivals are after someone. Check the Block tab.')}else{V().q.forEach(g=>g.d-=3);expire()}close();render()},true);
+try{TUT.push(['Payback','Rival crews now try to take your people: a crew member, a trap worker or a regular. When it happens you get a row on the Block tab and 3 days to answer. Hit back with soldiers (better odds against weaker crews), buy them back, or let them go and take the loyalty hit. Hitting back raises beef with that crew.'])}catch(e){}
+window.l240={create,menu,act,dayRun,V};
+})();
+</script>
+<script id="skin241js">
+/* skin241: story depth. Every 5 to 8 days someone close to you (girlfriend, crew member, parent) brings you a moment with a real choice. The choices are remembered and come back later (a lie she catches, a favor that gets paid back). Shows as a row on the Block tab plus a text; unanswered after 4 days counts as ignoring them. */
+(function(){if(window._sk241)return;window._sk241=1;
+const $=id=>document.getElementById(id),E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),pk=a=>a[Math.floor(Math.random()*a.length)];
+const safe=(f,d)=>{try{return f()}catch(e){return d}};
+const V=()=>{if(!S.st241||typeof S.st241!=='object')S.st241={cur:null,next:0,done:{},flag:{},n:0};return S.st241};
+const gf=()=>S.gf&&S.gf.name?S.gf:null;
+const crew=()=>safe(()=>crewList().filter(m=>!m.snitch),[]);
+const par=()=>S.home==='family'&&S.par&&S.par.name?S.par:null;
+const rel=d=>{const g=gf();if(g)g.rel=Math.max(0,Math.min(100,(g.rel||0)+d))};
+const loy=(m,d)=>{if(m)m.loy=Math.max(0,Math.min(100,(m.loy||50)+d))};
+const stress=d=>{if(typeof S.stress==='number')S.stress=Math.max(0,Math.min(100,S.stress+d))};
+function spend(p){const c0=cleanCash(),d=Math.max(0,S.cash-c0),fd=Math.min(p,d),fc=p-fd;S.cash-=p;if(fc>0)S.clean=Math.max(0,c0-fc);safe(()=>{if(window.L95){L95.post('crew',-fd,'Helped someone close',false);L95.post('crew',-fc,'Helped someone close',true)}})}
+const can=p=>S.cash>=p;
+const EV=[
+ {id:'gfmoney',ok:()=>gf()&&(gf().rel||0)>=25,who:()=>gf().name,t:n=>`${n} asks where all the money is really coming from. She is not accusing you. She just wants the truth.`,
+  ch:[{t:'Tell her the truth',why:'If she is close to you (rel 50+) it brings you closer. If not, she pulls back.',fx:()=>{const c=(gf().rel||0)>=50;rel(c?5:-6);V().flag.told=1;return c?'She took it in. She does not like it, but she is staying.':'She went quiet. She needs time.'}},
+      {t:'Say it is a job',why:'Safe today. She may find out later.',fx:()=>{rel(1);V().flag.lied=S.day;return 'She nodded. You are not sure she bought it.'}}]},
+ {id:'gffound',ok:()=>gf()&&V().flag.lied&&S.day-V().flag.lied>=6&&!V().flag.told,who:()=>gf().name,t:n=>`${n} saw something that does not match your story about the money. She wants to talk.`,
+  ch:[{t:'Come clean',why:'She is hurt, but it stops here.',fx:()=>{rel(-8);stress(3);V().flag.told=1;return 'It hurt her, but she respects that you said it.'}},
+      {t:'Double down',why:'Big risk. If she is already close it blows up.',fx:()=>{rel(-15);stress(6);return 'She did not believe you and now it is worse.'}}]},
+ {id:'gfbday',ok:()=>gf()&&(gf().rel||0)>=30,who:()=>gf().name,t:n=>`${n}'s birthday is tomorrow. She has not said anything but you know it matters to her.`,
+  ch:[{t:'Get her something · $300',why:'She will remember it.',dis:()=>!can(300),fx:()=>{spend(300);rel(7);return 'She loved it.'}},
+      {t:'Do not make a big deal',why:'It costs nothing, but she will notice.',fx:()=>{rel(-6);return 'She said it is fine. It was not fine.'}}]},
+ {id:'gftrip',ok:()=>gf()&&(gf().rel||0)>=60,who:()=>gf().name,t:n=>`${n} wants one weekend away from everything. Just the two of you.`,
+  ch:[{t:'Go · $500',why:'Stress drops and she gets closer.',dis:()=>!can(500),fx:()=>{spend(500);rel(8);stress(-8);return 'Best weekend in a while.'}},
+      {t:'Not right now',why:'She will understand, mostly.',fx:()=>{rel(-4);return 'She said okay and went back to her phone.'}}]},
+ {id:'crewhelp',ok:()=>crew().some(m=>(m.loy||0)>=35&&!V().done['help:'+m.name]),pick:()=>crew().find(m=>(m.loy||0)>=35&&!V().done['help:'+m.name]),who:m=>m.name,t:n=>`${n} is short on rent and does not want to ask. He asked anyway. $400.`,
+  ch:[{t:'Help him · $400',why:'Loyalty +12. He may remember it.',dis:()=>!can(400),fx:m=>{spend(400);loy(m,12);V().flag['helped:'+m.name]=S.day;return `${m.name} will not forget it.`}},
+      {t:'Tell him no',why:'Loyalty −10.',fx:m=>{loy(m,-10);return `${m.name} said fine and left.`}}]},
+ {id:'crewrepay',ok:()=>crew().some(m=>V().flag['helped:'+m.name]&&S.day-V().flag['helped:'+m.name]>=7&&!V().done['pay:'+m.name]),pick:()=>crew().find(m=>V().flag['helped:'+m.name]&&S.day-V().flag['helped:'+m.name]>=7&&!V().done['pay:'+m.name]),who:m=>m.name,t:n=>`${n} pulled up with your $400 back and a little extra for helping when he needed it.`,
+  ch:[{t:'Take it',why:'+$600 and loyalty +5.',fx:m=>{S.cash+=600;loy(m,5);V().done['pay:'+m.name]=1;return 'Good people are rare. He is one.'}},
+      {t:'Tell him keep the extra',why:'You get $400 back. Loyalty +12.',fx:m=>{S.cash+=400;loy(m,12);V().done['pay:'+m.name]=1;return 'He is riding with you now.'}}]},
+ {id:'crewcut',ok:()=>crew().some(m=>(m.loy||0)<75&&!V().done['cut:'+m.name]),pick:()=>crew().find(m=>(m.loy||0)<75&&!V().done['cut:'+m.name]),who:m=>m.name,t:n=>`${n} says he has been putting in work and wants a bigger cut.`,
+  ch:[{t:'Give him a bump · $200',why:'Loyalty +12.',dis:()=>!can(200),fx:m=>{spend(200);loy(m,12);return 'He is happy and he works harder.'}},
+      {t:'Tell him earn it',why:'Loyalty −8. A low loyalty crew member is easy to poach.',fx:m=>{loy(m,-8);return 'He did not like that.'}}]},
+ {id:'partalk',ok:()=>!!par(),who:()=>par().name,t:n=>`${n} is waiting up. She has noticed you are out all night and she is worried.`,
+  ch:[{t:'Reassure her',why:'Stress −3.',fx:()=>{stress(-3);return 'She hugged you and did not ask more.'}},
+      {t:'Snap at her',why:'Stress +3.',fx:()=>{stress(3);return 'The house was quiet after that.'}}]}
+];
+function pick(){const v=V(),L=EV.filter(e=>!v.done[e.id]&&safe(()=>e.ok(),false));return L.length?pk(L):null}
+function mk(e){const m=e.pick?e.pick():null,n=e.who(m);return {id:e.id,d:S.day,n,m:m?m.name:null,t:e.t(n)}}
+function create(force){const v=V();if(v.cur)return;if(!force&&S.day<v.next)return;const e=pick();if(!e)return;v.cur=mk(e);v.next=S.day+5+Math.floor(Math.random()*4);
+ safe(()=>phoneMsg(v.cur.n,v.cur.t));return v.cur}
+function open(){const v=V(),c=v.cur;if(!c)return;const e=EV.find(x=>x.id===c.id);if(!e){v.cur=null;return}
+ modal(`<h2>💬 ${E(c.n)}</h2><p>${E(c.t)}</p><div class="r96">${e.ch.map((o,i)=>`<button class="btn" data-s241="${i}" ${o.dis&&o.dis()?'disabled':''}><b>${E(o.t)}</b><small>${E(o.why)}</small></button>`).join('')}</div><div class="btns"><button class="btn" id="s241x">Later</button></div>`);const x=$('s241x');if(x)x.onclick=close}
+function choose(i){const v=V(),c=v.cur;if(!c)return;const e=EV.find(x=>x.id===c.id),o=e&&e.ch[i];if(!o)return;const m=c.m?crew().find(x=>x.name===c.m):null;
+ const msg=o.fx(m);v.done[c.id]=1;if(c.id==='crewhelp'||c.id==='crewcut'){v.done[(c.id==='crewhelp'?'help:':'cut:')+c.m]=1;delete v.done[c.id]}if(c.id==='crewrepay'){delete v.done[c.id]}v.cur=null;v.n++;close();say(msg);render()}
+function expire(){const v=V(),c=v.cur;if(!c||S.day-c.d<4)return;const e=EV.find(x=>x.id===c.id);v.cur=null;if(!e)return;
+ if(c.id.startsWith('gf'))rel(-3);else if(c.m){loy(crew().find(x=>x.name===c.m),-5)}else stress(2)}
+function dayRun(){if(!S||S.over||S.pr||S.inJail)return;expire();create(false)}
+window.l241row=function(){if(!S||S.over)return '';const c=V().cur;if(!c)return '';return `<button class="cf100 s2" data-s241m="1">💬 ${E(c.n)} wants to talk <span>${Math.max(0,4-(S.day-c.d))}d left</span></button>`};
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-s241m],[data-s241]');if(!t||t.disabled)return;e.preventDefault();e.stopPropagation();if(t.dataset.s241m!=null)open();else choose(+t.dataset.s241)},true);
+try{const _pb=paneBlock;paneBlock=function(){const h=_pb.apply(this,arguments);try{const r=window.l241row();if(!r)return h;const i=h.indexOf('<div class="sec"');return i<0?r+h:h.slice(0,i)+r+h.slice(i)}catch(e){return h}}}catch(e){}
+try{const _sd=shipDay;shipDay=function(){const r=_sd.apply(this,arguments);try{dayRun()}catch(e){console.error('sk241',e)}return r}}catch(e){}
+try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!mc.querySelector('[data-d241]')){const d=document.createElement('div');d.innerHTML=`<div class="sec">Story moments (new)</div><div class="btns"><button class="btn" data-d241="make">Bring a moment now</button><button class="btn" data-d241="flags">Show what you chose</button></div>`;mc.appendChild(d)}}catch(e){}return r}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d241]');if(!b)return;e.preventDefault();e.stopPropagation();if(b.dataset.d241==='make'){V().cur=null;if(!create(true))say('No moment available yet (needs a girlfriend, crew member or family at home).');else say('Check the Block tab.')}else say('Choices: '+JSON.stringify(Object.assign({},V().flag)).slice(0,200));close();render()},true);
+try{TUT.push(['Story moments','Every 5 to 8 days someone close to you, your girlfriend, a crew member or your parent, brings you a moment with a real choice. What you pick sticks: a lie she catches later, a favor that gets paid back. Answer from the Block tab; if you ignore it for 4 days it counts against you.'])}catch(e){}
+window.l241={create,open,choose,V,dayRun,EV};
+})();
+</script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
