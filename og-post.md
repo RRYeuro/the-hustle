@@ -1,26 +1,27 @@
-👔 **THE HUSTLE v219: RUN IT LIKE A BOSS** 👔
-You can hand off the work now, but every person you hire has a mind of their own. And the city watches, remembers and pushes back.
+🎭 **THE HUSTLE v227: PEOPLE REMEMBER** 🎭
+Your pick now shows up in the pictures, and the people around you keep score. Revamp done.
 📲 **Get it first:** PC **Ctrl+Shift+R** (Mac Cmd+Shift+R). iPhone: Safari **aA > Reload Page**; Home Screen app: swipe it closed and reopen (twice if still old). Check it says **v219**. Saves carry over.
 
-**👔 Managers**
-Crew tab → Managers. Put a worker on a job and they handle it daily: **Lieutenant** collects and re-ups, **Business manager** runs ads and expands, **Accountant** washes your money safely. Each has a personality (Loyal, Ambitious, Wild card) and a trait (Careful, Hustler, Smooth talker, Book smart, Flashy), and they level up. Report shows in Today.
+**🧑‍🤝‍🧑 Story moments**
+13 new moments tied to real people: a plug who fronts you a bag, a plug who needs cover, Raj with a tip, Cole's retainer, Marisol and the light bill, Mom and the rent, an old homie, crew fights and quitters. What you pick comes back days later.
 
-**😤 Workers want more**
-Underpay or ignore them and they skim, quit, or walk off and start their own crew against you. Loyal vets run their block for you.
+**⚔️ Payback**
+Rivals can poach your crew, workers and regulars. Hit back, buy them back or let them go.
 
-**🗂️ Case file**
-Detectives build a case from your habits: same block every day, piles of dirty cash, shaky Js. Lawyer, laying low and moving around shrink it. Raids only come when the case is strong.
+**🏚️ Trap houses**
+Small, medium and big. Hire sweatshop, standard or premium hands, and pick one of 8 selling styles (drive-thru, pizza front, dead drop, coded text menu...), each with speed, heat and raid tradeoffs.
 
-**📑 Books and ⚔️ rivals**
-Wash more than a business could really make and the IRS notices. Rival crews push into weak blocks and poach your Js: undercut, send soldiers or pay them off.
+**🔫 Raj**
+Text him at relationship 60+ for imported gear, weekly deals and the Switch. Plate carrier cuts damage in half.
 
-**🌎 The city**
-Shortages hit with a rumor first, so stock up. Seasons and holidays change what sells. A clean money history builds credit for bank loans.
+**🚨 Why it happened**
+Raids, busts and ambushes now say why, and the person closest to you texts you after.
 
-**❤️ Your people**
-Partner, parent and kids need time, money and a safe home. Everyone remembers you (respect, fear, trust, loyal) and it changes prices. Tap your face for Home, Whip and Drip goals with lasting perks.
+**🖼️ New art**
+Pick Tank, Slick, Shade, Val, Casper or Lucky and the story popups show your character. About 100 new scene pictures, new faces, guns, drug packages and shop pictures.
+
+**⌨️ Small stuff**
+Haggle keys: 1 to 9, arrows or A/S/D. Cooking works from any rented or owned place. Partner pronouns and the studio fixed.
 
 **🛠️ Dev menu (testers)**
-New sections for each: Case file, Books, Rivals, Managers, Worker ambition, Supply, Credit, Family needs, Lifestyle.
-
-What feels too harsh? Tell us 👇
+Open the Dev button next to Menu. Story moments: Bring a moment now, Show what you chose. Payback: Rivals go after someone. Raj: jump to relationship 60 or 80. Trap houses: sizes, staff and styles. Break it and tell us 👇

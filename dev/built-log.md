@@ -555,3 +555,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - change 16: keyboard controls for haggle/talk-it-out (1-9, arrows, A/S/D); buy/sell/haggle checked, no bugs
 - change 17: 13 new story moments tied to plugs, Raj, Cole, Marisol, Mom, old friend, crew (with follow-ups) + small event pictures; scene art master prompt + cast reference sheet
 - change 18: character story pictures (9 scenes per playable character: Casper, Val, Slick, Shade, Lucky, Tank) shown for the character you pick
+- v227: version bumped after ~21 changes: Raj, loss reasons, trap house sizes/staff/styles, Payback, story moments (+13 tied to people), new faces/guns/packages/shop art, haggle keys, character story pictures (6 playable), 52 faceless scene pictures, 25 title-based popup pictures, cook-from-rentals, pronoun/studio fixes. Fresh og-post written.
