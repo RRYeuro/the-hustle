@@ -1,0 +1,15 @@
+<script id="skin245js">
+/* skin245: story pictures for each playable character. When you play Tank, Val, Slick, Shade, Lucky or Casper, nine scenes (tired, traffic stop, hurt, lawyer, new place, baby, yard, cell, mom) show that character. Other characters keep the default pictures. */
+(function(){if(window._sk245)return;window._sk245=1;
+const CA={"country": {"tired": "art/ch_country_tired.jpg", "stop": "art/ch_country_stop.jpg", "jumped": "art/ch_country_jumped.jpg", "fixer": "art/ch_country_fixer.jpg", "hit": "art/ch_country_hit.jpg", "baby": "art/ch_country_baby.jpg", "yard": "art/ch_country_yard.jpg", "cell": "art/ch_country_cell.jpg", "famkit": "art/ch_country_famkit.jpg"}, "tank": {"tired": "art/ch_tank_tired.jpg", "stop": "art/ch_tank_stop.jpg", "jumped": "art/ch_tank_jumped.jpg", "fixer": "art/ch_tank_fixer.jpg", "hit": "art/ch_tank_hit.jpg", "baby": "art/ch_tank_baby.jpg", "yard": "art/ch_tank_yard.jpg", "cell": "art/ch_tank_cell.jpg", "famkit": "art/ch_tank_famkit.jpg"}, "shade": {"tired": "art/ch_shade_tired.jpg", "stop": "art/ch_shade_stop.jpg", "jumped": "art/ch_shade_jumped.jpg", "fixer": "art/ch_shade_fixer.jpg", "hit": "art/ch_shade_hit.jpg", "baby": "art/ch_shade_baby.jpg", "yard": "art/ch_shade_yard.jpg", "cell": "art/ch_shade_cell.jpg", "famkit": "art/ch_shade_famkit.jpg"}, "slick": {"tired": "art/ch_slick_tired.jpg", "stop": "art/ch_slick_stop.jpg", "jumped": "art/ch_slick_jumped.jpg", "fixer": "art/ch_slick_fixer.jpg", "hit": "art/ch_slick_hit.jpg", "baby": "art/ch_slick_baby.jpg", "yard": "art/ch_slick_yard.jpg", "cell": "art/ch_slick_cell.jpg", "famkit": "art/ch_slick_famkit.jpg"}, "val": {"tired": "art/ch_val_tired.jpg", "stop": "art/ch_val_stop.jpg", "jumped": "art/ch_val_jumped.jpg", "fixer": "art/ch_val_fixer.jpg", "hit": "art/ch_val_hit.jpg", "baby": "art/ch_val_baby.jpg", "yard": "art/ch_val_yard.jpg", "cell": "art/ch_val_cell.jpg", "famkit": "art/ch_val_famkit.jpg"}, "lucky": {"tired": "art/ch_lucky_tired.jpg", "stop": "art/ch_lucky_stop.jpg", "jumped": "art/ch_lucky_jumped.jpg", "fixer": "art/ch_lucky_fixer.jpg", "hit": "art/ch_lucky_hit.jpg", "baby": "art/ch_lucky_baby.jpg", "yard": "art/ch_lucky_yard.jpg", "cell": "art/ch_lucky_cell.jpg", "famkit": "art/ch_lucky_famkit.jpg"}};
+const KEYS=['tired','stop','jumped','fixer','hit','baby','yard','cell','famkit'];
+const ORIG={};let cur=null;
+const where=k=>(typeof ART!=='undefined'&&k in ART)?ART:((typeof ART2!=='undefined'&&k in ART2)?ART2:null);
+KEYS.forEach(k=>{const w=where(k);ORIG[k]=w?w[k]:null});
+function apply(){try{const id=S&&S.char;if(id===cur)return;cur=id;const m=CA[id];
+ KEYS.forEach(k=>{const w=where(k)||ART2;if(m&&m[k])w[k]=m[k];else if(ORIG[k])w[k]=ORIG[k]})}catch(e){}}
+try{const _r=render;render=function(){apply();return _r.apply(this,arguments)}}catch(e){}
+try{const _m=modal;modal=function(){apply();return _m.apply(this,arguments)}}catch(e){}
+window.l245={apply,CA};
+})();
+</script>

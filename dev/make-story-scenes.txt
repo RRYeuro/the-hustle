@@ -1,0 +1,91 @@
+Paste ONE section at a time (each is complete). If a section is refused tell me the number.
+
+##### SECTION 1: CASPER #####
+Create a new image (image generation, not a spreadsheet or document). Draw it from scratch. Detailed hood anime comic illustration, the same look as a GTA loading screen cartoon portrait: thick clean outlines, rich cel shading with soft gradients, glowing golden hour or moody neon lighting, detailed expressive faces and clothes, real city street vibe. NOT a simple flat kids cartoon. No text, no letters, no logos.
+The main character is CASPER: a light skinned young man, buzz cut hair, serious scowl, gray hoodie with a red spade on the chest, silver chain. CASPER must look exactly the same in all 9 panels (same face, same clothes).
+Make ONE single image that is a 3 columns x 3 rows GRID of 9 SEPARATE small scenes, thick black divider lines, equal wide landscape (3:2) panels, nothing outside the grid. Every panel shows CASPER:
+1. CASPER sitting on apartment stairs in Houston at dawn, head in hand, empty cans beside
+2. CASPER gripping a steering wheel during a police traffic stop in Charlotte, red and blue lights in the rearview mirror, officer at the window
+3. CASPER sitting on a curb in Miami at night looking tired, rubbing a shoulder, a friend walking over to check on
+4. CASPER in a rainy diner in Chicago sliding an envelope across the booth to a lawyer in a navy suit
+5. CASPER unlocking a new apartment door in New York with a key, sunrise behind
+6. CASPER holding a newborn baby at a window in Los Angeles at night, city lights outside
+7. CASPER in an orange jumpsuit lifting weights in an outdoor yard in Atlanta at sunset, the weight bar resting above the chest and never covering the face, other inmates of the same gender playing cards (women only for women, men only for men)
+8. CASPER lying on a bunk in a cell in Charlotte staring at the ceiling
+9. CASPER standing in the kitchen doorway in Miami while their mom counts money at the counter
+Every panel is a different moment in a different city. No text on signs.
+
+##### SECTION 2: VAL #####
+Create a new image (image generation, not a spreadsheet or document). Draw it from scratch. Detailed hood anime comic illustration, the same look as a GTA loading screen cartoon portrait: thick clean outlines, rich cel shading with soft gradients, glowing golden hour or moody neon lighting, detailed expressive faces and clothes, real city street vibe. NOT a simple flat kids cartoon. No text, no letters, no logos.
+The main character is VAL: a tan skinned young woman, black hair slicked back in a low bun, big gold hoop earrings, black t-shirt and black apron. VAL must look exactly the same in all 9 panels (same face, same clothes).
+Make ONE single image that is a 3 columns x 3 rows GRID of 9 SEPARATE small scenes, thick black divider lines, equal wide landscape (3:2) panels, nothing outside the grid. Every panel shows VAL:
+1. VAL sitting on apartment stairs in Houston at dawn, head in hand, empty cans beside
+2. VAL gripping a steering wheel during a police traffic stop in Charlotte, red and blue lights in the rearview mirror, officer at the window
+3. VAL sitting on a curb in Miami at night looking tired, rubbing a shoulder, a friend walking over to check on
+4. VAL in a rainy diner in Chicago sliding an envelope across the booth to a lawyer in a navy suit
+5. VAL unlocking a new apartment door in New York with a key, sunrise behind
+6. VAL holding a newborn baby at a window in Los Angeles at night, city lights outside
+7. VAL in an orange jumpsuit lifting weights in an outdoor yard in Atlanta at sunset, the weight bar resting above the chest and never covering the face, other inmates of the same gender playing cards (women only for women, men only for men)
+8. VAL lying on a bunk in a cell in Charlotte staring at the ceiling
+9. VAL standing in the kitchen doorway in Miami while their mom counts money at the counter
+Every panel is a different moment in a different city. No text on signs.
+
+##### SECTION 3: SLICK #####
+Create a new image (image generation, not a spreadsheet or document). Draw it from scratch. Detailed hood anime comic illustration, the same look as a GTA loading screen cartoon portrait: thick clean outlines, rich cel shading with soft gradients, glowing golden hour or moody neon lighting, detailed expressive faces and clothes, real city street vibe. NOT a simple flat kids cartoon. No text, no letters, no logos.
+The main character is SLICK: a dark skinned young man, short fade with a twist top, big smile, gold chains, black tee with a golden winged microphone, small earring. SLICK must look exactly the same in all 9 panels (same face, same clothes).
+Make ONE single image that is a 3 columns x 3 rows GRID of 9 SEPARATE small scenes, thick black divider lines, equal wide landscape (3:2) panels, nothing outside the grid. Every panel shows SLICK:
+1. SLICK sitting on apartment stairs in Houston at dawn, head in hand, empty cans beside
+2. SLICK gripping a steering wheel during a police traffic stop in Charlotte, red and blue lights in the rearview mirror, officer at the window
+3. SLICK sitting on a curb in Miami at night looking tired, rubbing a shoulder, a friend walking over to check on
+4. SLICK in a rainy diner in Chicago sliding an envelope across the booth to a lawyer in a navy suit
+5. SLICK unlocking a new apartment door in New York with a key, sunrise behind
+6. SLICK holding a newborn baby at a window in Los Angeles at night, city lights outside
+7. SLICK in an orange jumpsuit lifting weights in an outdoor yard in Atlanta at sunset, the weight bar resting above the chest and never covering the face, other inmates of the same gender playing cards (women only for women, men only for men)
+8. SLICK lying on a bunk in a cell in Charlotte staring at the ceiling
+9. SLICK standing in the kitchen doorway in Miami while their mom counts money at the counter
+Every panel is a different moment in a different city. No text on signs.
+
+##### SECTION 4: SHADE #####
+Create a new image (image generation, not a spreadsheet or document). Draw it from scratch. Detailed hood anime comic illustration, the same look as a GTA loading screen cartoon portrait: thick clean outlines, rich cel shading with soft gradients, glowing golden hour or moody neon lighting, detailed expressive faces and clothes, real city street vibe. NOT a simple flat kids cartoon. No text, no letters, no logos.
+The main character is SHADE: a young man always in a black hood and black face mask so only his eyes show, black hoodie with a white skull wearing headphones, silver chain. SHADE must look exactly the same in all 9 panels (same face, same clothes).
+Make ONE single image that is a 3 columns x 3 rows GRID of 9 SEPARATE small scenes, thick black divider lines, equal wide landscape (3:2) panels, nothing outside the grid. Every panel shows SHADE:
+1. SHADE sitting on apartment stairs in Houston at dawn, head in hand, empty cans beside
+2. SHADE gripping a steering wheel during a police traffic stop in Charlotte, red and blue lights in the rearview mirror, officer at the window
+3. SHADE sitting on a curb in Miami at night looking tired, rubbing a shoulder, a friend walking over to check on
+4. SHADE in a rainy diner in Chicago sliding an envelope across the booth to a lawyer in a navy suit
+5. SHADE unlocking a new apartment door in New York with a key, sunrise behind
+6. SHADE holding a newborn baby at a window in Los Angeles at night, city lights outside
+7. SHADE in an orange jumpsuit lifting weights in an outdoor yard in Atlanta at sunset, the weight bar resting above the chest and never covering the face, other inmates of the same gender playing cards (women only for women, men only for men)
+8. SHADE lying on a bunk in a cell in Charlotte staring at the ceiling
+9. SHADE standing in the kitchen doorway in Miami while their mom counts money at the counter
+Every panel is a different moment in a different city. No text on signs.
+
+##### SECTION 5: LUCKY #####
+Create a new image (image generation, not a spreadsheet or document). Draw it from scratch. Detailed hood anime comic illustration, the same look as a GTA loading screen cartoon portrait: thick clean outlines, rich cel shading with soft gradients, glowing golden hour or moody neon lighting, detailed expressive faces and clothes, real city street vibe. NOT a simple flat kids cartoon. No text, no letters, no logos.
+The main character is LUCKY: a brown skinned young woman, long dark curly hair, big gold hoops, layered gold necklaces, tweed blazer. LUCKY must look exactly the same in all 9 panels (same face, same clothes).
+Make ONE single image that is a 3 columns x 3 rows GRID of 9 SEPARATE small scenes, thick black divider lines, equal wide landscape (3:2) panels, nothing outside the grid. Every panel shows LUCKY:
+1. LUCKY sitting on apartment stairs in Houston at dawn, head in hand, empty cans beside
+2. LUCKY gripping a steering wheel during a police traffic stop in Charlotte, red and blue lights in the rearview mirror, officer at the window
+3. LUCKY sitting on a curb in Miami at night looking tired, rubbing a shoulder, a friend walking over to check on
+4. LUCKY in a rainy diner in Chicago sliding an envelope across the booth to a lawyer in a navy suit
+5. LUCKY unlocking a new apartment door in New York with a key, sunrise behind
+6. LUCKY holding a newborn baby at a window in Los Angeles at night, city lights outside
+7. LUCKY in an orange jumpsuit lifting weights in an outdoor yard in Atlanta at sunset, the weight bar resting above the chest and never covering the face, other inmates of the same gender playing cards (women only for women, men only for men)
+8. LUCKY lying on a bunk in a cell in Charlotte staring at the ceiling
+9. LUCKY standing in the kitchen doorway in Miami while their mom counts money at the counter
+Every panel is a different moment in a different city. No text on signs.
+
+##### SECTION 6: TANK #####
+Create a new image (image generation, not a spreadsheet or document). Draw it from scratch. Detailed hood anime comic illustration, the same look as a GTA loading screen cartoon portrait: thick clean outlines, rich cel shading with soft gradients, glowing golden hour or moody neon lighting, detailed expressive faces and clothes, real city street vibe. NOT a simple flat kids cartoon. No text, no letters, no logos.
+The main character is TANK: a dark skinned athletic young man, short fade, small goatee, green hoodie with a gold crown football logo. TANK must look exactly the same in all 9 panels (same face, same clothes).
+Make ONE single image that is a 3 columns x 3 rows GRID of 9 SEPARATE small scenes, thick black divider lines, equal wide landscape (3:2) panels, nothing outside the grid. Every panel shows TANK:
+1. TANK sitting on apartment stairs in Houston at dawn, head in hand, empty cans beside
+2. TANK gripping a steering wheel during a police traffic stop in Charlotte, red and blue lights in the rearview mirror, officer at the window
+3. TANK sitting on a curb in Miami at night looking tired, rubbing a shoulder, a friend walking over to check on
+4. TANK in a rainy diner in Chicago sliding an envelope across the booth to a lawyer in a navy suit
+5. TANK unlocking a new apartment door in New York with a key, sunrise behind
+6. TANK holding a newborn baby at a window in Los Angeles at night, city lights outside
+7. TANK in an orange jumpsuit lifting weights in an outdoor yard in Atlanta at sunset, the weight bar resting above the chest and never covering the face, other inmates of the same gender playing cards (women only for women, men only for men)
+8. TANK lying on a bunk in a cell in Charlotte staring at the ceiling
+9. TANK standing in the kitchen doorway in Miami while their mom counts money at the counter
+Every panel is a different moment in a different city. No text on signs.

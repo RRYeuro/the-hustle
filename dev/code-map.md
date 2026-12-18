@@ -146,6 +146,7 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 | skin92 | 14k | devPanel, nextDay, paneBlock, render, serveCusto, skipTime | skin92: UI set. Block fold, phone tab count, day recap, break down (bag up), tap sizes |
 | skin235 | 0k | - | skin235: season event pictures |
 | skin242 | 3k | - |  |
+| skin245 | 2k | modal, render |  |
 
 ## Other
 
@@ -157,11 +158,11 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 ## Functions wrapped by 4+ features (change these carefully)
 
 - devPanel (41): skin5, skin10, skin18, skin27, skin31, skin35, skin36, skin37, skin38, skin39, skin40, skin42, skin43, skin46, skin48, skin49, skin53, skin68, skin73, skin74, skin75, skin76, skin77, skin78, skin79, skin80, skin81, skin82, skin84, skin85, skin86, skin87, skin88, skin92, skin232, skin233, skin237, skin238, skin239, skin240, skin241
-- render (34): skin1, skin8, skin10, skin16, skin20, skin21, skin24, skin25, skin31, skin36, skin40, skin42, skin50, skin51, skin54, skin56, skin57, skin59, skin62, skin63, skin64, skin68, skin73, skin75, skin76, skin79, skin81, skin82, skin87, skin89, skin92, skin232, skin233, skin237
+- render (35): skin1, skin8, skin10, skin16, skin20, skin21, skin24, skin25, skin31, skin36, skin40, skin42, skin50, skin51, skin54, skin56, skin57, skin59, skin62, skin63, skin64, skin68, skin73, skin75, skin76, skin79, skin81, skin82, skin87, skin89, skin92, skin232, skin233, skin237, skin245
 - nextDay (16): skin18, skin31, skin68, skin69, skin74, skin75, skin77, skin80, skin81, skin82, skin85, skin86, skin87, skin88, skin89, skin92
 - paneBlock (15): skin7, skin8, skin17, skin31, skin40, skin51, skin61, skin68, skin74, skin77, skin84, skin89, skin92, skin240, skin241
 - openPlace (14): skin24, skin27, skin33, skin34, skin36, skin38, skin42, skin58, skin59, skin60, skin77, skin86, skin236, skin239
-- modal (7): skin9, skin16, skin24, skin26, skin45, skin47, skin63
+- modal (8): skin9, skin16, skin24, skin26, skin45, skin47, skin63, skin245
 - paneBeef (5): skin2, skin6, skin13, skin68, skin74
 - busted (5): skin27, skin31, skin46, skin231, skin238
 - lickDone (5): skin36, skin39, skin82, skin85, skin86
