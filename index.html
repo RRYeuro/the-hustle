@@ -13421,7 +13421,8 @@ function pool(){const P=S.p239;if(P&&S.day-P.d<7&&P.c.length)return P.c;const ta
 const bigBtns=i=>[1,2].map(z=>{const cost=safe(()=>trapCost(),4000)+SZ[z].add;return `<button class="btn green" data-t239="open:${i}:${z}" ${S.cash>=cost&&!(S.age&&S.age<16)?'':'disabled'}>${SZ[z].n} ${money(cost)}</button>`}).join('');
 try{const _pt=paneTraps;paneTraps=function(){let h=_pt.apply(this,arguments);try{
  h=h.replace(/(data-a="assign" data-i="(\d+)">Worker<\/button>)/g,(m,a,i)=>a+`<button class="btn" data-t239="house:${i}">House · ${SZ[szOf(S.traps[i])].n}</button>`);
- h=h.replace(/(<button class="btn green" data-a="trap" data-i="(\d+)"[^>]*>Open [^<]*<\/button>)/g,(m,a,i)=>a+bigBtns(+i));
+ h=h.replace(/<div class="row"><div class="info"><div class="t">([^<]*)<\/div><div class="s">No trap here yet/g,'<div class="row" style="flex-wrap:wrap"><div class="info" style="flex:1 1 100%"><div class="t">$1</div><div class="s">No trap here yet');
+ h=h.replace(/(<button class="btn green" data-a="trap" data-i="(\d+)"[^>]*>Open [^<]*<\/button>)/g,(m,a,i)=>`<div class="btns" style="flex:1 1 100%">${a.replace(">Open ",">Small ")}${bigBtns(+i)}</div>`);
  }catch(e){console.error('sk239 p',e)}return h}}catch(e){}
 /* house modal */
 function houseModal(bi){const t=S.traps&&S.traps[bi];if(!t)return;const sz=szOf(t),cap=SZ[sz],fr=freeHands(bi,t),cur=techKey(bi,t);
