@@ -1,0 +1,55 @@
+<script id="skin249js">
+/* skin249: losses you can see coming. When a raid, an ambush or a crew member turning on you is getting likely (high heat, talkative crew, beef), the person closest to you warns you first and you get a real choice. Listen and the hit can miss; ignore it and the loss message says you were warned. */
+(function(){if(window._sk249)return;window._sk249=1;
+const $=id=>document.getElementById(id);
+const safe=(f,d)=>{try{return f()}catch(e){return d}};
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+const day=()=>S.day||0;
+const W=()=>{S.w249=S.w249||{last:-99,pend:null};return S.w249};
+const heat=d=>{S.heat=Math.max(0,Math.min(100,(S.heat||0)+d))};
+const can=p=>S.cash>=p;
+const take=p=>{S.cash-=p;safe(()=>{if(S.clean>S.cash)S.clean=Math.max(0,S.cash)})};
+const lowLoy=()=>safe(()=>(S.crewM||[]).filter(m=>m.loy<35&&!m.snitch),[]);
+const snitch=()=>safe(()=>(S.crewM||[]).filter(m=>m.snitch),[]);
+const beefCrew=()=>safe(()=>(S.crews||[]).filter(c=>c.alive!==false&&(c.beef||0)>=35).sort((a,b)=>b.beef-a.beef)[0],null);
+const raidRisk=()=>(S.heat||0)>=45||snitch().length>0||(S.comm??30)<25&&(S.heat||0)>=30;
+function sender(){const c=safe(()=>window.l238&&l238.closest&&l238.closest(),null);if(c)return c;const m=safe(()=>(S.crewM||[]).filter(x=>!x.snitch)[0],null);return m?{n:m.name,t:'crew',m:m}:{n:'A friend on the block',t:'friend'}}
+const TXT={
+ raid:{gf:'Baby, I keep hearing the cops talk about your place. Please be careful.',par:'The neighbors said a car has been sitting outside for two days. Be careful.',crew:'I heard twelve is looking at your spot. Move something or lay low.',friend:'Word on the block is twelve is looking at your spot.'},
+ amb:{gf:'People are saying your name in a bad way. Please do not go out alone.',par:'Somebody was asking about you at the store. I do not like it.',crew:'They are talking about you on their block. They are not playing.',friend:'Somebody on their side is looking for you.'},
+ crew:{gf:'',par:'',crew:'',friend:''}};
+function ask(kind,p,t,opts,art){const w=W();w.last=day();w.pend={kind,d:day(),acted:0};
+ try{phoneMsg(p.n,t)}catch(e){}
+ modal(`${(typeof ARTX==='function'&&ARTX(art))?a2(art,340):''}<h2>${p.n} warns you</h2><p>${t}</p><div class="btns">${opts.map((o,i)=>`<button class="btn ${i?'':'go'}" data-d249="${i}" ${o[2]&&o[2]()?'disabled':''}>${o[0]}</button>`).join('')}</div>`);
+ window._o249=opts}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d249]');if(!b)return;e.preventDefault();e.stopPropagation();const o=window._o249&&window._o249[+b.dataset.d249];close();try{if(o)o[1]()}catch(er){console.error(er)}render()},true);
+function raidWarn(){const p=sender(),t=TXT.raid[p.t]||TXT.raid.friend;
+ ask('raid',p,t,[['Lay low for a few days · heat −8',()=>{heat(-8);W().pend.acted=1;say('You kept your head down. Heat -8.')}],
+  ['Move the stash and pay a lookout · $150',()=>{if(!can(150))return say('You do not have it.');take(150);W().pend.acted=1;say('You moved the stash and paid somebody to watch the block.')},()=>!can(150)],
+  ['Ignore it',()=>{say('You brushed it off.')}]],'g_tipoff')}
+function ambWarn(c){const d=safe(()=>cdef(c.id),{name:'That crew'});const p=sender(),t=(TXT.amb[p.t]||TXT.amb.friend)+' It is '+d.name+'.';
+ ask('amb',p,t,[['Squash it with a gift · $300 · beef −25',()=>{if(!can(300))return say('You do not have it.');take(300);c.beef=Math.max(0,(c.beef||0)-25);W().pend.acted=1;say(d.name+' took the gift. Beef down.')},()=>!can(300)],
+  ['Stay off their block a few days',()=>{W().pend.acted=1;say('You stayed away from their block.')}],
+  ['Ignore it',()=>{say('You brushed it off.')}]],'g_tail')}
+function crewWarn(m){const t=m.name+' on your crew is unhappy and has been talking to people. Loyalty is '+Math.round(m.loy)+'.';const p={n:safe(()=>(S.gf&&S.gf.name)||'Your cousin','Your cousin'),t:'friend'};
+ try{phoneMsg(m.name+' (crew)',t)}catch(e){}
+ const w=W();w.last=day();w.pend={kind:'crew',d:day(),acted:0};
+ modal(`<h2>${m.name} is unhappy</h2><p>${t} Talk to him or pay him before it turns into a snitch.</p><div class="btns"><button class="btn go" data-d249="0" ${can(150)?'':'disabled'}>Pay a bonus · $150 · loyalty +12</button><button class="btn" data-d249="1">Talk to him · free</button><button class="btn" data-d249="2">Ignore it</button></div>`);
+ window._o249=[['',()=>{if(!can(150))return;take(150);m.loy=Math.min(100,(m.loy||0)+12);say(m.name+' took the bonus and loosened up. Loyalty +12.')}],['',()=>{const g=((S.sk&&S.sk.talk)||0)>=3;m.loy=Math.min(100,(m.loy||0)+(g?7:3));say(g?m.name+' felt heard. Loyalty +7.':m.name+' listened, but not much changed. Loyalty +3.')}],['',()=>{say('You brushed it off.')}]]}
+function tick(){const w=W();if(day()<=4||day()-w.last<6)return;if(S.over||S.pr||S.inJail||window.FF)return;
+ if(Math.random()>=.3)return;
+ setTimeout(()=>{try{if(!$('modal').hidden||S.over||S.pr||S.inJail||window.FF)return;
+  const c=beefCrew(),u=lowLoy()[0];
+  if(c&&Math.random()<.5)return ambWarn(c);
+  if(u&&Math.random()<.5)return crewWarn(u);
+  if(raidRisk())return raidWarn();
+  if(c)return ambWarn(c);if(u)return crewWarn(u)}catch(e){console.error('sk249',e)}},900)}
+try{const _sd=shipDay;shipDay=function(){const r=_sd.apply(this,arguments);try{if(S&&!S.over&&S.cash!=null)tick()}catch(e){}return r}}catch(e){}
+try{const _rd=raid;raid=function(){const P=W().pend;if(P&&P.kind==='raid'&&day()-P.d<=5){if(P.acted&&Math.random()<.6){W().pend=null;heat(-3);say('You listened to the warning, so the cops hit an empty spot and left with nothing.');return render()}else if(!P.acted){say('You were warned about this and did nothing.')}}return _rd.apply(this,arguments)}}catch(e){}
+try{const _am=ambush;ambush=function(c,sc){const P=W().pend;if(P&&P.kind==='amb'&&day()-P.d<=5){if(P.acted&&Math.random()<.5){W().pend=null;say('You saw it coming and kept clear. They waited for you and nobody showed.');return render()}else if(!P.acted){say('You were warned about this and did nothing.')}}return _am.apply(this,arguments)}}catch(e){}
+try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!mc.querySelector('[data-d249dev]')){const d=document.createElement('div');d.innerHTML=`<div class="sec">Warnings (new)</div><div class="btns"><button class="btn" data-d249dev="raid">Raid warning</button><button class="btn" data-d249dev="amb">Ambush warning</button><button class="btn" data-d249dev="crew">Crew warning</button></div>`;mc.appendChild(d)}}catch(e){}return r}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d249dev]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d249dev;close();setTimeout(()=>{try{if(k==='raid')raidWarn();else if(k==='amb'){const c=(S.crews||[]).find(x=>x.alive!==false)||(S.crews||[])[0];if(c){c.beef=Math.max(c.beef||0,40);ambWarn(c)}else say('No rival crew yet.')}else{const m=(S.crewM||[])[0];if(m){m.loy=Math.min(m.loy||30,30);crewWarn(m)}else say('No crew member yet.')}}catch(er){console.error(er)}},50)},true);
+try{TUT.push(['Warnings','Hits do not come out of nowhere. When a raid, an ambush or a crew member turning on you is getting likely, somebody close to you warns you first. Lay low, pay for a lookout, squash the beef or pay your crew and the hit can miss. Ignore it and the loss says you were warned.'])}catch(e){}
+window.l249={raidWarn,ambWarn,crewWarn,tick};
+})();
+</script>

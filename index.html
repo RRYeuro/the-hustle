@@ -13727,4 +13727,124 @@ window.l245={apply,CA};
 function put(){try{const mc=document.getElementById('mcard');if(!mc||mc.classList.contains('scn26')||mc.querySelector('img'))return;const h=mc.querySelector('h2');if(!h)return;const t=h.textContent||'';for(let i=0;i<R.length;i++){if(R[i][0].test(t)&&P[R[i][1]]){const im=document.createElement('img');im.src=P[R[i][1]];im.alt='';im.style.cssText='width:100%;height:120px;object-fit:cover;object-position:center 35%;border-radius:8px;margin-bottom:6px;display:block';mc.insertBefore(im,mc.firstChild);return}}}catch(e){}}
 const m0=modal;modal=function(){const r=m0.apply(this,arguments);put();return r};window.l247={P:P,R:R,put:put}}catch(e){console.error('sk247',e)}})();
 </script>
+<script id="skin248js">
+/* skin248: the 7 random street events now have named people and memory. A tip can be real or a scam, a friend you help pays you back (or does not), a wallet owner vouches for you, the same cop keeps showing up, a neighbor looks out for you. Follow-ups come back days later through the day tick. */
+(function(){if(window._sk248)return;window._sk248=1;
+const safe=(f,d)=>{try{return f()}catch(e){return d}};
+const M=()=>{S.sev=S.sev||{};return S.sev};
+const day=()=>S.day||0;
+const heat=d=>{S.heat=Math.max(0,Math.min(100,(S.heat||0)+d))};
+const stress=d=>{if(typeof S.stress==='number')S.stress=Math.max(0,Math.min(100,S.stress+d))};
+const rep=d=>{S.rep=Math.max(0,(S.rep||0)+d)};
+const comm=d=>{S.comm=Math.max(0,Math.min(100,(S.comm??30)+d))};
+const can=p=>S.cash>=p;
+const take=p=>{S.cash-=p;safe(()=>{if(S.clean>S.cash)S.clean=Math.max(0,S.cash)})};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const crew=()=>safe(()=>crewList().filter(m=>!m.snitch),[]);
+const loy=(m,d)=>{if(m)m.loy=Math.max(0,Math.min(100,(m.loy||50)+d))};
+const talk=()=>safe(()=>(S.sk&&S.sk.talk)||0,0);
+const friendName=()=>{const m=M();if(!m.fr){const c=crew();m.fr=c.length?c[0].name:pick(['Dre','Mal','Tay','Boog','Rome'])}return m.fr};
+const ev={
+ tip:()=>{const real=(S.heat||0)>=25||Math.random()<.25;const m=M();m.tipReal=real;
+  return {t:'A stranger offers a tip',a:'ev_tip',p:'A guy at the bus stop says he saw the cops setting up on the next block. He wants $100 for it. '+(Math.random()<.5?'He is sweating and keeps looking over his shoulder.':'He looks calm, like he has done this before.'),
+   o:[['Pay $100 · heat −6 if it is real',()=>{if(!can(100))return say('You do not have it.');take(100);if(real){heat(-6);say('The tip was good. Cops were on the next block and you stayed clear. Heat -6.')}else{say('Nobody was on that block. He played you for $100.')}}],
+      ['Walk away',()=>{if(real&&(S.heat||0)>=40){M().tipIgn=day();say('You kept walking.')}else say('You kept walking.')}]]}},
+ cop:()=>{const m=M();const n=m.copN||0;const again=n>=2;const p=Math.max(.2,Math.min(.85,.45+talk()*.05-(S.heat||0)/300));
+  return {t:again?'Officer Banks again':'Cop pulls up',a:'ev_cop',p:again?'It is the same patrol car again. Officer Banks knows your face by now and he is in no hurry.':'A patrol car slows down next to you. The cop looks you up and down.',
+   o:[['Be cool · '+Math.round(p*100)+'% he drives off',()=>{m.copN=n+1;if(Math.random()<p)say('He drove off. Nothing happened.');else{heat(again?12:8);say(again?'Banks wrote your name down again. Heat +12.':'He took your name. Heat +8.')}}],
+      ['Walk off fast · heat +4',()=>{m.copN=n+1;heat(4);say('You walked off. That looked a little shady. Heat +4.')}]]}},
+ friend:()=>{const m=M();const nm=friendName();const big=!!m.fhDone;const amt=big?300:150;
+  return {t:'A friend needs help',a:'ev_friend',p:nm+' from the block hits you up. '+(big?'He paid you back last time and now he is short again. He asks for $300.':'He is short on rent and asks for $150.'),
+   o:[['Give $'+amt+' · rep +2, he may pay you back',()=>{if(!can(amt))return say('You do not have it.');take(amt);rep(2);m.fh=day();m.fhAmt=amt;m.fhDone=0;const c=crew().find(x=>x.name===nm);loy(c,5);say(nm+' will not forget it. Rep +2.')}],
+      ['Say no',()=>{m.fcold=day();const c=crew().find(x=>x.name===nm);loy(c,-6);say(nm+' said he understands. It was awkward and he went quiet.')}]]}},
+ wallet:()=>{const m=M();const nm=pick(['Mr. Hale','Ms. Ortiz','Mr. Pope','Ms. Reed']);
+  return {t:'Found a wallet',a:'ev_wallet',p:'You find a wallet on the sidewalk. There is $120 in it and an ID for '+nm+', from your area.',
+   o:[['Keep it · +$120 dirty · rep −1',()=>{S.cash+=120;rep(-1);if(Math.random()<.2)m.wk=day();say('+$120. Rep -1.')}],
+      ['Return it · $40 reward · rep +3',()=>{S.cash+=40;rep(3);comm(3);m.wr={d:day(),n:nm};say(nm+' was grateful and gave you $40. Rep +3, community love up.')}]]}},
+ fight:()=>({t:'Street fight breaks out',a:'ev_fight',p:'Two guys start swinging right in front of you. A crowd is forming. One of them is '+pick(['Tay','Boo','Lil Man','Kay'])+' from the next block.',
+   o:[['Break it up · rep +2 · stress +4',()=>{rep(2);stress(4);M().fb=day();say('You stepped in. Rep +2, a little stress.')}],
+      ['Stay out of it',()=>{const c=pick(crew().concat([null]));if(c){loy(c,-3);say('You stayed out of it. '+c.name+' saw you walk and noticed.')}else say('You stayed out of it.')}]]}),
+ party:()=>{const c=crew();const pl=safe(()=>(S.known||[]).filter(b=>PINFO[b]&&(S.trust[b]||0)>=20),[]);
+  return {t:'Block party',a:'ev_party',p:'Somebody is grilling and playing music. They tell you to come through.',
+   o:[['Pull up · stress −8 · rep +1',()=>{safe(()=>addStress(-8));rep(1);let extra='';if(c.length&&Math.random()<.6){const m=pick(c);loy(m,6);extra=' You ran into '+m.name+' and it felt like old times.'}else if(pl.length&&Math.random()<.5){const b=pick(pl);S.trust[b]=Math.min(100,(S.trust[b]||0)+4);extra=' '+safe(()=>plugName(b),'Your plug')+' was there and looked out for you.'}say('Good time. Stress down, rep +1.'+extra)}],
+      ['Skip it',()=>{say('You skipped it.')}]]}},
+ neighbor:()=>({t:'Somebody asks for a favor',a:'ev_neighbor',p:'Ms. Dee, the older neighbor, wants help moving a couch. She says she will pay $60.',
+   o:[['Help her · +$60 · community up',()=>{S.cash+=60;comm(4);M().nh=day();say('+$60 and the block loves it. Ms. Dee will remember.')}],
+      ['No time',()=>{const m=M();m.nno=(m.nno||0)+1;say('You told her another day.')}]]})
+};
+const KEYS=['tip','cop','friend','wallet','fight','party','neighbor'];
+window.streetEvent=function(i){const k=(i==null||typeof i!=='number')?pick(KEYS):KEYS[Math.max(0,Math.min(KEYS.length-1,i))];const e=ev[k]();window._ev248=e;
+ modal(`${(typeof ARTX==='function'&&ARTX(e.a))?a2(e.a,340):''}<h2>${e.t}</h2><p>${e.p}</p><div class="btns">${e.o.map((o,j)=>`<button class="btn ${j?'':'go'}" data-d248="${j}">${o[0]}</button>`).join('')}</div>`)};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d248]');if(!b)return;e.preventDefault();e.stopPropagation();const o=window._ev248&&window._ev248.o[+b.dataset.d248];close();try{if(o)o[1]()}catch(er){console.error(er)}render()},true);
+function follow(){const m=M();const d=day();
+ if(m.tipIgn&&!m.tipIgnDone&&d-m.tipIgn>=2){m.tipIgnDone=1;heat(5);say('That tip was real. Cops were on the next block after all. Heat +5.')}
+ if(m.fh&&!m.fhDone&&d-m.fh>=6){const nm=friendName();if(Math.random()<.7){S.cash+=(m.fhAmt||150)+50;say(nm+' paid you back $'+((m.fhAmt||150)+50)+' and thanked you. That is how you keep people.')}else{rep(-1);say(nm+' has not paid you back and keeps dodging you. Rep -1.')}m.fhDone=d;m.fh=0}
+ if(m.wr&&d-m.wr.d>=4){comm(3);heat(-3);say(m.wr.n+' told people on the block you are good people. Community +3, heat -3.');m.wr=null}
+ if(m.wk&&d-m.wk>=1){heat(3);say('Somebody saw you take that wallet. Word got around. Heat +3.');m.wk=0}
+ if(m.nh&&d-m.nh>=7){heat(-4);say('Ms. Dee brought you a plate and mentioned a car that has been parked on the block all week. Heat -4.');m.nh=0}
+ if(m.nno>=2&&!m.nnoDone){m.nnoDone=1;comm(-2);say('Ms. Dee stopped waving when you walk by. The block noticed. Community -2.')}
+ if(m.fb&&d-m.fb>=5){rep(2);say('The guy from the fight on the corner shook your hand. He says you are straight. Rep +2.');m.fb=0}
+}
+window.l248={ev,KEYS,follow};
+try{const _sd=shipDay;shipDay=function(){const r=_sd.apply(this,arguments);try{if(S&&!S.over&&S.cash!=null)follow()}catch(e){console.error('sk248',e)}return r}}catch(e){}
+try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!mc.querySelector('[data-d248dev]')){const d=document.createElement('div');d.innerHTML=`<div class="sec">Street events (new)</div><div class="btns">${KEYS.map((k,i)=>`<button class="btn" data-d248dev="${i}">${k}</button>`).join('')}<button class="btn" data-d248dev="f">Run follow-ups now</button></div>`;mc.appendChild(d)}}catch(e){}return r}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d248dev]');if(!b)return;e.preventDefault();e.stopPropagation();const v=b.dataset.d248dev;if(v==='f'){const m=M();Object.keys(m).forEach(k=>{if(typeof m[k]==='number'&&m[k]>0&&/^(tipIgn|fh|wk|nh|fb)$/.test(k))m[k]=Math.max(1,m[k]-9)});if(m.wr)m.wr.d-=9;follow();close();render()}else{close();window.streetEvent(+v)}},true);
+try{TUT.push(['Street events','Random things happen on the block now with real people: a stranger selling a tip that may be a scam, a friend who pays you back or does not, a wallet owner who vouches for you, the same cop showing up again, a neighbor who looks out for you if you help. What you do comes back days later.'])}catch(e){}
+})();
+</script>
+<script id="skin249js">
+/* skin249: losses you can see coming. When a raid, an ambush or a crew member turning on you is getting likely (high heat, talkative crew, beef), the person closest to you warns you first and you get a real choice. Listen and the hit can miss; ignore it and the loss message says you were warned. */
+(function(){if(window._sk249)return;window._sk249=1;
+const $=id=>document.getElementById(id);
+const safe=(f,d)=>{try{return f()}catch(e){return d}};
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+const day=()=>S.day||0;
+const W=()=>{S.w249=S.w249||{last:-99,pend:null};return S.w249};
+const heat=d=>{S.heat=Math.max(0,Math.min(100,(S.heat||0)+d))};
+const can=p=>S.cash>=p;
+const take=p=>{S.cash-=p;safe(()=>{if(S.clean>S.cash)S.clean=Math.max(0,S.cash)})};
+const lowLoy=()=>safe(()=>(S.crewM||[]).filter(m=>m.loy<35&&!m.snitch),[]);
+const snitch=()=>safe(()=>(S.crewM||[]).filter(m=>m.snitch),[]);
+const beefCrew=()=>safe(()=>(S.crews||[]).filter(c=>c.alive!==false&&(c.beef||0)>=35).sort((a,b)=>b.beef-a.beef)[0],null);
+const raidRisk=()=>(S.heat||0)>=45||snitch().length>0||(S.comm??30)<25&&(S.heat||0)>=30;
+function sender(){const c=safe(()=>window.l238&&l238.closest&&l238.closest(),null);if(c)return c;const m=safe(()=>(S.crewM||[]).filter(x=>!x.snitch)[0],null);return m?{n:m.name,t:'crew',m:m}:{n:'A friend on the block',t:'friend'}}
+const TXT={
+ raid:{gf:'Baby, I keep hearing the cops talk about your place. Please be careful.',par:'The neighbors said a car has been sitting outside for two days. Be careful.',crew:'I heard twelve is looking at your spot. Move something or lay low.',friend:'Word on the block is twelve is looking at your spot.'},
+ amb:{gf:'People are saying your name in a bad way. Please do not go out alone.',par:'Somebody was asking about you at the store. I do not like it.',crew:'They are talking about you on their block. They are not playing.',friend:'Somebody on their side is looking for you.'},
+ crew:{gf:'',par:'',crew:'',friend:''}};
+function ask(kind,p,t,opts,art){const w=W();w.last=day();w.pend={kind,d:day(),acted:0};
+ try{phoneMsg(p.n,t)}catch(e){}
+ modal(`${(typeof ARTX==='function'&&ARTX(art))?a2(art,340):''}<h2>${p.n} warns you</h2><p>${t}</p><div class="btns">${opts.map((o,i)=>`<button class="btn ${i?'':'go'}" data-d249="${i}" ${o[2]&&o[2]()?'disabled':''}>${o[0]}</button>`).join('')}</div>`);
+ window._o249=opts}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d249]');if(!b)return;e.preventDefault();e.stopPropagation();const o=window._o249&&window._o249[+b.dataset.d249];close();try{if(o)o[1]()}catch(er){console.error(er)}render()},true);
+function raidWarn(){const p=sender(),t=TXT.raid[p.t]||TXT.raid.friend;
+ ask('raid',p,t,[['Lay low for a few days · heat −8',()=>{heat(-8);W().pend.acted=1;say('You kept your head down. Heat -8.')}],
+  ['Move the stash and pay a lookout · $150',()=>{if(!can(150))return say('You do not have it.');take(150);W().pend.acted=1;say('You moved the stash and paid somebody to watch the block.')},()=>!can(150)],
+  ['Ignore it',()=>{say('You brushed it off.')}]],'g_tipoff')}
+function ambWarn(c){const d=safe(()=>cdef(c.id),{name:'That crew'});const p=sender(),t=(TXT.amb[p.t]||TXT.amb.friend)+' It is '+d.name+'.';
+ ask('amb',p,t,[['Squash it with a gift · $300 · beef −25',()=>{if(!can(300))return say('You do not have it.');take(300);c.beef=Math.max(0,(c.beef||0)-25);W().pend.acted=1;say(d.name+' took the gift. Beef down.')},()=>!can(300)],
+  ['Stay off their block a few days',()=>{W().pend.acted=1;say('You stayed away from their block.')}],
+  ['Ignore it',()=>{say('You brushed it off.')}]],'g_tail')}
+function crewWarn(m){const t=m.name+' on your crew is unhappy and has been talking to people. Loyalty is '+Math.round(m.loy)+'.';const p={n:safe(()=>(S.gf&&S.gf.name)||'Your cousin','Your cousin'),t:'friend'};
+ try{phoneMsg(m.name+' (crew)',t)}catch(e){}
+ const w=W();w.last=day();w.pend={kind:'crew',d:day(),acted:0};
+ modal(`<h2>${m.name} is unhappy</h2><p>${t} Talk to him or pay him before it turns into a snitch.</p><div class="btns"><button class="btn go" data-d249="0" ${can(150)?'':'disabled'}>Pay a bonus · $150 · loyalty +12</button><button class="btn" data-d249="1">Talk to him · free</button><button class="btn" data-d249="2">Ignore it</button></div>`);
+ window._o249=[['',()=>{if(!can(150))return;take(150);m.loy=Math.min(100,(m.loy||0)+12);say(m.name+' took the bonus and loosened up. Loyalty +12.')}],['',()=>{const g=((S.sk&&S.sk.talk)||0)>=3;m.loy=Math.min(100,(m.loy||0)+(g?7:3));say(g?m.name+' felt heard. Loyalty +7.':m.name+' listened, but not much changed. Loyalty +3.')}],['',()=>{say('You brushed it off.')}]]}
+function tick(){const w=W();if(day()<=4||day()-w.last<6)return;if(S.over||S.pr||S.inJail||window.FF)return;
+ if(Math.random()>=.3)return;
+ setTimeout(()=>{try{if(!$('modal').hidden||S.over||S.pr||S.inJail||window.FF)return;
+  const c=beefCrew(),u=lowLoy()[0];
+  if(c&&Math.random()<.5)return ambWarn(c);
+  if(u&&Math.random()<.5)return crewWarn(u);
+  if(raidRisk())return raidWarn();
+  if(c)return ambWarn(c);if(u)return crewWarn(u)}catch(e){console.error('sk249',e)}},900)}
+try{const _sd=shipDay;shipDay=function(){const r=_sd.apply(this,arguments);try{if(S&&!S.over&&S.cash!=null)tick()}catch(e){}return r}}catch(e){}
+try{const _rd=raid;raid=function(){const P=W().pend;if(P&&P.kind==='raid'&&day()-P.d<=5){if(P.acted&&Math.random()<.6){W().pend=null;heat(-3);say('You listened to the warning, so the cops hit an empty spot and left with nothing.');return render()}else if(!P.acted){say('You were warned about this and did nothing.')}}return _rd.apply(this,arguments)}}catch(e){}
+try{const _am=ambush;ambush=function(c,sc){const P=W().pend;if(P&&P.kind==='amb'&&day()-P.d<=5){if(P.acted&&Math.random()<.5){W().pend=null;say('You saw it coming and kept clear. They waited for you and nobody showed.');return render()}else if(!P.acted){say('You were warned about this and did nothing.')}}return _am.apply(this,arguments)}}catch(e){}
+try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!mc.querySelector('[data-d249dev]')){const d=document.createElement('div');d.innerHTML=`<div class="sec">Warnings (new)</div><div class="btns"><button class="btn" data-d249dev="raid">Raid warning</button><button class="btn" data-d249dev="amb">Ambush warning</button><button class="btn" data-d249dev="crew">Crew warning</button></div>`;mc.appendChild(d)}}catch(e){}return r}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d249dev]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d249dev;close();setTimeout(()=>{try{if(k==='raid')raidWarn();else if(k==='amb'){const c=(S.crews||[]).find(x=>x.alive!==false)||(S.crews||[])[0];if(c){c.beef=Math.max(c.beef||0,40);ambWarn(c)}else say('No rival crew yet.')}else{const m=(S.crewM||[])[0];if(m){m.loy=Math.min(m.loy||30,30);crewWarn(m)}else say('No crew member yet.')}}catch(er){console.error(er)}},50)},true);
+try{TUT.push(['Warnings','Hits do not come out of nowhere. When a raid, an ambush or a crew member turning on you is getting likely, somebody close to you warns you first. Lay low, pay for a lookout, squash the beef or pay your crew and the hit can miss. Ignore it and the loss says you were warned.'])}catch(e){}
+window.l249={raidWarn,ambWarn,crewWarn,tick};
+})();
+</script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
