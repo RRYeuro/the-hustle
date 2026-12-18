@@ -294,5 +294,189 @@
    "pkg:phones:5"
   ],
   "prompt": "Generate an IMAGE (use image generation, not a spreadsheet, table or document). Use the attached picture(s) ONLY as a style reference for the art style. Do NOT edit, redraw or copy the attached picture. Create a brand new image from scratch.\nMake ONE image: a 3 columns x 2 rows grid (6 panels) of equal square item picture (one object, no hands) panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos anywhere. Fill panels left to right, top to bottom:\n1. Lean tiny bag (purple liquid), plain unmarked packaging. Background: corner store storefront at night\n2. Lean small bag (purple liquid), plain unmarked packaging. Background: bus stop under a streetlight\n3. Lean medium bag (purple liquid), plain unmarked packaging. Background: project buildings in daylight\n4. Lean big bag (purple liquid), plain unmarked packaging. Background: overpass underpass with graffiti\n5. Lean brick or bottle (purple liquid), plain unmarked packaging. Background: row houses with porch lights\n6. Lean case or boat (purple liquid), plain unmarked packaging. Background: alley with dumpsters\nEvery panel must look clearly different from the others. Keep each subject centered, and every panel must have a different city background as listed, drawn simple and slightly dimmed so the subject stands out. No text on signs."
+ },
+ {
+  "title": "Shop grid 1",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "shop:old_buick",
+   "shop:toyota_corolla",
+   "shop:honda_civic",
+   "shop:dodge_caravan",
+   "shop:ford_f_150",
+   "shop:honda_accord",
+   "shop:dodge_charger",
+   "shop:jeep_wrangler",
+   "shop:ford_mustang"
+  ],
+  "names": [
+   "Old Buick",
+   "Toyota Corolla",
+   "Honda Civic",
+   "Dodge Caravan",
+   "Ford F-150",
+   "Honda Accord",
+   "Dodge Charger",
+   "Jeep Wrangler",
+   "Ford Mustang"
+  ],
+  "prompt": "Make ONE image: a 3 columns x 3 rows grid (9 panels) of equal square panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos, no badges anywhere. Fill panels left to right, top to bottom:\n1. Old Buick: car, side three-quarter view: beat-up old boxy sedan, faded paint, dented. Background: corner store storefront at night\n2. Toyota Corolla: car, side three-quarter view: small plain compact sedan. Background: bus stop under a streetlight\n3. Honda Civic: car, side three-quarter view: compact hatchback with a small spoiler. Background: project buildings in daylight\n4. Dodge Caravan: car, side three-quarter view: family minivan. Background: overpass underpass with graffiti\n5. Ford F-150: car, side three-quarter view: full-size pickup truck. Background: row houses with porch lights\n6. Honda Accord: car, side three-quarter view: clean mid-size sedan. Background: alley with dumpsters\n7. Dodge Charger: car, side three-quarter view: black 4-door muscle sedan. Background: car wash lot\n8. Jeep Wrangler: car, side three-quarter view: boxy off-road 4x4 with removable top. Background: gas station pumps at dusk\n9. Ford Mustang: car, side three-quarter view: muscle coupe. Background: laundromat window glow\nEach item centered and clear, every panel a different simple city background as listed, slightly dimmed so the item stands out. No text on anything."
+ },
+ {
+  "title": "Shop grid 2",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "shop:chevy_tahoe",
+   "shop:dodge_challenger",
+   "shop:sprinter_van",
+   "shop:cadillac_escalade",
+   "shop:range_rover",
+   "shop:bmw_m5",
+   "shop:mercedes_s_class",
+   "shop:porsche_911",
+   "shop:bentley_continental"
+  ],
+  "names": [
+   "Chevy Tahoe",
+   "Dodge Challenger",
+   "Sprinter van",
+   "Cadillac Escalade",
+   "Range Rover",
+   "BMW M5",
+   "Mercedes S-Class",
+   "Porsche 911",
+   "Bentley Continental"
+  ],
+  "prompt": "Make ONE image: a 3 columns x 3 rows grid (9 panels) of equal square panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos, no badges anywhere. Fill panels left to right, top to bottom:\n1. Chevy Tahoe: car, side three-quarter view: big full-size SUV. Background: alley with dumpsters\n2. Dodge Challenger: car, side three-quarter view: 2-door muscle coupe, wide stance. Background: car wash lot\n3. Sprinter van: car, side three-quarter view: tall white cargo van. Background: gas station pumps at dusk\n4. Cadillac Escalade: car, side three-quarter view: big luxury SUV with chrome wheels. Background: laundromat window glow\n5. Range Rover: car, side three-quarter view: boxy luxury SUV. Background: park bench and trees\n6. BMW M5: car, side three-quarter view: sporty luxury sedan. Background: chain-link fence and basketball court\n7. Mercedes S-Class: car, side three-quarter view: large luxury sedan. Background: brick wall with spray paint tags\n8. Porsche 911: car, side three-quarter view: rear-engine sports coupe. Background: school yard fence\n9. Bentley Continental: car, side three-quarter view: big luxury grand-tourer coupe. Background: apartment stairwell with graffiti\nEach item centered and clear, every panel a different simple city background as listed, slightly dimmed so the item stands out. No text on anything."
+ },
+ {
+  "title": "Shop grid 3",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "shop:lamborghini",
+   "shop:rolls_royce",
+   "shop:bookbag",
+   "shop:ski_mask",
+   "shop:hoodie_and_fitted",
+   "shop:clean_cut_fit",
+   "shop:business_casual",
+   "shop:designer_drip",
+   "shop:gold_chain"
+  ],
+  "names": [
+   "Lamborghini",
+   "Rolls-Royce",
+   "Bookbag",
+   "Ski mask",
+   "Hoodie and fitted",
+   "Clean-cut fit",
+   "Business casual",
+   "Designer drip",
+   "Gold chain"
+  ],
+  "prompt": "Make ONE image: a 3 columns x 3 rows grid (9 panels) of equal square panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos, no badges anywhere. Fill panels left to right, top to bottom:\n1. Lamborghini: car, side three-quarter view: low wedge supercar with scissor doors. Background: chain-link fence and basketball court\n2. Rolls-Royce: car, side three-quarter view: ultra-luxury long sedan. Background: brick wall with spray paint tags\n3. Bookbag: item, one object: black school backpack. Background: school yard fence\n4. Ski mask: item, one object: black knit ski mask. Background: apartment stairwell with graffiti\n5. Hoodie and fitted: item, one object: black hoodie with a fitted cap, laid flat. Background: parking lot with parked cars\n6. Clean-cut fit: item, one object: polo shirt and pressed slacks, laid flat. Background: downtown street with neon signs\n7. Business casual: item, one object: blazer and dress shirt, laid flat. Background: corner store storefront at night\n8. Designer drip: item, one object: flashy matching designer-style outfit, laid flat, no logos. Background: bus stop under a streetlight\n9. Gold chain: item, one object: thick gold chain. Background: project buildings in daylight\nEach item centered and clear, every panel a different simple city background as listed, slightly dimmed so the item stands out. No text on anything."
+ },
+ {
+  "title": "Shop grid 4",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "shop:gold_grillz",
+   "shop:pinky_ring",
+   "shop:iced_out_watch",
+   "shop:diamond_pendant",
+   "shop:small_safe",
+   "shop:privacy_glasses",
+   "shop:energy_drink",
+   "shop:snack_bar",
+   "shop:burner_phone"
+  ],
+  "names": [
+   "Gold grillz",
+   "Pinky ring",
+   "Iced out watch",
+   "Diamond pendant",
+   "Small safe",
+   "Privacy glasses",
+   "Energy drink",
+   "Snack bar",
+   "Burner phone"
+  ],
+  "prompt": "Make ONE image: a 3 columns x 3 rows grid (9 panels) of equal square panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos, no badges anywhere. Fill panels left to right, top to bottom:\n1. Gold grillz: item, one object: shiny gold teeth grillz. Background: downtown street with neon signs\n2. Pinky ring: item, one object: gold pinky ring with a small stone. Background: corner store storefront at night\n3. Iced out watch: item, one object: diamond-covered wristwatch. Background: bus stop under a streetlight\n4. Diamond pendant: item, one object: diamond pendant on a chain. Background: project buildings in daylight\n5. Small safe: item, one object: small steel home safe. Background: overpass underpass with graffiti\n6. Privacy glasses: item, one object: dark anti-surveillance sunglasses with wide frames. Background: row houses with porch lights\n7. Energy drink: item, one object: plain unlabeled energy drink can. Background: alley with dumpsters\n8. Snack bar: item, one object: plain wrapped snack bar. Background: car wash lot\n9. Burner phone: item, one object: cheap flip phone. Background: gas station pumps at dusk\nEach item centered and clear, every panel a different simple city background as listed, slightly dimmed so the item stands out. No text on anything."
+ },
+ {
+  "title": "Shop grid 5",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "shop:police_scanner",
+   "shop:ghost_gun_kit",
+   "shop:3d_printer",
+   "shop:narcan_kit",
+   "shop:bulletproof_vest",
+   "shop:plate_carrier",
+   "shop:trailer_out_the_way",
+   "shop:section_8_apartment",
+   "shop:low_end_apartment"
+  ],
+  "names": [
+   "Police scanner",
+   "Ghost gun kit",
+   "3D printer",
+   "Narcan kit",
+   "Bulletproof vest",
+   "Plate carrier",
+   "Trailer out the way",
+   "Section 8 apartment",
+   "Low-end apartment"
+  ],
+  "prompt": "Make ONE image: a 3 columns x 3 rows grid (9 panels) of equal square panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos, no badges anywhere. Fill panels left to right, top to bottom:\n1. Police scanner: item, one object: handheld police radio scanner. Background: row houses with porch lights\n2. Ghost gun kit: item, one object: plain cardboard box with loose gray parts. Background: alley with dumpsters\n3. 3D printer: item, one object: desktop 3D printer. Background: car wash lot\n4. Narcan kit: item, one object: small plain white nasal spray box. Background: gas station pumps at dusk\n5. Bulletproof vest: item, one object: black bulletproof vest. Background: laundromat window glow\n6. Plate carrier: item, one object: heavy tactical plate carrier vest. Background: park bench and trees\n7. Trailer out the way: building exterior: old trailer home in the woods. Background: chain-link fence and basketball court\n8. Section 8 apartment: building exterior: plain low-income apartment building. Background: brick wall with spray paint tags\n9. Low-end apartment: building exterior: run-down apartment building. Background: school yard fence\nEach item centered and clear, every panel a different simple city background as listed, slightly dimmed so the item stands out. No text on anything."
+ },
+ {
+  "title": "Shop grid 6",
+  "r": 3,
+  "c": 3,
+  "keys": [
+   "shop:row_house",
+   "shop:duplex",
+   "shop:apartment_building",
+   "shop:eastside_duplex",
+   "shop:nice_apartment",
+   "shop:westgate_townhouse",
+   "shop:downtown_condo",
+   "shop:downtown_loft",
+   "shop:house_out_the_way"
+  ],
+  "names": [
+   "Row house",
+   "Duplex",
+   "Apartment building",
+   "Eastside duplex",
+   "Nice apartment",
+   "Westgate townhouse",
+   "Downtown condo",
+   "Downtown loft",
+   "House out the way"
+  ],
+  "prompt": "Make ONE image: a 3 columns x 3 rows grid (9 panels) of equal square panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos, no badges anywhere. Fill panels left to right, top to bottom:\n1. Row house: building exterior: brick row house. Background: park bench and trees\n2. Duplex: building exterior: two-unit brick duplex. Background: chain-link fence and basketball court\n3. Apartment building: building exterior: small brick apartment building. Background: brick wall with spray paint tags\n4. Eastside duplex: building exterior: duplex on the east side with a porch. Background: school yard fence\n5. Nice apartment: building exterior: clean modern apartment building. Background: apartment stairwell with graffiti\n6. Westgate townhouse: building exterior: tidy townhouse. Background: parking lot with parked cars\n7. Downtown condo: building exterior: downtown condo tower. Background: downtown street with neon signs\n8. Downtown loft: building exterior: converted warehouse loft building. Background: corner store storefront at night\n9. House out the way: building exterior: quiet suburban house with a yard. Background: bus stop under a streetlight\nEach item centered and clear, every panel a different simple city background as listed, slightly dimmed so the item stands out. No text on anything."
+ },
+ {
+  "title": "Shop grid 7",
+  "r": 1,
+  "c": 3,
+  "keys": [
+   "shop:penthouse",
+   "shop:northline_mansion",
+   "shop:gated_compound"
+  ],
+  "names": [
+   "Penthouse",
+   "Northline mansion",
+   "Gated compound"
+  ],
+  "prompt": "Make ONE image: a 3 columns x 1 rows grid (3 panels) of equal square panels, thin black borders between panels, same size panels, nothing outside the grid. Same hood anime/cartoon comic style as my game pictures (attached as reference), bold ink lines, flat cel colors, gritty street vibe, NOT realistic. No text, no letters, no brands, no logos, no badges anywhere. Fill panels left to right, top to bottom:\n1. Penthouse: building exterior: top-floor penthouse on a skyscraper. Background: parking lot with parked cars\n2. Northline mansion: building exterior: large mansion with a long driveway. Background: downtown street with neon signs\n3. Gated compound: building exterior: walled compound with a gate and big house. Background: corner store storefront at night\nEach item centered and clear, every panel a different simple city background as listed, slightly dimmed so the item stands out. No text on anything."
  }
 ]
