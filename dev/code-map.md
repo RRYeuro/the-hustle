@@ -148,6 +148,7 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 | skin242 | 3k | - |  |
 | skin245 | 2k | modal, render |  |
 | skin246 | 2k | - | skin246: faceless main-character scene pictures for the g_ and ev_ popups (hooded main character from behind; prison yard in a uniform). |
+| skin247 | 2k | modal | skin247: small picture strip on popups that had no picture, picked by the popup title (masked main character scenes). |
 
 ## Other
 
@@ -163,7 +164,7 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 - nextDay (16): skin18, skin31, skin68, skin69, skin74, skin75, skin77, skin80, skin81, skin82, skin85, skin86, skin87, skin88, skin89, skin92
 - paneBlock (15): skin7, skin8, skin17, skin31, skin40, skin51, skin61, skin68, skin74, skin77, skin84, skin89, skin92, skin240, skin241
 - openPlace (14): skin24, skin27, skin33, skin34, skin36, skin38, skin42, skin58, skin59, skin60, skin77, skin86, skin236, skin239
-- modal (8): skin9, skin16, skin24, skin26, skin45, skin47, skin63, skin245
+- modal (9): skin9, skin16, skin24, skin26, skin45, skin47, skin63, skin245, skin247
 - paneBeef (5): skin2, skin6, skin13, skin68, skin74
 - busted (5): skin27, skin31, skin46, skin231, skin238
 - lickDone (5): skin36, skin39, skin82, skin85, skin86
