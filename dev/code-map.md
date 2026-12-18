@@ -37,6 +37,7 @@ Feature source copies: dev/skins/. Tests: dev/tests/ (crash test: dev/tests/t_fu
 | skin233 | 4k | connectBuy, connectLand, devPanel, render, shipDay | skin233: plug/connect deliveries always show a popup: order placed (with catch odds), arrived, no room, caught. Nothing vanishes quietly. |
 | skin234 | 1k | debtDay, plugThreat |  |
 | skin236 | 0k | openPlace | skin236: partner pronouns follow the partner (playing as Val: partner is a guy). Used by the love/date texts. |
+| skin244 | 8k | - |  |
 
 ## Crew, workers & runners
 

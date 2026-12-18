@@ -13593,11 +13593,11 @@ const EV=[
       {t:'Snap at her',why:'Stress +3.',fx:()=>{stress(3);return 'The house was quiet after that.'}}]}
 ];
 function pick(){const v=V(),L=EV.filter(e=>!v.done[e.id]&&safe(()=>e.ok(),false));return L.length?pk(L):null}
-function mk(e){const m=e.pick?e.pick():null,n=e.who(m);return {id:e.id,d:S.day,n,m:m?m.name:null,t:e.t(n)}}
+function mk(e){const m=e.pick?e.pick():null,n=e.who(m);return {id:e.id,d:S.day,n,m:m?m.name:null,t:e.t(n),art:e.art||''}}
 function create(force){const v=V();if(v.cur)return;if(!force&&S.day<v.next)return;const e=pick();if(!e)return;v.cur=mk(e);v.next=S.day+5+Math.floor(Math.random()*4);
  safe(()=>phoneMsg(v.cur.n,v.cur.t));return v.cur}
 function open(){const v=V(),c=v.cur;if(!c)return;const e=EV.find(x=>x.id===c.id);if(!e){v.cur=null;return}
- modal(`<h2>💬 ${E(c.n)}</h2><p>${E(c.t)}</p><div class="r96">${e.ch.map((o,i)=>`<button class="btn" data-s241="${i}" ${o.dis&&o.dis()?'disabled':''}><b>${E(o.t)}</b><small>${E(o.why)}</small></button>`).join('')}</div><div class="btns"><button class="btn" id="s241x">Later</button></div>`);const x=$('s241x');if(x)x.onclick=close}
+ modal(`${safe(()=>c.art&&(ART[c.art]||ART2[c.art])?`<img src="${ART[c.art]||ART2[c.art]}" alt="" style="width:100%;height:120px;object-fit:cover;object-position:center 30%;border-radius:8px;margin-bottom:6px">`:'','')}<h2>💬 ${E(c.n)}</h2><p>${E(c.t)}</p><div class="r96">${e.ch.map((o,i)=>`<button class="btn" data-s241="${i}" ${o.dis&&o.dis()?'disabled':''}><b>${E(o.t)}</b><small>${E(o.why)}</small></button>`).join('')}</div><div class="btns"><button class="btn" id="s241x">Later</button></div>`);const x=$('s241x');if(x)x.onclick=close}
 function choose(i){const v=V(),c=v.cur;if(!c)return;const e=EV.find(x=>x.id===c.id),o=e&&e.ch[i];if(!o)return;const m=c.m?crew().find(x=>x.name===c.m):null;
  const msg=o.fx(m);v.done[c.id]=1;if(c.id==='crewhelp'||c.id==='crewcut'){v.done[(c.id==='crewhelp'?'help:':'cut:')+c.m]=1;delete v.done[c.id]}if(c.id==='crewrepay'){delete v.done[c.id]}v.cur=null;v.n++;close();say(msg);render()}
 function expire(){const v=V(),c=v.cur;if(!c||S.day-c.d<4)return;const e=EV.find(x=>x.id===c.id);v.cur=null;if(!e)return;
@@ -13635,6 +13635,71 @@ window.l242={pass,count:Object.keys(M).length};
 const MAP={'1':0,'ArrowLeft':0,'a':0,'2':1,'ArrowDown':1,'s':1,'3':2,'ArrowRight':2,'d':2};
 document.addEventListener('keydown',function(e){try{const k=e.key in MAP?e.key:(e.key||'').toLowerCase();if(!(k in MAP)&&!/^[1-9]$/.test(e.key))return;if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;let b=document.querySelector('#mcard [data-ln="'+MAP[k]+'"]');if(!b&&/^[1-9]$/.test(e.key)){const L=document.querySelectorAll('#mcard [data-k]');b=L[+e.key-1]}if(!b||b.disabled)return;e.preventDefault();b.click()}catch(x){}});
 window.l243={map:MAP};
+})();
+</script>
+<script id="skin244js">
+/* skin244: more story moments tied to specific people (plugs, Raj, Cole, Marisol, Mom, old friends, crew) plus follow-ups that come back days later. Adds to the skin241 event list. */
+(function(){if(window._sk244)return;window._sk244=1;
+const safe=(f,d)=>{try{return f()}catch(e){return d}};
+const L=window.l241;if(!L||!L.EV)return;
+const V=L.V,EV=L.EV;
+const heat=d=>{S.heat=Math.max(0,Math.min(100,(S.heat||0)+d))};
+const stress=d=>{if(typeof S.stress==='number')S.stress=Math.max(0,Math.min(100,S.stress+d))};
+const rep=d=>{S.rep=Math.max(0,(S.rep||0)+d)};
+const can=p=>S.cash>=p;
+const take=p=>{S.cash-=p;safe(()=>{const c=cleanCash();if(S.clean>S.cash)S.clean=Math.max(0,S.cash)})};
+const crew=()=>safe(()=>crewList().filter(m=>!m.snitch),[]);
+const loy=(m,d)=>{if(m)m.loy=Math.max(0,Math.min(100,(m.loy||50)+d))};
+const trust=(b,d)=>{if(b!=null&&S.trust)S.trust[b]=Math.max(0,Math.min(100,(S.trust[b]||0)+d))};
+const plugs=()=>(S.known||[]).filter(b=>safe(()=>PINFO[b]&&(S.trust[b]||0)>=30,false));
+const F=()=>V().flag;
+const day=()=>S.day||0;
+const after=(k,n)=>F()[k]&&day()-F()[k]>=n;
+const plugPick=()=>{const p=plugs();if(!p.length)return null;const b=p[Math.floor(Math.random()*p.length)];F().pbi=b;return {name:safe(()=>plugName(b),'Your plug'),bi:b}};
+const more=[
+ {id:'plugfav',art:'door',ok:()=>plugs().length>0,pick:plugPick,who:m=>m.name,t:n=>`${n} needs a favor. Somebody is watching his spot tonight and he wants you to hold a small bag until morning.`,
+  ch:[{t:'Hold it for him',why:'Trust +6 with him. Heat +4 tonight.',fx:()=>{trust(F().pbi,6);heat(4);F().held=day();return 'You held it. He owes you one.'}},
+      {t:'Tell him no',why:'Trust −4. He will find somebody else.',fx:()=>{trust(F().pbi,-4);return 'He said he understood. His voice said he did not.'}}]},
+ {id:'plugpaid',art:'door',ok:()=>after('held',6),pick:()=>F().pbi!=null?{name:safe(()=>plugName(F().pbi),'Your plug'),bi:F().pbi}:null,who:m=>m.name,t:n=>`${n} wants to pay you back for holding that bag. He says cash or a better price, your pick.`,
+  ch:[{t:'Take the cash · +$350',why:'Quick money.',fx:()=>{S.cash+=350;return 'He counted it out slow so you could see.'}},
+      {t:'Take the better price',why:'Trust +10 with him. Better deals later.',fx:()=>{trust(F().pbi,10);return 'He said he would look out for you.'}}]},
+ {id:'plugdown',art:'jumped',ok:()=>plugs().length>0&&day()>12,pick:plugPick,who:m=>m.name,t:n=>`${n} got hurt and cannot work for a bit. He needs $500 for the doctor and does not want his people to know.`,
+  ch:[{t:'Cover it · $500',why:'Trust +12. He will remember.',dis:()=>!can(500),fx:()=>{take(500);trust(F().pbi,12);F().covered=day();return 'He did not say thank you. He did not have to.'}},
+      {t:'Not right now',why:'Trust −5.',fx:()=>{trust(F().pbi,-5);return 'He said he would figure it out.'}}]},
+ {id:'plugback',art:'recov',ok:()=>after('covered',8),pick:()=>F().pbi!=null?{name:safe(()=>plugName(F().pbi),'Your plug'),bi:F().pbi}:null,who:m=>m.name,t:n=>`${n} is back on his feet. He brought your $500 and a little extra.`,
+  ch:[{t:'Take it · +$800',why:'You got back more than you gave.',fx:()=>{S.cash+=800;trust(F().pbi,4);return 'Good people pay their debts.'}},
+      {t:'Keep your $500, he keeps the extra',why:'+$500 and trust +10.',fx:()=>{S.cash+=500;trust(F().pbi,10);return 'He is riding with you now.'}}]},
+ {id:'rajtip',art:'plugraid',ok:()=>(S.heat||0)>=20,who:()=>'Raj',t:n=>'Raj from the corner store pulls you aside. Two detectives asked about you this week. He told them nothing, but he wants you to know.',
+  ch:[{t:'Thank him · $100',why:'Heat −5. He keeps his mouth shut.',dis:()=>!can(100),fx:()=>{take(100);heat(-5);return 'He nodded and went back to his register.'}},
+      {t:'Say you are not worried',why:'Heat +4. He might not cover next time.',fx:()=>{heat(4);return 'Raj shrugged. It is your problem.'}}]},
+ {id:'coleret',art:'fixer',ok:()=>(S.heat||0)>=15,who:()=>'Cole',t:n=>'Cole says the retainer is due. Pay it and he keeps your file clean and your name quiet. Skip it and you are on your own.',
+  ch:[{t:'Pay the retainer · $250',why:'Heat −5, stress −3.',dis:()=>!can(250),fx:()=>{take(250);heat(-5);stress(-3);return 'Cole smiled and made a note. You sleep better.'}},
+      {t:'Skip it',why:'Heat +3.',fx:()=>{heat(3);return 'Cole said call him when it gets bad. It always does.'}}]},
+ {id:'marisol',art:'commp',ok:()=>day()>8,who:()=>'Marisol',t:n=>'Marisol from down the block cannot cover her light bill this month. She would never ask. Her kid told you.',
+  ch:[{t:'Cover it · $120',why:'Rep +3. She will look out for you.',dis:()=>!can(120),fx:()=>{take(120);rep(3);F().mar=day();return 'She cried and then made you a plate.'}},
+      {t:'Mind your business',why:'Nothing changes.',fx:()=>{return 'You kept walking.'}}]},
+ {id:'marisolback',art:'marisol',ok:()=>after('mar',6),who:()=>'Marisol',t:n=>'Marisol caught you on the block. She heard a car sitting out front of your spot all week and thought you should know.',
+  ch:[{t:'Thank her',why:'Heat −5. A neighbor who watches is worth a lot.',fx:()=>{heat(-5);rep(1);return 'She patted your arm and went back inside.'}},
+      {t:'Say it is nothing',why:'Heat +2.',fx:()=>{heat(2);return 'She gave you a look that said she knew better.'}}]},
+ {id:'momrent',art:'famkit',ok:()=>S.home==='family',who:()=>safe(()=>S.par.name,'Mom'),t:n=>`${safe(()=>S.par.name,'Mom')} is short on the bills this month. She is too proud to ask. You saw the envelope.`,
+  ch:[{t:'Slide her some · $200',why:'Stress −4.',dis:()=>!can(200),fx:()=>{take(200);stress(-4);return 'She pretended not to see it, then hugged you.'}},
+      {t:'Say nothing',why:'Stress +3.',fx:()=>{stress(3);return 'The house felt heavy all week.'}}]},
+ {id:'oldhomie',art:'tired',ok:()=>day()>10,who:()=>'An old friend',t:n=>'A friend from school hit you up. He is broke, he is hungry and he wants in. You know he talks too much.',
+  ch:[{t:'Let him in',why:'Rep +2, but heat +3 from his mouth.',fx:()=>{rep(2);heat(3);return 'He swore he would stay quiet. We will see.'}},
+      {t:'Give him $50 and send him on',why:'No risk.',dis:()=>!can(50),fx:()=>{take(50);return 'He took it and did not look you in the eye.'}}]},
+ {id:'crewfight',art:'war',ok:()=>crew().length>=2,pick:()=>{const c=crew();return c[0]},who:m=>m.name,t:n=>`${n} and one of the others are about to fight over who gets the better block. They want you to decide.`,
+  ch:[{t:'Side with the one who earns more',why:'One loyalty +8, the other −8.',fx:m=>{const c=crew();loy(c[0],8);loy(c[1],-8);return 'One of them is quiet. The other is loud about it.'}},
+      {t:'Split the block between them',why:'Both +3. Costs you a little.',fx:()=>{crew().slice(0,2).forEach(x=>loy(x,3));return 'Nobody won, which means nobody lost.'}}]},
+ {id:'crewquit',art:'recov',ok:()=>crew().some(m=>(m.loy||0)<45),pick:()=>crew().find(m=>(m.loy||0)<45),who:m=>m.name,t:n=>`${n} says he is tired of this life. He wants out and he wants you to hear it from him.`,
+  ch:[{t:'Let him go clean',why:'Loyalty +10 from the rest. He may tip you off later.',fx:m=>{crew().forEach(x=>loy(x,3));F().quit=day();return 'He shook your hand. You will not forget that.'}},
+      {t:'Make him stay',why:'He stays. Loyalty −12.',fx:m=>{loy(m,-12);return 'He stayed. His eyes are somewhere else.'}}]},
+ {id:'quittip',art:'recov',ok:()=>after('quit',8),who:()=>'Your old crew member',t:n=>'The one who walked away called. He is clean now, but he heard the other side is planning something on your block.',
+  ch:[{t:'Listen',why:'Heat −4 and you get ready.',fx:()=>{heat(-4);return 'You were ready when they came.'}},
+      {t:'Hang up',why:'Nothing changes.',fx:()=>'You did not need his help. You think.'}]}
+];
+const ART_OLD={gfmoney:'found',gffound:'found',gfbday:'badge',gftrip:'gas',crewhelp:'recov',crewrepay:'recov',crewcut:'war',partalk:'famkit'};EV.forEach(e=>{if(!e.art&&ART_OLD[e.id])e.art=ART_OLD[e.id]});
+more.forEach(e=>{if(!EV.some(x=>x.id===e.id))EV.push(e)});
+window.l244={count:more.length};
 })();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>

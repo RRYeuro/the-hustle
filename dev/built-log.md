@@ -553,3 +553,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - Revamp: all 36 drug package pictures replaced (change 14)
 - skin242 shop thumbnails + 57 shop/property pictures (change 15)
 - change 16: keyboard controls for haggle/talk-it-out (1-9, arrows, A/S/D); buy/sell/haggle checked, no bugs
+- change 17: 13 new story moments tied to plugs, Raj, Cole, Marisol, Mom, old friend, crew (with follow-ups) + small event pictures; scene art master prompt + cast reference sheet
