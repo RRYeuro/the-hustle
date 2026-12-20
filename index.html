@@ -14104,4 +14104,82 @@ window.l252={check,CARDS};
 })();
 </script>
 
+<script id="skin253js">
+/* skin253: real music. 4 tracks by mood (menu, day, heat, raid), crossfade, volume slider, credit line. The old synth stays as a backup if the files cannot load. */
+(function(){if(window._sk253)return;window._sk253=1;
+const SRC={menu:"audio/menu.mp3",day:"audio/day.mp3",heat:"audio/heat.mp3",raid:"audio/raid.mp3"};
+const FADE=1.6;
+let M={},mood=null,forced=null,timer=null,raidUntil=0,since=0,bad=0,on=false,master=null,synthOn=false;
+const _ms=window.musicStart,_mx=window.musicStop;
+const vol=()=>{const v=parseFloat(SND.vol);return isNaN(v)?0.6:Math.max(0,Math.min(1,v))};
+try{if(!localStorage.getItem("tl-snd")){SND.music=true}}catch(e){}
+function fallback(){if(synthOn)return;synthOn=true;try{_ms&&_ms()}catch(e){}}
+function node(k){
+  const a=ac();if(!a)return null;
+  if(M[k])return M[k];
+  try{
+    const el=new Audio();el.loop=true;el.preload="none";el.src=SRC[k];
+    el.addEventListener("error",()=>{bad++;if(bad>=2&&on)fallback()});
+    const src=a.createMediaElementSource(el),g=a.createGain();g.gain.value=0;
+    src.connect(g);g.connect(master);
+    return M[k]={el:el,g:g};
+  }catch(e){return null}
+}
+function ramp(n,to,sec){const a=ac();if(!a)return;const t=a.currentTime;n.g.gain.cancelScheduledValues(t);n.g.gain.setValueAtTime(n.g.gain.value,t);n.g.gain.linearRampToValueAtTime(to,t+sec)}
+function setMood(k){
+  if(k===mood)return;const a=ac();if(!a||!master)return;
+  Object.keys(M).forEach(j=>{if(j!==k){const n=M[j];ramp(n,0,FADE);setTimeout(()=>{if(mood!==j)try{n.el.pause()}catch(e){}},FADE*1000+100)}});
+  const n=node(k);if(!n){fallback();return}
+  mood=k;since=Date.now();
+  try{const p=n.el.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}
+  ramp(n,1,FADE);
+}
+function pick(){
+  if(forced)return forced;
+  try{
+    const mm=$("mmus"),md=$("modal");
+    if(mm&&md&&!md.hidden)return "menu";
+    if(typeof S==="undefined"||!S||S.over)return "menu";
+    if(S.inJail||S.prison||Date.now()<raidUntil)return "raid";
+    if(typeof window.heatTier==="function"&&window.heatTier()>=2)return "heat";
+  }catch(e){}
+  return "day";
+}
+function tick(){if(!on)return;const w=pick();if(w===mood)return;if(forced||w==="raid"||w==="menu"||mood==="menu"||mood===null||Date.now()-since>30000)setMood(w)}
+window.musicStart=function(){
+  if(!SND.music)return;
+  const a=ac();if(!a){fallback();return}
+  if(!master){master=a.createGain();master.gain.value=vol();master.connect(a.destination)}
+  on=true;bad=0;
+  if(!timer)timer=setInterval(tick,3000);
+  setMood(pick());
+};
+window.musicStop=function(){
+  on=false;clearInterval(timer);timer=null;
+  Object.keys(M).forEach(j=>{const n=M[j];ramp(n,0,.5);setTimeout(()=>{if(!on)try{n.el.pause()}catch(e){}},700)});
+  mood=null;
+  if(synthOn){synthOn=false;try{_mx&&_mx()}catch(e){}}
+};
+document.addEventListener("visibilitychange",()=>{try{const n=M[mood];if(!n)return;if(document.hidden)n.el.pause();else if(on){const p=n.el.play();if(p&&p.catch)p.catch(()=>{})}}catch(e){}});
+/* bust, raid, court and ambush popups switch to the tense track for a bit */
+try{const _m=modal;modal=function(h){try{if(/<h2>[^<]*(Raid|Busted|Arrest|Ambush|Stop and search|Court|Jumped)/i.test(String(h))){raidUntil=Date.now()+40000;setTimeout(tick,300)}}catch(e){}return _m.apply(this,arguments)}}catch(e){}
+/* volume slider under the sound buttons on the main menu */
+function inject(){
+  try{
+    const row=document.querySelector(".m93s");if(!row||document.getElementById("mvol253"))return;
+    const d=document.createElement("div");d.id="mvol253";
+    d.style.cssText="display:flex;align-items:center;gap:8px;justify-content:center;margin:8px auto 0;max-width:300px;font-size:11px;color:var(--dim)";
+    d.innerHTML='<span>Music volume</span><input type="range" min="0" max="100" value="'+Math.round(vol()*100)+'" style="flex:1;accent-color:#f5b82e"><span class="v253" style="min-width:26px;text-align:right">'+Math.round(vol()*100)+'</span>';
+    row.insertAdjacentElement("afterend",d);
+    const r=d.querySelector("input");
+    r.oninput=()=>{const v=(+r.value)/100;SND.vol=v;sndSave();if(master)master.gain.value=v;d.querySelector(".v253").textContent=r.value};
+  }catch(e){}
+}
+try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:true})}catch(e){}
+/* dev menu */
+try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$("mcard");if(mc&&!$("modal").hidden&&!mc.querySelector("[data-d253]")){const d=document.createElement("div");const B=(k,l)=>'<button class="btn" data-d253="'+k+'">'+l+'</button>';d.innerHTML='<div class="sec">Music (new)</div><div class="btns">'+B("menu","Menu track")+B("day","Day track")+B("heat","Heat track")+B("raid","Raid track")+B("auto","Auto (by mood)")+'</div>';mc.appendChild(d)}}catch(e){}return r}}catch(e){}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-d253]");if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d253;forced=k==="auto"?null:k;SND.music=true;sndSave();if(!on)window.musicStart();else tick();say("Music: "+(forced?forced+" track":"auto by mood"))},true);
+window.l253={setMood:setMood,pick:pick,tick:tick,state:()=>({mood:mood,forced:forced,on:on,bad:bad,synth:synthOn,raid:raidUntil>Date.now()})};
+})();
+</script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
