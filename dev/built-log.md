@@ -566,3 +566,5 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - Dec 20: v228 bump (heat & hustle, runners and jail, grow and cook, gangs come back). Cole runner art in.
 - 2026-12-20: runners unlock at 16 (was 18): hire button, dealer orders, runners list, canPut
 - 2026-12-20: real music (skin253): 4 tracks by mood (menu, day, heat, raid), crossfade, volume slider, old synth as backup, dev menu Music buttons, music on by default for new players
+- Dec 20: crew events tested with a real 8-person crew (no errors, no NaN cash). Crew popups show that member's own face; the fight popup shows both fighters. All 28 crew faces checked: all different, all match their names.
+- Dec 20: new sound effects (register, text ding, door knock, police bang, stronger siren, rank-up stinger), music ducks under popups, rotating title-screen tips, Sound effects (new) section in the dev menu. Rank titles already match Discord names, so no change.

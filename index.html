@@ -11083,7 +11083,7 @@ try{const _nd=nextDay;nextDay=function(){const r=_nd.apply(this,arguments);try{i
 /* --- sounds (same Sound On/Off switch in the menu) --- */
 let lastPing=0;
 function snd(k){try{if(typeof SND==='undefined'||!SND.sfx||typeof tone!=='function')return;
- if(k==='ping'){if(Date.now()-lastPing<1200)return;lastPing=Date.now();tone(1180,.07,'sine',.05);tone(1560,.1,'sine',.045,.08)}
+ if(k==='ping'){if(Date.now()-lastPing<1200)return;lastPing=Date.now();if(window.l254)window.l254.play('text');else{tone(1180,.07,'sine',.05);tone(1560,.1,'sine',.045,.08)}}
  if(k==='thud'){tone(140,.16,'triangle',.09,0,60)}
  if(k==='pulse'){tone(70,.35,'sine',.09);tone(70,.35,'sine',.07,.45)}
  if(k==='engine'){tone(70,.6,'sawtooth',.035,0,150)}
@@ -13597,7 +13597,7 @@ function mk(e){const m=e.pick?e.pick():null,n=e.who(m);return {id:e.id,d:S.day,n
 function create(force){const v=V();if(v.cur)return;if(!force&&S.day<v.next)return;const e=pick();if(!e)return;v.cur=mk(e);v.next=S.day+5+Math.floor(Math.random()*4);
  safe(()=>phoneMsg(v.cur.n,v.cur.t));return v.cur}
 function open(){const v=V(),c=v.cur;if(!c)return;const e=EV.find(x=>x.id===c.id);if(!e){v.cur=null;return}
- modal(`${safe(()=>c.art&&(ART[c.art]||ART2[c.art])?`<img src="${ART[c.art]||ART2[c.art]}" alt="" style="width:100%;height:120px;object-fit:cover;object-position:center 30%;border-radius:8px;margin-bottom:6px">`:'','')}<h2>💬 ${E(c.n)}</h2><p>${E(c.t)}</p><div class="r96">${e.ch.map((o,i)=>`<button class="btn" data-s241="${i}" ${o.dis&&o.dis()?'disabled':''}><b>${E(o.t)}</b><small>${E(o.why)}</small></button>`).join('')}</div><div class="btns"><button class="btn" id="s241x">Later</button></div>`);const x=$('s241x');if(x)x.onclick=close}
+ modal(`${safe(()=>{const fa=c.m?[c.m].concat(c.id==='crewfight'&&crew()[1]?[crew()[1].name]:[]).map(n=>faceOf(n,'c')).filter(Boolean):[];if(fa.length)return `<div style="display:flex;gap:8px;justify-content:center;margin-bottom:6px">${fa.map(u=>`<img src="${u}" alt="" style="width:64px;height:64px;border-radius:8px;object-fit:cover">`).join('')}</div>`;return c.art&&(ART[c.art]||ART2[c.art])?`<img src="${ART[c.art]||ART2[c.art]}" alt="" style="width:100%;height:120px;object-fit:cover;object-position:center 30%;border-radius:8px;margin-bottom:6px">`:''},'')}<h2>💬 ${E(c.n)}</h2><p>${E(c.t)}</p><div class="r96">${e.ch.map((o,i)=>`<button class="btn" data-s241="${i}" ${o.dis&&o.dis()?'disabled':''}><b>${E(o.t)}</b><small>${E(o.why)}</small></button>`).join('')}</div><div class="btns"><button class="btn" id="s241x">Later</button></div>`);const x=$('s241x');if(x)x.onclick=close}
 function choose(i){const v=V(),c=v.cur;if(!c)return;const e=EV.find(x=>x.id===c.id),o=e&&e.ch[i];if(!o)return;const m=c.m?crew().find(x=>x.name===c.m):null;
  const msg=o.fx(m);v.done[c.id]=1;if(c.id==='crewhelp'||c.id==='crewcut'){v.done[(c.id==='crewhelp'?'help:':'cut:')+c.m]=1;delete v.done[c.id]}if(c.id==='crewrepay'){delete v.done[c.id]}v.cur=null;v.n++;close();say(msg);render()}
 function expire(){const v=V(),c=v.cur;if(!c||S.day-c.d<4)return;const e=EV.find(x=>x.id===c.id);v.cur=null;if(!e)return;
@@ -13687,7 +13687,7 @@ const more=[
  {id:'oldhomie',art:'tired',ok:()=>day()>10,who:()=>'An old friend',t:n=>'A friend from school hit you up. He is broke, he is hungry and he wants in. You know he talks too much.',
   ch:[{t:'Let him in',why:'Rep +2, but heat +3 from his mouth.',fx:()=>{rep(2);heat(3);return 'He swore he would stay quiet. We will see.'}},
       {t:'Give him $50 and send him on',why:'No risk.',dis:()=>!can(50),fx:()=>{take(50);return 'He took it and did not look you in the eye.'}}]},
- {id:'crewfight',art:'war',ok:()=>crew().length>=2,pick:()=>{const c=crew();return c[0]},who:m=>m.name,t:n=>`${n} and one of the others are about to fight over who gets the better block. They want you to decide.`,
+ {id:'crewfight',art:'war',ok:()=>crew().length>=2,pick:()=>{const c=crew();return c[0]},who:m=>m.name,t:n=>`${n} and ${safe(()=>crew()[1].name,'one of the others')} are about to fight over who gets the better block. They want you to decide.`,
   ch:[{t:'Side with the one who earns more',why:'One loyalty +8, the other −8.',fx:m=>{const c=crew();loy(c[0],8);loy(c[1],-8);return 'One of them is quiet. The other is loud about it.'}},
       {t:'Split the block between them',why:'Both +3. Costs you a little.',fx:()=>{crew().slice(0,2).forEach(x=>loy(x,3));return 'Nobody won, which means nobody lost.'}}]},
  {id:'crewquit',art:'recov',ok:()=>crew().some(m=>(m.loy||0)<45),pick:()=>crew().find(m=>(m.loy||0)<45),who:m=>m.name,t:n=>`${n} says he is tired of this life. He wants out and he wants you to hear it from him.`,
@@ -14109,7 +14109,7 @@ window.l252={check,CARDS};
 (function(){if(window._sk253)return;window._sk253=1;
 const SRC={menu:"audio/menu.mp3",day:"audio/day.mp3",heat:"audio/heat.mp3",raid:"audio/raid.mp3"};
 const FADE=1.6;
-let M={},mood=null,forced=null,timer=null,raidUntil=0,since=0,bad=0,on=false,master=null,synthOn=false;
+let M={},mood=null,forced=null,timer=null,raidUntil=0,since=0,bad=0,on=false,master=null,duckG=null,synthOn=false;
 const _ms=window.musicStart,_mx=window.musicStop;
 const vol=()=>{const v=parseFloat(SND.vol);return isNaN(v)?0.6:Math.max(0,Math.min(1,v))};
 try{if(!localStorage.getItem("tl-snd")){SND.music=true}}catch(e){}
@@ -14149,7 +14149,7 @@ function tick(){if(!on)return;const w=pick();if(w===mood)return;if(forced||w==="
 window.musicStart=function(){
   if(!SND.music)return;
   const a=ac();if(!a){fallback();return}
-  if(!master){master=a.createGain();master.gain.value=vol();master.connect(a.destination)}
+  if(!master){master=a.createGain();master.gain.value=vol();duckG=a.createGain();master.connect(duckG);duckG.connect(a.destination)}
   on=true;bad=0;
   if(!timer)timer=setInterval(tick,3000);
   setMood(pick());
@@ -14179,7 +14179,46 @@ try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:t
 /* dev menu */
 try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$("mcard");if(mc&&!$("modal").hidden&&!mc.querySelector("[data-d253]")){const d=document.createElement("div");const B=(k,l)=>'<button class="btn" data-d253="'+k+'">'+l+'</button>';d.innerHTML='<div class="sec">Music (new)</div><div class="btns">'+B("menu","Menu track")+B("day","Day track")+B("heat","Heat track")+B("raid","Raid track")+B("auto","Auto (by mood)")+'</div>';mc.appendChild(d)}}catch(e){}return r}}catch(e){}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-d253]");if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d253;forced=k==="auto"?null:k;SND.music=true;sndSave();if(!on)window.musicStart();else tick();say("Music: "+(forced?forced+" track":"auto by mood"))},true);
-window.l253={setMood:setMood,pick:pick,tick:tick,state:()=>({mood:mood,forced:forced,on:on,bad:bad,synth:synthOn,raid:raidUntil>Date.now()})};
+window.l253={duck:function(v){try{if(!duckG)return;const a=ac(),t=a.currentTime;duckG.gain.cancelScheduledValues(t);duckG.gain.setValueAtTime(duckG.gain.value,t);duckG.gain.linearRampToValueAtTime(v,t+.35)}catch(e){}},setMood:setMood,pick:pick,tick:tick,state:()=>({mood:mood,forced:forced,on:on,bad:bad,synth:synthOn,raid:raidUntil>Date.now()})};
+})();
+</script>
+<script id="skin254js">
+/* skin254: better sound effects (cash register, text ding, door knock, police bang, stronger siren, rank stinger), music ducking under popups, title-screen tips. */
+(function(){if(window._sk254)return;window._sk254=1;
+const _sfx0=window.sfx;let nb=null,last={};
+const can=()=>{try{return typeof SND!=="undefined"&&SND.sfx&&typeof tone==="function"&&!!ac()}catch(e){return false}};
+const thr=(k,ms)=>{const n=Date.now();if(last[k]&&n-last[k]<ms)return false;last[k]=n;return true};
+function noise(d,v,when,ft,fq){const a=ac();if(!a)return;if(!nb){nb=a.createBuffer(1,a.sampleRate,a.sampleRate);const c=nb.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
+  const s=a.createBufferSource();s.buffer=nb;const f=a.createBiquadFilter();f.type=ft||"lowpass";f.frequency.value=fq||800;const g=a.createGain(),t=a.currentTime+(when||0);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(a.destination);s.start(t);s.stop(t+d+.02)}
+const SOUNDS={
+  register(){if(!thr("reg",450))return;noise(.05,.07,0,"bandpass",2200);tone(180,.06,"square",.03);tone(2093,.55,"sine",.05,.08);tone(3136,.45,"sine",.03,.08);tone(2637,.4,"sine",.03,.14)},
+  text(){if(!thr("txt",1200))return;tone(1318,.08,"sine",.06);tone(1568,.08,"sine",.055,.09);tone(2093,.2,"sine",.05,.18)},
+  knock(){if(!thr("kn",1500))return;[0,.24,.48].forEach(w=>{tone(150,.1,"triangle",.2,w,70);noise(.05,.14,w,"lowpass",450)})},
+  bang(){if(!thr("bang",2500))return;[0,.16,.32,.48].forEach(w=>{tone(110,.14,"triangle",.26,w,45);noise(.08,.2,w,"lowpass",700)})},
+  siren(){if(!thr("sir",2200))return;for(let i=0;i<2;i++){const w=i*1.0;tone(640,.5,"sawtooth",.045,w,1180);tone(320,.5,"square",.02,w,590);tone(1180,.5,"sawtooth",.045,w+.5,640);tone(590,.5,"square",.02,w+.5,320)}},
+  rank(){if(!thr("rk",1500))return;[392,523,659,784].forEach((f,i)=>{tone(f,.22,"triangle",.07,i*.12);tone(f/2,.22,"sine",.05,i*.12)});[523,659,784,1046].forEach(f=>tone(f,.9,"triangle",.045,.55));noise(.5,.03,.55,"highpass",5000)}
+};
+window.sfx=function(k){try{if(SOUNDS[k]){if(can())SOUNDS[k]();return}if(k==="cash"){if(can())SOUNDS.register();return}}catch(e){}return _sfx0&&_sfx0.apply(this,arguments)};
+/* special case: 'siren' (cash handled above) */
+window.l254={play:function(k){if(can()&&SOUNDS[k])SOUNDS[k]()},names:Object.keys(SOUNDS)};
+/* popups: knock for door visits, bang for raids and busts */
+try{const _m=modal;modal=function(h){try{const t=String(h);if(/<h2>[^<]*(Raid|Busted|Arrest)/i.test(t)){SOUNDS.bang&&can()&&SOUNDS.bang();setTimeout(()=>can()&&SOUNDS.siren(),900)}else if(/<h2>[^<]*(Knock|At the door|Landlord|Eviction)/i.test(t)){can()&&SOUNDS.knock()}}catch(e){}return _m.apply(this,arguments)}}catch(e){}
+/* rank up stinger */
+try{const _say=say;say=function(t){try{if(typeof t==="string"&&/^Moved up to /.test(t))setTimeout(()=>can()&&SOUNDS.rank(),150)}catch(e){}return _say.apply(this,arguments)}}catch(e){}
+/* music ducks under popups and mini-games */
+try{const md=$("modal");if(md)new MutationObserver(()=>{try{const open=!md.hidden&&!$("mmus");window.l253&&window.l253.duck&&window.l253.duck(open?.4:1)}catch(e){}}).observe(md,{attributes:true,attributeFilter:["hidden"]})}catch(e){}
+/* title screen tips */
+const TIPS=["Heat climbs when you deal in the open. Cold, Warm, Hot, Burning. The hotter you are, the more cops show up.","Runners unlock at 16. Open a friend's menu to put them on.","Clean cash and dirty cash are tracked apart. Launder in the Money tab.","Every crew member has their own face, loyalty and skills. Keep them paid and they stay.","Big plugs only deal with Middle Man and up. Mid plugs want you at Petty Dealer.","Got a skill point? Open the Me tab and tap +1 on a skill.","Mini-games open on a tutorial card. Take your time, then hit Start.","On a laptop, every mini-game works with the arrow keys.","Level up to climb from Corner Boy to Kingpin. Every rank opens something new.","Music too loud? Use the Music volume slider right under the sound buttons."];
+let ti=Math.floor(Math.random()*TIPS.length),tt=null;
+function tips(){try{const row=document.querySelector(".m93s");if(!row||document.getElementById("tip254")){return}
+  const d=document.createElement("div");d.id="tip254";d.style.cssText="margin:8px 4px 0;font-size:12px;line-height:1.35;color:var(--dim,#9a9a9a);text-align:center;transition:opacity .4s";d.textContent="💡 "+TIPS[ti%TIPS.length];
+  const anchor=document.getElementById("mvol253")||row;anchor.insertAdjacentElement("afterend",d);
+  clearInterval(tt);tt=setInterval(()=>{const e=document.getElementById("tip254");if(!e){clearInterval(tt);return}e.style.opacity=0;setTimeout(()=>{ti++;e.textContent="💡 "+TIPS[ti%TIPS.length];e.style.opacity=1},400)},7000)}catch(e){}}
+try{new MutationObserver(tips).observe(document.body,{childList:true,subtree:true})}catch(e){}
+/* dev menu */
+try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$("mcard");if(mc&&!$("modal").hidden&&!mc.querySelector("[data-d254]")){const d=document.createElement("div");const B=(k,l)=>'<button class="btn" data-d254="'+k+'">'+l+'</button>';d.innerHTML='<div class="sec">Sound effects (new)</div><div class="btns">'+B("register","Register")+B("text","Text ding")+B("knock","Knock")+B("bang","Police bang")+B("siren","Siren")+B("rank","Rank up")+'</div>';mc.appendChild(d)}}catch(e){}return r}}catch(e){}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-d254]");if(!b)return;e.preventDefault();e.stopPropagation();const n=b.dataset.d254;SND.sfx=true;thr&&(last={});SOUNDS[n]&&SOUNDS[n]()},true);
 })();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
