@@ -1,4 +1,3 @@
-# Art list (missing: 36)
+# Art list (missing: 12)
 
-Runners and jail: dev/make-runners-jail.txt (6 grids of 6, one per main character). Slots: h251_caught, h251_visit (unused for now), h251_bond, h251_out, h251_held, h251_snitch.
-Lucky and Val redo: dev/make-lucky-val-redo.txt (4 grids).
+Runners and jail: Tank and Lucky grids still missing (sections 6 and 5 of dev/make-runners-jail.txt). Lucky/Val portraits: dev/make-lucky-val-portraits.txt.
