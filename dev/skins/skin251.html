@@ -1,0 +1,59 @@
+<script id="skin251js">
+/* skin251: runners can get caught. Every day a trap worker sells, heat and his hustle decide if twelve grabs him. Caught: the product on him is gone, he sits in county until court. You can bond him out, put money on his books every week, or leave him. At court he takes his time or walks, and he either keeps his mouth shut or snitches. Loyalty, books and bond all lower the snitch odds. */
+(function(){if(window._sk251)return;window._sk251=1;
+const C251={catchBy:[.01,.03,.06,.10],hustleCut:.08,bondBase:1500,bondPerTier:1200,books:100,booksEvery:7,courtIn:[5,9],sentence:[12,30],snitchBase:.32,loyCut:.025,booksCut:.12,bondCut:.15,neglectAdd:.1,snitchHeat:20};
+const $=id=>document.getElementById(id);
+const safe=(f,d)=>{try{return f()}catch(e){return d}};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const day=()=>S.day||0;const $$=n=>'$'+Math.round(n).toLocaleString();
+const tier=()=>safe(()=>heatTier(),0);
+const free=()=>!window.FF&&!mgOn&&$('modal')&&$('modal').hidden&&S&&!S.over&&!S.pr&&!S.inJail;
+const art=k=>safe(()=>ARTX(k+'_'+S.char)||ARTX(k),'');
+const pic=k=>{const u=art(k);return u?`<img src="${u}" alt="" style="width:100%;max-height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px">`:''};
+const her=w=>safe(()=>wHer(w),false);const he=w=>her(w)?'she':'he',him=w=>her(w)?'her':'him',his=w=>her(w)?'her':'his';
+const jailed=()=>(S.workers||[]).filter(w=>w.jail);
+const queue=[];function show(k,t,p){queue.push([k,t,p]);setTimeout(flush,900)}
+function flush(){if(!queue.length||!free())return;const [k,t,p]=queue.shift();modal(`${pic(k)}<h2>${t}</h2><p>${p}</p><div class="btns"><button class="btn go" id="j251ok">Bet</button></div>`);$('j251ok').onclick=()=>{$('modal').hidden=true;render();setTimeout(flush,400)}}
+function bondAmt(w){return C251.bondBase+tier()*C251.bondPerTier+Math.round((w.hustle||3)*150)}
+function catchOdds(w){return Math.max(.003,C251.catchBy[tier()]*(1.3-(w.hustle||3)*C251.hustleCut))}
+function grab(w){const bi=Object.keys(S.traps||{}).find(k=>S.traps[k]&&S.traps[k].w===w.id);
+ if(bi!=null){const t=S.traps[bi];t.w=null;if(t.mgr===w.id)t.mgr=null}
+ w.stash={};const court=day()+R(C251.courtIn[0],C251.courtIn[1]);
+ w.jail={d:day(),court,bond:bondAmt(w),books:day()-C251.booksEvery,out:0,st:'county',at:bi!=null?+bi:null};w.low=court+999;
+ safe(()=>phoneMsg(w.name,`They got me on ${bi!=null?BLOCKS[bi]:'the block'}. Took the pack. Court is day ${court}. Don't leave me in here.`));
+ show('h251_caught',`${w.name} got caught`,`Twelve grabbed ${w.name} working ${bi!=null?BLOCKS[bi]:'the block'}. The product on ${him(w)} is gone. ${he(w)[0].toUpperCase()+he(w).slice(1)} sits in county until court on day ${court}. Bond is ${$$(w.jail.bond)}. Put money on ${his(w)} books or bond ${him(w)} out, or ${he(w)} might start talking.`)}
+const _rt=runTraps;runTraps=function(){const before={};(S.workers||[]).forEach(w=>before[w.id]=w.sales||0);const r=_rt.apply(this,arguments);
+ try{(S.workers||[]).forEach(w=>{if(w.jail||(w.sales||0)<=before[w.id])return;if(Math.random()<(w.f251?1:catchOdds(w))){w.f251=0;grab(w)}})}catch(e){console.error('sk251',e)}return r};
+function snitchOdds(w){const J=w.jail;let p=C251.snitchBase-(w.loyal||0)*C251.loyCut;if(day()-J.books<=C251.booksEvery)p-=C251.booksCut;if(J.out)p-=C251.bondCut;if(day()-J.books>C251.booksEvery*2)p+=C251.neglectAdd;return Math.max(.03,Math.min(.8,p))}
+function court(w){const J=w.jail;const flip=w.f251s?1:Math.random()<snitchOdds(w);w.f251s=0;
+ if(flip){S.heat=Math.min(100,(S.heat||0)+C251.snitchHeat);S.workers=S.workers.filter(x=>x!==w);safe(()=>{const X=S.x8=S.x8||{};if(!X.case){X.case={p:20,open:day(),act:-1,law:-9}}});
+  say(`${w.name} snitched. Heat +${C251.snitchHeat} and a detective opened a case.`);return show('h251_snitch',`${w.name} snitched`,`${w.name} took a deal and gave them your name. ${he(w)[0].toUpperCase()+he(w).slice(1)} is gone from your team, your heat jumped, and a detective is building a case on you now.`)}
+ w.loyal=Math.min(10,(w.loyal||0)+2);const walk=J.out&&Math.random()<.5||Math.random()<.25;
+ if(walk){w.jail=null;w.low=day();say(`${w.name} beat the case and kept quiet.`);return show('h251_held',`${w.name} walked`,`The case fell apart and ${w.name} never said your name. Loyalty up. Put ${him(w)} back on a trap when you are ready.`)}
+ const yrs=R(C251.sentence[0],C251.sentence[1]);J.st='prison';J.rel=day()+yrs;J.out=0;w.low=J.rel+999;say(`${w.name} took ${yrs} days and kept quiet.`);
+ show('h251_held',`${w.name} kept ${his(w)} mouth shut`,`${w.name} took ${yrs} days instead of talking. Keep money on ${his(w)} books and ${he(w)} comes home loyal.`)}
+function tick(){(S.workers||[]).slice().forEach(w=>{const J=w.jail;if(!J)return;
+ if(day()-J.books>C251.booksEvery&&(day()-J.books)%C251.booksEvery===1)w.loyal=Math.max(0,(w.loyal||0)-1);
+ if(J.st!=='prison'&&day()>=J.court)return court(w);
+ if(J.st==='prison'&&day()>=J.rel){w.jail=null;w.low=day();const kept=day()-J.books<=C251.booksEvery*2;w.loyal=Math.min(10,(w.loyal||0)+(kept?2:-2));say(`${w.name} is home.${kept?' You held '+him(w)+' down, '+he(w)+' won\'t forget it.':' You did not hold '+him(w)+' down. '+he(w)[0].toUpperCase()+he(w).slice(1)+' noticed.'}`)}})}
+const _sd=shipDay;shipDay=function(){const r=_sd.apply(this,arguments);try{if(S&&!S.over)tick()}catch(e){console.error('sk251',e)}return r};
+function lockedHTML(){const L=jailed();if(!L.length)return '';let h='<div class="sec">Locked up</div>';
+ L.forEach((w,i)=>{const J=w.jail,b=day()-J.books<=C251.booksEvery,pr=J.st==='prison';
+  h+=`<div class="row" style="flex-wrap:wrap"><div class="info"><div class="t">⛓️ ${esc(w.name)}</div><div class="s">${pr?`Doing time. Home on day ${J.rel}.`:J.out?`Out on bond. Court on day ${J.court}. ${he(w)[0].toUpperCase()+he(w).slice(1)} can work till then.`:`In county. Court on day ${J.court}. Bond ${$$(J.bond)}.`} Books: ${b?'covered this week':'empty'}.</div></div><div class="btns" style="width:100%">${!J.out&&!pr?`<button class="btn go" data-j251="bond" data-id="${esc(w.id)}" ${S.cash<J.bond?'disabled':''}>Bond out ${$$(J.bond)}</button>`:''}${J.out?'':`<button class="btn" data-j251="books" data-id="${esc(w.id)}" ${b||S.cash<C251.books?'disabled':''}>${b?'Books covered':'Put '+$$(C251.books)+' on books'}</button>`}</div></div>`});return h}
+const _pt=paneTraps;paneTraps=function(){let h=_pt.apply(this,arguments);try{h=h.replace('<div class="sec">Trap houses</div>','<div class="sec">Trap houses</div>'+lockedHTML())}catch(e){}return h};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-j251]');if(!b)return;e.preventDefault();e.stopPropagation();const w=(S.workers||[]).find(x=>String(x.id)===b.dataset.id);if(!w||!w.jail)return;const J=w.jail;
+ if(b.dataset.j251==='books'){if(S.cash<C251.books||day()-J.books<=C251.booksEvery)return;S.cash-=C251.books;J.books=day();w.loyal=Math.min(10,(w.loyal||0)+1);say(`Put ${$$(C251.books)} on ${w.name}'s books.`)}
+ if(b.dataset.j251==='bond'){if(S.cash<J.bond||J.out)return;S.cash-=J.bond;J.out=1;J.books=day();w.low=day();say(`Bonded ${w.name} out. Court is still day ${J.court}.`);show('h251_bond',`${w.name} is out`,`You paid the bondsman ${$$(J.bond)}. ${w.name} is out until court on day ${J.court}. ${he(w)[0].toUpperCase()+he(w).slice(1)} can work a trap again till then.`)}
+ render()},true);
+/* bonded workers stay out of the trap only once court comes; jail blocks them from being put back */
+const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!mc.querySelector('[data-d251]')){const d=document.createElement('div');d.innerHTML=`<div class="sec">Runners and jail (new)</div><div class="btns"><button class="btn" data-d251="grab">Grab a runner now</button><button class="btn" data-d251="court">Court today</button><button class="btn" data-d251="snitch">Next court: snitch</button><button class="btn" data-d251="home">Free all</button></div>`;mc.appendChild(d)}}catch(e){}return r};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d251]');if(!b)return;e.preventDefault();e.stopPropagation();$('modal').hidden=true;const k=b.dataset.d251,W=S.workers||[];
+ if(k==='grab'){let w=W.find(x=>!x.jail);if(!w){w={id:'Dev'+day(),name:'Lil Dev',hustle:4,loyal:5,wage:200,sales:0,from:S.at};W.push(w);S.workers=W}grab(w)}
+ if(k==='court')jailed().forEach(w=>{if(w.jail.st!=='prison')w.jail.court=day()});
+ if(k==='snitch')jailed().forEach(w=>w.f251s=1);
+ if(k==='home')jailed().forEach(w=>{w.jail=null;w.low=day()});
+ say('Dev: runners '+k);render();flush()},true);
+try{TUT.push(['Runners get caught','The hotter you are, the more your trap workers get grabbed. Better hustlers get caught less. When one gets locked up, open the Trap house app: bond them out or put money on their books every week. Loyal, looked-after people keep their mouth shut. Leave them hanging and they might snitch, which brings heat and a detective case.'])}catch(e){}
+window.l251={C251,grab,court,tick,catchOdds,snitchOdds,lockedHTML};
+})();
+</script>

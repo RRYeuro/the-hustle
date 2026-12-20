@@ -7,7 +7,8 @@ const H250={
  callIn:[0,.08,.18,.30],               /* chance a sale gets called in, by tier (max 1 a day) */
  stop:[0,0,.15,.28],                   /* chance of a stop and search when you move blocks carrying, by tier */
  stopGap:3, quietCool:3,
- pot:500, seed:300, pots:6, stageDays:2, harvestBase:84, perWater:28,
+ pot:500, seed:300, pots:6, stageDays:3, harvestBase:28, perWater:14,
+ add:{fert:{n:'Fertilizer',c:100,txt:'+30% yield, slightly better quality',y:.3,q:5},speed:{n:'Speed Grow',c:150,txt:'each stage 1 day faster',y:0,q:0,fast:1},pgr:{n:'PGR',c:150,txt:'+60% yield, worse quality',y:.6,q:-15}},
  raidPerPlant:.015,
  retakeChance:.08, retakeGap:12, retakeMinOwn:7,
  law:{base:3000,perHeat:100}
@@ -27,7 +28,7 @@ const $$=n=>'$'+Math.round(n).toLocaleString();
 const H=()=>{S.h250=S.h250||{sb:{},ls:-99,ci:-99,stopD:-99,ll:-99,grow:[],gear:{},cookD:-99,own:{},rt:-99,ret:0};const h=S.h250;h.grow=h.grow||[];h.gear=h.gear||{};h.own=h.own||{};h.sb=h.sb||{};return h};
 const heatAdd=d=>{S.heat=Math.max(0,Math.min(100,(S.heat||0)+d))};
 function tier(){const v=S&&S.heat||0;return v>=H250.cut[2]?3:v>=H250.cut[1]?2:v>=H250.cut[0]?1:0}
-window.heatTier=tier;window.heatTierName=()=>NAMES[tier()];
+window.heatTier=tier;window.HTC=H250.cut;window.heatTierName=()=>NAMES[tier()];
 const free=()=>!window.FF&&!mgOn&&$('modal')&&$('modal').hidden&&S&&!S.over&&!S.pr&&!S.inJail&&!S.prison;
 const caseOpen=()=>safe(()=>!!(S.x8&&S.x8.case),false);
 const carrying=()=>GOODS.some(g=>(S.inv[g.id]||0)>0);
@@ -57,9 +58,9 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* ---------- 4/5. call-ins and stop and search ---------- */
 function callInRoll(){const w=H(),t=tier();if(t<1||w.ci===day())return;if(Math.random()>=H250.callIn[t])return;w.ci=day();setTimeout(()=>{if(free())copStop('callin')},700)}
 let lastAt=null;
-function moveCheck(){if(lastAt===null){lastAt=S.at;return}if(S.at===lastAt)return;lastAt=S.at;const w=H(),t=tier();
- if(t<2||!carrying()||day()-w.stopD<H250.stopGap||!adultish())return;if(Math.random()>=H250.stop[t])return;w.stopD=day();setTimeout(()=>{if(free())copStop('stop')},800)}
-function copStop(kind){const w=H();w.stopD=day();const talk=(S.sk&&S.sk.talk)||3,ok=Math.min(.85,.3+talk*.07),hot=NAMES[tier()].toLowerCase();
+function moveCheck(){const w0=H();if(w0.pstop&&w0.stopD>=day()-1&&carrying()){if(free()&&!window._ps250){window._ps250=1;setTimeout(()=>{window._ps250=0;if(free()&&H().pstop){H().pstop=0;copStop('stop')}},600)}}else if(w0.pstop)w0.pstop=0;if(lastAt===null){lastAt=S.at;return}if(S.at===lastAt)return;lastAt=S.at;const w=H(),t=tier();
+ if(t<2||!carrying()||day()-w.stopD<H250.stopGap||!adultish())return;if(Math.random()>=H250.stop[t])return;w.stopD=day();w.pstop=1;setTimeout(()=>{if(free()&&w.pstop){w.pstop=0;copStop('stop')}},800)}
+function copStop(kind){const w=H();w.stopD=day();w.pstop=0;const talk=(S.sk&&S.sk.talk)||3,ok=Math.min(.85,.3+talk*.07),hot=NAMES[tier()].toLowerCase();
  const title=kind==='callin'?'Somebody called it in':'Stop and search',
   text=kind==='callin'?`A car rolled up right after that sale. Somebody on the block called it in. You are ${hot} right now and you still have product on you.`:`Twelve stopped you on ${BLOCKS[S.at]}. You are ${hot} and you got product on you. He wants to see your pockets.`;
  card(kind==='callin'?'h250_callin':'h250_stop',title,text,[
@@ -70,7 +71,7 @@ function copStop(kind){const w=H();w.stopD=day();const talk=(S.sk&&S.sk.talk)||3
 /* ---------- 7. quiet days cool faster, grow ticks, retakes ---------- */
 function dayTick(){const w=H();if(S.over||S.pr)return;
  if(w.ll!==day()&&w.ls<day()-1&&(S.heat||0)>0){w.ll=day();heatAdd(-H250.quietCool)}
- w.grow.forEach(p=>{if(p.st>=1&&p.st<=3&&day()-p.d>=H250.stageDays){p.st++;p.d=day();p.w=0}});
+ w.grow.forEach(p=>{if(p.st>=1&&p.st<=3&&day()-p.d>=H250.stageDays-((p.a||{}).speed?1:0)){p.st++;p.d=day();p.w=0}});
  const plants=w.grow.filter(p=>p.st>=1).length;
  if(plants&&tier()>=2&&Math.random()<plants*H250.raidPerPlant)setTimeout(()=>{if(free())safe(()=>raid())},1200);
  safe(()=>(S.owner||[]).forEach((o,i)=>{if(o==='me'){if(w.own[i]==null)w.own[i]=day()}else delete w.own[i]}));
@@ -96,10 +97,10 @@ const STN=['Empty pot','Seed in','Young plant','Flowering','Ready'];
 function growHTML(){const w=H(),where=spot();let h=`<div class="sec">Grow room</div>`;
  if(!adultish())return h+`<div class="row"><div class="info"><div class="t">Not yet</div><div class="s">You can grow once you are 16.</div></div></div>`;
  if(!where)return h+`<div class="row"><div class="info"><div class="t">No room to grow</div><div class="s">You need your own place (apartment or better) or a trap house.</div></div></div>`;
- h+=w.grow.map((p,i)=>{const left=p.st>=1&&p.st<=3?Math.max(0,H250.stageDays-(day()-p.d)):0;
+ h+=w.grow.map((p,i)=>{const sd=H250.stageDays-((p.a||{}).speed?1:0),left=p.st>=1&&p.st<=3?Math.max(0,sd-(day()-p.d)):0,A=p.a||{},adds=p.st>=1&&p.st<=3?Object.entries(H250.add).filter(([k])=>!A[k]).map(([k,a])=>`<button class="btn" data-h250="add" data-k="${k}" data-i="${i}" ${S.cash<a.c?'disabled':''} title="${a.txt}">${a.n} ${$$(a.c)}</button>`).join(''):'',on=Object.keys(A).filter(k=>A[k]).map(k=>H250.add[k].n).join(', ');
   const btn=p.st===0?`<button class="btn go" data-h250="seed" data-i="${i}" ${S.cash<H250.seed?'disabled':''}>Plant seed ${$$(H250.seed)}</button>`:p.st===4?`<button class="btn green" data-h250="harv" data-i="${i}">Harvest</button>`:p.w?'<span class="chip">Watered</span>':`<button class="btn" data-h250="water" data-i="${i}">Water</button>`;
-  return `<div class="row"><div class="info"><div class="t">🪴 Pot ${i+1} · ${STN[p.st]}</div><div class="s">${p.st===0?'Ready for a seed.':p.st===4?`Watered ${p.wt} time${p.wt===1?'':'s'}. Ready to cut.`:`Next stage in ${left} day${left===1?'':'s'}. Watered ${p.wt||0} of 3.`}</div></div>${btn}</div>`}).join('');
- if(w.grow.length<H250.pots)h+=`<div class="row"><div class="info"><div class="t">Add a pot</div><div class="s">Grows at your ${where}. Water once each stage for a bigger, better harvest. Plants draw raids when you are hot.</div></div><button class="btn" data-h250="pot" ${S.cash<H250.pot?'disabled':''}>${$$(H250.pot)}</button></div>`;
+  return `<div class="row"><div class="info"><div class="t">🪴 Pot ${i+1} · ${STN[p.st]}</div><div class="s">${p.st===0?'Ready for a seed.':p.st===4?`Watered ${p.wt} time${p.wt===1?'':'s'}. Ready to cut.`:`Next stage in ${left} day${left===1?'':'s'}. Watered ${p.wt||0} of 3.`}${on?` Using: ${on}.`:''}</div>${adds?`<div class="btns" style="margin-top:4px">${adds}</div>`:''}</div>${btn}</div>`}).join('');
+ if(w.grow.length<H250.pots)h+=`<div class="row"><div class="info"><div class="t">Add a pot</div><div class="s">Grows at your ${where}. Water once each stage for a bigger, better harvest. Fertilizer, Speed Grow and PGR each help in their own way. Plants draw raids when you are hot.</div></div><button class="btn" data-h250="pot" ${S.cash<H250.pot?'disabled':''}>${$$(H250.pot)}</button></div>`;
  return h}
 function kitchenHTML(){const w=H(),where=spot();let h=`<div class="sec">Kitchen</div>`;if(!adultish()||!where)return h+`<div class="row"><div class="info"><div class="t">No kitchen</div><div class="s">${adultish()?'You need your own place or a trap house to cook.':'You can cook once you are 16.'}</div></div></div>`;
  const done=w.cookD===day();
@@ -109,9 +110,10 @@ const _pt=paneTraps;paneTraps=function(){let h=_pt.apply(this,arguments);try{h+=
 
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-h250]');if(!b)return;e.preventDefault();e.stopPropagation();const w=H(),k=b.dataset.h250,i=+b.dataset.i,p=w.grow[i];
  if(k==='pot'){if(S.cash<H250.pot||w.grow.length>=H250.pots)return;S.cash-=H250.pot;w.grow.push({st:0,w:0,wt:0,d:day()});say('Set up a new pot.')}
- else if(k==='seed'&&p){if(S.cash<H250.seed)return;S.cash-=H250.seed;p.st=1;p.d=day();p.w=0;p.wt=0;p.c=H250.seed;say('Planted a seed.')}
+ else if(k==='seed'&&p){if(S.cash<H250.seed)return;S.cash-=H250.seed;p.st=1;p.d=day();p.w=0;p.wt=0;p.c=H250.seed;p.a={};say('Planted a seed.')}
+ else if(k==='add'&&p&&p.st>=1&&p.st<=3){const a=H250.add[b.dataset.k];p.a=p.a||{};if(!a||p.a[b.dataset.k]||S.cash<a.c)return;S.cash-=a.c;p.a[b.dataset.k]=1;p.c=(p.c||H250.seed)+a.c;say(`Added ${a.n} to pot ${i+1}.`)}
  else if(k==='water'&&p&&!p.w&&p.st>=1&&p.st<=3){p.w=1;p.wt=(p.wt||0)+1;say('Watered the plant.')}
- else if(k==='harv'&&p&&p.st===4){const n=H250.harvestBase+H250.perWater*Math.min(3,p.wt||0),q=50+Math.min(3,p.wt||0)*15;if(!roomFor('loud',n)){say(`No room on you for ${n} g. Make room first.`);toast('No room. Make space, then harvest.',false);return render()}addGood('loud',n,q,p.c||H250.seed);p.st=0;p.w=0;p.wt=0;say(`Harvested ${n} g of Weed.`);card('h250_harvest','Harvest',`You cut it down and bagged ${n} g of your own Weed. ${q>=90?'Top shelf.':q>=70?'Solid pack.':'Mid, but it is yours.'}`,[['Nice']]);return}
+ else if(k==='harv'&&p&&p.st===4){const A=p.a||{},ym=1+Object.keys(A).reduce((t,k)=>t+(A[k]?H250.add[k].y:0),0),qa=Object.keys(A).reduce((t,k)=>t+(A[k]?H250.add[k].q:0),0),n=Math.round((H250.harvestBase+H250.perWater*Math.min(3,p.wt||0))*ym),q=Math.max(20,Math.min(98,50+Math.min(3,p.wt||0)*12+qa));if(!roomFor('loud',n)){say(`No room on you for ${n} g. Make room first.`);toast('No room. Make space, then harvest.',false);return render()}addGood('loud',n,q,p.c||H250.seed);p.st=0;p.w=0;p.wt=0;p.a={};say(`Harvested ${n} g of Weed.`);card('h250_harvest','Harvest',`You cut it down and bagged ${n} g of your own Weed. ${q>=90?'Top shelf.':q>=70?'Solid pack.':'Mid, but it is yours.'}`,[['Nice']]);return}
  else if(k==='gear'){const G0=GEAR[b.dataset.k];if(!G0||w.gear[b.dataset.k]||S.cash<G0.c)return;S.cash-=G0.c;w.gear[b.dataset.k]=1;say(`Bought a ${G0.n}.`)}
  else if(k==='cook'){const r=RECIPES.find(x=>x.id===b.dataset.k);if(!r||w.cookD===day()||S.cash<r.sup)return;if(!roomFor(r.id,r.out)){say('No room on you for the batch. Make room first.');return render()}if(spendEn(8)===false)return;S.cash-=r.sup;w.cookD=day();return cookGame(r)}
  else if(k==='ret'){const pr=lawPrice();if(w.ret||caseOpen()||cleanCash()<pr)return;S.cash-=pr;S.clean=Math.max(0,(S.clean||0)-pr);w.ret=1;say('Cole is on retainer. Your next bust, he fights the search.');$('modal').hidden=true}
@@ -165,7 +167,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(k==='own'){S.owner[S.at]='me';w.own[S.at]=day()-30;return said('you own '+BLOCKS[S.at])}
  if(k==='rt'){const mine=(S.owner||[]).map((o,i)=>o==='me'?i:-1).filter(i=>i>=0);if(!mine.length){S.owner[S.at]='me'}(S.owner||[]).forEach((o,i)=>{if(o==='me')w.own[i]=day()-30});w.rt=-99;retakeRoll(true);if($('modal').hidden)said('no rival crew to send')}
 },true);
-try{TUT.push(['Heat tiers','Heat now reads Cold, Warm, Hot or Burning next to the bar. Bigger sales and selling on the same block twice in a day heat you up faster. The hotter you are, the more new numbers are cops, the more sales get called in, and cops stop and search you when you move with product. A day with no sales cools you off faster.'],['Grow and cook','Open the Trap house app. With your own place or a trap house (16+), set up pots and grow Weed: water once each stage for a bigger harvest. In the Kitchen, cook Lean, Percs or Molly once a day. Keep the heat in the green zone. Plants draw raids when you are hot.'],['Gangs come back','A crew you took a block from can come back for it. Pull up and hold it, send your soldiers, or let it go.'],['Stash defense','Attorney Cole can go on retainer (clean money only). Your next bust, he fights the search and you keep your product.'])}catch(e){}
+try{TUT.push(['Heat tiers','Heat now reads Cold, Warm, Hot or Burning next to the bar. Bigger sales and selling on the same block twice in a day heat you up faster. The hotter you are, the more new numbers are cops, the more sales get called in, and cops stop and search you when you move with product. A day with no sales cools you off faster.'],['Grow and cook','Open the Trap house app. With your own place or a trap house (16+), set up pots and grow Weed: water once each stage for a bigger harvest. In the Kitchen, cook Lean, Percs or Molly once a day. Keep the heat in the green zone. Plants draw raids when you are hot. Fertilizer grows more, Speed Grow grows faster, PGR grows a lot more but worse quality.'],['Gangs come back','A crew you took a block from can come back for it. Pull up and hold it, send your soldiers, or let it go.'],['Stash defense','Attorney Cole can go on retainer (clean money only). Your next bust, he fights the search and you keep your product.'])}catch(e){}
 window.l250={H250,tier,saleHeat,copStop,retake,retakeRoll,cookGame,growHTML,kitchenHTML,dayTick};
 })();
 </script>

@@ -471,7 +471,7 @@ function skipBlock(kind){
     if(S.over||S.pr||S.inJail)return 'Not now.';
     if(S.ls&&S.ls.owe&&S.ls.due-S.day<=1)return 'Mr. Vince wants his money by tomorrow. Handle that first.';
     if((S.debt||[]).some(d=>d.due-S.day<=1))return 'You have a debt due tomorrow. Handle that first.';
-    if(kind!=='lay7'&&S.heat>=75)return 'You are too hot to skip time. Lay low first.';
+    if(kind!=='lay7'&&S.heat>=(window.HTC?HTC[2]:75))return 'You are too hot to skip time. Lay low first.';
     if(S.soldiers){const per=S.myGang?100:150;if(S.cash+(S.safe||0)<per*S.soldiers*3)return 'Your crew needs paying and your cash is low. Fix that before you skip time.'}
   }catch(e){}
   return ''}
@@ -642,7 +642,7 @@ function waveTop(){let h='';try{h+=waveGoal()}catch(e){}try{h+=waveSummary()}cat
 /* danger, tint, badges */
 function waveDecor(){try{
   const st=(id,on)=>{const e=$(id);if(e&&e.closest('.stat'))e.closest('.stat').classList.toggle('wd',!!on)};
-  st('heatb',S.heat>=75);st('stressb',S.stress>=80);st('hpb',S.hp<=25);
+  st('heatb',S.heat>=(window.HTC?HTC[2]:75));st('stressb',S.stress>=80);st('hpb',S.hp<=25);
   const t=$('wtint');if(t){const ph=S.day%4,col=['rgba(255,170,90,.025)','rgba(0,0,0,0)','rgba(255,110,40,.035)','rgba(20,40,110,.07)'][ph];t.style.background='transparent';t.hidden=true;const lab=null;if(lab)lab.insertAdjacentText('beforeend',' · '+['Dawn','Day','Dusk','Night'][ph])}
   let winter=false;try{if(S.cal){const m=calDate().getUTCMonth();winter=m===11||m<=1}else winter=(S.day%90)>=60}catch(e){}
   if(W().fw)winter=W().fw===1;const sn=$('wsnow');if(sn)sn.hidden=!winter;const rn=$('wrain');if(rn)rn.hidden=!(W().rain===S.day);
@@ -1252,7 +1252,7 @@ function w4Day(){const X=w4();if(S.pr){X.br=Math.max(0,X.br-.1);return}
   X.br=Math.max(0,X.br-.15);if(X.br>=70&&S.heat>0)S.heat=Math.max(0,S.heat-1);if(X.br<=25&&Math.random()<.05)S.heat=Math.min(100,S.heat+1);
   if(X.br>=70&&Math.random()<.05){const t=rnd(20,90);S.cash+=t;say(`A neighbor slid you ${money(t)} for looking out for the block.`)}
   if(X.dog){S.cash=Math.max(0,S.cash-8);if(Math.random()<.004){say(`${X.dog.n} ran off.`);X.dog=0}}
-  if(S.heat>=25&&Math.random()<.05&&X.burn>0){X.burn--;S.heat=Math.max(0,S.heat-4);say('Twelve was sniffing around your number. A burner covered your tracks and one phone is used up.')}
+  if(S.heat>=(window.HTC?HTC[0]:25)&&Math.random()<.05&&X.burn>0){X.burn--;S.heat=Math.max(0,S.heat-4);say('Twelve was sniffing around your number. A burner covered your tracks and one phone is used up.')}
   if(Math.random()<.10&&X.tx!==S.day){X.tx=S.day;w4Text()}
   if(weekTick()){
     if(X.inf){if(S.cash>=400){S.cash-=400;S.heat=Math.max(0,S.heat-5);try{const C=X8().case;if(C)C.p=Math.max(0,C.p-6)}catch(e){}w4Text('raid');if(Math.random()<.08){X.inf=0;S.heat=Math.min(100,S.heat+15);say('Your informant was working both sides. Heat jumped and he is gone.')}else say('Your informant tipped you. Heat down.')}else{X.inf=0;say('Could not pay your informant. He quit.')}}
@@ -1309,7 +1309,7 @@ const PA_TIPS=[
  ['skills',()=>S.pts>0,'You have a skill point','Open the Me tab and tap +1 on a skill. There are nine now. Stamina gives more energy, Charm helps your music and shows, Business makes your businesses and label pay more, and Discipline keeps stress and grades under control.'],
  ['clean',()=>S.cash-cleanCash()>=3000,'Clean money and dirty money','Street money is dirty. Small buys use it first, but anything $5,000 and up needs clean money. Jobs, businesses, sports pay and your music are clean. You can also launder dirty cash in the Money tab for a fee.'],
  ['energy',()=>S.en!=null&&S.day>=3&&S.en<=enMax()*.35,'Running low on energy','Most moves cost energy and it fills back up in the morning. Take a nap in the Time section of the Move tab for a little back, or end the day. Stamina and Muscle raise your max.'],
- ['heat',()=>S.heat>=50,'Heat is getting high','Cops show up more as heat climbs. Lay low at your place, or lay low for a whole week from the Time section in the Move tab. Heat only drops when you stay out of trouble.'],
+ ['heat',()=>S.heat>=(window.HTC?HTC[1]:50),'Heat is getting high','Cops show up more as heat climbs. Lay low at your place, or lay low for a whole week from the Time section in the Move tab. Heat only drops when you stay out of trouble.'],
  ['stress',()=>S.stress>=60,'Stress is stacking up','High stress makes fights and games harder. Work out, take a nap, lay low or spend time with your people. Discipline and some traits make it build slower.'],
  ['biz',()=>Object.keys(S.biz||{}).length>0,'You own a business','It pays clean money every day, cools your heat a little and works as a front for laundering. Upgrade it in the Business tab. A higher Business skill makes it pay more.']
 ];
@@ -2967,7 +2967,7 @@ function x8gf(){const g=S.gf;if(!g||!adult()||window.noGfDrama)return;const X=X8
   if(g.rel>=70&&Math.random()<.01){X.gfD=S.day;x8Pop('apt',`${nm} wants you out the streets`,'She says she wants a real life with you. She is asking you to slow down.',[
     {l:'Promise to slow down',c:'go',f:()=>{g.rel=Math.min(100,g.rel+10);X.promiseD=S.day;say(`You promised ${g.name} you would slow down.`)}},
     {l:'Tell her no',f:()=>{g.rel=Math.max(0,g.rel-12);say(`${g.name} did not like that answer.`)}}])}
-  if(X.promiseD&&S.day-X.promiseD>14&&S.heat>=50){X.promiseD=0;g.rel=Math.max(0,g.rel-15);say(`${g.name} saw you back out there. You broke your promise. Relationship down.`)}}
+  if(X.promiseD&&S.day-X.promiseD>14&&S.heat>=(window.HTC?HTC[1]:50)){X.promiseD=0;g.rel=Math.max(0,g.rel-15);say(`${g.name} saw you back out there. You broke your promise. Relationship down.`)}}
 /* 6. family drama */
 function familyDay(){if(window.noFamily||(gAge()&&gAge()<16))return;const X=X8();if((X.famD||-99)+18>S.day||Math.random()>.014)return;X.famD=S.day;const mom=(S.par&&S.par.name)||'Mom',r=Math.random();
   if(r<.34)x8Pop('famkit',`${esc(mom)} is short on rent`,'The rent is due and she is $400 short. She would never ask. You can see it.',[{l:'Help ($400)',c:'go',f:()=>{if(S.cash<400){say('You could not cover it.');return}S.cash-=400;addStress(-8);say(`You covered ${mom}'s rent.`)}},{l:'Not right now',f:()=>{addStress(7);say('You could not help and it weighs on you.')}}]);
@@ -3112,7 +3112,7 @@ function livCost(){const items=[];if(!S||S.inJail||S.pr)return{items,tot:0,bi:1,
 function wearDay(){S.fitB=S.fitB||{};const fl=[];
   Object.keys(S.fits||{}).forEach(k=>{if(k==='street'||!S.fits[k]||!FITS[k])return;if(!S.fitB[k]){S.fitB[k]=S.day;return}if(S.day-S.fitB[k]>=FITLIFE){S.fits[k]=0;delete S.fitB[k];if(FITS[k].rep)S.rep=Math.max(0,S.rep-FITS[k].rep);if(S.fit===k)S.fit='street';fl.push(FITS[k].n)}});
   if(fl.length){say(`Your ${fl.join(' and ')} wore out. Rebuy it at the mall to get the look and the rep back.`);if(ARTX('fitworn')&&$('modal').hidden){modal(`${a2('fitworn',340)}<h2>Your fit is worn out</h2><p>The ${esc(fl.join(' and '))} is done. Rep drops until you get something fresh from the mall.</p><div class="btns"><button class="btn go" id="ok">Damn</button></div>`);$('ok').onclick=close}}
-  const jo=jewOwn(),fk=!!(window.l38Fake&&l38Fake());if(jo.length&&(S.heat>=50||fk)&&Math.random()<(.12+.03*jo.length)*(fk?1.5:1)){const jk=jo.slice().sort((a,b)=>JEWEL[b].c-JEWEL[a].c)[0],J=JEWEL[jk];S.jew[jk]=0;S.rep=Math.max(0,S.rep-J.rep);addStress(8);say(`Somebody jumped you and took your ${J.n.toLowerCase()}. Rep -${J.rep}. ${fk?'Your drip is bigger than your name, so you looked like an easy mark. Build rep before you wear that much.':'Keep your heat down.'}`);if(ARTX('jewjack')&&$('modal').hidden){modal(`${a2('jewjack',340)}<h2 style="color:var(--blood)">Jumped for your jewelry</h2><p>They took the ${esc(J.n.toLowerCase())}. Flashy and hot is how you get picked.</p><div class="btns"><button class="btn go" id="ok">Damn</button></div>`);$('ok').onclick=close}}}
+  const jo=jewOwn(),fk=!!(window.l38Fake&&l38Fake());if(jo.length&&(S.heat>=(window.HTC?HTC[1]:50)||fk)&&Math.random()<(.12+.03*jo.length)*(fk?1.5:1)){const jk=jo.slice().sort((a,b)=>JEWEL[b].c-JEWEL[a].c)[0],J=JEWEL[jk];S.jew[jk]=0;S.rep=Math.max(0,S.rep-J.rep);addStress(8);say(`Somebody jumped you and took your ${J.n.toLowerCase()}. Rep -${J.rep}. ${fk?'Your drip is bigger than your name, so you looked like an easy mark. Build rep before you wear that much.':'Keep your heat down.'}`);if(ARTX('jewjack')&&$('modal').hidden){modal(`${a2('jewjack',340)}<h2 style="color:var(--blood)">Jumped for your jewelry</h2><p>They took the ${esc(J.n.toLowerCase())}. Flashy and hot is how you get picked.</p><div class="btns"><button class="btn go" id="ok">Damn</button></div>`);$('ok').onclick=close}}}
 function livingDay(){if(!S.livDay){S.livDay=S.day+7;return}if(S.day<S.livDay)return;S.livDay=S.day+7;try{wearDay()}catch(e){console.error('wear',e)}const c=livCost();if(!c.tot)return;pullSafeCash(c.tot,'You');
   if(S.cash>=c.tot){S.cash-=c.tot;S.sl=Math.max(0,(S.sl||0)+(window._slAdd||0)-(window._slPay||0));say(`Paid ${money(c.tot)} for living costs this week (${c.items.map(x=>x[0].toLowerCase()).join(', ')}).`)}
   else{addStress(8);S.rep=Math.max(0,S.rep-1);say(`Couldn't cover ${money(c.tot)} in living costs this week. Stress up, rep −1. Get your bread right.`);if(ARTX('overdue')&&$('modal').hidden){modal(`${a2('overdue',340)}<h2 style="color:var(--blood)">Bills past due</h2><p>You couldn't cover ${money(c.tot)} this week. The notices are stacking up. Stress is up and your rep took a hit.</p><div class="btns"><button class="btn go" id="ok">Handle it</button></div>`);$('ok').onclick=close}}}
@@ -6304,7 +6304,7 @@ function nextDay(){try{cleanCash()}catch(_){}S.en=S.restDay?enMax():Math.max(30,
   bizDay();
   kidDay();try{waveDay()}catch(e){console.error('waveDay',e)}
   Object.keys(S.burned).forEach(k=>{if(S.day>=S.burned[k])newPlug(+k)});
-  addStress(S.heat>50?3:-2);
+  addStress(S.heat>(window.HTC?HTC[1]:50)?3:-2);
   if(S.stress>=100){S.hp-=15;S.stress=60;say('You hit your breaking point. Lost a day in your head and took −15 health. Lay low sometimes.');}
   if(S.soldiers&&!S.pr){const per=S.myGang?100:150,_sp=pullSafeCash(per*S.soldiers,'You'),paid=Math.min(S.soldiers,Math.max(0,Math.floor(S.cash/per))),left=S.soldiers-paid;S.cash-=paid*per;if(left>0){S.soldiers=paid;say(left>1?`Couldn't pay the crew. ${left} soldiers walked.`:'Couldn\'t pay the crew. A soldier walked.')}}
   S.heatY=S.heat;S.heat=Math.max(0,S.heat-(2+Math.ceil(S.heat/12))-((S.job||Object.keys(S.biz||{}).length)?1:0)-(['condo','house'].includes(S.home)?1:0));
@@ -8932,7 +8932,7 @@ const city=()=>{try{return (typeof W5BCITY!=='undefined'&&S.city!=null)?String(S
 const crack=()=>{try{const B=b5();return B.crack&&S.day<=B.crack?B.crack:0}catch(e){return 0}};
 const homeB=()=>{try{return homeBlock()}catch(e){return 0}};
 function patrols(){if(!S)return [];S.pat=S.pat||{};if(S.pat.d===S.day&&S.pat.c===city()&&Array.isArray(S.pat.b))return S.pat.b;
- const n=Math.min(4,1+(S.heat>=40?1:0)+(S.heat>=75?1:0)+(crack()?1:0)),lh=S.lh||{},hb=homeB(),w=BLOCKS.map((b,i)=>1+((lh[i]||0)/15)+(crack()&&i===hb?4:0)+(i===S.at&&S.heat>=50?1.5:0)),out=[];
+ const n=Math.min(4,1+(S.heat>=40?1:0)+(S.heat>=(window.HTC?HTC[2]:75)?1:0)+(crack()?1:0)),lh=S.lh||{},hb=homeB(),w=BLOCKS.map((b,i)=>1+((lh[i]||0)/15)+(crack()&&i===hb?4:0)+(i===S.at&&S.heat>=(window.HTC?HTC[1]:50)?1.5:0)),out=[];
  for(let k=0;k<n&&out.length<BLOCKS.length;k++){let t=w.reduce((a,x,i)=>a+(out.includes(i)?0:x),0),r=Math.random()*t;for(let i=0;i<w.length;i++){if(out.includes(i))continue;r-=w[i];if(r<=0){out.push(i);break}}}
  S.pat={d:S.day,c:city(),b:out};return out}
 const onPat=bi=>!away()&&patrols().includes(bi==null?S.at:bi);
@@ -8947,7 +8947,7 @@ try{const _rd=raid;raid=function(){try{if(S.scan&&!window.FF&&Math.random()<.3&&
 function events(){const L=[];try{const B=b5();if(B.fc&&B.fc.t==='crack'){const d=B.fc.at-S.day;L.push(['🚨',`Chatter about a task force sweep ${d<=0?'today':d===1?'tomorrow':'in '+d+' days'}.`])}if(crack())L.push(['🚨',`Task force on the streets until day ${crack()}. Every block is hotter.`])}catch(e){}
  if(S.heat>=70)L.push(['📻','Your name is coming up on the radio. Stops and raids are likely.']);
  try{const hh=Math.max(S.heat,S.heatY||0);if(hh>=40){const r=HOMES[S.home].raid*(1.4-(S.comm??30)/80)*hh/100;L.push(['🏠',`Raid risk at your place: ${r>=.06?'High':r>=.03?'Medium':'Low'}.`])}}catch(e){}
- try{if(dirtyCash()>=20000&&S.heat>=50)L.push(['🚗','Traffic stops: you fit the profile (20K+ dirty, heat 50+).'])}catch(e){}
+ try{if(dirtyCash()>=20000&&S.heat>=(window.HTC?HTC[1]:50))L.push(['🚗','Traffic stops: you fit the profile (20K+ dirty, heat 50+).'])}catch(e){}
  try{if(Array.isArray(S.loot)&&S.loot.length)L.push(['🎒','You are carrying stolen goods. Patrolled blocks search more.'])}catch(e){}
  if(!L.length)L.push(['✅','Quiet on the radio. Nothing big coming.']);return L}
 function scanHTML(){if(!S||S.over||S.pr||S.prison||S.inJail)return '';if(away())return S.scan?`<div class="sec">Police scanner</div><div class="row" style="padding:6px 12px"><div class="info"><div class="s">Your scanner only picks up the channels back home.</div></div></div>`:'';
@@ -11209,7 +11209,7 @@ const fam=bi=>(S.trust&&S.trust[bi]||0)>=90;
 /* plug price modifiers live here: family plug 5% off, jack-boy rep 5% more (from skin81) */
 try{const _pp=plugPrice;plugPrice=function(kind){const p=_pp.apply(this,arguments);try{if(kind==='buy'&&typeof p==='number'){let m=1;if(fam(S.at))m*=.95;if(S.jb81)m*=1.05;if(m!==1)return Math.max(1,Math.round(p*m))}}catch(e){}return p}}catch(e){}
 function famDay(){try{S.fam77=S.fam77||{};(S.known||[]).forEach(bi=>{if(fam(bi)&&!S.fam77[bi]){S.fam77[bi]=1;try{phoneMsg(plugName(bi),'You family now. Prices a little better for you, and I\'ll let you know if anybody asking about you.')}catch(e){}}});
- const F=(S.known||[]).filter(fam);if(F.length&&S.heat>=50&&Math.random()<.3){const bi=F[Math.floor(Math.random()*F.length)];S.heat=Math.max(0,S.heat-4);try{phoneMsg(plugName(bi),'Heads up. Task force been asking about you by the store. Sit down a couple days.')}catch(e){}}}catch(e){}}
+ const F=(S.known||[]).filter(fam);if(F.length&&S.heat>=(window.HTC?HTC[1]:50)&&Math.random()<.3){const bi=F[Math.floor(Math.random()*F.length)];S.heat=Math.max(0,S.heat-4);try{phoneMsg(plugName(bi),'Heads up. Task force been asking about you by the store. Sit down a couple days.')}catch(e){}}}catch(e){}}
 /* ---- undercover tell ---- */
 const TELLS=['new face, brand new shoes, asking too many questions','keeps asking where you get it from','wants a lot for a first time and won\'t say who sent him','talking like a cop show, calling it "narcotics"'];
 function ucHTML(){try{if(S.meet)return '';const a=(S.att||[])[S.at]||0;if(a<30)return '';const k=S.day+':'+S.at;if(S.uc77===k)return '';const t=TELLS[(S.day+S.at)%TELLS.length];
@@ -13856,7 +13856,8 @@ const H250={
  callIn:[0,.08,.18,.30],               /* chance a sale gets called in, by tier (max 1 a day) */
  stop:[0,0,.15,.28],                   /* chance of a stop and search when you move blocks carrying, by tier */
  stopGap:3, quietCool:3,
- pot:500, seed:300, pots:6, stageDays:2, harvestBase:84, perWater:28,
+ pot:500, seed:300, pots:6, stageDays:3, harvestBase:28, perWater:14,
+ add:{fert:{n:'Fertilizer',c:100,txt:'+30% yield, slightly better quality',y:.3,q:5},speed:{n:'Speed Grow',c:150,txt:'each stage 1 day faster',y:0,q:0,fast:1},pgr:{n:'PGR',c:150,txt:'+60% yield, worse quality',y:.6,q:-15}},
  raidPerPlant:.015,
  retakeChance:.08, retakeGap:12, retakeMinOwn:7,
  law:{base:3000,perHeat:100}
@@ -13876,7 +13877,7 @@ const $$=n=>'$'+Math.round(n).toLocaleString();
 const H=()=>{S.h250=S.h250||{sb:{},ls:-99,ci:-99,stopD:-99,ll:-99,grow:[],gear:{},cookD:-99,own:{},rt:-99,ret:0};const h=S.h250;h.grow=h.grow||[];h.gear=h.gear||{};h.own=h.own||{};h.sb=h.sb||{};return h};
 const heatAdd=d=>{S.heat=Math.max(0,Math.min(100,(S.heat||0)+d))};
 function tier(){const v=S&&S.heat||0;return v>=H250.cut[2]?3:v>=H250.cut[1]?2:v>=H250.cut[0]?1:0}
-window.heatTier=tier;window.heatTierName=()=>NAMES[tier()];
+window.heatTier=tier;window.HTC=H250.cut;window.heatTierName=()=>NAMES[tier()];
 const free=()=>!window.FF&&!mgOn&&$('modal')&&$('modal').hidden&&S&&!S.over&&!S.pr&&!S.inJail&&!S.prison;
 const caseOpen=()=>safe(()=>!!(S.x8&&S.x8.case),false);
 const carrying=()=>GOODS.some(g=>(S.inv[g.id]||0)>0);
@@ -13906,9 +13907,9 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* ---------- 4/5. call-ins and stop and search ---------- */
 function callInRoll(){const w=H(),t=tier();if(t<1||w.ci===day())return;if(Math.random()>=H250.callIn[t])return;w.ci=day();setTimeout(()=>{if(free())copStop('callin')},700)}
 let lastAt=null;
-function moveCheck(){if(lastAt===null){lastAt=S.at;return}if(S.at===lastAt)return;lastAt=S.at;const w=H(),t=tier();
- if(t<2||!carrying()||day()-w.stopD<H250.stopGap||!adultish())return;if(Math.random()>=H250.stop[t])return;w.stopD=day();setTimeout(()=>{if(free())copStop('stop')},800)}
-function copStop(kind){const w=H();w.stopD=day();const talk=(S.sk&&S.sk.talk)||3,ok=Math.min(.85,.3+talk*.07),hot=NAMES[tier()].toLowerCase();
+function moveCheck(){const w0=H();if(w0.pstop&&w0.stopD>=day()-1&&carrying()){if(free()&&!window._ps250){window._ps250=1;setTimeout(()=>{window._ps250=0;if(free()&&H().pstop){H().pstop=0;copStop('stop')}},600)}}else if(w0.pstop)w0.pstop=0;if(lastAt===null){lastAt=S.at;return}if(S.at===lastAt)return;lastAt=S.at;const w=H(),t=tier();
+ if(t<2||!carrying()||day()-w.stopD<H250.stopGap||!adultish())return;if(Math.random()>=H250.stop[t])return;w.stopD=day();w.pstop=1;setTimeout(()=>{if(free()&&w.pstop){w.pstop=0;copStop('stop')}},800)}
+function copStop(kind){const w=H();w.stopD=day();w.pstop=0;const talk=(S.sk&&S.sk.talk)||3,ok=Math.min(.85,.3+talk*.07),hot=NAMES[tier()].toLowerCase();
  const title=kind==='callin'?'Somebody called it in':'Stop and search',
   text=kind==='callin'?`A car rolled up right after that sale. Somebody on the block called it in. You are ${hot} right now and you still have product on you.`:`Twelve stopped you on ${BLOCKS[S.at]}. You are ${hot} and you got product on you. He wants to see your pockets.`;
  card(kind==='callin'?'h250_callin':'h250_stop',title,text,[
@@ -13919,7 +13920,7 @@ function copStop(kind){const w=H();w.stopD=day();const talk=(S.sk&&S.sk.talk)||3
 /* ---------- 7. quiet days cool faster, grow ticks, retakes ---------- */
 function dayTick(){const w=H();if(S.over||S.pr)return;
  if(w.ll!==day()&&w.ls<day()-1&&(S.heat||0)>0){w.ll=day();heatAdd(-H250.quietCool)}
- w.grow.forEach(p=>{if(p.st>=1&&p.st<=3&&day()-p.d>=H250.stageDays){p.st++;p.d=day();p.w=0}});
+ w.grow.forEach(p=>{if(p.st>=1&&p.st<=3&&day()-p.d>=H250.stageDays-((p.a||{}).speed?1:0)){p.st++;p.d=day();p.w=0}});
  const plants=w.grow.filter(p=>p.st>=1).length;
  if(plants&&tier()>=2&&Math.random()<plants*H250.raidPerPlant)setTimeout(()=>{if(free())safe(()=>raid())},1200);
  safe(()=>(S.owner||[]).forEach((o,i)=>{if(o==='me'){if(w.own[i]==null)w.own[i]=day()}else delete w.own[i]}));
@@ -13945,10 +13946,10 @@ const STN=['Empty pot','Seed in','Young plant','Flowering','Ready'];
 function growHTML(){const w=H(),where=spot();let h=`<div class="sec">Grow room</div>`;
  if(!adultish())return h+`<div class="row"><div class="info"><div class="t">Not yet</div><div class="s">You can grow once you are 16.</div></div></div>`;
  if(!where)return h+`<div class="row"><div class="info"><div class="t">No room to grow</div><div class="s">You need your own place (apartment or better) or a trap house.</div></div></div>`;
- h+=w.grow.map((p,i)=>{const left=p.st>=1&&p.st<=3?Math.max(0,H250.stageDays-(day()-p.d)):0;
+ h+=w.grow.map((p,i)=>{const sd=H250.stageDays-((p.a||{}).speed?1:0),left=p.st>=1&&p.st<=3?Math.max(0,sd-(day()-p.d)):0,A=p.a||{},adds=p.st>=1&&p.st<=3?Object.entries(H250.add).filter(([k])=>!A[k]).map(([k,a])=>`<button class="btn" data-h250="add" data-k="${k}" data-i="${i}" ${S.cash<a.c?'disabled':''} title="${a.txt}">${a.n} ${$$(a.c)}</button>`).join(''):'',on=Object.keys(A).filter(k=>A[k]).map(k=>H250.add[k].n).join(', ');
   const btn=p.st===0?`<button class="btn go" data-h250="seed" data-i="${i}" ${S.cash<H250.seed?'disabled':''}>Plant seed ${$$(H250.seed)}</button>`:p.st===4?`<button class="btn green" data-h250="harv" data-i="${i}">Harvest</button>`:p.w?'<span class="chip">Watered</span>':`<button class="btn" data-h250="water" data-i="${i}">Water</button>`;
-  return `<div class="row"><div class="info"><div class="t">🪴 Pot ${i+1} · ${STN[p.st]}</div><div class="s">${p.st===0?'Ready for a seed.':p.st===4?`Watered ${p.wt} time${p.wt===1?'':'s'}. Ready to cut.`:`Next stage in ${left} day${left===1?'':'s'}. Watered ${p.wt||0} of 3.`}</div></div>${btn}</div>`}).join('');
- if(w.grow.length<H250.pots)h+=`<div class="row"><div class="info"><div class="t">Add a pot</div><div class="s">Grows at your ${where}. Water once each stage for a bigger, better harvest. Plants draw raids when you are hot.</div></div><button class="btn" data-h250="pot" ${S.cash<H250.pot?'disabled':''}>${$$(H250.pot)}</button></div>`;
+  return `<div class="row"><div class="info"><div class="t">🪴 Pot ${i+1} · ${STN[p.st]}</div><div class="s">${p.st===0?'Ready for a seed.':p.st===4?`Watered ${p.wt} time${p.wt===1?'':'s'}. Ready to cut.`:`Next stage in ${left} day${left===1?'':'s'}. Watered ${p.wt||0} of 3.`}${on?` Using: ${on}.`:''}</div>${adds?`<div class="btns" style="margin-top:4px">${adds}</div>`:''}</div>${btn}</div>`}).join('');
+ if(w.grow.length<H250.pots)h+=`<div class="row"><div class="info"><div class="t">Add a pot</div><div class="s">Grows at your ${where}. Water once each stage for a bigger, better harvest. Fertilizer, Speed Grow and PGR each help in their own way. Plants draw raids when you are hot.</div></div><button class="btn" data-h250="pot" ${S.cash<H250.pot?'disabled':''}>${$$(H250.pot)}</button></div>`;
  return h}
 function kitchenHTML(){const w=H(),where=spot();let h=`<div class="sec">Kitchen</div>`;if(!adultish()||!where)return h+`<div class="row"><div class="info"><div class="t">No kitchen</div><div class="s">${adultish()?'You need your own place or a trap house to cook.':'You can cook once you are 16.'}</div></div></div>`;
  const done=w.cookD===day();
@@ -13958,9 +13959,10 @@ const _pt=paneTraps;paneTraps=function(){let h=_pt.apply(this,arguments);try{h+=
 
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-h250]');if(!b)return;e.preventDefault();e.stopPropagation();const w=H(),k=b.dataset.h250,i=+b.dataset.i,p=w.grow[i];
  if(k==='pot'){if(S.cash<H250.pot||w.grow.length>=H250.pots)return;S.cash-=H250.pot;w.grow.push({st:0,w:0,wt:0,d:day()});say('Set up a new pot.')}
- else if(k==='seed'&&p){if(S.cash<H250.seed)return;S.cash-=H250.seed;p.st=1;p.d=day();p.w=0;p.wt=0;p.c=H250.seed;say('Planted a seed.')}
+ else if(k==='seed'&&p){if(S.cash<H250.seed)return;S.cash-=H250.seed;p.st=1;p.d=day();p.w=0;p.wt=0;p.c=H250.seed;p.a={};say('Planted a seed.')}
+ else if(k==='add'&&p&&p.st>=1&&p.st<=3){const a=H250.add[b.dataset.k];p.a=p.a||{};if(!a||p.a[b.dataset.k]||S.cash<a.c)return;S.cash-=a.c;p.a[b.dataset.k]=1;p.c=(p.c||H250.seed)+a.c;say(`Added ${a.n} to pot ${i+1}.`)}
  else if(k==='water'&&p&&!p.w&&p.st>=1&&p.st<=3){p.w=1;p.wt=(p.wt||0)+1;say('Watered the plant.')}
- else if(k==='harv'&&p&&p.st===4){const n=H250.harvestBase+H250.perWater*Math.min(3,p.wt||0),q=50+Math.min(3,p.wt||0)*15;if(!roomFor('loud',n)){say(`No room on you for ${n} g. Make room first.`);toast('No room. Make space, then harvest.',false);return render()}addGood('loud',n,q,p.c||H250.seed);p.st=0;p.w=0;p.wt=0;say(`Harvested ${n} g of Weed.`);card('h250_harvest','Harvest',`You cut it down and bagged ${n} g of your own Weed. ${q>=90?'Top shelf.':q>=70?'Solid pack.':'Mid, but it is yours.'}`,[['Nice']]);return}
+ else if(k==='harv'&&p&&p.st===4){const A=p.a||{},ym=1+Object.keys(A).reduce((t,k)=>t+(A[k]?H250.add[k].y:0),0),qa=Object.keys(A).reduce((t,k)=>t+(A[k]?H250.add[k].q:0),0),n=Math.round((H250.harvestBase+H250.perWater*Math.min(3,p.wt||0))*ym),q=Math.max(20,Math.min(98,50+Math.min(3,p.wt||0)*12+qa));if(!roomFor('loud',n)){say(`No room on you for ${n} g. Make room first.`);toast('No room. Make space, then harvest.',false);return render()}addGood('loud',n,q,p.c||H250.seed);p.st=0;p.w=0;p.wt=0;p.a={};say(`Harvested ${n} g of Weed.`);card('h250_harvest','Harvest',`You cut it down and bagged ${n} g of your own Weed. ${q>=90?'Top shelf.':q>=70?'Solid pack.':'Mid, but it is yours.'}`,[['Nice']]);return}
  else if(k==='gear'){const G0=GEAR[b.dataset.k];if(!G0||w.gear[b.dataset.k]||S.cash<G0.c)return;S.cash-=G0.c;w.gear[b.dataset.k]=1;say(`Bought a ${G0.n}.`)}
  else if(k==='cook'){const r=RECIPES.find(x=>x.id===b.dataset.k);if(!r||w.cookD===day()||S.cash<r.sup)return;if(!roomFor(r.id,r.out)){say('No room on you for the batch. Make room first.');return render()}if(spendEn(8)===false)return;S.cash-=r.sup;w.cookD=day();return cookGame(r)}
  else if(k==='ret'){const pr=lawPrice();if(w.ret||caseOpen()||cleanCash()<pr)return;S.cash-=pr;S.clean=Math.max(0,(S.clean||0)-pr);w.ret=1;say('Cole is on retainer. Your next bust, he fights the search.');$('modal').hidden=true}
@@ -14014,8 +14016,68 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(k==='own'){S.owner[S.at]='me';w.own[S.at]=day()-30;return said('you own '+BLOCKS[S.at])}
  if(k==='rt'){const mine=(S.owner||[]).map((o,i)=>o==='me'?i:-1).filter(i=>i>=0);if(!mine.length){S.owner[S.at]='me'}(S.owner||[]).forEach((o,i)=>{if(o==='me')w.own[i]=day()-30});w.rt=-99;retakeRoll(true);if($('modal').hidden)said('no rival crew to send')}
 },true);
-try{TUT.push(['Heat tiers','Heat now reads Cold, Warm, Hot or Burning next to the bar. Bigger sales and selling on the same block twice in a day heat you up faster. The hotter you are, the more new numbers are cops, the more sales get called in, and cops stop and search you when you move with product. A day with no sales cools you off faster.'],['Grow and cook','Open the Trap house app. With your own place or a trap house (16+), set up pots and grow Weed: water once each stage for a bigger harvest. In the Kitchen, cook Lean, Percs or Molly once a day. Keep the heat in the green zone. Plants draw raids when you are hot.'],['Gangs come back','A crew you took a block from can come back for it. Pull up and hold it, send your soldiers, or let it go.'],['Stash defense','Attorney Cole can go on retainer (clean money only). Your next bust, he fights the search and you keep your product.'])}catch(e){}
+try{TUT.push(['Heat tiers','Heat now reads Cold, Warm, Hot or Burning next to the bar. Bigger sales and selling on the same block twice in a day heat you up faster. The hotter you are, the more new numbers are cops, the more sales get called in, and cops stop and search you when you move with product. A day with no sales cools you off faster.'],['Grow and cook','Open the Trap house app. With your own place or a trap house (16+), set up pots and grow Weed: water once each stage for a bigger harvest. In the Kitchen, cook Lean, Percs or Molly once a day. Keep the heat in the green zone. Plants draw raids when you are hot. Fertilizer grows more, Speed Grow grows faster, PGR grows a lot more but worse quality.'],['Gangs come back','A crew you took a block from can come back for it. Pull up and hold it, send your soldiers, or let it go.'],['Stash defense','Attorney Cole can go on retainer (clean money only). Your next bust, he fights the search and you keep your product.'])}catch(e){}
 window.l250={H250,tier,saleHeat,copStop,retake,retakeRoll,cookGame,growHTML,kitchenHTML,dayTick};
+})();
+</script>
+
+<script id="skin251js">
+/* skin251: runners can get caught. Every day a trap worker sells, heat and his hustle decide if twelve grabs him. Caught: the product on him is gone, he sits in county until court. You can bond him out, put money on his books every week, or leave him. At court he takes his time or walks, and he either keeps his mouth shut or snitches. Loyalty, books and bond all lower the snitch odds. */
+(function(){if(window._sk251)return;window._sk251=1;
+const C251={catchBy:[.01,.03,.06,.10],hustleCut:.08,bondBase:1500,bondPerTier:1200,books:100,booksEvery:7,courtIn:[5,9],sentence:[12,30],snitchBase:.32,loyCut:.025,booksCut:.12,bondCut:.15,neglectAdd:.1,snitchHeat:20};
+const $=id=>document.getElementById(id);
+const safe=(f,d)=>{try{return f()}catch(e){return d}};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const day=()=>S.day||0;const $$=n=>'$'+Math.round(n).toLocaleString();
+const tier=()=>safe(()=>heatTier(),0);
+const free=()=>!window.FF&&!mgOn&&$('modal')&&$('modal').hidden&&S&&!S.over&&!S.pr&&!S.inJail;
+const art=k=>safe(()=>ARTX(k+'_'+S.char)||ARTX(k),'');
+const pic=k=>{const u=art(k);return u?`<img src="${u}" alt="" style="width:100%;max-height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px">`:''};
+const her=w=>safe(()=>wHer(w),false);const he=w=>her(w)?'she':'he',him=w=>her(w)?'her':'him',his=w=>her(w)?'her':'his';
+const jailed=()=>(S.workers||[]).filter(w=>w.jail);
+const queue=[];function show(k,t,p){queue.push([k,t,p]);setTimeout(flush,900)}
+function flush(){if(!queue.length||!free())return;const [k,t,p]=queue.shift();modal(`${pic(k)}<h2>${t}</h2><p>${p}</p><div class="btns"><button class="btn go" id="j251ok">Bet</button></div>`);$('j251ok').onclick=()=>{$('modal').hidden=true;render();setTimeout(flush,400)}}
+function bondAmt(w){return C251.bondBase+tier()*C251.bondPerTier+Math.round((w.hustle||3)*150)}
+function catchOdds(w){return Math.max(.003,C251.catchBy[tier()]*(1.3-(w.hustle||3)*C251.hustleCut))}
+function grab(w){const bi=Object.keys(S.traps||{}).find(k=>S.traps[k]&&S.traps[k].w===w.id);
+ if(bi!=null){const t=S.traps[bi];t.w=null;if(t.mgr===w.id)t.mgr=null}
+ w.stash={};const court=day()+R(C251.courtIn[0],C251.courtIn[1]);
+ w.jail={d:day(),court,bond:bondAmt(w),books:day()-C251.booksEvery,out:0,st:'county',at:bi!=null?+bi:null};w.low=court+999;
+ safe(()=>phoneMsg(w.name,`They got me on ${bi!=null?BLOCKS[bi]:'the block'}. Took the pack. Court is day ${court}. Don't leave me in here.`));
+ show('h251_caught',`${w.name} got caught`,`Twelve grabbed ${w.name} working ${bi!=null?BLOCKS[bi]:'the block'}. The product on ${him(w)} is gone. ${he(w)[0].toUpperCase()+he(w).slice(1)} sits in county until court on day ${court}. Bond is ${$$(w.jail.bond)}. Put money on ${his(w)} books or bond ${him(w)} out, or ${he(w)} might start talking.`)}
+const _rt=runTraps;runTraps=function(){const before={};(S.workers||[]).forEach(w=>before[w.id]=w.sales||0);const r=_rt.apply(this,arguments);
+ try{(S.workers||[]).forEach(w=>{if(w.jail||(w.sales||0)<=before[w.id])return;if(Math.random()<(w.f251?1:catchOdds(w))){w.f251=0;grab(w)}})}catch(e){console.error('sk251',e)}return r};
+function snitchOdds(w){const J=w.jail;let p=C251.snitchBase-(w.loyal||0)*C251.loyCut;if(day()-J.books<=C251.booksEvery)p-=C251.booksCut;if(J.out)p-=C251.bondCut;if(day()-J.books>C251.booksEvery*2)p+=C251.neglectAdd;return Math.max(.03,Math.min(.8,p))}
+function court(w){const J=w.jail;const flip=w.f251s?1:Math.random()<snitchOdds(w);w.f251s=0;
+ if(flip){S.heat=Math.min(100,(S.heat||0)+C251.snitchHeat);S.workers=S.workers.filter(x=>x!==w);safe(()=>{const X=S.x8=S.x8||{};if(!X.case){X.case={p:20,open:day(),act:-1,law:-9}}});
+  say(`${w.name} snitched. Heat +${C251.snitchHeat} and a detective opened a case.`);return show('h251_snitch',`${w.name} snitched`,`${w.name} took a deal and gave them your name. ${he(w)[0].toUpperCase()+he(w).slice(1)} is gone from your team, your heat jumped, and a detective is building a case on you now.`)}
+ w.loyal=Math.min(10,(w.loyal||0)+2);const walk=J.out&&Math.random()<.5||Math.random()<.25;
+ if(walk){w.jail=null;w.low=day();say(`${w.name} beat the case and kept quiet.`);return show('h251_held',`${w.name} walked`,`The case fell apart and ${w.name} never said your name. Loyalty up. Put ${him(w)} back on a trap when you are ready.`)}
+ const yrs=R(C251.sentence[0],C251.sentence[1]);J.st='prison';J.rel=day()+yrs;J.out=0;w.low=J.rel+999;say(`${w.name} took ${yrs} days and kept quiet.`);
+ show('h251_held',`${w.name} kept ${his(w)} mouth shut`,`${w.name} took ${yrs} days instead of talking. Keep money on ${his(w)} books and ${he(w)} comes home loyal.`)}
+function tick(){(S.workers||[]).slice().forEach(w=>{const J=w.jail;if(!J)return;
+ if(day()-J.books>C251.booksEvery&&(day()-J.books)%C251.booksEvery===1)w.loyal=Math.max(0,(w.loyal||0)-1);
+ if(J.st!=='prison'&&day()>=J.court)return court(w);
+ if(J.st==='prison'&&day()>=J.rel){w.jail=null;w.low=day();const kept=day()-J.books<=C251.booksEvery*2;w.loyal=Math.min(10,(w.loyal||0)+(kept?2:-2));say(`${w.name} is home.${kept?' You held '+him(w)+' down, '+he(w)+' won\'t forget it.':' You did not hold '+him(w)+' down. '+he(w)[0].toUpperCase()+he(w).slice(1)+' noticed.'}`)}})}
+const _sd=shipDay;shipDay=function(){const r=_sd.apply(this,arguments);try{if(S&&!S.over)tick()}catch(e){console.error('sk251',e)}return r};
+function lockedHTML(){const L=jailed();if(!L.length)return '';let h='<div class="sec">Locked up</div>';
+ L.forEach((w,i)=>{const J=w.jail,b=day()-J.books<=C251.booksEvery,pr=J.st==='prison';
+  h+=`<div class="row" style="flex-wrap:wrap"><div class="info"><div class="t">⛓️ ${esc(w.name)}</div><div class="s">${pr?`Doing time. Home on day ${J.rel}.`:J.out?`Out on bond. Court on day ${J.court}. ${he(w)[0].toUpperCase()+he(w).slice(1)} can work till then.`:`In county. Court on day ${J.court}. Bond ${$$(J.bond)}.`} Books: ${b?'covered this week':'empty'}.</div></div><div class="btns" style="width:100%">${!J.out&&!pr?`<button class="btn go" data-j251="bond" data-id="${esc(w.id)}" ${S.cash<J.bond?'disabled':''}>Bond out ${$$(J.bond)}</button>`:''}${J.out?'':`<button class="btn" data-j251="books" data-id="${esc(w.id)}" ${b||S.cash<C251.books?'disabled':''}>${b?'Books covered':'Put '+$$(C251.books)+' on books'}</button>`}</div></div>`});return h}
+const _pt=paneTraps;paneTraps=function(){let h=_pt.apply(this,arguments);try{h=h.replace('<div class="sec">Trap houses</div>','<div class="sec">Trap houses</div>'+lockedHTML())}catch(e){}return h};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-j251]');if(!b)return;e.preventDefault();e.stopPropagation();const w=(S.workers||[]).find(x=>String(x.id)===b.dataset.id);if(!w||!w.jail)return;const J=w.jail;
+ if(b.dataset.j251==='books'){if(S.cash<C251.books||day()-J.books<=C251.booksEvery)return;S.cash-=C251.books;J.books=day();w.loyal=Math.min(10,(w.loyal||0)+1);say(`Put ${$$(C251.books)} on ${w.name}'s books.`)}
+ if(b.dataset.j251==='bond'){if(S.cash<J.bond||J.out)return;S.cash-=J.bond;J.out=1;J.books=day();w.low=day();say(`Bonded ${w.name} out. Court is still day ${J.court}.`);show('h251_bond',`${w.name} is out`,`You paid the bondsman ${$$(J.bond)}. ${w.name} is out until court on day ${J.court}. ${he(w)[0].toUpperCase()+he(w).slice(1)} can work a trap again till then.`)}
+ render()},true);
+/* bonded workers stay out of the trap only once court comes; jail blocks them from being put back */
+const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!mc.querySelector('[data-d251]')){const d=document.createElement('div');d.innerHTML=`<div class="sec">Runners and jail (new)</div><div class="btns"><button class="btn" data-d251="grab">Grab a runner now</button><button class="btn" data-d251="court">Court today</button><button class="btn" data-d251="snitch">Next court: snitch</button><button class="btn" data-d251="home">Free all</button></div>`;mc.appendChild(d)}}catch(e){}return r};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d251]');if(!b)return;e.preventDefault();e.stopPropagation();$('modal').hidden=true;const k=b.dataset.d251,W=S.workers||[];
+ if(k==='grab'){let w=W.find(x=>!x.jail);if(!w){w={id:'Dev'+day(),name:'Lil Dev',hustle:4,loyal:5,wage:200,sales:0,from:S.at};W.push(w);S.workers=W}grab(w)}
+ if(k==='court')jailed().forEach(w=>{if(w.jail.st!=='prison')w.jail.court=day()});
+ if(k==='snitch')jailed().forEach(w=>w.f251s=1);
+ if(k==='home')jailed().forEach(w=>{w.jail=null;w.low=day()});
+ say('Dev: runners '+k);render();flush()},true);
+try{TUT.push(['Runners get caught','The hotter you are, the more your trap workers get grabbed. Better hustlers get caught less. When one gets locked up, open the Trap house app: bond them out or put money on their books every week. Loyal, looked-after people keep their mouth shut. Leave them hanging and they might snitch, which brings heat and a detective case.'])}catch(e){}
+window.l251={C251,grab,court,tick,catchOdds,snitchOdds,lockedHTML};
 })();
 </script>
 
