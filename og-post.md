@@ -18,6 +18,9 @@
 **⚔️ Gangs come back**
 Own a block long enough and the crew you took it from texts that they want it back. Hold it, send soldiers or let it go.
 
+**💬 New Discord**
+The server got rebuilt. Just chat in 💬│the-block and you rank up on your own: 🧢 Corner Boy → 💊 Petty Dealer → 🧠 Middle Man → 📦 Supplier → 🔌 The Connect → 👑 Kingpin. Bugs go in 🐛│bug-reports, ideas in 💡│ideas, updates in 📢│patch-notes. Real bug reports and ideas that get built earn 🐛 Bug Hunter and 💡 Mastermind.
+
 **🛠️ Dev menu (OG only)**
 Hit Dev next to Menu, scroll to the bottom:
 - **Heat & hustle:** Cold / Warm / Hot / Burning, Next new number is a cop, Stop and search, Call-in, Cole retainer on, 6 pots seeded, Grow +1 stage, Cook gear, Reset cook day, Gang retake now, Own this block.
