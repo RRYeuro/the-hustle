@@ -1,0 +1,19 @@
+<script id="skin252js">
+/* skin252: first-time guide cards for the heat & hustle pack. Shows once each: when your heat first hits Hot, when you can first grow and cook, when you first own a block a gang can take back, and when you first hire a trap worker. One card at a time, never during a mini game or jail. */
+(function(){if(window._sk252)return;window._sk252=1;
+const $=id=>document.getElementById(id);const safe=(f,d)=>{try{return f()}catch(e){return d}};
+const free=()=>!window.FF&&!mgOn&&$('modal')&&$('modal').hidden&&S&&!S.over&&!S.pr&&!S.inJail&&!S.prison&&!S.noTips252;
+const seen=()=>{S.g252=S.g252||{};return S.g252};
+const CARDS=[
+ ['hot',()=>safe(()=>heatTier()>=2,false),'You are Hot','Your heat hit Hot. Now cops stop and search you when you move blocks with product on you, more sales get called in, and more new numbers are undercover. A day with no sales cools you off faster. Burning is worse.'],
+ ['grow',()=>(S.age||14)>=16&&safe(()=>Object.keys(S.traps||{}).some(k=>S.traps[k])||['apt','condo','house'].includes(S.home),false),'You can grow and cook now','You got a place of your own. Open the Phone, then the Trap house app: the Grow room has pots for your own Weed (water every stage, add Fertilizer, Speed Grow or PGR), and the Kitchen cooks Lean, Percs or Molly once a day.'],
+ ['block',()=>(S.owner||[]).includes('me'),'Your block, for now','You own a block. The crew you took it from can come back for it. When they text, pull up and hold it, send your soldiers, or let it go.'],
+ ['runner',()=>(S.workers||[]).length>0,'Your people can get caught','Your trap workers can get grabbed, more when you are hot and when they are sloppy. When one gets locked up, open the Trap house app: bond them out, put money on their books, or get Cole on their case. Leave them hanging and they might snitch.']];
+function check(){if(!free())return;const g=seen();for(const [k,ok,t,p] of CARDS){if(g[k])continue;if(!safe(ok,false))continue;g[k]=1;
+ modal(`<div class="sec" style="margin:0">New</div><h2>${t}</h2><p>${p}</p><div class="btns"><button class="btn go" id="g252ok">Got it</button></div>`);$('g252ok').onclick=()=>{$('modal').hidden=true;render()};return}}
+const _sd=shipDay;shipDay=function(){const r=_sd.apply(this,arguments);try{setTimeout(check,1500)}catch(e){}return r};
+const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!mc.querySelector('[data-d252]')){const d=document.createElement('div');d.innerHTML='<div class="sec">Guide cards (new)</div><div class="btns"><button class="btn" data-d252="reset">Show guide cards again</button></div>';mc.appendChild(d)}}catch(e){}return r};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d252]');if(!b)return;e.preventDefault();e.stopPropagation();S.g252={};$('modal').hidden=true;say('Dev: guide cards reset');render();setTimeout(check,300)},true);
+window.l252={check,CARDS};
+})();
+</script>
