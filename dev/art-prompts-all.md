@@ -1,3 +1,3 @@
-# Art list (missing: 12)
+# Art list (missing: 0)
 
-Runners and jail: Tank and Lucky grids still missing (sections 6 and 5 of dev/make-runners-jail.txt). Lucky/Val portraits: dev/make-lucky-val-portraits.txt.
+All pictures are in. Pending: Lucky/Val portraits (dev/make-lucky-val-portraits.txt).
