@@ -564,3 +564,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - Dec 20: grow rebalance (28 g + 14 g a watering, 3-day stages) with Fertilizer/Speed Grow/PGR; 11 core heat checks now read the tier cutoffs (HTC); missed stop and search waits for the popup to close; skin251 runners get caught (hustle + heat), county, books, bond, court, snitch or hold it down.
 - Dec 20: Cole can take a runner's case (clean cash; halves the sentence, lowers snitch odds, better shot at walking); visit popup when you put money on books (line depends on loyalty); hire list shows catch risk (Careful/Average/Sloppy); skin252 one-time guide cards (Hot heat, grow/cook unlocked, owning a block, first trap worker). Art pending: dev/make-cole-runner.txt (h252_cole).
 - Dec 20: v228 bump (heat & hustle, runners and jail, grow and cook, gangs come back). Cole runner art in.
+- 2026-12-20: runners unlock at 16 (was 18): hire button, dealer orders, runners list, canPut
