@@ -13847,4 +13847,175 @@ try{TUT.push(['Warnings','Hits do not come out of nowhere. When a raid, an ambus
 window.l249={raidWarn,ambWarn,crewWarn,tick};
 })();
 </script>
+<script id="skin250js">
+/* skin250: heat & hustle pack. Heat tiers (Cold/Warm/Hot/Burning) drive everything: heat per sale scales with weight, undercover odds and call-ins rise with heat, cops stop and search you when you move hot and carrying, quiet days cool you faster, Cole can keep your stash on your next bust, you can grow weed and cook percs/lean/molly, and gangs come back for blocks you took. All tuning lives in H250 at the top. */
+(function(){if(window._sk250)return;window._sk250=1;
+const H250={
+ cut:[25,50,75],                       /* heat where Warm, Hot, Burning start */
+ uc:[.02,.06,.12,.20],                 /* chance a new number is a cop, by tier */
+ callIn:[0,.08,.18,.30],               /* chance a sale gets called in, by tier (max 1 a day) */
+ stop:[0,0,.15,.28],                   /* chance of a stop and search when you move blocks carrying, by tier */
+ stopGap:3, quietCool:3,
+ pot:500, seed:300, pots:6, stageDays:2, harvestBase:84, perWater:28,
+ raidPerPlant:.015,
+ retakeChance:.08, retakeGap:12, retakeMinOwn:7,
+ law:{base:3000,perHeat:100}
+};
+const NAMES=['Cold','Warm','Hot','Burning'],COLS=['#7fc8ff','#f5c43a','#f5893a','#e8504a'];
+const RECIPES=[
+ {id:'phones',n:'Lean',gear:null,sup:240,supN:'Codeine and promethazine',out:16,heat:2,txt:'Cook a pint on the stove.'},
+ {id:'percs',n:'Percs',gear:'press',sup:350,supN:'Pill powder',out:60,heat:3,txt:'Press a batch of pills.'},
+ {id:'kicks',n:'Molly',gear:'glass',sup:400,supN:'Chemicals',out:28,heat:4,txt:'Cook an ounce in the lab glass.'}];
+const GEAR={press:{n:'Pill press',c:5000},glass:{n:'Lab glass',c:3000}};
+const $=id=>document.getElementById(id);
+const safe=(f,d)=>{try{return f()}catch(e){return d}};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const day=()=>S.day||0;
+const $$=n=>'$'+Math.round(n).toLocaleString();
+const H=()=>{S.h250=S.h250||{sb:{},ls:-99,ci:-99,stopD:-99,ll:-99,grow:[],gear:{},cookD:-99,own:{},rt:-99,ret:0};const h=S.h250;h.grow=h.grow||[];h.gear=h.gear||{};h.own=h.own||{};h.sb=h.sb||{};return h};
+const heatAdd=d=>{S.heat=Math.max(0,Math.min(100,(S.heat||0)+d))};
+function tier(){const v=S&&S.heat||0;return v>=H250.cut[2]?3:v>=H250.cut[1]?2:v>=H250.cut[0]?1:0}
+window.heatTier=tier;window.heatTierName=()=>NAMES[tier()];
+const free=()=>!window.FF&&!mgOn&&$('modal')&&$('modal').hidden&&S&&!S.over&&!S.pr&&!S.inJail&&!S.prison;
+const caseOpen=()=>safe(()=>!!(S.x8&&S.x8.case),false);
+const carrying=()=>GOODS.some(g=>(S.inv[g.id]||0)>0);
+const art=k=>safe(()=>ARTX(k+'_'+S.char)||ARTX(k),'');
+const pic=k=>{const u=art(k);return u?`<img src="${u}" alt="" style="width:100%;max-height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px">`:''};
+const adultish=()=>(S.age||14)>=16;
+function card(k,title,text,opts){window._o250=opts;modal(`${pic(k)}<h2>${title}</h2><p>${text}</p><div class="btns">${opts.map((o,i)=>`<button class="btn ${o[2]||(i?'':'go')}" data-o250="${i}" ${o[3]?'disabled':''}>${o[0]}</button>`).join('')}</div>`)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-o250]');if(!b)return;e.preventDefault();e.stopPropagation();const o=window._o250&&window._o250[+b.dataset.o250];$('modal').hidden=true;try{if(o&&o[1])o[1]()}catch(er){console.error('sk250',er)}try{checkEnd()}catch(er){}render()},true);
+function loseCarried(){GOODS.forEach(g=>{S.inv[g.id]=0;S.paid[g.id]=0;S.fake[g.id]=0;S.q[g.id]=50})}
+function addGood(id,n,q,cost){const g=G(id),h=S.inv[id]||0;S.q[id]=Math.round(((S.q[id]||50)*h+q*n)/(h+n));S.paid[id]=Math.round(((S.paid[id]||0)*h+cost)/(h+n));S.inv[id]=h+n}
+const roomFor=(id,n)=>safe(()=>used()+n*G(id).sp<=S.cap+.01,true);
+
+/* ---------- 1. tier on the heat bar ---------- */
+const _rn=render;render=function(){const r=_rn.apply(this,arguments);try{if(S&&S.heat!=null){const e=$('heat');if(e){const t=tier();e.innerHTML=`${S.heat} <span style="font-size:.72em;font-weight:700;color:${COLS[t]}">${NAMES[t]}</span>`}moveCheck()}}catch(er){}return r};
+
+/* ---------- 2. heat per sale by weight ---------- */
+function saleHeat(n,g){const u=g.unit;let h=u==='g'?(n>=112?4:n>=28?2:1):u==='pills'?(n>=100?4:n>=50?2:1):(n>=32?4:n>=16?2:1);
+ const w=H();if(w.sb[S.at]===day())h+=1;w.sb[S.at]=day();if(caseOpen())h*=2;return h}
+const _sc=serveCusto;serveCusto=function(ci,fromText,o){const c=S.custos&&S.custos[ci];if(!c)return _sc.apply(this,arguments);
+ const w=H(),gid=(o&&o.gid)||c.gid,g=G(gid),inv0=S.inv[gid]||0,h0=S.heat||0;
+ if((c.buys||0)<2&&!c.r250){c.r250=1;c.uc=w.fuc?true:Math.random()<H250.uc[tier()];w.fuc=0}
+ const r=_sc.apply(this,arguments);
+ try{const sold=inv0-(S.inv[gid]||0);if(sold>0&&g){heatAdd(saleHeat(sold,g)-1);w.ls=day();callInRoll()}}catch(er){console.error('sk250 sale',er)}
+ return r};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a="w5b_ord"]');if(!b)return;try{const o=b5().ord[+b.dataset.i];if(!o)return;const g=G(o.g),before=S.inv[o.g]||0;setTimeout(()=>{try{const sold=before-(S.inv[o.g]||0);if(sold>0){heatAdd(saleHeat(sold,g));H().ls=day();render()}}catch(er){}},0)}catch(er){}},true);
+
+/* ---------- 4/5. call-ins and stop and search ---------- */
+function callInRoll(){const w=H(),t=tier();if(t<1||w.ci===day())return;if(Math.random()>=H250.callIn[t])return;w.ci=day();setTimeout(()=>{if(free())copStop('callin')},700)}
+let lastAt=null;
+function moveCheck(){if(lastAt===null){lastAt=S.at;return}if(S.at===lastAt)return;lastAt=S.at;const w=H(),t=tier();
+ if(t<2||!carrying()||day()-w.stopD<H250.stopGap||!adultish())return;if(Math.random()>=H250.stop[t])return;w.stopD=day();setTimeout(()=>{if(free())copStop('stop')},800)}
+function copStop(kind){const w=H();w.stopD=day();const talk=(S.sk&&S.sk.talk)||3,ok=Math.min(.85,.3+talk*.07),hot=NAMES[tier()].toLowerCase();
+ const title=kind==='callin'?'Somebody called it in':'Stop and search',
+  text=kind==='callin'?`A car rolled up right after that sale. Somebody on the block called it in. You are ${hot} right now and you still have product on you.`:`Twelve stopped you on ${BLOCKS[S.at]}. You are ${hot} and you got product on you. He wants to see your pockets.`;
+ card(kind==='callin'?'h250_callin':'h250_stop',title,text,[
+  ['Play it cool',()=>{if(Math.random()<ok){heatAdd(-2);say('You kept it together. He let you walk.')}else{loseCarried();heatAdd(10);say('He found it. They took everything on you. Heat +10.')}}],
+  ['Run',()=>{chase(esc=>{try{close()}catch(er){}if(esc){heatAdd(6);say('You lost them. Heat up.')}else{busted()}render()})}],
+  ['Toss it',()=>{loseCarried();heatAdd(-5);say('You dropped the pack before he got close. Nothing on you, nothing to charge.')},'red']])}
+
+/* ---------- 7. quiet days cool faster, grow ticks, retakes ---------- */
+function dayTick(){const w=H();if(S.over||S.pr)return;
+ if(w.ll!==day()&&w.ls<day()-1&&(S.heat||0)>0){w.ll=day();heatAdd(-H250.quietCool)}
+ w.grow.forEach(p=>{if(p.st>=1&&p.st<=3&&day()-p.d>=H250.stageDays){p.st++;p.d=day();p.w=0}});
+ const plants=w.grow.filter(p=>p.st>=1).length;
+ if(plants&&tier()>=2&&Math.random()<plants*H250.raidPerPlant)setTimeout(()=>{if(free())safe(()=>raid())},1200);
+ safe(()=>(S.owner||[]).forEach((o,i)=>{if(o==='me'){if(w.own[i]==null)w.own[i]=day()}else delete w.own[i]}));
+ retakeRoll()}
+const _sd=shipDay;shipDay=function(){const r=_sd.apply(this,arguments);try{if(S&&!S.over)dayTick()}catch(er){console.error('sk250 day',er)}return r};
+
+/* ---------- raids rip the plants ---------- */
+const _rd=raid;raid=function(){const w=H(),had=w.grow.filter(p=>p.st>=1).length;const r=_rd.apply(this,arguments);
+ try{if(had){w.grow.forEach(p=>{p.st=0;p.w=0;p.wt=0});say(`The raid tore out your ${had} plant${had>1?'s':''}. The pots are still there.`);setTimeout(()=>{if(free())card('h250_plantraid','They took the plants',`Twelve ripped all ${had} plant${had>1?'s':''} out of the pots. Weeks of growing, gone. The pots are still yours.`,[['Damn']])},600)}}catch(er){}return r};
+
+/* ---------- 6. Cole keeps your stash ---------- */
+const lawPrice=()=>Math.max(2500,H250.law.base+Math.round((S.heat||0)*H250.law.perHeat));
+const _lb=lawBody;lawBody=function(row,b){let h=_lb.apply(this,arguments);try{const w=H(),p=lawPrice(),cc=cleanCash(),blocked=caseOpen();
+ h+=row('Stash defense',`Cole fights the search on your next bust so you keep the product on you. Clean money only.${blocked?' Not while a detective has a case open on you.':''}`,w.ret?'<span class="chip mine">On retainer</span>':`<button class="btn go" data-h250="ret" ${cc<p||blocked?'disabled':''}>${$$(p)} clean</button>`)}catch(er){}return h};
+const _bu=busted;busted=function(){const w=H();if(!w.ret)return _bu.apply(this,arguments);
+ const snap={inv:{...S.inv},q:{...S.q},paid:{...S.paid},fake:{...S.fake}};const r=_bu.apply(this,arguments);
+ try{Object.assign(S.inv,snap.inv);Object.assign(S.q,snap.q);Object.assign(S.paid,snap.paid);Object.assign(S.fake,snap.fake);w.ret=0;say('Cole got the search thrown out. You kept your product. The retainer is used up.');
+  setTimeout(()=>{if(free())card('h250_lawsave','Cole came through','Attorney Cole got the search thrown out. Your product is still yours. His retainer is used up now.',[['Good looks']])},900)}catch(er){}return r};
+
+/* ---------- 8/9. grow room and kitchen (in the Trap house app) ---------- */
+const spot=()=>safe(()=>Object.keys(S.traps||{}).some(k=>S.traps[k])?'trap house':['apt','condo','house'].includes(S.home)?'your place':'','');
+const STN=['Empty pot','Seed in','Young plant','Flowering','Ready'];
+function growHTML(){const w=H(),where=spot();let h=`<div class="sec">Grow room</div>`;
+ if(!adultish())return h+`<div class="row"><div class="info"><div class="t">Not yet</div><div class="s">You can grow once you are 16.</div></div></div>`;
+ if(!where)return h+`<div class="row"><div class="info"><div class="t">No room to grow</div><div class="s">You need your own place (apartment or better) or a trap house.</div></div></div>`;
+ h+=w.grow.map((p,i)=>{const left=p.st>=1&&p.st<=3?Math.max(0,H250.stageDays-(day()-p.d)):0;
+  const btn=p.st===0?`<button class="btn go" data-h250="seed" data-i="${i}" ${S.cash<H250.seed?'disabled':''}>Plant seed ${$$(H250.seed)}</button>`:p.st===4?`<button class="btn green" data-h250="harv" data-i="${i}">Harvest</button>`:p.w?'<span class="chip">Watered</span>':`<button class="btn" data-h250="water" data-i="${i}">Water</button>`;
+  return `<div class="row"><div class="info"><div class="t">🪴 Pot ${i+1} · ${STN[p.st]}</div><div class="s">${p.st===0?'Ready for a seed.':p.st===4?`Watered ${p.wt} time${p.wt===1?'':'s'}. Ready to cut.`:`Next stage in ${left} day${left===1?'':'s'}. Watered ${p.wt||0} of 3.`}</div></div>${btn}</div>`}).join('');
+ if(w.grow.length<H250.pots)h+=`<div class="row"><div class="info"><div class="t">Add a pot</div><div class="s">Grows at your ${where}. Water once each stage for a bigger, better harvest. Plants draw raids when you are hot.</div></div><button class="btn" data-h250="pot" ${S.cash<H250.pot?'disabled':''}>${$$(H250.pot)}</button></div>`;
+ return h}
+function kitchenHTML(){const w=H(),where=spot();let h=`<div class="sec">Kitchen</div>`;if(!adultish()||!where)return h+`<div class="row"><div class="info"><div class="t">No kitchen</div><div class="s">${adultish()?'You need your own place or a trap house to cook.':'You can cook once you are 16.'}</div></div></div>`;
+ const done=w.cookD===day();
+ RECIPES.forEach(r=>{const gear=r.gear&&!w.gear[r.gear];h+=`<div class="row"><div class="info"><div class="t">${r.n}</div><div class="s">${r.txt} ${r.supN}: ${$$(r.sup)}.${gear?` Needs a ${GEAR[r.gear].n}.`:''}</div></div>${gear?`<button class="btn" data-h250="gear" data-k="${r.gear}" ${S.cash<GEAR[r.gear].c?'disabled':''}>${GEAR[r.gear].n} ${$$(GEAR[r.gear].c)}</button>`:`<button class="btn go" data-h250="cook" data-k="${r.id}" ${done||S.cash<r.sup?'disabled':''}>${done?'Cooked today':'Cook'}</button>`}</div>`});
+ return h}
+const _pt=paneTraps;paneTraps=function(){let h=_pt.apply(this,arguments);try{h+=growHTML()+kitchenHTML()}catch(er){console.error('sk250 pane',er)}return h};
+
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-h250]');if(!b)return;e.preventDefault();e.stopPropagation();const w=H(),k=b.dataset.h250,i=+b.dataset.i,p=w.grow[i];
+ if(k==='pot'){if(S.cash<H250.pot||w.grow.length>=H250.pots)return;S.cash-=H250.pot;w.grow.push({st:0,w:0,wt:0,d:day()});say('Set up a new pot.')}
+ else if(k==='seed'&&p){if(S.cash<H250.seed)return;S.cash-=H250.seed;p.st=1;p.d=day();p.w=0;p.wt=0;p.c=H250.seed;say('Planted a seed.')}
+ else if(k==='water'&&p&&!p.w&&p.st>=1&&p.st<=3){p.w=1;p.wt=(p.wt||0)+1;say('Watered the plant.')}
+ else if(k==='harv'&&p&&p.st===4){const n=H250.harvestBase+H250.perWater*Math.min(3,p.wt||0),q=50+Math.min(3,p.wt||0)*15;if(!roomFor('loud',n)){say(`No room on you for ${n} g. Make room first.`);toast('No room. Make space, then harvest.',false);return render()}addGood('loud',n,q,p.c||H250.seed);p.st=0;p.w=0;p.wt=0;say(`Harvested ${n} g of Weed.`);card('h250_harvest','Harvest',`You cut it down and bagged ${n} g of your own Weed. ${q>=90?'Top shelf.':q>=70?'Solid pack.':'Mid, but it is yours.'}`,[['Nice']]);return}
+ else if(k==='gear'){const G0=GEAR[b.dataset.k];if(!G0||w.gear[b.dataset.k]||S.cash<G0.c)return;S.cash-=G0.c;w.gear[b.dataset.k]=1;say(`Bought a ${G0.n}.`)}
+ else if(k==='cook'){const r=RECIPES.find(x=>x.id===b.dataset.k);if(!r||w.cookD===day()||S.cash<r.sup)return;if(!roomFor(r.id,r.out)){say('No room on you for the batch. Make room first.');return render()}if(spendEn(8)===false)return;S.cash-=r.sup;w.cookD=day();return cookGame(r)}
+ else if(k==='ret'){const pr=lawPrice();if(w.ret||caseOpen()||cleanCash()<pr)return;S.cash-=pr;S.clean=Math.max(0,(S.clean||0)-pr);w.ret=1;say('Cole is on retainer. Your next bust, he fights the search.');$('modal').hidden=true}
+ render()},true);
+
+/* cook mini game: tutorial card, then hold the heat in the green */
+function cookGame(r){const fin0=(q,ok)=>{if(!ok){heatAdd(1);say(`The ${r.n} batch burned. Supplies gone.`);return card('h250_cookbad','It burned',`The ${r.n} batch is ruined. The kitchen smells like smoke and the supplies are gone.`,[['Damn']])}
+  const n=Math.max(1,Math.round(r.out*(.6+q*.4)));addGood(r.id,n,Math.round(40+q*55),r.sup);heatAdd(r.heat);say(`Cooked ${n} ${G(r.id).unit==='g'?'g of ':G(r.id).unit==='oz'?'oz of ':''}${r.n}.`);
+  card('h250_cook','Batch done',`You made ${n}${G(r.id).unit==='g'?' g':G(r.id).unit==='oz'?' oz':''} of ${r.n}. ${q>=.8?'Clean batch, customers will pay up.':q>=.5?'Decent batch.':'Rough batch, but it sells.'}`,[['Bag it up']])};
+ modal(`${pic('h250_cook')}<h2>Cook: ${r.n}</h2><p>Keep the heat inside the <b style="color:var(--money)">green zone</b> for 12 seconds. The zone moves. Too hot or too cold too long and the batch burns.</p><p class="s"><b>Hold</b> the Heat button, or hold <b>Space</b> / <b>Up arrow</b>, to turn it up. Let go to cool it down. <b>Esc</b> walks away (the batch is ruined).</p><div class="btns"><button class="btn go" id="c250go">Start</button></div>`);
+ $('c250go').onclick=()=>{mgOn=true;let t=50,lo=50,dir=1,hold=0,inz=0,tot=0,last=performance.now(),end=last+12000,done=0;
+  modal(`<h2>Cook: ${r.n}</h2><div style="position:relative;height:26px;background:#222;border-radius:8px;overflow:hidden;margin:10px 0"><i id="c250z" style="position:absolute;top:0;bottom:0;background:rgba(95,211,138,.45)"></i><i id="c250n" style="position:absolute;top:0;bottom:0;width:4px;background:#fff"></i></div><p id="c250s" class="s" style="text-align:center">12s</p><div class="btns" style="justify-content:center"><button class="btn go" id="c250h" style="padding:16px 28px;font-size:18px">Heat</button><button class="btn red" id="c250x">Walk away</button></div>`);
+  const hb=$('c250h');hb.addEventListener('pointerdown',()=>{hold=1});['pointerup','pointerleave','pointercancel'].forEach(v=>hb.addEventListener(v,()=>{hold=0}));
+  const kd=e=>{if(e.code==='Space'||e.key==='ArrowUp'){hold=1;e.preventDefault()}if(e.key==='Escape'){e.preventDefault();stop(0,false)}},ku=e=>{if(e.code==='Space'||e.key==='ArrowUp')hold=0};
+  addEventListener('keydown',kd,true);addEventListener('keyup',ku,true);
+  const stop=(q,ok)=>{if(done)return;done=1;mgOn=false;removeEventListener('keydown',kd,true);removeEventListener('keyup',ku,true);$('modal').hidden=true;fin0(q,ok);render()};
+  $('c250x').onclick=()=>stop(0,false);window.__c250={win:()=>{inz=tot=1;end=0},lose:()=>{inz=0;tot=1;end=0}};
+  const loop=now=>{if(done)return;if(!$('c250n'))return stop(0,false);const dt=Math.min(.05,(now-last)/1000);last=now;
+   t=Math.max(0,Math.min(100,t+(hold?55:-40)*dt));lo+=dir*14*dt;if(lo>70||lo<15)dir*=-1;lo=Math.max(15,Math.min(70,lo));
+   const inZone=t>=lo&&t<=lo+20;tot+=dt;if(inZone)inz+=dt;
+   $('c250z').style.left=lo+'%';$('c250z').style.width='20%';$('c250n').style.left=t+'%';$('c250s').textContent=Math.max(0,Math.ceil((end-now)/1000))+'s · '+Math.round(inz/Math.max(.01,tot)*100)+'% in the zone';
+   if(now>=end){const q=inz/Math.max(.01,tot);return stop(q,q>=.25)}requestAnimationFrame(loop)};requestAnimationFrame(loop)}}
+
+/* ---------- 10. gangs come back for blocks ---------- */
+function retakeRoll(force){const w=H();if(!force&&(day()<10||day()-w.rt<H250.retakeGap||Math.random()>=H250.retakeChance))return;
+ const mine=Object.keys(w.own).map(Number).filter(i=>S.owner[i]==='me'&&(force||day()-w.own[i]>=H250.retakeMinOwn));if(!mine.length)return;
+ const rivals=safe(()=>(S.crews||[]).filter(c=>c.alive!==false&&c.id!==S.gang&&!c.ally),[]);if(!rivals.length)return;
+ const bi=mine[R(0,mine.length-1)],c=rivals[R(0,rivals.length-1)];w.rt=day();setTimeout(()=>{if(free()||force)retake(bi,c)},1000)}
+function retake(bi,c){const nm=safe(()=>cdef(c.id).name,'A rival crew'),them=(c.str||10)+R(4,10),lose=()=>{S.owner[bi]=c.id;delete H().own[bi];S.rep=Math.max(0,(S.rep||0)-4)};
+ safe(()=>phoneMsg(nm,`${BLOCKS[bi]} was ours. We coming to get it back.`));
+ const sol=S.soldiers||0;
+ card('h250_retake',`${nm} want ${BLOCKS[bi]} back`,`${nm} texted that they are rolling up on ${BLOCKS[bi]}. Hold the block or it goes back to them.`,[
+  ['Pull up and hold it',()=>{shootoutGame(myStr(),them,`The ${nm}`,win=>{try{close()}catch(er){}if(win){const pay=R(1000,3000);S.cash+=pay;S.rep=(S.rep||0)+4;c.beef=Math.min(100,(c.beef||0)+10);say(`You held ${BLOCKS[bi]}. ${$$(pay)} and respect.`);setTimeout(()=>{if(free())card('h250_retakewin','Block held',`${nm} ran. ${BLOCKS[bi]} is still yours, and the whole side of town saw it. You took ${$$(pay)} off them.`,[['That is mine']])},400)}else{lose();say(`${nm} took ${BLOCKS[bi]} back.`)}render()})}],
+  [`Send soldiers${sol?` (${sol})`:''}`,()=>{if(Math.random()<Math.min(.85,.35+sol*.06)){S.rep=(S.rep||0)+2;say(`Your soldiers held ${BLOCKS[bi]}.`)}else{S.soldiers=Math.max(0,sol-1);lose();say(`Your soldiers lost ${BLOCKS[bi]} and one of them is gone.`)}},'',sol<3],
+  ['Let it go',()=>{lose();say(`You let ${nm} have ${BLOCKS[bi]}.`)},'red']])}
+
+/* ---------- dev menu ---------- */
+const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!mc.querySelector('[data-d250]')){const d=document.createElement('div');const B=(k,l)=>`<button class="btn" data-d250="${k}">${l}</button>`;
+ d.innerHTML=`<div class="sec">Heat & hustle (new)</div><div class="btns">${B('t0','Cold')}${B('t1','Warm')}${B('t2','Hot')}${B('t3','Burning')}${B('uc','Next new number is a cop')}${B('stop','Stop and search')}${B('ci','Call-in')}${B('ret','Cole retainer on')}</div><div class="btns">${B('pots','6 pots, seeded')}${B('stage','Grow +1 stage')}${B('gear','Cook gear')}${B('cookr','Reset cook day')}${B('rt','Gang retake now')}${B('own','Own this block')}</div>`;mc.appendChild(d)}}catch(er){}return r};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d250]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d250,w=H();$('modal').hidden=true;
+ const said=m=>{say('Dev: '+m);render()};
+ if(k[0]==='t'&&k.length===2){S.heat=[10,35,60,85][+k[1]];return said('heat '+NAMES[+k[1]])}
+ if(k==='uc'){w.fuc=1;return said('next new number is undercover')}
+ if(k==='stop'){if(!carrying())S.inv.loud=(S.inv.loud||0)+7;return copStop('stop')}
+ if(k==='ci'){if(!carrying())S.inv.loud=(S.inv.loud||0)+7;return copStop('callin')}
+ if(k==='ret'){w.ret=1;return said('Cole retainer on')}
+ if(k==='pots'){if(!spot())S.home='apt';S.age=Math.max(S.age||14,16);w.grow=Array.from({length:6},()=>({st:1,w:0,wt:0,d:day(),c:300}));return said('6 seeded pots')}
+ if(k==='stage'){w.grow.forEach(p=>{if(p.st>=1&&p.st<=3){p.st++;p.d=day();p.w=0}});return said('grow +1 stage')}
+ if(k==='gear'){w.gear={press:1,glass:1};if(!spot())S.home='apt';S.age=Math.max(S.age||14,16);return said('pill press + lab glass')}
+ if(k==='cookr'){w.cookD=-99;return said('cook again today')}
+ if(k==='own'){S.owner[S.at]='me';w.own[S.at]=day()-30;return said('you own '+BLOCKS[S.at])}
+ if(k==='rt'){const mine=(S.owner||[]).map((o,i)=>o==='me'?i:-1).filter(i=>i>=0);if(!mine.length){S.owner[S.at]='me'}(S.owner||[]).forEach((o,i)=>{if(o==='me')w.own[i]=day()-30});w.rt=-99;retakeRoll(true);if($('modal').hidden)said('no rival crew to send')}
+},true);
+try{TUT.push(['Heat tiers','Heat now reads Cold, Warm, Hot or Burning next to the bar. Bigger sales and selling on the same block twice in a day heat you up faster. The hotter you are, the more new numbers are cops, the more sales get called in, and cops stop and search you when you move with product. A day with no sales cools you off faster.'],['Grow and cook','Open the Trap house app. With your own place or a trap house (16+), set up pots and grow Weed: water once each stage for a bigger harvest. In the Kitchen, cook Lean, Percs or Molly once a day. Keep the heat in the green zone. Plants draw raids when you are hot.'],['Gangs come back','A crew you took a block from can come back for it. Pull up and hold it, send your soldiers, or let it go.'],['Stash defense','Attorney Cole can go on retainer (clean money only). Your next bust, he fights the search and you keep your product.'])}catch(e){}
+window.l250={H250,tier,saleHeat,copStop,retake,retakeRoll,cookGame,growHTML,kitchenHTML,dayTick};
+})();
+</script>
+
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
