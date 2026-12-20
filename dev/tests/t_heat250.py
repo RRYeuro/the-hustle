@@ -34,7 +34,7 @@ with sync_playwright() as p:
     ev("const x=document.createElement('button');x.dataset.h250='seed';x.dataset.i='0';document.body.appendChild(x);x.click();x.remove()")
     for st in range(3):
         ev("const x=document.createElement('button');x.dataset.h250='water';x.dataset.i='0';document.body.appendChild(x);x.click();x.remove()")
-        ev("S.day+=2;l250.dayTick();document.getElementById('modal').hidden=true")
+        ev("S.day+=3;l250.dayTick();document.getElementById('modal').hidden=true")
     print('pot0',ev("JSON.stringify(S.h250.grow[0])"))
     w0=ev("S.inv.loud");ev("S.cap=9999;const x=document.createElement('button');x.dataset.h250='harv';x.dataset.i='0';document.body.appendChild(x);x.click();x.remove()")
     print('harvest',w0,ev("S.inv.loud"),ev("document.querySelector('#mcard h2').textContent"));ev("document.querySelector('[data-o250]').click()")

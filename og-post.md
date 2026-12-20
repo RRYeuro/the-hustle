@@ -1,27 +1,27 @@
-🎭 **THE HUSTLE v227: PEOPLE REMEMBER** 🎭
-Your pick now shows up in the pictures, and the people around you keep score. Revamp done.
-📲 **Get it first:** PC **Ctrl+Shift+R** (Mac Cmd+Shift+R). iPhone: Safari **aA > Reload Page**; Home Screen app: swipe it closed and reopen (twice if still old). Check it says **v219**. Saves carry over.
+🚨 **IMPORTANT, READ NOW: v228 HEAT CHECK** 🚨
+**TL;DR:** Heat got real. Cops stop you, runners get locked up and might snitch, and you can grow and cook your own pack. Test it with the dev menu below and tell me what feels off.
+📲 **Get it first:** PC **Ctrl+Shift+R** (Mac Cmd+Shift+R). iPhone: Safari **aA > Reload Page**; Home Screen app: swipe it closed and reopen (twice if still old). Check it says **v228**. Saves carry over.
 
-**🧑‍🤝‍🧑 Story moments**
-13 new moments tied to real people: a plug who fronts you a bag, a plug who needs cover, Raj with a tip, Cole's retainer, Marisol and the light bill, Mom and the rent, an old homie, crew fights and quitters. What you pick comes back days later.
+**🌡️ What to test: heat**
+- Your heat now says Cold, Warm, Hot or Burning. Does the word match how dangerous it feels?
+- Hot + product on you + moving blocks = stop and search. Try all 3: Play it cool, Run, Toss it.
+- Big sales and selling twice on the same block in a day heat you up faster. A day with no sales cools you off. Does that feel fair?
 
-**⚔️ Payback**
-Rivals can poach your crew, workers and regulars. Hit back, buy them back or let them go.
+**🪴 What to test: grow and cook (16+, own place or trap house)**
+- Phone > Trap house app > Grow room. Plant, water every stage, try Fertilizer, Speed Grow and PGR. Is it worth the money and the wait?
+- Kitchen: Lean, Percs (pill press) and Molly (lab glass), once a day. The cook game: keep the heat in the green. Space or Up arrow on laptop.
 
-**🏚️ Trap houses**
-Small, medium and big. Hire sweatshop, standard or premium hands, and pick one of 8 selling styles (drive-thru, pizza front, dead drop, coded text menu...), each with speed, heat and raid tradeoffs.
+**⛓️ What to test: runners**
+- Trap workers get grabbed more when you are hot and when they are Sloppy (check the tag on the hire list).
+- Locked up: bond them out, put money on their books, or get Cole on the case. Leave them hanging and see if they snitch.
 
-**🔫 Raj**
-Text him at relationship 60+ for imported gear, weekly deals and the Switch. Plate carrier cuts damage in half.
+**⚔️ Gangs come back**
+Own a block long enough and the crew you took it from texts that they want it back. Hold it, send soldiers or let it go.
 
-**🚨 Why it happened**
-Raids, busts and ambushes now say why, and the person closest to you texts you after.
+**🛠️ Dev menu (OG only)**
+Hit Dev next to Menu, scroll to the bottom:
+- **Heat & hustle:** Cold / Warm / Hot / Burning, Next new number is a cop, Stop and search, Call-in, Cole retainer on, 6 pots seeded, Grow +1 stage, Cook gear, Reset cook day, Gang retake now, Own this block.
+- **Runners and jail:** Grab a runner now, Court today, Next court: snitch, Free all.
+- **Guide cards:** Show guide cards again.
 
-**🖼️ New art**
-Pick Tank, Slick, Shade, Val, Casper or Lucky and the story popups show your character. About 100 new scene pictures, new faces, guns, drug packages and shop pictures.
-
-**⌨️ Small stuff**
-Haggle keys: 1 to 9, arrows or A/S/D. Cooking works from any rented or owned place. Partner pronouns and the studio fixed.
-
-**🛠️ Dev menu (testers)**
-Open the Dev button next to Menu. Story moments: Bring a moment now, Show what you chose. Payback: Rivals go after someone. Raj: jump to relationship 60 or 80. Trap houses: sizes, staff and styles. Break it and tell us 👇
+Bugs or bad takes: dev menu > Notes for Claude > Copy for AI, then drop it in here 👇

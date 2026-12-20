@@ -1,3 +1,3 @@
-# Art list (missing: 6)
+# Art list (missing: 0)
 
-Cole walks the runner out: dev/make-cole-runner.txt (1 grid of 6, one per main character, slot h252_cole_<char>).
+All pictures are in.
