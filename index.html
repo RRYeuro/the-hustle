@@ -13597,7 +13597,7 @@ function mk(e){const m=e.pick?e.pick():null,n=e.who(m);return {id:e.id,d:S.day,n
 function create(force){const v=V();if(v.cur)return;if(!force&&S.day<v.next)return;const e=pick();if(!e)return;v.cur=mk(e);v.next=S.day+5+Math.floor(Math.random()*4);
  safe(()=>phoneMsg(v.cur.n,v.cur.t));return v.cur}
 function open(){const v=V(),c=v.cur;if(!c)return;const e=EV.find(x=>x.id===c.id);if(!e){v.cur=null;return}
- modal(`${safe(()=>{const fa=c.m?[c.m].concat(c.id==='crewfight'&&crew()[1]?[crew()[1].name]:[]).map(n=>faceOf(n,'c')).filter(Boolean):[];if(fa.length)return `<div style="display:flex;gap:8px;justify-content:center;margin-bottom:6px">${fa.map(u=>`<img src="${u}" alt="" style="width:64px;height:64px;border-radius:8px;object-fit:cover">`).join('')}</div>`;return c.art&&(ART[c.art]||ART2[c.art])?`<img src="${ART[c.art]||ART2[c.art]}" alt="" style="width:100%;height:120px;object-fit:cover;object-position:center 8%;border-radius:8px;margin-bottom:6px">`:''},'')}<h2>💬 ${E(c.n)}</h2><p>${E(c.t)}</p><div class="r96">${e.ch.map((o,i)=>`<button class="btn" data-s241="${i}" ${o.dis&&o.dis()?'disabled':''}><b>${E(o.t)}</b><small>${E(o.why)}</small></button>`).join('')}</div><div class="btns"><button class="btn" id="s241x">Later</button></div>`);const x=$('s241x');if(x)x.onclick=close}
+ modal(`${safe(()=>{const fa=c.m?[c.m].concat(c.id==='crewfight'&&crew()[1]?[crew()[1].name]:[]).map(n=>faceOf(n,'c')).filter(Boolean):[];if(fa.length)return `<div style="display:flex;gap:8px;justify-content:center;margin-bottom:6px">${fa.map(u=>`<img src="${u}" alt="" style="width:64px;height:64px;border-radius:8px;object-fit:cover">`).join('')}</div>`;return c.art&&(ART[c.art]||ART2[c.art])?`<img src="${ART[c.art]||ART2[c.art]}" alt="" style="width:100%;height:150px;object-fit:cover;object-position:center 20%;border-radius:8px;margin-bottom:6px">`:''},'')}<h2>💬 ${E(c.n)}</h2><p>${E(c.t)}</p><div class="r96">${e.ch.map((o,i)=>`<button class="btn" data-s241="${i}" ${o.dis&&o.dis()?'disabled':''}><b>${E(o.t)}</b><small>${E(o.why)}</small></button>`).join('')}</div><div class="btns"><button class="btn" id="s241x">Later</button></div>`);const x=$('s241x');if(x)x.onclick=close}
 function choose(i){const v=V(),c=v.cur;if(!c)return;const e=EV.find(x=>x.id===c.id),o=e&&e.ch[i];if(!o)return;const m=c.m?crew().find(x=>x.name===c.m):null;
  const msg=o.fx(m);v.done[c.id]=1;if(c.id==='crewhelp'||c.id==='crewcut'){v.done[(c.id==='crewhelp'?'help:':'cut:')+c.m]=1;delete v.done[c.id]}if(c.id==='crewrepay'){delete v.done[c.id]}v.cur=null;v.n++;close();say(msg);render()}
 function expire(){const v=V(),c=v.cur;if(!c||S.day-c.d<4)return;const e=EV.find(x=>x.id===c.id);v.cur=null;if(!e)return;
@@ -14230,6 +14230,6 @@ try{['Tasha','Marisol','Ms. Lee','Tasha K','Auntie Pat','Mya','Nadia'].forEach(n
 </script>
 <script id="skin256js">
 /* skin256: Attorney Cole picture for the retainer popup */
-try{ART2.colewide="art/01873b31b69f.jpg"}catch(e){}
+try{ART2.colewide="art/b86f78f52dac.jpg"}catch(e){}
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
