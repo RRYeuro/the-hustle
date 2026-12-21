@@ -6,7 +6,6 @@ Last cleaned: Dec 18 (Chris deleted trailer clips, analytics and UI cleanup; sto
 - Phone merge: leave alone. The new phone builds its apps from the old pane code, so deleting it breaks them. Only reopen if Chris shows a second phone.
 - GTA idea: Jobs board. Plugs and friends post timed jobs (drop a package, pick up a car, collect a debt) with a payout and a risk. Choices, not a mini-game.
 - GTA idea: Radio. Pick a station (the 4 music tracks) and the game announces it like a car radio. Cheap, uses what exists.
-- GTA idea: Chop shop. Take a car you licked to a shop, get paid by condition, risk heat if it is hot.
 - GTA idea: Lose the cops. At Burning heat, a short escape: switch cars, hide, or run. Keyboard controls.
 - GTA idea: Random strangers. Short street encounters (a hitchhiker, a guy selling something, someone needs a ride) with real choices.
 - GTA idea: Safehouses. A second stash spot in another block that lowers raid losses but costs rent.
