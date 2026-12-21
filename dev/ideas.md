@@ -9,3 +9,4 @@ Last cleaned: Dec 18 (Chris deleted trailer clips, analytics and UI cleanup; sto
 - GTA idea: Lose the cops. At Burning heat, a short escape: switch cars, hide, or run. Keyboard controls.
 - GTA idea: Random strangers. Short street encounters (a hitchhiker, a guy selling something, someone needs a ride) with real choices.
 - GTA idea: Safehouses. A second stash spot in another block that lowers raid losses but costs rent.
+- Move Call home and giving family money from Circle to the phone; chores stay in person at home (asked Chris Dec 21, waiting on his yes).
