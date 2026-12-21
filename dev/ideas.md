@@ -27,3 +27,4 @@ Last cleaned: Dec 18 (Chris deleted trailer clips, analytics and UI cleanup; sto
   - Marlow can betray you, but street rep scares him. High rep / feared = he stays quiet or refuses to talk even when squeezed. Betrayal chance = squeeze (feds, unpaid, low trust) minus fear (rep, crew size, violence history, how past snitches were handled) minus trust.
   - Same fear rule for witnesses and arrested crew (my add).
   - My adds to confirm at build: evidence can go cold over time; 3-strikes-life rule should give way to priors + the actual charge.
+  - LOCKED by Chris (Dec 21, 6:52 PM): a big sentence (murder, RICO, life) never auto-ends the run. You choose: keep playing from inside (you can still make money in prison) or give it up (ending screen). Replaces "final strike = life = game over" at busted().
