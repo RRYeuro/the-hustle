@@ -1,27 +1,67 @@
-MASTER PROMPT: remake grid (Shade skin fix + Val and Lucky body fix)
+MASTER PROMPT: picture fix batch (4 grid images in one go)
 
-Attach these pictures first, as STYLE AND CHARACTER REFERENCE ONLY (do not edit them, make new images): the Shade portrait, the Val portrait, the Lucky portrait, and the Cole picture (teen in red jacket, white tee, curly short hair).
+Attach as STYLE AND CHARACTER REFERENCE ONLY (do not edit them, make brand new images): the Shade, Val, Lucky, Casper and Slick portraits, plus the guardian portraits (Pops, Papá, Aunt Rhonda, Casper's Mom) and the Cole picture (teen in red jacket). Same hood anime / cartoon comic style as the attached portraits, never realistic. No text, captions, brands or logos anywhere. Every panel is a wide scene, equal size, thin black borders between panels. Make all 4 grids below, one image each, back to back.
 
-Make ONE image: a grid of 12 equal panels, 3 columns by 4 rows, thin black borders between panels, no text, no captions, no brands, no logos anywhere. Same hood anime / cartoon comic style as the attached portraits, never realistic. Every panel is a wide scene.
+CHARACTER RULES (every panel):
+- SHADE: Black man, DARK BROWN skin on hands, neck and around the eyes in EVERY panel, never light. Black face mask over nose and mouth, eyes visible, black hoodie with the skull-and-headphones graphic, hood up.
+- VAL: plus-size, full curvy BBW figure (wide hips, full thighs, soft stomach, full chest), olive tan skin, dark hair in a low bun, black tee and black apron. Never slim.
+- LUCKY: petite (short, small frame) but thick and curvy, brown skin, long dark curly hair, tan plaid blazer, white top, blue jeans, gold hoops.
+- CASPER: white young man, buzzed light brown hair, GRAY hoodie with a red spade on the chest (never black).
+- SLICK: young Black man, short twists, black tee with gold wings and mic graphic, gold chain.
+- COLE: teenage Black boy, curly short hair, red jacket, white tee.
+- Guardians look exactly like their attached portraits: POPS older Black man, gray hair and mustache, mail-carrier shirt. PAPÁ Latino man, thick black mustache, white tee and apron. AUNT RHONDA Black woman, colorful head wrap, blue scrubs. CASPER'S MOM white woman, brown hair in a bun, tan waitress uniform.
 
-CHARACTER RULES (apply to every panel):
-- SHADE: Black man, DARK BROWN skin on his hands, neck and eye area in EVERY panel, never light or white. Black face mask over nose and mouth, eyes visible, black hoodie with the skull-and-headphones graphic, hood up.
-- VAL: plus-size, full curvy BBW figure in every panel (wide hips, full thighs, soft stomach, full chest), black tee and black apron, dark hair in a low bun, olive tan skin. Never slim.
-- LUCKY: petite (short, small frame) but thick and curvy, long dark curly hair, brown skin, tan plaid blazer, white top, blue jeans, gold hoops.
-- COLE: teenage Black boy, curly short hair, red jacket, white tee, jeans.
+GRID 1 (3 columns x 4 rows, 12 panels):
+1 Shade, hands up on a night street, officer shining a flashlight on him.
+2 Shade in his grow room, hands on his head, police carrying plants out.
+3 Shade cooking at a stove, small press on the counter, hands visible.
+4 Shade at a bail window handing cash to a middle-aged clerk.
+5 Shade leaning on a parked car outside a jail door as Cole walks out.
+6 Shade on courthouse steps with a lawyer in a navy suit and Cole.
+7 Val, hands up on a night street, officer shining a flashlight on her.
+8 Val in front of a police car with blue lights at dusk, worried.
+9 Val walking down courthouse steps beside a lawyer in a navy suit.
+10 Val on a night street facing a crew in red bandanas by two cars.
+11 Lucky, hands up on a night street, officer shining a flashlight on her.
+12 Lucky stirring a pot at a stove, small press on the counter.
 
-PANELS (left to right, top to bottom):
-1. Shade stops with hands up on a night street while a police officer shines a flashlight on him.
-2. Shade inside his grow house, hands on his head, while police carry plants out behind him.
-3. Shade cooking at a kitchen stove with a small press on the counter, hands clearly visible.
-4. Shade at a bail counter handing cash to a middle-aged clerk through the window.
-5. Shade leaning on a parked car outside a jail door as Cole walks out in his red jacket.
-6. Shade on a courthouse step next to a lawyer in a navy suit and Cole.
-7. Val stops with hands up on a night street while a police officer shines a flashlight on her.
-8. Val standing in front of a police car with blue lights at dusk, worried look.
-9. Val walking down courthouse steps beside a lawyer in a navy suit.
-10. Val on a night street facing a crew in red bandanas standing by two parked cars.
-11. Lucky stops with hands up on a night street while a police officer shines a flashlight on her.
-12. Lucky stirring a pot at a kitchen stove with a small press on the counter.
+GRID 2 (3 x 4, 12 panels):
+1 Val sitting tired on apartment steps at sunset.
+2 Val in the driver seat at a traffic stop, police lights behind.
+3 Val hurt on a neon street at night, a friend reaching to help.
+4 Val in a diner booth across from a lawyer in a suit, rainy window.
+5 Val opening the door to a new apartment.
+6 Val holding a newborn baby by a night window over the city.
+7 Val lifting weights in a prison yard, orange jumpsuit.
+8 Val lying on a cell bunk, orange jumpsuit.
+9 Val in the kitchen with PAPÁ, he is counting bills at the table, worried.
+10 Shade in the kitchen with POPS, Pops looking at a stack of bills.
+11 Slick in the kitchen with AUNT RHONDA, she is looking at a stack of bills.
+12 Casper in the kitchen with his MOM in her waitress uniform, looking at bills.
 
-Keep every face different from every other person in the grid. Warm street lighting, same colors and line weight as the attached portraits.
+GRID 3 (3 x 4, 12 panels):
+1 Lucky sitting tired on apartment steps at sunset.
+2 Lucky in the driver seat at a traffic stop, police lights behind.
+3 Lucky hurt on a neon street at night, a friend reaching to help.
+4 Lucky in a diner booth across from a lawyer, rainy window.
+5 Lucky opening the door to a new apartment.
+6 Lucky holding a newborn baby by a night window.
+7 Lucky in a prison yard, orange jumpsuit, near the weight bench.
+8 Lucky lying on a cell bunk, orange jumpsuit.
+9 Shade in a prison yard on a weight bench, orange jumpsuit, black mask, dark brown skin.
+10 Shade lying on a cell bunk, orange jumpsuit, black mask, dark brown skin.
+11 Headshot portrait of SAM, a young woman, short dark hair, hoodie, clearly female face, city street background.
+12 Casper on a porch at night looking at his phone, police lights down the street.
+
+GRID 4 (3 x 3, 9 panels), CASPER in the GRAY hoodie in every one:
+1 Casper on a jail visit phone behind glass, a teen in orange on the other side.
+2 Casper at a bail window handing cash to a clerk.
+3 Casper leaning on a car outside a jail door as Cole walks out.
+4 Casper in a courtroom seat behind Cole and a lawyer.
+5 Casper outside an interrogation room window, two detectives inside with Cole.
+6 Casper on courthouse steps with a lawyer in a navy suit and Cole.
+7 Slick at a bail window handing cash to a clerk.
+8 Slick leaning on a car outside a jail door as Cole walks out.
+9 Slick on courthouse steps with a lawyer in a navy suit and Cole.
+
+Every face different from every other person. Warm street lighting, same colors and line weight as the attached portraits.
