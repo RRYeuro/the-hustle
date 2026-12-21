@@ -1,31 +1,27 @@
-🚨 **IMPORTANT, READ NOW: v228 HEAT CHECK** 🚨
-**TL;DR:** Heat got real. Cops stop you, runners get locked up and might snitch, and you can grow and cook your own pack. Test it with the dev menu below and tell me what feels off.
-📲 **Get it first:** PC **Ctrl+Shift+R** (Mac Cmd+Shift+R). iPhone: Safari **aA > Reload Page**; Home Screen app: swipe it closed and reopen (twice if still old). Check it says **v228**. Saves carry over.
+👀 **SNEAK PEEK: WHAT I'M COOKING UP NEXT**
+None of this is in the game yet. I'm building it now, so this is the time to tell me what you want in it.
 
-**🌡️ What to test: heat**
-- Your heat now says Cold, Warm, Hot or Burning. Does the word match how dangerous it feels?
-- Hot + product on you + moving blocks = stop and search. Try all 3: Play it cool, Run, Toss it.
-- Big sales and selling twice on the same block in a day heat you up faster. A day with no sales cools you off. Does that feel fair?
+**🪤 The map runs everything**
+Tap your trap, the school, the store or your house, and the whole screen turns into that place. Phone players: you're finally getting the real map with licks on it, and way less stuff crowding your screen.
 
-**🪴 What to test: grow and cook (16+, own place or trap house)**
-- Phone > Trap house app > Grow room. Plant, water every stage, try Fertilizer, Speed Grow and PGR. Is it worth the money and the wait?
-- Kitchen: Lean, Percs (pill press) and Molly (lab glass), once a day. The cook game: keep the heat in the green. Space or Up arrow on laptop.
+**⚖️ Real cases**
+You get charged for what you *did*, not just what's in your pockets. Every charge can be fought, dealt down or beat. Your record follows you, but small stuff can get wiped.
 
-**⛓️ What to test: runners**
-- Trap workers get grabbed more when you are hot and when they are Sloppy (check the tag on the hire list).
-- Locked up: bond them out, put money on their books, or get Cole on the case. Leave them hanging and see if they snitch.
+**💼 Pick your lawyer**
+One goes by the book. One lives for trial. One is shady and gets things done, but he might fold on you. Unless he's scared of you.
 
-**⚔️ Gangs come back**
-Own a block long enough and the crew you took it from texts that they want it back. Hold it, send soldiers or let it go.
+**📞 Who's picking up your money?**
+Get booked with cash on you and somebody has to come get it. Your girl, your people, your right hand. Better hope y'all are good.
 
-**💬 Discord got revamped**
-New channels, new ranks, new roles. Old roles are gone, so **ask me for yours**: ⭐ OG Tester (this channel and early builds), 🐛 Bug Hunter, 💡 Mastermind. Reply here or DM me with the role you want.
-Everyone ranks up by chatting in 💬│the-block: 🧢 Corner Boy → 💊 Petty Dealer → 🧠 Middle Man → 📦 Supplier → 🔌 The Connect → 👑 Kingpin. Bugs go in 🐛│bug-reports, ideas in 💡│ideas, updates in 📢│patch-notes.
+**🔒 Big time isn't game over**
+Keep running things from inside, or give it up. Your call.
 
-**🛠️ Dev menu (OG only)**
-Hit Dev next to Menu, scroll to the bottom:
-- **Heat & hustle:** Cold / Warm / Hot / Burning, Next new number is a cop, Stop and search, Call-in, Cole retainer on, 6 pots seeded, Grow +1 stage, Cook gear, Reset cook day, Gang retake now, Own this block.
-- **Runners and jail:** Grab a runner now, Court today, Next court: snitch, Free all.
-- **Guide cards:** Show guide cards again.
+**🚨 Smarter cops, and RICO**
+The bigger you get, the harder they come. At the top, it's the feds.
 
-Bugs or bad takes: dev menu > Notes for Claude > Copy for AI, then drop it in here 👇
+**💬 Now I need y'all. Answer any of these:**
+1. What's the first thing you'd do from inside a cell?
+2. Who would you trust with your money: your girl, your family or your right hand?
+3. What's one crime you want to be able to catch a charge for?
+4. Which place on the map needs more to do?
+5. What's one thing you'd add that I didn't say?
