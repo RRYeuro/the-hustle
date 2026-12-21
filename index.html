@@ -9752,7 +9752,7 @@ function kind(n){try{const m=(typeof crewList==='function'?crewList():[]).find(x
  try{const w=(S.workers||[]).find(x=>x.name===n);if(w)return{k:'worker',w}}catch(e){}
  try{if((S.par&&S.par.name===n)||/^(Mama|Dad|Mom|Auntie|Grandma|Unc)/i.test(n))return{k:'fam'}}catch(e){}return null}
 function opts(n,K){const o=[],B=(l,a,says,dis)=>o.push(`<button class="mth-opt" data-a54="${a}" data-says="${E(says)}" ${dis?'disabled':''}>${l}</button>`);
- if(K.k==='fam'){const him=/^(Dad|Unc|Pops|Grandpa)/i.test(n)||(S.par&&S.par.name===n&&S.par.fem===false);B(once(n,'chk')?`Checked on ${him?'him':'her'} today`:'Just checking on you ❤️','chk','Just checking on you. You good?',once(n,'chk'));B('Send $100','send','Sent you $100. Don\'t argue with me.',once(n,'send')||S.cash<100);B('Can\'t talk right now','busy','Can\'t talk right now, I\'ll call you later.')}
+ if(K.k==='fam'){const him=/^(Dad|Unc|Pop|Pap|Grandpa|Granddad)/i.test(n)||(S.par&&S.par.name===n&&S.par.fem===false);B(once(n,'chk')?`Checked on ${him?'him':'her'} today`:'Just checking on you ❤️','chk','Just checking on you. You good?',once(n,'chk'));B('Send $100','send','Sent you $100. Don\'t argue with me.',once(n,'send')||S.cash<100);B('Can\'t talk right now','busy','Can\'t talk right now, I\'ll call you later.')}
  else if(K.k==='crew'||K.k==='worker'||K.k==='runner'){B(once(n,'chk')?'Checked in today':'You good?','chk','You good? Need anything?',once(n,'chk'));B('Bonus ($100)','bonus','Here go a lil something. You been holding it down.',once(n,'bonus')||S.cash<100);B(K.k==='runner'?'How\'s it moving?':'Stay low today','talk',K.k==='runner'?'How\'s it moving out there?':'Stay low today. Twelve been around.')}
  return `<div class="mth-kt">Text ${E(n)}</div>${o.join('')}`}
 function loy(K,d){try{if(K.m)K.m.loy=Math.max(0,Math.min(100,(K.m.loy||50)+d));if(K.d)K.d.loy=Math.max(0,Math.min(100,(K.d.loy||50)+d));if(K.w)K.w.loy=Math.max(0,Math.min(100,(K.w.loy||50)+d))}catch(e){}}
@@ -13592,14 +13592,18 @@ const EV=[
   ch:[{t:'Reassure her',why:'Stress −3.',fx:()=>{stress(-3);return 'She hugged you and did not ask more.'}},
       {t:'Snap at her',why:'Stress +3.',fx:()=>{stress(3);return 'The house was quiet after that.'}}]}
 ];
+const toHe=t=>String(t).replace(/\bher phone\b/g,'his phone').replace(/\b(She|she|Her|her)\b/g,w=>({She:'He',she:'he',Her:'Him',her:'him'})[w]);
+const toShe=t=>String(t).replace(/\b(He|he|Him|him|His|his)\b/g,w=>({He:'She',he:'she',Him:'Her',him:'her',His:'Her',his:'her'})[w]);
+function px(id,n,t){return safe(()=>{if(/^gf/.test(id))return isF()?toHe(t):t;if(id==='partalk')return window.parHe('she')==='he'?toHe(t):t;
+ if(/^(crewhelp|crewrepay|crewcut|crewquit|plug)/.test(id)&&(FNAMES_F.includes(n)||/^(Ms|Mrs|Auntie|Aunt)\b/.test(n)))return toShe(t);return t},t)}
 function pick(){const v=V(),L=EV.filter(e=>!v.done[e.id]&&safe(()=>e.ok(),false));return L.length?pk(L):null}
-function mk(e){const m=e.pick?e.pick():null,n=e.who(m);return {id:e.id,d:S.day,n,m:m?m.name:null,t:e.t(n),art:e.art||''}}
+function mk(e){const m=e.pick?e.pick():null,n=e.who(m);return {id:e.id,d:S.day,n,m:m?m.name:null,t:px(e.id,n,e.t(n)),art:e.art||''}}
 function create(force){const v=V();if(v.cur)return;if(!force&&S.day<v.next)return;const e=pick();if(!e)return;v.cur=mk(e);v.next=S.day+5+Math.floor(Math.random()*4);
  safe(()=>phoneMsg(v.cur.n,v.cur.t));return v.cur}
 function open(){const v=V(),c=v.cur;if(!c)return;const e=EV.find(x=>x.id===c.id);if(!e){v.cur=null;return}
- modal(`${safe(()=>{const fa=c.m?[c.m].concat(c.id==='crewfight'&&crew()[1]?[crew()[1].name]:[]).map(n=>faceOf(n,'c')).filter(Boolean):[];if(fa.length)return `<div style="display:flex;gap:8px;justify-content:center;margin-bottom:6px">${fa.map(u=>`<img src="${u}" alt="" style="width:64px;height:64px;border-radius:8px;object-fit:cover">`).join('')}</div>`;return c.art&&(ART[c.art]||ART2[c.art])?`<img src="${ART[c.art]||ART2[c.art]}" alt="" style="width:100%;height:150px;object-fit:cover;object-position:center 20%;border-radius:8px;margin-bottom:6px">`:''},'')}<h2>💬 ${E(c.n)}</h2><p>${E(c.t)}</p><div class="r96">${e.ch.map((o,i)=>`<button class="btn" data-s241="${i}" ${o.dis&&o.dis()?'disabled':''}><b>${E(o.t)}</b><small>${E(o.why)}</small></button>`).join('')}</div><div class="btns"><button class="btn" id="s241x">Later</button></div>`);const x=$('s241x');if(x)x.onclick=close}
+ modal(`${safe(()=>{const fa=c.m?[c.m].concat(c.id==='crewfight'&&crew()[1]?[crew()[1].name]:[]).map(n=>faceOf(n,'c')).filter(Boolean):[];if(fa.length)return `<div style="display:flex;gap:8px;justify-content:center;margin-bottom:6px">${fa.map(u=>`<img src="${u}" alt="" style="width:64px;height:64px;border-radius:8px;object-fit:cover">`).join('')}</div>`;return c.art&&(ART[c.art]||ART2[c.art])?`<img src="${ART[c.art]||ART2[c.art]}" alt="" style="width:100%;aspect-ratio:2/1;object-fit:cover;object-position:center 45%;border-radius:8px;margin-bottom:6px">`:''},'')}<h2>💬 ${E(c.n)}</h2><p>${E(px(c.id,c.n,c.t))}</p><div class="r96">${e.ch.map((o,i)=>`<button class="btn" data-s241="${i}" ${o.dis&&o.dis()?'disabled':''}><b>${E(px(c.id,c.n,o.t))}</b><small>${E(px(c.id,c.n,o.why))}</small></button>`).join('')}</div><div class="btns"><button class="btn" id="s241x">Later</button></div>`);const x=$('s241x');if(x)x.onclick=close}
 function choose(i){const v=V(),c=v.cur;if(!c)return;const e=EV.find(x=>x.id===c.id),o=e&&e.ch[i];if(!o)return;const m=c.m?crew().find(x=>x.name===c.m):null;
- const msg=o.fx(m);v.done[c.id]=1;if(c.id==='crewhelp'||c.id==='crewcut'){v.done[(c.id==='crewhelp'?'help:':'cut:')+c.m]=1;delete v.done[c.id]}if(c.id==='crewrepay'){delete v.done[c.id]}v.cur=null;v.n++;close();say(msg);render()}
+ const msg=px(c.id,c.n,o.fx(m));v.done[c.id]=1;if(c.id==='crewhelp'||c.id==='crewcut'){v.done[(c.id==='crewhelp'?'help:':'cut:')+c.m]=1;delete v.done[c.id]}if(c.id==='crewrepay'){delete v.done[c.id]}v.cur=null;v.n++;close();say(msg);render()}
 function expire(){const v=V(),c=v.cur;if(!c||S.day-c.d<4)return;const e=EV.find(x=>x.id===c.id);v.cur=null;if(!e)return;
  if(c.id.startsWith('gf'))rel(-3);else if(c.m){loy(crew().find(x=>x.name===c.m),-5)}else stress(2)}
 function dayRun(){if(!S||S.over||S.pr||S.inJail)return;expire();create(false)}
@@ -13882,7 +13886,7 @@ const free=()=>!window.FF&&!mgOn&&$('modal')&&$('modal').hidden&&S&&!S.over&&!S.
 const caseOpen=()=>safe(()=>!!(S.x8&&S.x8.case),false);
 const carrying=()=>GOODS.some(g=>(S.inv[g.id]||0)>0);
 const art=k=>safe(()=>ARTX(k+'_'+S.char)||ARTX(k),'');
-const pic=k=>{const u=art(k);return u?`<img src="${u}" alt="" style="width:100%;max-height:140px;object-fit:cover;object-position:center 25%;border-radius:10px;margin-bottom:8px">`:''};
+const pic=k=>{const u=art(k);return u?`<img src="${u}" alt="" style="width:100%;aspect-ratio:2/1;object-fit:cover;object-position:center 30%;border-radius:10px;margin-bottom:8px">`:''};
 const adultish=()=>(S.age||14)>=16;
 function card(k,title,text,opts){window._o250=opts;modal(`${pic(k)}<h2>${title}</h2><p>${text}</p><div class="btns">${opts.map((o,i)=>`<button class="btn ${o[2]||(i?'':'go')}" data-o250="${i}" ${o[3]?'disabled':''}>${o[0]}</button>`).join('')}</div>`)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-o250]');if(!b)return;e.preventDefault();e.stopPropagation();const o=window._o250&&window._o250[+b.dataset.o250];$('modal').hidden=true;try{if(o&&o[1])o[1]()}catch(er){console.error('sk250',er)}try{checkEnd()}catch(er){}render()},true);
@@ -14033,7 +14037,7 @@ const day=()=>S.day||0;const $$=n=>'$'+Math.round(n).toLocaleString();
 const tier=()=>safe(()=>heatTier(),0);
 const free=()=>!window.FF&&!mgOn&&$('modal')&&$('modal').hidden&&S&&!S.over&&!S.pr&&!S.inJail;
 const art=k=>safe(()=>ARTX(k+'_'+S.char)||ARTX(k),'');
-const pic=k=>{const u=art(k);return u?`<img src="${u}" alt="" style="width:100%;max-height:140px;object-fit:cover;object-position:center 25%;border-radius:10px;margin-bottom:8px">`:''};
+const pic=k=>{const u=art(k);return u?`<img src="${u}" alt="" style="width:100%;aspect-ratio:2/1;object-fit:cover;object-position:center 30%;border-radius:10px;margin-bottom:8px">`:''};
 const her=w=>safe(()=>wHer(w),false);const he=w=>her(w)?'she':'he',him=w=>her(w)?'her':'him',his=w=>her(w)?'her':'his';
 const jailed=()=>(S.workers||[]).filter(w=>w.jail);
 const queue=[];function show(k,t,p){queue.push([k,t,p]);setTimeout(flush,900)}
@@ -14224,7 +14228,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 <script id="skin255js">
 /* skin255: picture and pronoun fixes from the full art check. Guardian pronouns (Pops, Papa, Dad are he), female names that read as he, Lucky's rich dad never short on rent. */
 (function(){if(window._sk255)return;window._sk255=1;
-window.parHe=function(w){try{const n=String((S.par&&S.par.name)||'');const m=/^(Pops|Pap|Dad|Pop|Uncle|Grandpa)/i.test(n)||(typeof GUARD!=='undefined'&&GUARD[S.char]&&/^(Pops|Pap|Dad)/i.test(GUARD[S.char].name)&&(!S.par||S.par.name===GUARD[S.char].name));if(!m)return w;return ({she:'he',She:'He',her:'him',Her:'His',hers:'his',herself:'himself'})[w]||w}catch(e){return w}};
+window.parHe=function(w){try{const n=String((S.par&&S.par.name)||'');const m=/^(Pops|Pap|Dad|Pop|Unc|Grandpa|Granddad)/i.test(n)||(typeof GUARD!=='undefined'&&GUARD[S.char]&&/^(Pops|Pap|Dad)/i.test(GUARD[S.char].name)&&(!S.par||S.par.name===GUARD[S.char].name));if(!m)return w;return ({she:'he',She:'He',her:'him',Her:'His',hers:'his',herself:'himself'})[w]||w}catch(e){return w}};
 try{['Tasha','Marisol','Ms. Lee','Tasha K','Auntie Pat','Mya','Nadia'].forEach(n=>{if(!FNAMES_F.includes(n))FNAMES_F.push(n)})}catch(e){}
 })();
 </script>
