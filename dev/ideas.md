@@ -20,3 +20,10 @@ Last cleaned: Dec 18 (Chris deleted trailer clips, analytics and UI cleanup; sto
 - CASES AND LAWYERS, in depth (Chris, Dec 21: "multiple lawyers, some good, some by the books, some shady", "what can you get booked for"). PLANNING, waiting on his answers and "build".
   Today: charge is picked only from what is ON you when busted (gun, 112+ units Trafficking, 28+ Distribution, stolen car, any drugs PWI, nothing = Loitering). What you DID (robbery, shootout, burglary, scams, laundering) never becomes a charge. Lawyers = 3 nameless tiers (free .3, $2,500 .5, $7,000 .68) + Cole on payroll $1,500/wk (+.1). Courts by age already exist (Family, General Sessions, Circuit, Federal), plus bail, plea, PTI, witnesses, take the stand, snitch, parole, court costs.
   Plan: 1) charge sheet: every crime can leave evidence tied to a charge; a case can hold several charges; each can be dropped, reduced or won on its own. 2) named lawyers with style, fee, strengths, trust. 3) one merged Case file (see CASE SYSTEM NOTE). 4) RICO on top. Cole stays the by-the-book one.
+  LOCKED by Chris (Dec 21, 6:50 PM), still waiting on "build":
+  - Murder is a charge, but only if you get caught (evidence ties you to it), and it can be beaten. Never automatic from a shootout.
+  - Deals: prosecutor offers a lesser charge / fewer years based on evidence strength, priors, lawyer. Weak evidence + clean record = good offer; strong evidence + priors = bad or none.
+  - Record follows you (priors raise sentences and hurt deals). Small stuff can be expunged; big violent ones cannot.
+  - Marlow can betray you, but street rep scares him. High rep / feared = he stays quiet or refuses to talk even when squeezed. Betrayal chance = squeeze (feds, unpaid, low trust) minus fear (rep, crew size, violence history, how past snitches were handled) minus trust.
+  - Same fear rule for witnesses and arrested crew (my add).
+  - My adds to confirm at build: evidence can go cold over time; 3-strikes-life rule should give way to priors + the actual charge.
