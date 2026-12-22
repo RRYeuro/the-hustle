@@ -92,7 +92,7 @@ const R=[
 ['car',tr('tongue'),{cop:.07},'Smooth Operator: you talk well at a stop'],['car',tr('nosey'),{see:.18},'Nosey: you smell a bait car'],['car',tr('cold'),{cop:.04,walk:.05},'Ice in Your Veins: your face gives nothing away'],['car',tr('face'),{cop:-.06,walk:-.1},'Face Card: they know you on sight',1],['car',tr('sketchy'),{cop:-.05,walk:-.05},'Got History: your name comes up when they run it',1],['car',tr('hot'),{cop:-.06},'Short Fuse: you get smart with cops',1],['car',hi('charm'),{},'Charm: cops go easier on you']];
 const m=a=>{const o=BASE[a]();R.forEach(r=>{if(r[0]===a&&f(r[1],false))for(const k in r[2])o[k]=k[0]==='x'&&k[1]==='_'?o[k]*r[2][k]:(o[k]||0)+r[2][k]});return o},why=a=>R.filter(r=>r[0]===a&&f(r[1],false)).map(r=>({t:r[3],bad:!!r[4]}));
 const card=(a,n)=>{const w=why(a);if(!w.length)return '';return `<div class="w272"><b>What you bring</b>${w.slice(0,n||4).map(q=>`<span class="${q.bad?'bad':''}">${q.bad?'▼':'▲'} ${esc(q.t)}</span>`).join('')}</div>`};
-window.L272={m,why,card,AREA,R};
+window.L272={m,why,card,AREA,R,BASE};
 /* the start card of each game says what you bring to it */
 const pick=t=>/break-?in|their spot|sneak/i.test(t)?'brk':/tunnel|firewall|vpn/i.test(t)?'net':/shootout/i.test(t)?'sht':/fight|hands up|square up|throw/i.test(t)?'fgt':null;
 try{const _g=gateGame;gateGame=function(t,x,go,art){const a=f(()=>pick(String(t)),null);return _g.call(this,t,a?String(x)+card(a):x,go,art)}}catch(e){}

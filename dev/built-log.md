@@ -610,3 +610,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - skin274: real full auto (switch 12 rounds, rifles 10), semi guns fire 3, own gunshot sounds, Drako/AK family now show the AK in hand and ARP/Rifle the AR. Bloodhound list picture fixed (was a scoped pistol). Waiting on 2 gun grids.
 - skin274: each long gun has its own hands picture, sleeves and bare arms (g0/g1, dev/creator/cut_guns.py). Banner moved to the top. Dev button per gun.
 - Fix: cars to steal show in the Heists tab and on the map from 14 (was 16, but the lot already let you at 14). 1 a day under 16, 2 from 16, +1 with Street Smarts 6.
+- skin275: buy and sell is one panel under a live scene: plug in his spot (6 spots), line on your block (6 blocks, day and night), items land on the table, deal plays out. Js: lowballers, tips, cops (area srv in L272). Scenes on/fast/off, keys, dev buttons. No more 'Anything else?' popup. On you moves up on the Block tab.
