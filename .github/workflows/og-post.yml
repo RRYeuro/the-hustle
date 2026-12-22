@@ -4,6 +4,10 @@ on:
     branches: [main]
     paths: [og-post.md]
   workflow_dispatch:
+    inputs:
+      check:
+        description: Type yes to only check the channels and post nothing
+        required: false
 jobs:
   post:
     runs-on: ubuntu-latest
@@ -12,10 +16,23 @@ jobs:
       - name: Post og-post.md to the OG channel
         env:
           HOOK: ${{ secrets.OG_WEBHOOK }}
+          PUB: ${{ secrets.DISCORD_WEBHOOK }}
+          CHECK: ${{ github.event.inputs.check }}
         run: |
           [ -z "$HOOK" ] && echo "No OG_WEBHOOK secret set, skipping" && exit 0
           python3 - <<'PY'
           import json, os, urllib.request
+          # never let the tester post land in the public patch notes channel
+          def info(u):
+              r = urllib.request.Request(u.strip().split('?')[0], headers={'User-Agent': 'hustle-ci'})
+              return json.load(urllib.request.urlopen(r))
+          og, pub = info(os.environ['HOOK']), info(os.environ['PUB']) if os.environ.get('PUB') else {}
+          same = og.get('channel_id') == pub.get('channel_id')
+          print('RESULT same channel:', same, '| same webhook:', og.get('id') == pub.get('id'))
+          if same:
+              raise SystemExit('OG_WEBHOOK points at the public patch notes channel. Nothing was posted.')
+          if os.environ.get('CHECK'):
+              raise SystemExit(0)
           txt = open('og-post.md').read().strip()[:3900]
           # pings @everyone (only people who can see the OG channel) when the file starts with: <!--ping-->
           ping = txt.startswith('<!--ping-->')
