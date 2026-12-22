@@ -67,7 +67,7 @@ function drive(done,o){o=o||{};mgOn=true;const who=o.who,C=city(),IMG=paint(C),l
   function step(dt){Z.t+=dt;/* you */
     let ix=(keys.r?1:0)-(keys.l?1:0),iy=(keys.d?1:0)-(keys.u?1:0);if(joy){const dx=joy.x-joy.ox,dy=joy.y-joy.oy;if(Math.hypot(dx,dy)>9){ix=dx;iy=dy}}if(Z.bot){ix=Z.in.x;iy=Z.in.y}
     const tile=C.at(Math.floor(me.x/T),Math.floor(me.y/T)),gr=tile===4?.66:1,vm=VM*gr*(Z.slow>0?.6:1);Z.slow=Math.max(0,Z.slow-dt);
-    if((ix||iy)&&!keys.b){const w=Math.atan2(iy,ix),d=adiff(me.a,w);me.a+=cl(d,-6.2*dt,6.2*dt);const tv=Math.abs(d)>2.3?35:Math.abs(d)>.9?vm*.55:vm;me.v+=cl(tv-me.v,-330*dt,235*dt)}else me.v=Math.max(0,me.v-(keys.b?420:190)*dt);
+    if((ix||iy)&&!keys.b){const w=Math.atan2(iy,ix),d=adiff(me.a,w);me.a+=cl(d,-6.2*dt,6.2*dt);const tv=Math.abs(d)>2.3?35:Math.abs(d)>.9?vm*.55:vm;me.v+=cl(tv-me.v,-330*dt,235*dt)}else{me.v=Math.max(0,me.v-(keys.b||tile===3?420:190)*dt);if(tile===3){const q=Math.min(1,dt*6),gx=(Math.floor(me.x/T)+.5)*T,gy=(Math.floor(me.y/T)+.5)*T;me.x+=(gx-me.x)*q;me.y+=(gy-me.y)*q;me.a+=adiff(me.a,Math.round(me.a/(PI/2))*PI/2)*q;me.va=me.a}}
     me.va+=cl(adiff(me.va,me.a),-9*dt,9*dt);me.x+=Math.cos(me.va)*me.v*dt;me.y+=Math.sin(me.va)*me.v*dt;
     if(hitWall(C,me,11)){const into=-(Math.cos(me.va)*(me.nx||0)+Math.sin(me.va)*(me.ny||0));if(into>.75)me.v=Math.min(me.v,55);else me.v*=1-1.2*dt}
     Z.inv=Math.max(0,Z.inv-dt);Z.shake=Math.max(0,Z.shake-dt);
@@ -102,7 +102,7 @@ function drive(done,o){o=o||{};mgOn=true;const who=o.who,C=city(),IMG=paint(C),l
     const pl=.35+.25*Math.sin(t/260);for(let y=Math.floor(oy/T);y<=(oy+H)/T;y++)for(let X=Math.floor(ox/T);X<=(ox+W)/T;X++)if(C.at(X,y)===3&&X>=0&&X<G){x.fillStyle=`rgba(74,222,128,${pl*.5})`;x.fillRect(X*T+4,y*T+4,T-8,T-8)}
     Z.spk.forEach(s=>{x.fillStyle=Math.floor(t/160)%2?'#e8504a':'#e9e9ef';for(let i=-32;i<=32;i+=8)s.h?x.fillRect(s.x+i,s.y-3,5,6):x.fillRect(s.x-3,s.y+i,6,5)});
     /* sight */
-    if(!Z.seen)Z.cops.forEach(c=>{x.save();x.translate(c.x,c.y);x.rotate(c.a);const g=x.createRadialGradient(0,0,10,0,0,215);g.addColorStop(0,'rgba(120,180,255,.34)');g.addColorStop(1,'rgba(120,180,255,0)');x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.arc(0,0,215,-1,1);x.closePath();x.fill();x.restore()});
+    if(!Z.seen)Z.cops.forEach(c=>{x.save();x.translate(c.x,c.y);x.rotate(c.a);const g=x.createRadialGradient(0,0,10,0,0,215);g.addColorStop(0,'rgba(120,180,255,.34)');g.addColorStop(1,'rgba(120,180,255,0)');x.fillStyle=g;x.beginPath();x.moveTo(0,0);for(let i=0;i<=26;i++){const w=-1+i/13;let r=12;const cx=Math.cos(c.a+w),cy=Math.sin(c.a+w);while(r<215&&!solid(C.at(Math.floor((c.x+cx*r)/T),Math.floor((c.y+cy*r)/T))))r+=7;x.lineTo(Math.cos(w)*Math.min(215,r),Math.sin(w)*Math.min(215,r))}x.closePath();x.fill();x.restore()});
     if(!Z.hid){x.save();x.translate(me.x,me.y);x.rotate(me.a);const g=x.createLinearGradient(14,0,120,0);g.addColorStop(0,'rgba(255,241,192,.3)');g.addColorStop(1,'rgba(255,241,192,0)');x.fillStyle=g;x.beginPath();x.moveTo(14,-6);x.lineTo(120,-34);x.lineTo(120,34);x.lineTo(14,6);x.fill();x.restore()}
     traf.forEach(c=>carDraw(x,c,c.c,0,t));Z.cops.forEach(c=>{if(!who){const f=Math.floor(t/130)%2,g=x.createRadialGradient(c.x,c.y,4,c.x,c.y,44);g.addColorStop(0,f?'rgba(255,77,70,.4)':'rgba(74,163,255,.4)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(c.x-44,c.y-44,88,88)}carDraw(x,c,who?'#1c1c22':'#eef0f5',who?2:1,t)});
     if(!(Z.inv>0&&Math.floor(t/90)%2)){x.globalAlpha=Z.hid?.6:1;carDraw(x,me,PC[S.car]||'#f5b72a',0,t,1.06);x.globalAlpha=1}
