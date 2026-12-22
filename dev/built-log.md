@@ -608,3 +608,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - skin274: new shootout. Drawn first-person hands and guns, 4 shooters with poses, boss, crew, breakable cover, 6 places; 13 cards, enemy tells, Low/Up, reload; goals drop / hold / get out; skills, traits and characters feed in (sht area). Fits short screens.
 - Fix: 10 event buttons (turkeys etc.) had an old price in the name; now only the real price shows.
 - skin274: real full auto (switch 12 rounds, rifles 10), semi guns fire 3, own gunshot sounds, Drako/AK family now show the AK in hand and ARP/Rifle the AR. Bloodhound list picture fixed (was a scoped pistol). Waiting on 2 gun grids.
+- skin274: each long gun has its own hands picture, sleeves and bare arms (g0/g1, dev/creator/cut_guns.py). Banner moved to the top. Dev button per gun.
