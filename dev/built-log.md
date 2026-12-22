@@ -598,3 +598,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - Dec 22: skin267 fights now use his 6 Gemini pose grids (dev/creator/cut_fight.py): your own arms plus 5 fighters x 12 poses, recolored skin and clothes, cloth masks.
 - Dec 22: BUMPED v230 Hands up (skins 263 to 268).
 - Dec 22: OG tester posts turned off at Chris's request. Bumps send ONE post: patch notes only (discord.yml). Old og-post.yml is in git history.
+- Dec 22 (after v230, count toward next bump): creator faces no longer cut off by long hair, neck line and collar holes fixed (dev/creator/fix_seams.py). skin269: a made-up character shows up in 30 story pictures, built from his 2 place grids and 3 headless pose grids (dev/creator/cut_scenes.py, scene() in look264.js, SCN = the scene list).

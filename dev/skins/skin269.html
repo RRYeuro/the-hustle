@@ -1,0 +1,15 @@
+<script id="skin269js">
+/* skin269: a made-up character shows up in the story pictures, with their own face, hair and clothes */
+(function(){if(window._sk269)return;window._sk269=1;const cache={};let key='',dev=null,asked=0;
+const mine=()=>{try{return S&&S.char==='life'&&S.custom&&L264.look()}catch(e){return null}};
+const warm=()=>{if(asked)return;asked=1;L264.sceneLoad().catch(()=>{asked=0})};
+function shot(k){const L=mine();if(!L||!L264.SCN[k])return '';if(!L264.sceneUp()){warm();return ''}const id=JSON.stringify(L)+(S.age||21);if(id!==key){key=id;for(const x in cache)delete cache[x]}try{return cache[k]=cache[k]||L264.scene(L,L264.SCN[k],{age:S.age||21}).toDataURL('image/jpeg',.86)}catch(e){console.error('sk269',k,e);return ''}}
+Object.keys(L264.SCN).forEach(k=>{try{Object.defineProperty(ART2,k+'_life',{configurable:true,enumerable:false,get:()=>shot(k)})}catch(e){}});
+try{const _r=render;render=function(){const r=_r.apply(this,arguments);if(!asked&&mine())setTimeout(warm,1500);return r}}catch(e){}
+window.L269={shot,warm};
+try{TUT.push(['Your own character','Make your own character and they show up in the story pictures too: pulled over, in court, behind bars, counting money. Change your hair at the barber or your fit at the mall and the pictures change with you.'])}catch(e){}
+try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!mc.querySelector('[data-d269]')){const d=document.createElement('div');d.innerHTML='<div class="sec">Your character in scenes (new)</div><div class="btns"><button class="btn" data-d269="all">See every scene</button></div>';mc.appendChild(d)}}catch(e){}return r}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d269]');if(!b)return;e.preventDefault();e.stopPropagation();const L=mine();if(!L){modal('<h2>Your character in scenes</h2><p>This one is for made-up characters. Start a new life and pick Make your own, then come back here.</p><div class="btns"><button class="btn go" data-o265="ok" id="ok">Got it</button></div>');$('ok').onclick=()=>{$('modal').hidden=true};return}
+  modal('<h2>Your character in scenes</h2><p id="s269">Loading the scenes.</p><div id="g269" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div><div class="btns"><button class="btn go" data-o265="ok" id="ok">Close</button></div>');$('ok').onclick=()=>{$('modal').hidden=true};L264.sceneLoad().then(()=>{const g=$('g269');if(!g)return;$('s269').textContent='Every picture you can show up in.';const K=Object.keys(L264.SCN);let i=0;const n=()=>{if(!g.isConnected||i>=K.length)return;const m=document.createElement('img');m.src=shot(K[i++]);m.alt='';m.style.cssText='width:100%;border-radius:8px;display:block';g.appendChild(m);setTimeout(n,10)};n()}).catch(()=>{const s=$('s269');if(s)s.textContent='Could not load the scenes. Try again.'})},true);
+})();
+</script>
