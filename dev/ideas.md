@@ -62,7 +62,7 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - Different fights: drive-by, trap defense, robbery, opps on the block. Different goals (hold out, drop the boss, get to the car).
 - Mix: guns, two guns, skills, traits, characters (skin272 gun rows), crew shooter skill. Keys 1-4, arrows pick target, Space fires, R reloads. Tutorial card with Start.
 
-## Bonnie & Clyde, gold and pearl pair (from +$HILLA on Discord, Dec 22) - build only on "build"
+## Bonnie & Clyde, gold and pearl pair (from +$HILLA on Discord, Dec 22) - DONE Dec 22
 - His words: "Bonnie & Clyde", gold & pearl, dual wielded, semi-auto, .45s. He said yes to using it, just wants to be in the credits. Never call them Colt in the game (brand), just "the .45s".
 - One of a kind pair, always two at once. Rare, not in the shop: a reveal like the Bloodhound.
 - Semi-auto: fewer shots than a switch, hits harder each. Two Glizzys < Bonnie & Clyde < Bloodhound. 7 in each, slow two-gun reload.
@@ -75,7 +75,7 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - Credit: credits page on the title screen + "Idea and art by +$HILLA" on the guns' own card.
 - ON HOLD (Dec 22): waiting on how Shilla wants to be credited. Do not add yet. All art is in and cut: /home/claude/hold/bonnie-clyde (c0-c3 hands, m*.npy skin and sleeve masks so gold never gets skin color, pair.png his drawing).
 
-## Buy and sell screens cleanup (Chris, Dec 22: "sum feels off") - build only on "build"
+## Buy and sell screens cleanup (Chris, Dec 22: "sum feels off") - DONE Dec 22
 - One same panel for buy and sell, from the bottom, no scrolling: picture + price, amount (- / +), quick sizes, cash after, profit, one big button that says the full deal ("Buy 50 for $450").
 - Do not start on max. Remember the last amount. Profit and heat shown before you tap. Still able to type an amount (tap the number).
 - Talk price, test (kit, yourself, a play, a J) and Hype go in small links under the button; test opens its own list.
@@ -90,7 +90,7 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - Update Dec 22: Chris wants newer art for the settings first. Prompt sent: /home/claude/out/settings prompt.txt (5 grids: 6 blocks day, same 6 at night, 6 plug spots with an empty table, 6 plugs in 2 poses on green, 12 items on green). Cut and hold, wait for "build".
 - Settings art is IN (Dec 22), cut and on hold in /home/claude/hold/deals (day0-5, night0-5, spot0-5, plug0-5 x2, it_*.png). Second preview: /home/claude/out/deal preview 2.mp4. Table shapes for each spot are TB in deal_demo.html. Waiting on "build".
 
-## "Shipment has arrived": Predator skin, SCAR 17 rifle (Chris pasted from Discord, Dec 22) - build only on "build"
+## "Shipment has arrived": Predator skin, SCAR 17 rifle (Chris pasted from Discord, Dec 22) - DONE Dec 22
 - His words: "Shipment has arrived / "Predator" (Skin) / FS SCAR 17L". Who posted it is not confirmed (ask, for the credits page). The picture that came with it was a man by a green checkered car, not the gun: still need the real skin picture.
 - Proposed: the gun plug gets a rare shipment some weeks (phone alert, 2 or 3 days only, few in stock). Each one has a gun or a skin.
 - Skins: put on a gun you own, change how it looks in the gun list and in your hands. Looks plus a little respect and heat, no big damage.
@@ -100,6 +100,6 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - Still open: is the photo (dark suit, shades, green checkered car) the look he wants, and the real picture of the Predator skin. Do not copy a real face from the photo; use the outfit and the car.
 - Predator picture is IN: camo rifle, gold rope X, "SCAR 17" on the side. Cut out at /home/claude/hold/shilla/predator.png, use his exact drawing for the gun list. Prompt sent for the hands, plain black version, Shilla and his spot (/home/claude/out/shilla prompt.txt). Shilla face is original, suit and checkered car from the photo.
 - Shilla art is IN (Dec 22), cut and on hold in /home/claude/hold/shilla (p_ = camo, k_ = plain, s/b = sleeves/bare, 0/1 = hold/reload, shilla0/1, side, case, spot_night/day, ship, face, predator.png). Look confirmed by Chris. Credits page: Made by Euro; +$HILLA for ideas and art. Nobody else for now.
-- NEXT BUILD, all together, waiting on "build": buy and sell scenes + cleaner buttons, Shilla + shipments + SCAR + Predator skin, Bonnie & Clyde, credits page.
+- BUILT Dec 22: buy and sell scenes + cleaner buttons, Shilla + shipments + SCAR + Predator skin, Bonnie & Clyde, credits page.
 - Rule for the build (Chris, Dec 22: "its clipping"): anything on a table lays flat (squashed, shadow) and stays fully between the back and front edge. See dev/creator/shilla_spot.py. Check every spot with big items (jug, pound bag, rifles).
 - Changed (Chris): laying flat looked bad. Guns at Shilla go UP on a wood and metal display stand (drawn in dev/creator/shilla_spot.py: posts behind, hooks in front, plaque line in gold), whole gun visible. Bags, bottles and cash stand up on the table with a shadow. Bonnie & Clyde get a two-gun stand.
