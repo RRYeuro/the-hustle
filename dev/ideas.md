@@ -73,3 +73,4 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - How to get them (proposed): ride-or-die path. Girl at 80+ loyalty, 18+, 3 jobs or shootouts won with her. Then an old head, "Shilla" (only if he says yes to being in it), tells the story of the couple who carried them and offers one job for the pair: hit the collector who has them (sneak, talk or shoot, by skills), or pay $25,000 clean. One time per life.
 - Lose your girl and the bonus is gone, guns stay. 
 - Credit: credits page on the title screen + "Idea and art by +$HILLA" on the guns' own card.
+- ON HOLD (Dec 22): waiting on how Shilla wants to be credited. Do not add yet. All art is in and cut: /home/claude/hold/bonnie-clyde (c0-c3 hands, m*.npy skin and sleeve masks so gold never gets skin color, pair.png his drawing).
