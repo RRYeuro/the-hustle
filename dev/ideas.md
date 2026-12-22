@@ -98,3 +98,4 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - Mix: Street Smarts hears about it early, Charm lowers the price, characters get their perks. Dev button, how-to-play, stash, police take it.
 - Update Dec 22: Chris wrote "SHILLA - Arms Dealer". So Shilla goes in the game as the arms dealer: he runs the shipments, and Bonnie & Clyde come from him (replaces the "old head" idea). Credits page still: +$HILLA, ideas and art.
 - Still open: is the photo (dark suit, shades, green checkered car) the look he wants, and the real picture of the Predator skin. Do not copy a real face from the photo; use the outfit and the car.
+- Predator picture is IN: camo rifle, gold rope X, "SCAR 17" on the side. Cut out at /home/claude/hold/shilla/predator.png, use his exact drawing for the gun list. Prompt sent for the hands, plain black version, Shilla and his spot (/home/claude/out/shilla prompt.txt). Shilla face is original, suit and checkered car from the photo.
