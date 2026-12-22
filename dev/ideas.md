@@ -29,3 +29,11 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - Later: use the same thing for stores, the pharmacy and plug spots (plug spots already have a plain "Case the spot, takes the day" button).
 - DONE (Dec 22): stakeout, built off skills and character instead of a mini-game (skin271).
 - RULE (Chris, Dec 22): everything new gets mixed with skills, traits and character perks from the start (skin272 table).
+
+## Switches and dual wield (Chris, Dec 22) - build only on "build"
+- Already in the game: Glizzy w/ Switch (Unc now and then, Raj at 65 trust), FRT for the Smitty, full auto on Micro/Baby/Drako.
+- Dual wield Glizzys: buy a second one, carry both. More hits and a double clip, but worse aim, slower reload, more heat, both hands full (no blocking or grabbing). Two switched ones = most power, most heat.
+- A switch gets you a fed charge in the case file if you get caught with it (machine gun charge).
+- 16+ like every gun. Muscle steadies the aim, Discipline cuts wasted shots. Tank handles two best, Short Fuse sprays, Ice in Your Veins stays accurate, Lucky/Shade perks to match (skin272 row 'gun').
+- Show both guns in the shootout and on the character card. Dev buttons, how-to-play.
+- Maybe: teen daily buy limit goes up when a plug trusts you (60+ trust = 150 pills at 15).
