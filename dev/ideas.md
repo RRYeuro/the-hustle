@@ -53,3 +53,11 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - Drop it at your stash or trap and the bag is empty again. Get robbed or caught and they take what is in it.
 - Mix in: Muscle carries heavy without slowing, Tank best, Shade and Discipline draw less attention, Lucky's designer bag looks normal, Face Card and Got History get stopped more.
 - Old saves: never delete product somebody is already holding, only limit new buys.
+
+## Shootout rebuild (Chris, Dec 22) - build only on "build"
+- Chris: likes the card setup, but it plays bad and has no real animation. Sparks over face pictures would look funky. So: pictures first, effects on top of real aiming poses.
+- Animation: painted poses like the fights (behind cover, peek, aim, shoot, hit, down). Gun tip marked on every pose so flash, trail and shells start in the right place.
+- Your hands and real gun at the bottom: Glizzy, two Glizzys, switch, Micro/Drako, shotgun, revolver.
+- System: keep 4 cards. Everybody has cover that breaks. Enemies show what they do next (aiming at you, rushing, reloading, flanking). You pick who to shoot. Peeking gives better shots but leaves you open. Cards combo (Suppress then Flank). Crew are real people with own cover and shots.
+- Different fights: drive-by, trap defense, robbery, opps on the block. Different goals (hold out, drop the boss, get to the car).
+- Mix: guns, two guns, skills, traits, characters (skin272 gun rows), crew shooter skill. Keys 1-4, arrows pick target, Space fires, R reloads. Tutorial card with Start.
