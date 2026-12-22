@@ -575,3 +575,12 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - Dec 21: relationship popups (found out, pregnant, out the streets) use he/she right for boyfriends; Val and Lucky get their own pregnancy text.
 - Dec 21 PART 1 (skin257): be at the place. S.place turns the Block tab into School / store / home / any place (built from the old popups by docking them into #pane). Map is the hub on phone and PC: trap icon per block (gold = here), pins, lick pins on phones, phone map slides sideways. School and Spots tabs gone; students can ride to school from any block. Phone: slim bar (#hud257, tap opens the rest), Circle and Me fold. Call home + $500/other amount are in the family contact in the phone; chores only at home. Dev menu "Places (new)". Keys: 1-9, M.
 - Dec 21 tester bugs: grounded blocks posting up, selling, snatching, re-up, licks, passing your number; roof run AC units only on long roofs where a hop can land; meet tone once a day per plug; cell search popup names what was taken; removed the wrong picture on passing your number.
+
+## Dec 21: the law rebuild (skins 257 to 261, all silent, still v228)
+- 257 places: the block turns into the place you go to, map icons, slimmer phone screen, lick pins on phone.
+- 258 law: 25 charges, evidence per charge, one Case file (old detective case merged in), record that follows you, expunge, fear.
+- 259 lawyers: Harper, Cole, Marlow, Okafor, Sinclair & Brandt. Deals, bail, trial with a verdict per charge. Marlow can fold unless he fears you.
+- 260 prison: who picks up your money, books, who runs the outside, skip a week to a year, appeals, give it up or keep playing.
+- 261 police: 5 levels by rank, bait cars, title checks, task force sweeps, RICO on the same Case file, two stolos into one, stolos from 14, middleman favors.
+- Fixes: case could stick at 98 and never arrest; button preview was test-clicking court buttons; jail followers no longer explode; no street tips in jail.
+- Art still missing: lawyer faces lw_harper, lw_marlow, lw_okafor, lw_sinclair, plus Rosco, Miss Ivy and six scenes (dev/law-prompt.txt).
