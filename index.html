@@ -1308,8 +1308,8 @@ function cashSplitHTML(){const c=cleanCash(),d=S.cash-c,sf=S.safe||0,sc=Math.min
 const PA_TIPS=[
  ['skills',()=>S.pts>0,'You have a skill point','Open the Me tab and tap +1 on a skill. There are nine now. Stamina gives more energy, Charm helps your music and shows, Business makes your businesses and label pay more, and Discipline keeps stress and grades under control.'],
  ['clean',()=>S.cash-cleanCash()>=3000,'Clean money and dirty money','Street money is dirty. Small buys use it first, but anything $5,000 and up needs clean money. Jobs, businesses, sports pay and your music are clean. You can also launder dirty cash in the Money tab for a fee.'],
- ['energy',()=>S.en!=null&&S.day>=3&&S.en<=enMax()*.35,'Running low on energy','Most moves cost energy and it fills back up in the morning. Take a nap in the Time section of the Move tab for a little back, or end the day. Stamina and Muscle raise your max.'],
- ['heat',()=>S.heat>=(window.HTC?HTC[1]:50),'Heat is getting high','Cops show up more as heat climbs. Lay low at your place, or lay low for a whole week from the Time section in the Move tab. Heat only drops when you stay out of trouble.'],
+ ['energy',()=>S.en!=null&&S.day>=3&&S.en<=enMax()*.35,'Running low on energy','Most moves cost energy and it fills back up in the morning. Take a nap in the Time section of the Map tab for a little back, or end the day. Stamina and Muscle raise your max.'],
+ ['heat',()=>S.heat>=(window.HTC?HTC[1]:50),'Heat is getting high','Cops show up more as heat climbs. Lay low at your place, or lay low for a whole week from the Time section in the Map tab. Heat only drops when you stay out of trouble.'],
  ['stress',()=>S.stress>=60,'Stress is stacking up','High stress makes fights and games harder. Work out, take a nap, lay low or spend time with your people. Discipline and some traits make it build slower.'],
  ['biz',()=>Object.keys(S.biz||{}).length>0,'You own a business','It pays clean money every day, cools your heat a little and works as a front for laundering. Upgrade it in the Business tab. A higher Business skill makes it pay more.']
 ];
@@ -1647,7 +1647,7 @@ function prisonDay(){const R=S.pr;if(!R)return;R.acts={};R.sold={};GOODS.forEach
     if(R.inv.phone&&Math.random()<.6*lm){R.inv.phone=0;lost.push('your phone')}
     Object.keys(R.dr).forEach(k=>{if(R.dr[k]>0&&Math.random()<.7*lm){lost.push(`${R.dr[k]} ${G(k).name.toLowerCase()} pack${R.dr[k]===1?'':'s'}`);R.dr[k]=0}});
     if(R.inv.shank&&Math.random()<.5*lm){R.inv.shank=0;lost.push('your shank')}
-    if(lost.length){prAdd(rnd(1,3));R.infr++;prHeat(-10);say(`Random search. They took ${lost.join(', ')} and wrote you up. Days added.`)}else say('Random search. They found nothing on you.')}
+    if(lost.length){prAdd(rnd(1,3));R.infr++;prHeat(-10);say(`Random search. They took ${lost.join(', ')} and wrote you up. Days added.`);if(!window.FF)x8Pop('raid','Cell search',`Guards tossed your cell. They took ${lost.join(', ')} and wrote you up. Days added. Laundry work, lower heat or a guard on your side keeps your stuff safer.`,[{l:'Damn',f:()=>{}}])}else say('Random search. They found nothing on you.')}
   if(R.heat>=70&&Math.random()<Math.min(1,(R.heat-60)/50)){const add=rnd(3,6);R.inv.phone=0;R.inv.shank=0;R.dr={};R.inv.cig=Math.floor((R.inv.cig||0)/2);R.job=null;if(R.g)R.g.resp=Math.max(0,R.g.resp-10);prAdd(add);R.infr++;R.hole=S.day+2;R.heat=35;
     say(`Cellblock raid. They tore your cell apart, took all your contraband, and threw you in the hole for 2 days. +${add} days.`);if(!modalUsed){modalUsed=true;modal(`${a2('raid',360)}<h2 style="color:var(--blood)">Cellblock raid</h2><p>Too much heat. The guards came through and tore everything apart. Your phone, your drugs and your shank are gone. You did 2 days in the hole and ${add} days got added to your sentence.</p><div class="btns"><button class="btn go" id="ok">Keep your head down</button></div>`);$('ok').onclick=()=>{close();render()}}}
   // retainer lawyer files motions
@@ -3025,7 +3025,7 @@ function spJoin(){const P=spSt();if(P.kind){tab='sp';return render()}
   modal(`${a2('spcourt',340)}<h2>Pick your sport</h2><p>You can only stick with one at a time. You can quit later and start over, but your progress resets.</p><div class="btns" style="flex-direction:column;align-items:stretch">${Object.entries(SPORTS).map(([k,s])=>`<button class="btn go" data-sp="${k}" style="text-align:left;white-space:normal;padding:10px 12px"><b>${s.ic} ${s.n}</b><span style="display:block;font-family:var(--body);font-weight:400;font-size:14px;margin-top:3px;text-transform:none">${s.sub}</span></button>`).join('')}<button class="btn" id="spx">Not now</button></div>`);
   $('spx').onclick=close;$('mcard').querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{const k=b.dataset.sp;S.sp={kind:k,ovr:rnd(8,16)+Math.floor(S.sk.muscle/2),stage:0,w:0,l:0,fame:0,inj:0,td:-9,gd:-9,fail:-9,cl:(S.sp&&S.sp.cl)||[],bet:(S.sp&&S.sp.bet)||-9,ban:(S.sp&&S.sp.ban)||0,agent:0};if(S.school==='in'&&S.college!=='in'&&!S.sp.ovr0){S.sp.ovr+=4;S.sp.stage=Math.max(S.sp.stage,1);S.sp.fame+=2;S.sp.ovr0=1}const tk=S.char==='tank'&&k==='football'&&(S.fate||{}).knee;if(tk){S.sp.ovr+=16;S.sp.stage=1;S.sp.fame=6}else if(S.char==='tank'&&k==='football'&&!(S.fate||{}).knee&&!S.sp.tkb){S.sp.tkb=1;S.sp.ovr+=14;S.sp.stage=Math.max(S.sp.stage,2);S.sp.fame+=5}tab='sp';say(tk?'Darius is back on the field. The knee still talks.':`You joined ${SPORTS[k].n.toLowerCase()}. Check the Sports tab.`);$('modal').hidden=true;render();if(tk)setTimeout(()=>spModal('comeback','Back on the field','Old coaches remember your name. Scouts do too. Your knee is not what it was, so every game and every workout risks it. But you have a second shot at the league.',[{l:'Let\'s go',c:'go'}]),400)})}
 function paneSports(){return paneSports0()+sfn('sp3HTML')}
-function paneSports0(){const P=spSt();if(!P.kind)return `<div class="row"><div class="info"><div class="t">No sport yet</div><div class="s">Tap the rec center or the stadium on the Move tab to join a team.</div></div></div>`;
+function paneSports0(){const P=spSt();if(!P.kind)return `<div class="row"><div class="info"><div class="t">No sport yet</div><div class="s">Tap the rec center or the stadium on the Map tab to join a team.</div></div></div>`;
   const D=SPORTS[P.kind],nx=D.st[P.stage+1],need=SP_NEED[P.stage+1],hurt=P.inj>S.day,wNeed=(P.stage+1)*3;
   let h=`<div class="sec">${D.ic} ${D.n} · ${D.st[P.stage]}</div>${a2i(hurt?'spinjury':SPART[P.kind],300)}<div class="row" style="flex-wrap:wrap"><div class="info" style="flex:1 1 100%"><div class="t">Overall ${P.ovr}/100 · Fame ${P.fame}</div><div class="bar" style="margin:6px 0"><i style="width:${P.ovr}%;background:var(--accent)"></i></div><div class="s">Record ${P.w}-${P.l}${hurt?` · <b style="color:var(--blood)">Injured until day ${P.inj}</b>`:''}${SP_SAL[P.stage]?` · Salary ${money(SP_SAL[P.stage]*(P.agent?1.25:1))} a week`:''}${P.agent?' · Agent signed':''}</div></div>
    <div class="btns" style="width:100%"><button class="btn go" data-a="zsplay" ${hurt||P.gd>S.day-2?'disabled':''}>${P.gd>S.day-2?'Next game in '+(P.gd+2-S.day)+((P.gd+2-S.day)===1?' day':' days'):'Play a game'}</button><button class="btn" data-a="zstrain" data-k="gym" ${hurt||P.td===S.day?'disabled':''}>Gym</button><button class="btn" data-a="zstrain" data-k="run" ${hurt||P.td===S.day?'disabled':''}>Run</button><button class="btn" data-a="zstrain" data-k="drill" ${hurt||P.td===S.day?'disabled':''}>Drills</button></div></div>`;
@@ -3615,7 +3615,7 @@ function paneLife(){
   let h=`<div class="sec">Life choices</div>`;
   h+=`<div class="row"><div class="info"><div class="t">Music ${S.rapOn?'<span class="chip mine">Doing it</span>':''}</div><div class="s">${S.rapOn?'You\'re rapping. Check the Studio tab.':'Try an open mic and see if rap is for you.'}</div></div>${S.rapOn?'':`<button class="btn" data-a="life" data-k="rap">Open mic</button>`}</div>`;
   h+=`<div class="row"><div class="info"><div class="t">Robbing ${S.robOn?'<span class="chip mine">Doing it</span>':''}</div><div class="s">${S.robOn?'You\'re hitting licks. Check the Heists tab.':S.day<3?'You don\'t know anybody in that life yet.':'Link with people who hit licks for a living.'}</div></div>${S.robOn?'':`<button class="btn" data-a="life" data-k="rob" ${S.day<3?'disabled':''}>Link up</button>`}</div>`;
-  h+=`<div class="row"><div class="info"><div class="t">Scamming ${S.scamOn?'<span class="chip mine">Doing it</span>':''}</div><div class="s">${S.scamOn?'Scams are in the Move tab.'+(hackOK()?' You can do ghost work too.':''):'Punch cards, flip the goods, run bigger jobs.'}</div></div>${S.scamOn?'':`<button class="btn" data-a="scamstart">Get into it</button>`}</div>`;
+  h+=`<div class="row"><div class="info"><div class="t">Scamming ${S.scamOn?'<span class="chip mine">Doing it</span>':''}</div><div class="s">${S.scamOn?'Scams are in the Map tab.'+(hackOK()?' You can do ghost work too.':''):'Punch cards, flip the goods, run bigger jobs.'}</div></div>${S.scamOn?'':`<button class="btn" data-a="scamstart">Get into it</button>`}</div>`;
   return h;
 }
 /* rapper */
@@ -4381,7 +4381,7 @@ function roleOf(C){return C.id==='tank'&&S&&(S.cal||S.age)&&!(S.fate||{}).knee?'
 function setLifeChar(){const C=CHARS.find(c=>c.id==='life');if(S.custom){C.name=S.custom.name;C.role=lifeStage()}}
 function lifeStage(){if(S.age<18)return S.school==='in'?'High school':'Dropped out';if(S.college==='in')return 'In college';
   const b=Object.keys(S.biz||{}).length;if(b)return 'Business owner'+(S.robOn||S.st.sold>200?' in the streets':'');if(S.job)return JOBS[S.job].name;return 'In the streets'}
-function lifeHint(){if(S.cal&&S.school==='in')return `${GRADEN[S.grade]} year · Grades ${S.grades}/100. ${schoolWeek()?'School week: go in the School tab.':isWknd()?'Weekend: the block is yours.':schoolBreak()+'.'} Pass each year with 50+.`;if(S.age<18)return S.school==='in'?`Grades ${S.grades}/100. Keep them at 50+ to graduate at 18. Go to class in the School tab.`:'No diploma. At 18 you can work or stay in the streets.';
+function lifeHint(){if(S.cal&&S.school==='in')return `${GRADEN[S.grade]} year · Grades ${S.grades}/100. ${schoolWeek()?'School week: go at school (tap it on the Map).':isWknd()?'Weekend: the block is yours.':schoolBreak()+'.'} Pass each year with 50+.`;if(S.age<18)return S.school==='in'?`Grades ${S.grades}/100. Keep them at 50+ to graduate at 18. Go to class at school (tap it on the Map).`:'No diploma. At 18 you can work or stay in the streets.';
   if(S.college==='in')return `Degree progress ${S.cprog}/100. A degree means better jobs and businesses that earn more.`;
   return 'Grind, get a job, go to college, or buy a business as a front. Your life, your call.'}
 const YOUNG={
@@ -5334,7 +5334,7 @@ const TUT=[
  ['Welcome to the streets','The game is set in Columbia, South Carolina. The blocks, shops and people are made up. You start at 14, freshman year. Each turn is a school week or a weekend. Weekdays are for school, weekends are for the streets. Follow your story missions in the yellow box up top. Chapter 1 is high school, Chapter 2 starts at 18.'],
  ['Block tab: the money','Plugs are spots on the Move map now (Plug spots): pull up on one to buy. The Block tab shows what you are holding and the Js. Buy from the plug, sell it back for a profit. Sell to the plug for safe money and respect, or serve the Js for 40% more but way more heat and beef. Some blocks have way more money than others, so check the tag on the block. Always check the grade, test for fakes, and talk price once a day.'],
  ['School tab','Going to class takes the whole school week, so do your hustles first. You get 3 moves a week: steal phones, serve classmates, fight, hack your grades, or rap at the lunch table. Get caught and it is a strike: suspended, then alt school, then expelled. Keep your grades at 70 or higher and teachers give you the benefit of the doubt. School hustles only show on school days, and only when you are at the school on Northline.'],
- ['Move tab: the city','Tap a block on the map to go there. Each block has its own plug, prices and crew. The Move tab also has hoops, dice and licks like the pharmacy and stores. Blocks have an identity: The Bottom is cheap but risky, Northline is quiet school and college turf, Downtown pays more but has more cops. In a car, roadblocks split the road: the alley is shorter but tight, the road brings a cop, and heavy rides (minivan, F-150, Jeep) soak one hit. Quiet heists make you crack a safe: turn the dial slowly, stop in the hot zone and hold still for the click. With a car and heat, an unmarked car may tail you: Lose them is a mirror-turn game. In prison, Walk the yard tests the unwritten rules, a package order is a dead drop, and when a crew hits your trap you can Defend it. Haggling a plug is a push-the-price game, haggling a connect is a poker face, a leaked snitch paper lets you Watch the block, and Count it on worker cash finds up to 3% extra. Stealing a car is a hotwire wire shuffle, stripping one is a speed tap, cutting product has a Weigh it game, and when a crew runs up on you, Scope it out lets you see them first. The gym spar is a real fight (no injury, a win levels your style). On foot a chase is a run: jump the low stuff, hold to clear tall fences, slide under the lines (Space/Up/W jump, Down/S slide on PC). With a car you drive. The Time section lets you lay low, take a nap, skip to the next event or lay low for a whole week when things get hot.'],
+ ['Map tab: the city','Tap a block on the map to go there. Each block has its own plug, prices and crew. The Map tab also has hoops, dice and licks like the pharmacy and stores. Blocks have an identity: The Bottom is cheap but risky, Northline is quiet school and college turf, Downtown pays more but has more cops. In a car, roadblocks split the road: the alley is shorter but tight, the road brings a cop, and heavy rides (minivan, F-150, Jeep) soak one hit. Quiet heists make you crack a safe: turn the dial slowly, stop in the hot zone and hold still for the click. With a car and heat, an unmarked car may tail you: Lose them is a mirror-turn game. In prison, Walk the yard tests the unwritten rules, a package order is a dead drop, and when a crew hits your trap you can Defend it. Haggling a plug is a push-the-price game, haggling a connect is a poker face, a leaked snitch paper lets you Watch the block, and Count it on worker cash finds up to 3% extra. Stealing a car is a hotwire wire shuffle, stripping one is a speed tap, cutting product has a Weigh it game, and when a crew runs up on you, Scope it out lets you see them first. The gym spar is a real fight (no injury, a win levels your style). On foot a chase is a run: jump the low stuff, hold to clear tall fences, slide under the lines (Space/Up/W jump, Down/S slide on PC). With a car you drive. The Time section lets you lay low, take a nap, skip to the next event or lay low for a whole week when things get hot.'],
  ['Modern life','Money tab: local heat shows how watched this block is, the cash app lends $300 at 40% a week, crypto is a one-week gamble, encrypted chat and the legal pool are weekly subscriptions. Business tab: delivery shifts (clean money), a software shell front and Go live. Stores sell a burner phone, the mall sells privacy glasses, the mechanic sweeps for trackers, the Forger makes a fake ID. Washing too much too fast gets your bank to freeze you. A product can run short and cost more. Crews can tax you on their block.'],
  ['2026 realism','Phones and apps leave a trail: app payments sell a bit better but fill your phone with evidence, and a full phone hurts you in a bust (wipe it for $40). Plate readers on Downtown and Northline raise stop odds when you carry dirty cash in a car. Pressed pills can be laced: carry a Narcan kit from the pharmacy. Ghost guns are cheap but add a charge. File the FAFSA at school and half of tuition becomes a student loan.'],
  ['Supply chain','Business tab, once you are 18 with 20 rep: buy a raw batch in bulk, cut it to stretch it (a heavy cut can ruin a batch), pack it into your stash, or ship it out of town for more money. Shipping needs a car and can get stopped.'],
@@ -5415,7 +5415,7 @@ function devRv(k){if(k.slice(0,3)!=='rv_')return false;const done=m=>{say('Dev: 
   if(k==='rv_tr'){S.traits=S.traits||[];const on=S.traits.includes('runner');S.traits=S.traits.filter(t=>t!=='runner'&&t!=='sticky');if(!on)S.traits.push('runner','sticky');return done(on?'Runner + Sticky off':'Runner + Sticky on')}
   if(k==='rv_wash'){S.washD=null;return done('wash limits reset for today')}
   if(k==='rv_alert'){S.alq=S.alq||[];S.alq.push('📦 Test alert: your shipment just dropped.');close();setTimeout(alertFlush,50);render();return true}
-  if(k==='rv_ha'){S.ha={until:S.day+4};return done('house arrest 4 days (check the Move tab banner)')}
+  if(k==='rv_ha'){S.ha={until:S.day+4};return done('house arrest 4 days (check the Map tab banner)')}
   if(k==='rv_safe'){S.safe=(S.safe||0)+5000;return done('+$5,000 dirty in the safe (Me tab, Launder from safe)')}
   if(k==='rv_strk'){S.strikes=Math.max(0,maxStrikes()-1);return done('strikes at '+S.strikes+' (HUD should be red)')}
   if(k==='rv_soc'){socW().fol=150000;return done('150K followers (Phone tab, Social)')}
@@ -5530,7 +5530,7 @@ function devDo(k){
   if(k==='mrec'){S.age=Math.max(S.age||0,19);S.rec={n:3,f:1,last:S.day-70};say('Dev: 3 priors (1 felony), last 70 days ago. Money tab.');return devPanel()}
   if(k==='mcrt'){S.age=Math.max(S.age||0,19);S.cash=Math.max(S.cash,1000);crtAssess('D');say('Dev: court costs added (Money tab).');return devPanel()}
   if(k==='mstate'){dcCopy(stateCode(),'State code copied');return devPanel()}
-  if(k==='mrival'){S.age=Math.max(S.age||0,19);S.rvNext=0;S.day=Math.max(S.day,25);S.rv=null;S.cash=Math.max(S.cash,5000);rvGet();S.rv.pw=Math.max(S.rv.pw,40);say('Dev: rival added (Spots tab).');return devPanel()}
+  if(k==='mrival'){S.age=Math.max(S.age||0,19);S.rvNext=0;S.day=Math.max(S.day,25);S.rv=null;S.cash=Math.max(S.cash,5000);rvGet();S.rv.pw=Math.max(S.rv.pw,40);say('Dev: rival added (Map tab).');return devPanel()}
   if(k==='mstory'){S.soldiers=Math.max(S.soldiers||0,2);S.cash=Math.max(S.cash,3000);const M=crewList(),T=['fam','beef','tip','ride','steal'],t=T[(S.stDev=(S.stDev||0)%T.length)];S.stDev++;const m=M[0];m.busy=null;m.hurt=0;if(t==='ride')m.loy=80;if(t==='steal')m.loy=20;$('modal').hidden=true;stRun(m,t);return true}
   if(k==='mnil'){S.age=Math.max(S.age||0,19);S.heat=0;S.sp={kind:'basketball',ovr:60,stage:3,w:0,l:0,fame:30,inj:0,td:-9,gd:-9,fail:-9,cl:[],bet:-9,ban:0,agent:1};const X=sp3X();X.nextEndo=1;X.endo=[];$('modal').hidden=true;sp3Day();return true}
   if(k==='mdebt'){S.dtr=S.dtr||[];S.cash=Math.max(S.cash,2000);S.dtr.push({n:'Dev Dre',amt:500,owe:625,due:S.day,late:0,t:0});say('Dev: debtor due today (Money tab).');return devPanel()}
@@ -5574,7 +5574,7 @@ function roleBtn(f,i){if(!f.role||f.role==='none'||f.close<50)return '';
   if(f.role==='rob')return S.robOn?'':`<button class="btn go" data-a="frole" data-i="${i}">Put me on</button>`;
   if(f.role==='connect')return f.used?'':`<button class="btn go" data-a="frole" data-i="${i}">Plug me in</button>`;return ''}
 function friendRole(i){const f=S.friends[i];
-  if(f.role==='scam'){S.scamOn=1;S.scam=S.scam||{noto:0,laptop:0,did:{}};say(`${f.name} put you on to scamming.`);return lickDone('You\'re on now',`${f.name} showed you how they get the lists and where to swipe. Card punching is in the Move tab, and you hit more often while ${f.name} is close with you.`,true,true)}
+  if(f.role==='scam'){S.scamOn=1;S.scam=S.scam||{noto:0,laptop:0,did:{}};say(`${f.name} put you on to scamming.`);return lickDone('You\'re on now',`${f.name} showed you how they get the lists and where to swipe. Card punching is in the Map tab, and you hit more often while ${f.name} is close with you.`,true,true)}
   if(f.role==='rob'){S.robOn=1;say(`${f.name} put you on to licks.`);return lickDone('You\'re on now',`${f.name} walked you through how they pick spots. The Heists tab is open, and your licks go better while ${f.name} is close with you.`,true,true)}
   if(f.role==='connect'){const un=BLOCKS.map((b,j)=>j).filter(j=>!S.known.includes(j)&&!S.burned[j]);if(!un.length)return say(`${f.name} said you already know everybody.`);
     const bi=pick(un);S.known.push(bi);f.used=1;say(`${f.name} plugged you in with ${plugName(bi)} on ${BLOCKS[bi]}.`);return lickDone('Plugged in',`${f.name} vouched for you with ${plugName(bi)} on ${BLOCKS[bi]}. ${plugFem(bi)?'She':'He'} knows you now.`,true,true)}
@@ -6470,7 +6470,7 @@ function act(a,el){
   if(a.slice(0,2)==='pz')return prAct(a,el);
   if(a==='buy'||a==='sell')return qtyModal(a,GOODS.find(g=>g.id===el.dataset.g));
   if(S.ha&&S.haOK!==S.day&&!S.pr&&HAACT.includes(a)){haGate(a,el);return}
-  if(S.grounded>S.day&&S.sneakOK!==S.day&&['go','lick','heist','hoops','dice','fmeet','pkick','pfav','phit','hit','gjoin'].includes(a)){
+  if(S.grounded>S.day&&S.sneakOK!==S.day&&['go','lick','heist','hoops','dice','fmeet','pkick','pfav','phit','hit','gjoin','pcard','sell','w4_post','w4_dog','w4_race','w4_tow','w4_inf','w4_bnt','resp'].includes(a)){
     const nm=S.par?S.par.name:'They',snap={dataset:{...(el&&el.dataset||{})}};
     if(S.sneakTry===S.day){say(`You're grounded and you already tried sneaking out today. ${nm} is up now.`);render();return}
     modal(`<h2>You're grounded</h2><p>${nm} ain't letting you leave. You can wait it out, lay low, or try to sneak out the window. Get caught and it's worse: trust drops and you stay in longer.</p><div class="btns"><button class="btn red" id="sn">Sneak out</button><button class="btn go" id="sx">Stay in</button></div>`);
@@ -6621,7 +6621,7 @@ function act(a,el){
   if(a==='punch')return punch();
   if(a==='laptop'){S.cash-=2000;S.scam.laptop=1;say('Set up the laptop. Ghost work unlocked.')}
   if(a==='hack'||a==='scam')return scamRun(el.dataset.k);
-  if(a==='scamstart'){S.scamOn=1;S.scam=S.scam||{noto:0,laptop:0,did:{}};say(is('shade')?'Shade opened the laptop. Scamming is a thing now.':'Your homie put you on to scamming. Check the Move tab.')}
+  if(a==='scamstart'){S.scamOn=1;S.scam=S.scam||{noto:0,laptop:0,did:{}};say(is('shade')?'Shade opened the laptop. Scamming is a thing now.':'Your homie put you on to scamming. Check the Map tab.')}
   if(a==='life')return lifeOffer(el.dataset.k,true);
   if(a==='quit'){const k=el.dataset.k;if(k==='rap'){S.rapOn=0;say('You stepped away from music. Your old songs still pay.')}else{S.robOn=0;say('You put the mask up. No more licks.')}S.path=S.robOn?'rob':S.rapOn?'rap':'trap';tab='block'}
   if(a==='sideDo')return sideDo(+el.dataset.i,el.dataset.k);
@@ -6847,10 +6847,10 @@ function schoolEvent(){const q=S.schoolQ.shift();if(!q)return false;const P=S.pa
 /* ---------- school hustles ---------- */
 function shLeft(){S.sh=S.sh&&S.sh.d===S.day?S.sh:{d:S.day,n:0};return Math.max(0,3-S.sh.n)}
 const SCH_BI=4;
-function shOk(){return !!S.cal&&S.school==='in'&&schoolWeek()&&S.at===SCH_BI&&!S.inJail&&!S.pr}
+function shOk(){return !!S.cal&&S.school==='in'&&schoolWeek()&&(S.at===SCH_BI||S.place==='school')&&!S.inJail&&!S.pr}
 function shPane(){if(!S.cal||S.school!=='in'||S.college==='in')return '';
   if(!schoolWeek())return '';
-  if(S.at!==SCH_BI)return `<div class="sec">At school</div><div class="row"><div class="info"><div class="t">School hustles</div><div class="s">The school is on ${BLOCKS[SCH_BI]}. You are on ${BLOCKS[S.at]}. Go to ${BLOCKS[SCH_BI]} to work the hallways.</div></div><span class="chip">Not here</span></div>`;
+  if(S.at!==SCH_BI&&S.place!=='school')return `<div class="sec">At school</div><div class="row"><div class="info"><div class="t">School hustles</div><div class="s">The school is on ${BLOCKS[SCH_BI]}. You are on ${BLOCKS[S.at]}. Go to ${BLOCKS[SCH_BI]} to work the hallways.</div></div><span class="chip">Not here</span></div>`;
   if(false)return `<div class="sec">At school</div><div class="row"><div class="info"><div class="t">School hustles</div><div class="s">Steal phones, serve classmates, fight, hack your grades, rap at the lunch table. They only happen during the school week, before you go to class. ${S.suspended>S.day?'You are suspended right now.':(S.cal&&isWknd()?"It's the weekend, so they open back up on Monday.":'No school today.')}</div></div><span class="chip">Locked</span></div>`;
   const left=shLeft(),carry=GOODS.find(g=>S.inv[g.id]>=1),off=!left?'disabled':'';
   const row=(t,sub,a,lbl,dis)=>`<div class="row" style="flex-wrap:wrap"><div class="info" style="flex:1 1 200px;min-width:0"><div class="t">${t}</div><div class="s">${sub}</div></div><button class="btn ${a==='sh_rap'?'go':'red'}" data-a="${a}" ${off||dis||''}>${lbl}</button></div>`;
@@ -8363,7 +8363,7 @@ function tabHTML(){if(tbI===null)tbI=S.at;const i=tbI;
  try{if(S.traps&&S.traps[i])h+=row('trap'+i,'trap','Trap house','Yours')}catch(e){}
  return h+`</div>`}
 function wireTabs(v){v.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(!t)return;tbI=+t.dataset.t;const n=document.createElement('div');n.innerHTML=tabHTML();v.replaceWith(n.firstChild);wireTabs(document.getElementById('tb26'))})}
-const narrow=()=>window.innerWidth<700;
+const narrow=()=>false;
 let _nw=narrow();window.addEventListener('resize',()=>{const n=narrow();if(n!==_nw){_nw=n;try{if(tab==='move')render()}catch(e){}}});
 const _rn=render;render=function(){try{if(S&&S.mv==='list')S.mv='map'}catch(e){}const r=_rn.apply(this,arguments);try{
  const pane=document.getElementById('pane');if(pane&&tab==='move'&&S&&!S.over&&hasMap()){let old=pane.querySelector('#mp24');pane.querySelectorAll('.mp24-sw').forEach(x=>x.remove());
@@ -8962,9 +8962,9 @@ try{const _pm=paneMove;paneMove=function(){let h=_pm.apply(this,arguments);try{h
 const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(S&&S.scan&&!away()&&typeof tab!=='undefined'&&tab==='move'){const P=patrols();document.querySelectorAll('.tbs26 button[data-t]').forEach(b=>{const i=+b.dataset.t,sm=b.querySelector('small');if(sm&&P.includes(i)&&!/🚓/.test(sm.textContent))sm.textContent='🚓 '+sm.textContent});
  const m=el('fm26');if(m&&!m.querySelector('.pat36')){P.forEach(i=>{const q=(window._tp26&&window._tp26(i))||null;if(!q)return;const s=document.createElement('span');s.className='pat36';s.textContent='🚓';s.title='Patrol on '+BLOCKS[i];s.style.cssText=`position:absolute;left:${q[0]-4}%;top:${q[1]+5}%;font-size:clamp(14px,2.4vw,22px);pointer-events:none;filter:drop-shadow(0 0 3px #000);z-index:3`;m.appendChild(s)})}}}catch(e){}return r};
 /* buy it at the pawn shop */
-try{const _o=openPlace;openPlace=function(id){const r=_o.apply(this,arguments);try{if(id==='pawn'&&!S.scan&&!el('modal').hidden){const mc=el('mcard'),p=mc&&mc.querySelector('.pane');if(p&&!mc.querySelector('[data-a36]')){const young=(S.age||99)<AGE;p.insertAdjacentHTML('afterbegin',`<div class="row" style="padding:8px 12px"><div class="info" style="flex:1 1 180px"><div class="t">📻 Police scanner</div><div class="s">${young?'Unc will not sell one to a kid. 16 and up.':'Hear where the patrols are and what is coming before you move. Shows on the Move tab.'}</div></div><button class="btn go" data-a36="buy" ${young||S.cash<COST?'disabled':''}>${money(COST)}</button></div>`);p.querySelector('[data-a36]').onclick=ev=>{ev.stopPropagation();buy()}}}}catch(e){console.error('sk36 pawn',e)}return r}}catch(e){}
-function buy(){if(S.scan||(S.age||99)<AGE||S.cash<COST)return;try{if(placeAt('pawn')!==S.at){say('The scanner is at the pawn shop.');return}}catch(e){}S.cash-=COST;try{cleanCash()}catch(e){}S.scan=1;say('Bought a police scanner. Patrols and heat events show on the Move tab now.');try{l42q('g_scan1','📻 Police scanner','You can hear the patrols now. Check the Move tab before you go out: 🚓 means a patrol car is on that block today.')}catch(e){}el('modal').hidden=true;try{tab='move'}catch(e){}render()}
-try{TUT.push(['Police scanner','Cops patrol a few blocks every day: one when you are cool, up to four when you are hot or a task force is in. Serving the Js on a patrolled block adds 2 heat a sale, a lick there adds 4 heat, and cops search people carrying stolen goods twice as often there. You cannot see the patrols without a police scanner. Buy one at the pawn shop for $350 (16 and up). It shows a 🚓 on every patrolled block on the Move tab and the map, plus what is coming: task force sweeps, your raid risk, traffic stop risk. It also tips you off before some raids. It only picks up channels in your home city.'])}catch(e){}
+try{const _o=openPlace;openPlace=function(id){const r=_o.apply(this,arguments);try{if(id==='pawn'&&!S.scan&&!el('modal').hidden){const mc=el('mcard'),p=mc&&mc.querySelector('.pane');if(p&&!mc.querySelector('[data-a36]')){const young=(S.age||99)<AGE;p.insertAdjacentHTML('afterbegin',`<div class="row" style="padding:8px 12px"><div class="info" style="flex:1 1 180px"><div class="t">📻 Police scanner</div><div class="s">${young?'Unc will not sell one to a kid. 16 and up.':'Hear where the patrols are and what is coming before you move. Shows on the Map tab.'}</div></div><button class="btn go" data-a36="buy" ${young||S.cash<COST?'disabled':''}>${money(COST)}</button></div>`);p.querySelector('[data-a36]').onclick=ev=>{ev.stopPropagation();buy()}}}}catch(e){console.error('sk36 pawn',e)}return r}}catch(e){}
+function buy(){if(S.scan||(S.age||99)<AGE||S.cash<COST)return;try{if(placeAt('pawn')!==S.at){say('The scanner is at the pawn shop.');return}}catch(e){}S.cash-=COST;try{cleanCash()}catch(e){}S.scan=1;say('Bought a police scanner. Patrols and heat events show on the Map tab now.');try{l42q('g_scan1','📻 Police scanner','You can hear the patrols now. Check the Map tab before you go out: 🚓 means a patrol car is on that block today.')}catch(e){}el('modal').hidden=true;try{tab='move'}catch(e){}render()}
+try{TUT.push(['Police scanner','Cops patrol a few blocks every day: one when you are cool, up to four when you are hot or a task force is in. Serving the Js on a patrolled block adds 2 heat a sale, a lick there adds 4 heat, and cops search people carrying stolen goods twice as often there. You cannot see the patrols without a police scanner. Buy one at the pawn shop for $350 (16 and up). It shows a 🚓 on every patrolled block on the Map tab and the map, plus what is coming: task force sweeps, your raid risk, traffic stop risk. It also tips you off before some raids. It only picks up channels in your home city.'])}catch(e){}
 try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=el('mcard');if(mc&&!el('modal').hidden&&!mc.querySelector('[data-d36]')){const B=(k,l)=>`<button class="btn" data-d36="${k}">${l}</button>`;const d=document.createElement('div');d.innerHTML=`<div class="sec">Police scanner (new)</div><div class="btns">${B('give','Give police scanner')}${B('here','Put a patrol on this block')}${B('none','Clear patrols today')}${B('crack','Task force forecast')}</div>`;const h2=mc.querySelector('h2');if(h2&&h2.parentNode)h2.parentNode.insertBefore(d,h2.nextSibling);else mc.appendChild(d);
  d.querySelectorAll('[data-d36]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const k=b.dataset.d36;el('modal').hidden=true;patrols();
   if(k==='give'){S.scan=1;say('Dev: police scanner given.')}if(k==='here'){if(!S.pat.b.includes(S.at))S.pat.b.push(S.at);say('Dev: patrol on '+BLOCKS[S.at]+'.')}if(k==='none'){S.pat.b=[];say('Dev: no patrols today.')}if(k==='crack'){try{b5().fc={t:'crack',at:S.day+2};say('Dev: task force in 2 days.')}catch(e){}}
@@ -9154,10 +9154,10 @@ function vaultGame(o,done){o=o||{};const sm=SM(),TR=3+(sm>=6?1:0),TL=Math.max(25
 
 /* ---------- Roof run: jump the gaps and the AC units, rooftop to rooftop ---------- */
 function roofGame(o,done){o=o||{};const CHW=window.chaseWho||null;window.chaseWho=null;
- gate('Over the roofs',(CHW?CHW+' are':'Twelve is')+' covering the street, so you take the roofs. You run on your own. Jump the gaps and the AC units. Tap and let go for a short jump, hold for a long one. Space, Up or W jump, or tap the screen. Fall and you slip back onto the next roof, but every slip costs a life. Street Smarts gives you an extra life.',()=>{
+ gate('Over the roofs',(CHW?CHW+' are':'Twelve is')+' covering the street, so you take the roofs. You run on your own. Hold to jump the gaps between roofs. Tap for a short hop over the AC units. Space, Up or W jump, or tap the screen. Fall and you slip back onto the next roof, but every slip costs a life. Street Smarts gives you an extra life.',()=>{
   mgOn=true;const W=320,H=210,GY=150,PX=70,sm=SM(),sp=Math.max(.8,Math.min(1.25,(1-(sm-3)*.03)*(ST()?1.1:1))),v=3.3*sp,L=3300*sp,JV=8.4;
   let lives=3+(sm>=6?1:0);const plats=[{x:-300,w:620}],obs=[];let px=320;
-  while(px<L){const gap=rr(42,78)*(v/3.3),w=ri(120,210);px+=gap;const p={x:px,w};plats.push(p);if(w>=175&&Math.random()<.6)obs.push({x:ri(p.x+85,p.x+w-62)});px+=w}
+  while(px<L){const gap=rr(42,78)*(v/3.3),ac=Math.random()<.4,w=ac?ri(330,400):ri(120,210);px+=gap;const p={x:px,w};plats.push(p);if(ac)obs.push({x:ri(p.x+140,p.x+w-170)});px+=w}
   plats.push({x:px+60,w:600});
   const sky=[];for(let i=0;i<14;i++)sky.push({x:i*44,w:rr(26,40),h:rr(30,80)});
   let wx=40,y=0,vy=0,held=0,jh=0,coy=0,inv=0,flash=0,over=false,gr=true,last=performance.now(),t0=last;
@@ -9228,7 +9228,7 @@ const el=id=>document.getElementById(id);
 try{const _ts=teenStart;teenStart=function(ch,age){const r=_ts.apply(this,arguments);try{if((age||14)<18&&Array.isArray(S.known)){S.known=S.known.map(bi=>{if(PINFO[bi].lvl!=='Big')return bi;const alt=PINFO.map((p,i)=>i).find(i=>PINFO[i].lvl==='Mid'&&!S.known.includes(i))??PINFO.map((p,i)=>i).find(i=>PINFO[i].lvl==='Low'&&!S.known.includes(i));if(alt==null)return null;S.trust[alt]=Math.max(S.trust[alt]||0,S.trust[bi]||0);return alt}).filter(x=>x!=null);S.known=[...new Set(S.known)]}}catch(e){console.error('sk39 teen',e)}return r}}catch(e){}
 /* first-day guide */
 const steps=()=>{const F=S.fd;return [
- ['Text a plug','Move tab → Plug spots → Text: let me pull up.',!!F.t,'move'],
+ ['Text a plug','Map tab → Plug spots → Text: let me pull up.',!!F.t,'move'],
  ['Meet them and buy','Tap Go or Meet on the open spot, then Buy a few grams.',!!F.b,'move'],
  ['Serve the Js','Back on the Block tab, tap Sell next to what you bought.',(S.st&&S.st.sold||0)>(F.s0||0),'block'],
  ['End the day','Tap Next day at the top when you are out of energy or product.',S.day>F.d0,null]]};
@@ -9248,7 +9248,7 @@ document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.targ
  if(k==='x'){S.fd.x=1;return render()}if(k==='go'){S.uiPs=1;try{tab=b.dataset.t}catch(x){}render();setTimeout(()=>{const s=document.querySelector('#pane [data-a31="tx"],#pane [data-a31="go"]');if(s)s.scrollIntoView({block:'center',behavior:'smooth'})},60)}},true);
 /* hidden rules say why */
 try{const _rb=window.l38Fake;if(_rb){const _say=say;window.__l39say=_say}}catch(e){}
-try{TUT.unshift(['Your first day','New game? The Block tab shows a short guide: text a plug on the Move tab, meet them and buy a few grams, come back to the Block tab and serve the Js, then end the day. Each step ticks off by itself. Hide it any time.'])}catch(e){}
+try{TUT.unshift(['Your first day','New game? The Block tab shows a short guide: text a plug on the Map tab, meet them and buy a few grams, come back to the Block tab and serve the Js, then end the day. Each step ticks off by itself. Hide it any time.'])}catch(e){}
 try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=el('mcard');if(mc&&!el('modal').hidden&&!mc.querySelector('[data-d40]')){const d=document.createElement('div');d.innerHTML=`<div class="sec">New player help (new)</div><div class="btns"><button class="btn" data-d40="fd">Show first-day guide</button><button class="btn" data-d40="off">Turn guide off</button></div>`;const h2=mc.querySelector('h2');if(h2&&h2.parentNode)h2.parentNode.insertBefore(d,h2.nextSibling);else mc.appendChild(d);
  d.querySelectorAll('[data-d40]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();el('modal').hidden=true;if(b.dataset.d40==='fd'){S.fd={d0:S.day,s0:(S.st&&S.st.sold)||0};GOODS.forEach(g=>S.inv[g.id]=0)}else S.fd={off:1};try{tab='block'}catch(x){}render()})}}catch(e){}return r}}catch(e){}
 })();
@@ -9476,9 +9476,9 @@ window.l45greet=function(M){try{if(!M||M.bi==null)return _g45?_g45(M):'';const b
   if(!M._g45){const c=Math.random()<.6?callback(bi):null;if(c)M._g45=c;C.m[bi]=S.day}
   let h=_g45?_g45(M):'';
   if(M.r46)h+=`<div class="vb45"><b>${esc(plugName(bi))}</b>${esc(cl(M.r46))}</div>`;
-  else if(!M.tone46)h=h.replace(/<\/div>$/,`<div class="t46">${TONE.filter(t=>t[0]!=='b'||talk()>=5).map(t=>`<button data-t46="${t[0]}">${t[1]}</button>`).join('')}</div></div>`);
+  else if(!M.tone46&&!((S.tnD||{})[bi]===S.day))h=h.replace(/<\/div>$/,`<div class="t46">${TONE.filter(t=>t[0]!=='b'||talk()>=5).map(t=>`<button data-t46="${t[0]}">${t[1]}</button>`).join('')}</div></div>`);
   return h}catch(e){console.error('sk46 greet',e);return _g45?_g45(M):''}};
-function tone(k){const M=S.meet;if(!M||M.tone46)return;const bi=M.bi,L=lvl(bi),t=trO(bi),bonus=t>=60?.15:0;M.tone46=k;let r='';
+function tone(k){const M=S.meet;if(!M||M.tone46)return;S.tnD=S.tnD||{};if(S.tnD[M.bi]===S.day)return;S.tnD[M.bi]=S.day;const bi=M.bi,L=lvl(bi),t=trO(bi),bonus=t>=60?.15:0;M.tone46=k;let r='';
  if(k==='r'){addTr(bi,2);r=L==='Big'?'Good. Respect keeps people alive.':pk(['Respect. I fuck with that.','Appreciate that. Real recognize real.'])}
  if(k==='h'){if(Math.random()<Math.min(.75,.2+talk()*.05+bonus)){S.hg46={bi,d:S.day,p:.05};r=L==='Big'?'Five percent. Once.':'Aight, I\'ll knock 5% off today. Don\'t tell nobody.'}else{addTr(bi,-3);r=L==='Big'?'The price is the price.':'Price is the price. Buy or bounce.'}}
  if(k==='f'){if((S.rep||0)>=35){addTr(bi,3);r=pk(['Okay, I see you moving 👀','You eating out here, huh? Respect.'])}else{addTr(bi,-2);r=pk(['Flexing on me? With what?','Chill. You ain\'t that guy yet.'])}}
@@ -9752,7 +9752,7 @@ function kind(n){try{const m=(typeof crewList==='function'?crewList():[]).find(x
  try{const w=(S.workers||[]).find(x=>x.name===n);if(w)return{k:'worker',w}}catch(e){}
  try{if((S.par&&S.par.name===n)||/^(Mama|Dad|Mom|Auntie|Grandma|Unc)/i.test(n))return{k:'fam'}}catch(e){}return null}
 function opts(n,K){const o=[],B=(l,a,says,dis)=>o.push(`<button class="mth-opt" data-a54="${a}" data-says="${E(says)}" ${dis?'disabled':''}>${l}</button>`);
- if(K.k==='fam'){const him=/^(Dad|Unc|Pop|Pap|Grandpa|Granddad)/i.test(n)||(S.par&&S.par.name===n&&S.par.fem===false);B(once(n,'chk')?`Checked on ${him?'him':'her'} today`:'Just checking on you ❤️','chk','Just checking on you. You good?',once(n,'chk'));B('Send $100','send','Sent you $100. Don\'t argue with me.',once(n,'send')||S.cash<100);B('Can\'t talk right now','busy','Can\'t talk right now, I\'ll call you later.')}
+ if(K.k==='fam'){const him=/^(Dad|Unc|Pop|Pap|Grandpa|Granddad)/i.test(n)||(S.par&&S.par.name===n&&S.par.fem===false);B(once(n,'chk')?`Checked on ${him?'him':'her'} today`:'Just checking on you ❤️','chk','Just checking on you. You good?',once(n,'chk'));B('Send $100','send','Sent you $100. Don\'t argue with me.',once(n,'send')||S.cash<100);if(S.par&&S.par.name===n){const c5=(()=>{try{return b5().fcall>S.day-3}catch(e){return false}})(),gv=S.parGive===S.day;B(c5?'Called home already (every 3 days)':'📞 Call home','call257','Calling...',c5);B('Send $500','give257','Sent you $500.',gv||S.cash<500);B('Send another amount','oth257','',gv||S.cash<1)}B('Can\'t talk right now','busy','Can\'t talk right now, I\'ll call you later.')}
  else if(K.k==='crew'||K.k==='worker'||K.k==='runner'){B(once(n,'chk')?'Checked in today':'You good?','chk','You good? Need anything?',once(n,'chk'));B('Bonus ($100)','bonus','Here go a lil something. You been holding it down.',once(n,'bonus')||S.cash<100);B(K.k==='runner'?'How\'s it moving?':'Stay low today','talk',K.k==='runner'?'How\'s it moving out there?':'Stay low today. Twelve been around.')}
  return `<div class="mth-kt">Text ${E(n)}</div>${o.join('')}`}
 function loy(K,d){try{if(K.m)K.m.loy=Math.max(0,Math.min(100,(K.m.loy||50)+d));if(K.d)K.d.loy=Math.max(0,Math.min(100,(K.d.loy||50)+d));if(K.w)K.w.loy=Math.max(0,Math.min(100,(K.w.loy||50)+d))}catch(e){}}
@@ -9921,7 +9921,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* burners + licks app removal now lives in skin57 GONE */
 /* phone Maps: look only, travel with Rides */
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.phx .mapb[data-a="go"]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();const bi=+t.dataset.i,ad=(S.age||0)>=18;
- modal(`<h2>${BLOCKS[bi]}</h2><p>${ad?'Want a ride there? $25, no day lost.':'Rides are 18+. Use the Move tab to walk or take the bus.'}</p><div class="btns">${ad?`<button class="btn go" id="rd59" ${S.cash<25?'disabled':''}>🚕 Ride there · $25</button>`:''}<button class="btn" id="cx59">Close</button></div>`);
+ modal(`<h2>${BLOCKS[bi]}</h2><p>${ad?'Want a ride there? $25, no day lost.':'Rides are 18+. Use the Map tab to walk or take the bus.'}</p><div class="btns">${ad?`<button class="btn go" id="rd59" ${S.cash<25?'disabled':''}>🚕 Ride there · $25</button>`:''}<button class="btn" id="cx59">Close</button></div>`);
  el('cx59').onclick=()=>{close();render()};if(el('rd59'))el('rd59').onclick=()=>{close();window._go58=1;try{act('goR',{dataset:{i:String(bi)}})}catch(er){}window._go58=0;render()}},true);
 try{TUT.push(['Licks on the map','Licks are red pins on the Move map: the corner store (Southpark), the pharmacy, a car to steal (16+, needs a Pro Pad), and a house or a strap when somebody tips you. Go to that block and tap the pin. Burner phones are at the corner store. The phone Maps app is for looking; to travel from the phone, use the ride button.'])}catch(e){}
 })();</script>
@@ -12989,7 +12989,7 @@ try{TUT.push(['Trap houses','A trap house needs a block you own. Take one from a
 (function(){if(window._sk230)return;window._sk230=1;
 const $=id=>document.getElementById(id);
 const typing=e=>{const t=e.target;return !!t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable)};
-const HK=[['B','Block tab'],['M','Move tab (map)'],['U','Business tab'],['P','Phone tab'],['O','More menu'],['N','Next day'],['K','Skip time'],['Esc or X','Close a popup'],['1 to 9','Pick the numbered button in a popup'],['Enter or Space','Confirm a popup that has one button'],['H or ?','Show this list']];
+const HK=[['B','Block tab'],['M','Map tab (map)'],['U','Business tab'],['P','Phone tab'],['O','More menu'],['N','Next day'],['K','Skip time'],['Esc or X','Close a popup'],['1 to 9','Pick the numbered button in a popup'],['Enter or Space','Confirm a popup that has one button'],['H or ?','Show this list']];
 const live=()=>{try{return typeof S!=='undefined'&&S&&!S.over&&!S.pickTraits}catch(e){return false}};
 const mini=()=>{try{return !!mgOn||!!window.mgOn}catch(e){return !!window.mgOn}};
 const tabBtn=t=>document.querySelector('[role="tab"][data-t="'+t+'"]');
@@ -14235,5 +14235,145 @@ try{['Tasha','Marisol','Ms. Lee','Tasha K','Auntie Pat','Mya','Nadia'].forEach(n
 <script id="skin256js">
 /* skin256: Attorney Cole picture for the retainer popup */
 try{ART2.colewide="art/b86f78f52dac.jpg"}catch(e){}
+</script>
+<script id="skin257js">
+/* skin257: be at the place. The Block tab turns into wherever you are (S.place), the map is the hub on phone and PC,
+   phones get one slim bar on top, Circle and Me fold into sections, Call home and money for family moved to the phone. */
+(function(){if(window._sk257)return;window._sk257=1;
+const q=(s,r)=>(r||document).querySelector(s),qa=(s,r)=>[...(r||document).querySelectorAll(s)];
+const phone=()=>window.innerWidth<700;
+const EM={park:'🌳',gym:'🏋️',store:'🏪',barber:'💈',rec:'🏀',tire:'🛞',stadium:'🏟️',carlot:'🚗',pawn:'💍',pharm:'💊',hosp:'🏥',school:'🏫',mall:'🛍️',lawyer:'⚖️',airport:'✈️',realty:'🏢',home:'🏠',club24:'🪩'};
+const PN=id=>id==='home'?'Home':id==='club24'?'Nightclub':/^trap/.test(id)?'Trap house':((PLACES.find(p=>p.id===id)||{}).name||'');
+const SHORT={hosp:'Hospital',realty:'Realty',lawyer:'Lawyer',tire:'Tire shop',store:'Store',airport:'Airport',pawn:'Pawn shop',rec:'Rec center',stadium:'Stadium',gym:'Gym',park:'Park',mall:'Mall'};
+const enrolled=()=>S&&(S.school==='in'||S.college==='in');
+const locked=()=>!S||S.over||S.pr||S.inJail||S.ph;
+const cityA=()=>{try{return !!clCity()}catch(e){return false}};
+const classDue=()=>enrolled()&&S.classDay!==S.day&&(S.cal?schoolWeek():true);
+const at=id=>{if(id==='home')return homeBlock();if(id==='club24')return 5;const m=/^trap(\d)$/.exec(id);if(m)return +m[1];return placeAt(id)};
+/* students can ride to school from anywhere */
+const canBe=id=>id==='school'&&enrolled()?true:at(id)===S.at;
+let building=0,host=null,hostId='';
+const L257=window.L257={go,leave,phone};
+function leave(toMap){if(S)S.place=null;host=null;hostId='';if(toMap)tab='move'}
+/* build a place from its popup, but show it on the page */
+const _open=openPlace;
+function build(id){
+  const md=$('modal'),mc=$('mcard');if(!md.hidden)return null;const lt=window._lt,t0=tab;building=1;let d=null;
+  try{
+    if(id==='school'&&enrolled()){d=document.createElement('div');d.innerHTML=paneSchool()+extraSchool()}
+    else{_open(id);if(!md.hidden&&tab===t0){d=document.createElement('div');while(mc.firstChild)d.appendChild(mc.firstChild)}}
+  }catch(e){console.error('sk257 build',id,e)}
+  md.hidden=true;building=0;window._lt=lt;if(!d)return null;
+  mc.classList.remove('scn26');const bg=q('.scn26-bg',d);d._im='';if(bg){const im=q('img',bg);d._im=im?im.src:'';bg.remove();const st=q('.scn26-t',d);if(st)st.remove();const sb=q('.scn26-b',d);if(sb){while(sb.firstChild)sb.before(sb.firstChild);sb.remove()}}
+  qa('.xbtn',d).forEach(x=>x.remove());qa(':scope>div',d).forEach(x=>{if(!x.childNodes.length)x.remove()});
+  d.className='plc257';const h=q('h2',d);if(h&&!(id==='school'&&enrolled()))h.remove();
+  qa('button',d).forEach(b=>{if(/^(leave|close|✕|×)$/i.test(b.textContent.trim())&&!b.dataset.a){const w=b.parentElement;b.remove();if(w&&w.classList.contains('btns')&&!w.children.length)w.remove()}});
+  const s=q(':scope>.s',d);if(s&&s.textContent.trim()===BLOCKS[S.at])s.remove();qa(':scope>p',d).forEach(x=>{if(/^You are at your place/.test(x.textContent.trim()))x.remove()});
+  if(id==='home')d.appendChild(homeMore());
+  return d}
+function extraSchool(){if(S.fafsa||S.school!=='in'||(S.age||0)<17)return '';return ''}
+function homeMore(){const d=document.createElement('div');let h='';try{if(S.home==='family'&&S.par)h+=`<div class="sec">${esc(S.par.name)}</div>${window.l257par?l257par():guardianLine()}${parRows()}`}catch(e){console.error('sk257 home',e)}d.innerHTML=h;return d}
+function head(id,pic){const P=PN(id),im=pic||(()=>{try{return id==='home'?(HOMEPICS[S.home]||''):''}catch(e){return ''}})();
+  const who=id==='school'&&enrolled()?(S.school==='in'?'You are at school. Your phone still works.':'You are on campus.'):id==='home'?`Your place on ${BLOCKS[S.at]}.`:`${BLOCKS[S.at]}.`;
+  return `<div class="ph257" ${im?`style="background-image:linear-gradient(90deg,rgba(20,17,24,.94) 35%,rgba(20,17,24,.45)),url(${im})"`:''}><i>${/^trap/.test(id)?'🏚️':EM[id]||'📍'}</i><div><b>${esc(P)}</b><small>${esc(who)}</small></div><button type="button" class="btn" data-m257="map">🗺️ Map</button></div>`}
+function dock(){const p=$('pane');if(!p||!S||!S.place)return;const id=S.place;
+  if($('modal').hidden){const d=build(id);if(d){host=d;hostId=id}else if(!host||hostId!==id){leave(false);window.setTimeout(()=>{try{render()}catch(e){}},0);return}}
+  if(!host||hostId!==id)return;
+  const keep=qa(':scope>.s,:scope>.wq',p).slice(0,2);p.innerHTML='';const hd=document.createElement('div');hd.innerHTML=head(id,host._im);p.appendChild(hd.firstChild);p.appendChild(host);keep.forEach(k=>p.appendChild(k))}
+function go(id){if(locked())return;if(id==='block'){leave(false);tab='block';render();up();return}
+  if(id==='studio')return _open(id);
+  if(!canBe(id)){_open(id);return}
+  if(S.grounded>S.day&&id!=='home'&&id!=='school'&&S.sneakOK!==S.day&&homeBlock()===S.at&&S.home==='family'){say(`You're grounded. ${S.par?S.par.name:'They'} ain't letting you leave the house.`);render();return}
+  if(id==='school'&&enrolled()&&S.at!==4&&S.bus257!==S.day){S.bus257=S.day}
+  host=null;hostId='';S.place=id;tab='block';render();up()}
+function up(){try{if(phone())scrollTo(0,0)}catch(e){}}
+openPlace=function(id){try{if(!building&&!locked()&&!cityA()&&(PLACES.some(p=>p.id===id)||/^(home|club24|trap\d)$/.test(id))){
+   if(id==='block'){go('block');return}
+   if(canBe(id)&&id!=='studio'){const same=S.place===id&&tab==='block';if(same){host=null;render();return}go(id);return}
+   if(id==='home'){const hb=homeBlock();if(S.at!==hb&&window.l58Go){l58Go(hb,()=>go('home'));return}}}}catch(e){console.error('sk257 open',e)}
+  return _open.apply(this,arguments)};
+/* the block, school and lick pins on the map */
+function pins(){const m=$('fm26');if(!m)return;
+  if(phone()&&!m.parentElement.classList.contains('pan257')){const w=document.createElement('div');w.className='pan257';m.before(w);w.appendChild(m);const y=q('.you',m);w.scrollLeft=L257.sx!=null?L257.sx:Math.max(0,(window._tp26?window._tp26(S.at)[0]:50)/100*m.offsetWidth-w.offsetWidth/2);w.addEventListener('scroll',()=>{L257.sx=w.scrollLeft},{passive:true});const n=document.createElement('div');n.className='hint257';n.textContent='Slide the map left or right';w.after(n)}
+  if(q('.blk257',m)||cityA())return;const tp=window._tp26;if(!tp)return;
+  const hm=q('.mapp[data-p="home"]',m);if(hm){const hp=tp(homeBlock());hm.style.left=Math.min(94,hp[0]+9)+'%';hm.style.top=Math.min(93,hp[1]+8)+'%'}
+  const own=q(`.mapp[data-p="trap${S.at}"]`,m);if(own)own.remove();
+  const y=q('.you',m);if(y)y.remove();
+  BLOCKS.forEach((b,i)=>{const p=i===5?[64,55]:tp(i),here=i===S.at,mine=(()=>{try{return S.owner[i]==='me'}catch(e){return false}})(),tr=S.traps&&S.traps[i];
+    const e=document.createElement('button');e.type='button';e.className='blk257'+(here?' on':'')+(mine?' mine':'');e.dataset.b257=i;e.style.left=p[0]+'%';e.style.top=p[1]+'%';
+    let st='';if(here){const n=(S.custos||[]).length,hb=homeBlock()===i;let pat=false;try{pat=S.scan&&S.pat&&(S.pat.b||[]).includes(i)}catch(_){}st=S.place?'':pat?'🚓 police':n&&hb?`${n} regular${n===1?'':'s'}`:'you are here'}
+    e.innerHTML=TRAP+`<span>${esc(b)}</span>${st?`<small>${st}</small>`:''}${tr?'<em>🏚️</em>':''}`;e.setAttribute('aria-label',(here?'Your block, ':'Go to ')+b);m.appendChild(e)});
+  const sc=q('.mapp[data-p="school"]',m);if(sc){if(!enrolled()&&(S.age||0)<18&&S.school!=='in'&&S.college!=='in')sc.style.display='';if(classDue())sc.classList.add('due257')}
+  const pl=S.place&&q(`.mapp[data-p="${S.place}"]`,m);if(pl)pl.classList.add('here257')}
+const TRAP='<svg viewBox="0 0 30 30" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="24" height="20" rx="2.5"/><path d="M8 15V9.5h14V15M3 15h24"/><path d="M15 15v4" stroke-linecap="round"/><circle cx="15" cy="20.5" r="1.6" fill="currentColor"/></svg>';
+/* phone: one slim bar */
+function hud(){let b=$('hud257');if(!b){b=document.createElement('button');b.type='button';b.id='hud257';b.setAttribute('aria-expanded','false');b.onclick=()=>{document.body.classList.toggle('hudopen257');b.setAttribute('aria-expanded',document.body.classList.contains('hudopen257'))};q('.app').before(b)}
+  const on=S&&!S.ph&&!!S.char;b.hidden=!on;document.body.classList.toggle('slim257',on);if(!on)return;
+  const M=enMax(),e=S.en==null?M:S.en,t=(()=>{try{return heatTier()}catch(_){return 0}})(),hc=['#7ab8ff','#f1c232','#ff8a3c','#ff4d3d'][t];
+  const clk=($('clk82')||{}).textContent||'',dt=S.cal?calLabel():`Day ${S.day}`;
+  b.innerHTML=`${PORTRAITS[S.char]?`<img src="${PORTRAITS[S.char]}" alt="">`:''}<span class="c"><b style="color:var(--money)">${money(S.cash)}</b><small>${esc(dt)}${clk?' · '+esc(clk.replace(/^[^\d]+/,'')):''}</small></span><span class="m" style="--h:${hc}"><small>Heat ${Math.round(S.heat)}</small><i><u style="width:${S.heat}%;background:${hc}"></u></i></span><span class="m"><small>Energy ${Math.round(e)}</small><i><u style="width:${Math.max(0,Math.min(100,e/M*100))}%;background:#4b9dff"></u></i></span><span class="v" aria-hidden="true">▾</span>`;b.setAttribute('aria-label','Your stats. Tap to open the rest.')}
+/* phone: Circle and Me fold up */
+const openS={};
+function fold(){if(!phone()||(tab!=='beef'&&tab!=='crew'))return;const p=$('pane');if(!p||q('.fold257',p))return;const root=q(':scope>.th224',p)||p;const kids=[...root.children];let cur=null,n=0;
+  kids.forEach(k=>{if(k.classList.contains('sec')){n++;const key=tab+':'+k.textContent.trim().slice(0,24),op=openS[key]!=null?openS[key]:n===1;const w=document.createElement('div');w.className='fold257'+(op?' on':'');w.dataset.f257=key;k.before(w);const b=document.createElement('button');b.type='button';b.className='fh257';b.setAttribute('aria-expanded',op);b.innerHTML=`<span>${k.innerHTML}</span><i>▾</i>`;qa('button',b).forEach(x=>x.remove());w.appendChild(b);cur=document.createElement('div');cur.className='fb257';w.appendChild(cur);if(q('button,input,select',k)){k.style.fontSize='0';cur.appendChild(k)}else k.remove()}else if(cur)cur.appendChild(k)})}
+/* tabs: Block shows where you are; School and Spots live on the map now */
+function tabs(){const b=q('.tabs button[data-t="block"]');if(b){const id=S.place&&!locked()?S.place:null;const i=q('i',b),s=q('span',b);if(i&&s){i.textContent=id?(/^trap/.test(id)?'🏚️':EM[id]||'📍'):'📍';s.textContent=id?(SHORT[id]||PN(id)):'Block'}}
+  const m=q('.tabs button[data-t="move"]');if(m){const i=q('i',m),s=q('span',m);if(i&&s){i.textContent='🗺️';s.innerHTML='Map'+(classDue()&&S.place!=='school'?' <b style="color:var(--blood)">●</b>':'')}}
+  ['stab'].forEach(k=>{const e=$(k);if(e)e.hidden=true});const sp=q('.tabs button[data-t="spots"]');if(sp)sp.hidden=true}
+function schoolRow(){if(tab!=='block'||S.place||locked()||!classDue())return;const p=$('pane');if(!p||q('.sch257',p))return;const r=document.createElement('button');r.type='button';r.className='cf100 sch257';r.dataset.m257='school';r.innerHTML=`🏫 ${S.school==='in'?'It is a school day':'You have class today'} <span>Go to school</span>`;const w=q(':scope>.wq',p);if(w)w.after(r);else p.prepend(r)}
+/* family money and Call home are on the phone */
+function circle(){if(tab!=='beef')return;const p=$('pane');qa('[data-a="pargive"],[data-a="parcustom"],[data-a="w5b_call"]',p).forEach(b=>{const r=b.closest('.row');b.remove();if(r&&!r.querySelector('button')&&/Call home/.test(r.textContent))r.remove()});
+  if(S.home==='family')qa('[data-a="chore"]',p).forEach(b=>{const r=b.closest('.row');if(r){const pr=r.previousElementSibling;if(pr&&/Help out at home/.test(pr.textContent))pr.remove();r.innerHTML=`<div class="info"><div class="t">Chores and family time</div><div class="s">You do those at home now. Tap Home on the map. To call or send money, use ${esc(S.par?S.par.name:'them')} in your phone contacts.</div></div>`}})}
+window.l257par=function(){const d=document.createElement('div');d.innerHTML=guardianLine();qa('[data-a="pargive"],[data-a="parcustom"]',d).forEach(b=>b.remove());return d.innerHTML};
+const _r=render;render=function(){
+  try{if(S&&!building){if(S._pd257!==S.day){if(S._pd257!=null&&S.place&&S.place!=='home')leave(false);S._pd257=S.day}
+    if(tab==='sch'){if(enrolled()&&!locked()){S.place='school';tab='block'}else tab='block'}
+    if(tab==='spots')tab='move';
+    if(S.place&&(locked()||cityA()||!canBe(S.place)))leave(false)}}catch(e){console.error('sk257 pre',e)}
+  const r=_r.apply(this,arguments);if(building)return r;
+  try{if(S){if(tab==='block'&&S.place&&!locked())dock();if(tab==='move')pins();tabs();schoolRow();circle();fold();hud();
+    document.body.dataset.t257=tab;const nb=$('newgame');if(nb&&!nb._s257){nb._s257=1}}}catch(e){console.error('sk257',e)}
+  return r};
+{const tb=q('.tabs');if(tb)tb.addEventListener('click',()=>{if(phone())setTimeout(up,0)})}
+document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
+  const m=t.closest('[data-m257]');if(m){e.preventDefault();e.stopPropagation();try{sfx('tap')}catch(_){}if(m.dataset.m257==='map'){leave(true);render();up()}else go(m.dataset.m257);return}
+  const b=t.closest('[data-b257]');if(b){e.preventDefault();e.stopPropagation();const i=+b.dataset.b257;if(i===S.at)go('block');else{const f=()=>{leave(false);tab='block';render();up()};if(window.l58Go)l58Go(i,f)}return}
+  const f=t.closest('.fh257');if(f){e.preventDefault();e.stopPropagation();const w=f.parentElement,on=w.classList.toggle('on');openS[w.dataset.f257]=on;f.setAttribute('aria-expanded',on);return}
+  const c=t.closest('[data-a54="call257"],[data-a54="give257"],[data-a54="oth257"]');if(c&&!c.disabled){e.preventDefault();e.stopPropagation();const k=c.dataset.a54;if(k==='call257')act('w5b_call',{dataset:{}});else if(k==='give257')act('pargive',{dataset:{k:'500'}});else act('parcustom',{dataset:{}});if($('modal').hidden)render();const n=S.log&&S.log[0];if(n&&k!=='oth257')toast(n.t);return}},true);
+/* tapping the tab you are on: Block while at a place keeps the place; number keys pick the numbered cards like in popups */
+document.addEventListener('keydown',e=>{try{if(tab!=='block'||!S||!S.place||!$('modal').hidden||e.ctrlKey||e.metaKey||e.altKey)return;if(/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;
+  if(e.key==='Escape'||e.key==='m'||e.key==='M'){e.preventDefault();leave(true);render();return}
+  if(/^[1-9]$/.test(e.key)){const L=qa('.plc257 button').filter(b=>!b.disabled&&b.offsetParent);const b=L[+e.key-1];if(b){e.preventDefault();e.stopImmediatePropagation();b.click()}}}catch(_){}},true);
+window.addEventListener('resize',()=>{try{hud()}catch(e){}});
+/* grounded means grounded: these buttons skip the normal gate */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sn84],[data-re89b],[data-a61],[data-lk59],#pane [data-a="sell"],#pane [data-a^="w4_"]');if(!b||b.disabled||!S||locked()||!(S.grounded>S.day)||S.sneakOK===S.day||S.home!=='family')return;
+  e.preventDefault();e.stopImmediatePropagation();const nm=S.par?S.par.name:'They';if(S.sneakTry===S.day){say(`You're grounded and you already tried sneaking out today. ${nm} is up now.`);render();toast(S.log[0].t);return}
+  modal(`<h2>You're grounded</h2><p>${esc(nm)} ain't letting you leave. Wait it out, do chores to cut it short, or try the window. Get caught and it's worse.</p><div class="btns"><button class="btn red" id="sn257">Sneak out</button><button class="btn go" id="sx257">Stay in</button></div>`);
+  $('sx257').onclick=close;$('sn257').onclick=()=>{S.sneakTry=S.day;sneakGame((n,caught)=>{if(caught){if(S.par)S.par.trust=Math.max(0,S.par.trust-10);S.grounded+=2;addStress(8);say(`${nm} heard you at the window. Caught. Trust −10 and two more days grounded.`);close();return}S.sneakOK=S.day;say('Out the window and gone.');close();toast('You got out. Go do what you were going to do.')})}},true);
+try{if(typeof ACTART!=='undefined')ACTART.pcard=null}catch(e){}
+try{const T=x=>TUT.find(y=>y&&y[0]===x);const mm=T('Move map');if(mm)mm[1]='The Map is how you get around, on phone and laptop. Each trap icon is a block (gold is the one you are on) and each round icon is a place. Tap one and the Block tab turns into that place. Tap Map to leave. On a phone, slide the map left and right. Red pins are licks. On a laptop the arrow keys jump between places, Enter goes in, 1 to 9 picks an action and M goes back to the map.';
+ TUT.push(['Being at a place','You can only do things where you are. Class, lunch and tryouts are at school (students can ride there from any block). Chores and your bed are at home. Nobody can serve from inside a school or a store. To call home or send your people money, open their contact in your phone.'])}catch(e){}
+try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!q('[data-d257]',mc)){const d=document.createElement('div');d.innerHTML='<div class="sec">Places (new)</div><div class="btns">'+['school','store','home','gym','mall','hosp','lawyer','pawn','block'].map(k=>`<button class="btn" data-d257="${k}">${k==='block'?'🪤 Block':(EM[k]+' '+PN(k))}</button>`).join('')+'</div>';mc.appendChild(d)}}catch(e){}return r}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d257]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d257;$('modal').hidden=true;if(k!=='block')S.at=at(k);go(k)},true);
+const css=document.createElement('style');css.id='css257';css.textContent=`
+.ph257{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;border:1px solid var(--accent);background:#1d1a22 center/cover;margin-bottom:10px}.ph257>i{font-style:normal;font-size:28px}.ph257>div{flex:1;min-width:0}.ph257 b{display:block;font-family:var(--display);font-weight:400;font-size:22px;line-height:1.15}.ph257 small{color:var(--dim);font-size:12px}
+.plc257{display:grid;gap:8px;margin-bottom:12px}.plc257>*{min-width:0}.plc257 .pane{display:grid;gap:8px;padding:0}.plc257 img{max-height:150px}
+.fm26 .blk257{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;min-width:52px;min-height:48px;padding:4px 6px 3px;border:2px solid #8b8494;border-radius:10px;background:rgba(18,15,22,.92);color:#cfc9d8;font:700 10px/1.15 system-ui,sans-serif;cursor:pointer;z-index:3}.fm26 .blk257.on{border-color:#f5b52a;background:#33280f;color:#ffd268;z-index:5}.fm26 .blk257.mine:not(.on){border-color:#4fd36a;color:#a9f0b6}.fm26 .blk257 small{font:600 9px/1.2 system-ui,sans-serif;color:#9fe6b2}.fm26 .blk257 em{position:absolute;right:-8px;top:-10px;font-style:normal;font-size:15px}.fm26 .blk257:hover,.fm26 .blk257:focus-visible{border-color:#fff;outline:none;z-index:6}
+.fm26 .due257{box-shadow:0 0 0 4px var(--blood)!important}.fm26 .here257{box-shadow:0 0 0 4px #f5b52a!important}
+.sch257{border-color:var(--heat)}.sch257 span{color:var(--accent)!important;font-weight:700!important}
+#hud257{display:none}
+.fh257{display:flex;width:100%;min-height:48px;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card,#1d1a22);color:var(--fg,#f3efe6);font:700 14px inherit;text-align:left}.fh257 i{font-style:normal;color:var(--accent);transition:transform .15s}.fold257{margin-bottom:8px}.fold257.on .fh257 i{transform:rotate(180deg)}.fb257{display:none;padding-top:8px}.fold257.on .fb257{display:grid;gap:8px}.fb257>*{min-width:0}
+@media (max-width:699px){
+.pan257{overflow-x:auto;overflow-y:hidden;border-radius:10px;-webkit-overflow-scrolling:touch;margin-bottom:4px}.pan257 .fm26{width:640px!important;max-width:none!important;margin:0!important}.pan257 .fm26 button.mapp{width:44px!important;height:44px!important;font-size:21px!important}.hint257{font-size:11px;color:var(--dim);text-align:center;margin-bottom:8px}
+body.slim257 #hud257:not([hidden]){display:flex;position:sticky;top:0;z-index:14;width:100%;align-items:center;gap:10px;min-height:54px;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top,0px));border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--fg,#f3efe6);font:inherit;text-align:left}
+#hud257 img{width:38px;height:38px;border-radius:8px;object-fit:cover;flex:none}#hud257 .c{flex:1;min-width:0}#hud257 .c b{display:block;font-size:17px;line-height:1.1}#hud257 small{display:block;font-size:11px;line-height:1.3;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hud257 .m{width:66px;flex:none}#hud257 .m i{display:block;height:5px;border-radius:3px;background:#2d2935;overflow:hidden;margin-top:3px}#hud257 .m u{display:block;height:100%}#hud257 .v{color:var(--accent);transition:transform .15s}body.hudopen257 #hud257 .v{transform:rotate(180deg)}
+body.slim257:not(.hudopen257) .app>header,body.slim257:not(.hudopen257) #me,body.slim257:not(.hudopen257) .where,body.slim257:not(.hudopen257) .stats,body.slim257:not(.hudopen257) #tkr{display:none!important}
+body.slim257:not(.hudopen257):not([data-t257="block"]) #mission{display:none!important}
+body.slim257:not(.hudopen257) #mission{padding:6px 10px!important}body.slim257:not(.hudopen257) #mission .sec{display:none}body.slim257:not(.hudopen257) #mission .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+body.slim257 .wq{flex-wrap:nowrap}body.slim257 .wq .btn{flex:1 1 0;min-width:0;padding:7px 4px!important;font-size:11px!important;letter-spacing:0}
+body.ph56 #hud257{display:none!important}
+.ph257 b{font-size:20px}}
+`;document.head.appendChild(css);
+})();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
