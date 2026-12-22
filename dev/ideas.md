@@ -89,3 +89,10 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
   - NOT a mini-game. Your skills decide who pays full, who lowballs, who shorts you. Serve next / Serve all (fast) / Stop. Tap to skip, setting to turn it off.
 - Update Dec 22: Chris wants newer art for the settings first. Prompt sent: /home/claude/out/settings prompt.txt (5 grids: 6 blocks day, same 6 at night, 6 plug spots with an empty table, 6 plugs in 2 poses on green, 12 items on green). Cut and hold, wait for "build".
 - Settings art is IN (Dec 22), cut and on hold in /home/claude/hold/deals (day0-5, night0-5, spot0-5, plug0-5 x2, it_*.png). Second preview: /home/claude/out/deal preview 2.mp4. Table shapes for each spot are TB in deal_demo.html. Waiting on "build".
+
+## "Shipment has arrived": Predator skin, SCAR 17 rifle (Chris pasted from Discord, Dec 22) - build only on "build"
+- His words: "Shipment has arrived / "Predator" (Skin) / FS SCAR 17L". Who posted it is not confirmed (ask, for the credits page). The picture that came with it was a man by a green checkered car, not the gun: still need the real skin picture.
+- Proposed: the gun plug gets a rare shipment some weeks (phone alert, 2 or 3 days only, few in stock). Each one has a gun or a skin.
+- Skins: put on a gun you own, change how it looks in the gun list and in your hands. Looks plus a little respect and heat, no big damage.
+- New rifle: heavy semi-auto, hits harder than the Rifle, slower, 18+, needs trust with the gun plug. No real brand name in the game.
+- Mix: Street Smarts hears about it early, Charm lowers the price, characters get their perks. Dev button, how-to-play, stash, police take it.
