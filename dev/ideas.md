@@ -16,4 +16,3 @@ Last cleaned: Dec 18 (Chris deleted trailer clips, analytics and UI cleanup; sto
   4) Shootouts: cover to cover, peek, reload, flank.
   5) Serve the block: customers walk up with orders, serve fast, spot the undercover.
   Every one: tutorial card with Start, keyboard + touch, dev menu button, difficulty grows with rank and police level.
-- CREATOR ART MUST MATCH THE GAME (Chris, Dec 21): the code-drawn person looks too flat. Swap to Gemini pieces on green (dev/creator-prompt.txt, 6 grids): cut out, line up on the head, recolor hair, skin and cloth. Waist-up like the main characters. Keep the creator screen, backstories, barber, mall, beard growth and jail outfit.
