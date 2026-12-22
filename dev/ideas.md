@@ -9,4 +9,8 @@ Last cleaned: Dec 18 (Chris deleted trailer clips, analytics and UI cleanup; sto
 - GTA idea: Lose the cops. At Burning heat, a short escape: switch cars, hide, or run. Keyboard controls.
 - GTA idea: Random strangers. Short street encounters (a hitchhiker, a guy selling something, someone needs a ride) with real choices.
 - GTA idea: Safehouses. A second stash spot in another block that lowers raid losses but costs rent.
-- Create your own character (tester poll Dec 21: winning 3 to 1 over three new characters). Waiting on "build".
+- CREATE YOUR OWN CHARACTER (Chris, Dec 21, waiting on "build"): a real selector, not preset faces. Live portrait that changes as you tap.
+  Pick: guy or girl, skin tone, face, eyes, brows, hair style + color, beard, body size, top, bottoms, shoes, hat, chain, glasses, mask, tattoos, scars. Randomize button. Then name, backstory, starting skills.
+  Art: layers drawn in code so every piece lines up and recolors. Gemini cannot make lined-up see-through layers. Match the comic style.
+  In game: your look shows on the header, Me tab, phone and popups. Story scenes use the through-your-eyes pictures, not another character. Clothes from the store change the look, barber changes hair, beard grows.
+  Step 1: sample with a few hairs, beards and fits for Chris to approve before the full build.
