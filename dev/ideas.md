@@ -14,3 +14,10 @@ Last cleaned: Dec 18 (Chris deleted trailer clips, analytics and UI cleanup; sto
   Art: layers drawn in code so every piece lines up and recolors. Gemini cannot make lined-up see-through layers. Match the comic style.
   In game: your look shows on the header, Me tab, phone and popups. Story scenes use the through-your-eyes pictures, not another character. Clothes from the store change the look, barber changes hair, beard grows.
   Step 1: sample with a few hairs, beards and fits for Chris to approve before the full build.
+- BETTER MINI-GAMES (Chris, Dec 21, waiting on "build"): there are about 40 and too many are the same "stop the bar in the zone". Go for a few big ones and cut or merge the weak ones.
+  1) Lose the cops: top-down streets you really drive, cops have sight, break line of sight and hide until it cools off (replaces the lane chase, merges the GTA lose-the-cops idea).
+  2) Fights: side view with real moves, tells, dodge, block, combos, stamina.
+  3) Break-ins: top-down house, sneak room to room, people and dogs move, pick what to carry (replaces the sneak bar).
+  4) Shootouts: cover to cover, peek, reload, flank.
+  5) Serve the block: customers walk up with orders, serve fast, spot the undercover.
+  Every one: tutorial card with Start, keyboard + touch, dev menu button, difficulty grows with rank and police level.
