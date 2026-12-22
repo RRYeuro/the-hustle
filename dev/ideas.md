@@ -96,3 +96,5 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - Skins: put on a gun you own, change how it looks in the gun list and in your hands. Looks plus a little respect and heat, no big damage.
 - New rifle: heavy semi-auto, hits harder than the Rifle, slower, 18+, needs trust with the gun plug. No real brand name in the game.
 - Mix: Street Smarts hears about it early, Charm lowers the price, characters get their perks. Dev button, how-to-play, stash, police take it.
+- Update Dec 22: Chris wrote "SHILLA - Arms Dealer". So Shilla goes in the game as the arms dealer: he runs the shipments, and Bonnie & Clyde come from him (replaces the "old head" idea). Credits page still: +$HILLA, ideas and art.
+- Still open: is the photo (dark suit, shades, green checkered car) the look he wants, and the real picture of the Predator skin. Do not copy a real face from the photo; use the outfit and the car.
