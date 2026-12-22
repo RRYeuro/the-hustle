@@ -596,3 +596,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - Dec 22: skin265 firewall maze: new map every run, 3 jobs (files, keys + door, moving file), twists (walls move, lights out, extra trace). Phish the login pads fixed (were thin strips).
 - Dec 22: skin268 Tunnel the VPN remade from his reference video (mechanic only, own look): signal never stops, steer to the green port, walls kill, checkpoint halfway, dead ends, power cut and surge twists.
 - Dec 22: skin267 fights now use his 6 Gemini pose grids (dev/creator/cut_fight.py): your own arms plus 5 fighters x 12 poses, recolored skin and clothes, cloth masks.
+- Dec 22: BUMPED v230 Hands up (skins 263 to 268).

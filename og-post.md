@@ -1,37 +1,37 @@
 <!--ping-->
-⚖️ **v229: CATCH A CASE** ⚖️
-Everything from the sneak peek is in. This one needs real testing, because court touches the whole game.
-📲 Refresh until it says **v229**: Ctrl+Shift+R on PC, aA > Reload Page on iPhone. Your old saves still work.
+🥊 **v230: HANDS UP** 🥊
+Y'all said the running and the Pac-Man game were trash, so I redid them. Then I kept going. Every one of these needs hands on it.
+📲 Refresh until it says **v230**: Ctrl+Shift+R on PC, aA > Reload Page on iPhone. Your old saves still work.
 
-**🪤 The map**
-Tap your trap, the school or a store and the screen turns into that place. On your phone, is anything still crowded? Can you see the lick pins?
+**🥊 Fights**
+You're looking right at him now. Lean away from a **red** fist, lean from a **yellow** one, hold Block on a **blue** one, and ignore a fist with **no color** because it's a fake. Three clean hits unlock your finisher. Crews send a second dude. Do you have enough time to read him?
 
-**📁 Charges**
-What you do builds its own charge, so robbing the store builds Robbery. Open **Case file** on the Me tab and make one move a day. Does evidence climb too fast or too slow?
+**🚔 Lose the cops**
+Car chases are real driving. Break their line of sight and park in a green spot till they give up. Not feeling it? Hit Skip and take the odds.
 
-**💼 Court**
-Get booked and try different lawyers: Harper, Cole, Marlow, Okafor, Sinclair & Brandt. Take a deal once, go to trial once, get out on bail once. Do the offers feel fair for how strong the case is?
+**🏃 On foot**
+The jump and slide game is gone. Now you have to get somewhere: the last bus, a safe door, or your ride. Hop fences, tip trash cans, cut through crowds, let the dogs get them. New map every run.
 
-**🔒 Prison**
-- Pick who comes to get your money. Did they do you right?
-- Skip a week, a month or a year, and choose who runs the outside.
-- File an appeal, or give it up.
+**📡 Scams**
+- **Tunnel the VPN:** the signal never stops, so steer it to the green port and stay off the walls. Is it too fast on your phone?
+- **Pull the files:** new maze every time with three different jobs, and it's a lot easier to steer on a phone.
+- **Phish the login:** the color pads are full size again.
 
-**🚗 Stolos**
-You can steal and drive one from 14. Bring two to Unc's or your chop shop and build one car with a rebuilt title. Keep it or sell it clean.
+**🪞 Make your own character**
+Start a new life and build them: face, hair, beard, clothes, chains, backstory. The barber and the mall change your look later.
 
-**🚨 Police levels**
-They get smarter as you rank up: bait cars, title checks, block sweeps, then RICO. You get three warnings before RICO hits.
-
-**🤝 The middleman**
-Get your rep up and people ask you to fix things. Handle it, play both sides, or stay out of it.
+**🔧 Fixed**
+Getting away from a traffic stop or a sweep used to count as getting caught. My bad. That's right now.
 
 **🛠️ Dev menu buttons for this drop (scroll to the bottom)**
-- **Law:** Mixed charges, then Arrest me now. Arrest me for murder. +3 priors to see worse deals.
-- **Prison time:** 15 year sentence, Money pickup screen, Books shakedown, Win my appeal now, Release me.
-- **Police level, stolos, RICO, middleman:** Police 1 to 5, Two stolos + garage, Finish the rebuild, Next car is bait, Sweep my block, RICO to 74, RICO takedown, Middleman favor.
+- **Fights:** Even fight, Hard fight, Crew of 2, He grabs a bottle, His boy jumps in, Sirens, Gym sparring. Tap Bring the hints back if you want the tips again.
+- **Lose the cops:** Chase, police 1 to 5. Chased by a crew.
+- **On-foot run:** Bus, Door, Ride, Random.
+- **Tunnel the VPN:** Easy, Hard, Power cut, Surge.
+- **Scam maze:** files, keys, moving file, walls move, lights out, hard.
+- **Character creator:** open it without starting over.
 
 **Tell me these 3 things 👇**
-1. Is it too easy or too hard to stay out of jail?
-2. Did any lawyer feel useless?
-3. Did anything get stuck, cut off or not make sense? Send a screenshot.
+1. Which one is too hard on your phone?
+2. Which one would you still play after 20 times?
+3. Did anything lag, get cut off or look wrong? Send a screenshot and say what phone you're on.
