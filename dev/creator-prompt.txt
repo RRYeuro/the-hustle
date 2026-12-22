@@ -1,0 +1,22 @@
+The attached picture shows the main characters of my game. It is a STYLE REFERENCE ONLY: do not edit it and do not copy these people. Match its style exactly: hood anime / comic art, clean black outlines, soft shaded skin and cloth, warm light from the right side.
+
+I am building a dress-up character creator. Make 6 separate images, one after another, without stopping to ask me. If you can only make one at a time, make image 1 and I will say "next".
+
+RULES FOR ALL 6 IMAGES
+- A grid of 12 equal square panels, 4 columns x 3 rows, thin black borders between panels.
+- The background of every panel is flat pure bright green (#00FF00). No scenery, no shadow on the background, no green light on the art.
+- Everything faces STRAIGHT at the viewer, perfectly front view, not turned or tilted.
+- Every piece is centered, whole, not cut off by the panel, and the same size from panel to panel, so all pieces fit the same head and body.
+- No text, letters, numbers, brands or logos.
+
+IMAGE 1, FACES. 12 adults, head and neck only, completely bald, no beard, no earrings, no clothes showing, neck ends in a clean cut. Medium brown skin on all 12. Mouth closed. Top 6 are men: calm, mean, smirking, tired, baby-faced, strong jaw. Bottom 6 are women: calm, mean, smirking, tired, round face, sharp cheekbones. All 12 faces clearly different.
+
+IMAGE 2, MEN'S HAIR. 12 hairstyles as wigs ONLY, no head and no face, green shows where the face would be. All black hair: 1 waves, 2 low fade, 3 curly taper, 4 big afro, 5 high top, 6 short twists, 7 shoulder-length locs, 8 locs tied in a bun, 9 cornrows, 10 long box braids, 11 sponge curls, 12 straight slicked back.
+
+IMAGE 3, WOMEN'S HAIR. 12 hairstyles as wigs ONLY, no head and no face, green shows where the face would be. All black hair: 1 big curls, 2 two afro puffs, 3 sleek top bun, 4 sleek low bun, 5 high ponytail, 6 bob, 7 long straight middle part, 8 bangs with long straight hair, 9 long knotless braids, 10 long locs, 11 half up half down locs, 12 round afro.
+
+IMAGE 4, FACE EXTRAS. Floating pieces ONLY, no head: 1 stubble beard, 2 mustache, 3 goatee, 4 thin chinstrap, 5 full short beard, 6 full long beard (all black hair, green where the lips go), 7 black sunglasses, 8 round glasses, 9 gold frame glasses, 10 black cloth face mask, 11 black ski mask with one eye opening showing green, 12 pair of gold hoop earrings spaced as if on ears.
+
+IMAGE 5, HATS AND CHAINS. Floating pieces ONLY, no head: 1 fitted cap, 2 backwards cap, 3 beanie, 4 durag, 5 bucket hat, 6 bandana headband (all light gray), 7 thin gold chain, 8 thick gold Cuban link chain, 9 thick silver Cuban link chain, 10 gold chain with plain cross, 11 two layered gold chains, 12 pearl necklace. Chains hang in a U shape as if worn on a neck.
+
+IMAGE 6, TOPS. 12 tops from the neck to the waist as if worn by an invisible person, arms down at the sides, no head, no neck, no hands, no skin. All plain light gray cloth: 1 t-shirt, 2 hoodie with hood down, 3 hoodie with the hood up and empty (green inside the face opening), 4 crewneck sweater, 5 puffer jacket, 6 varsity jacket over a white tee, 7 flannel shirt, 8 zip track jacket, 9 denim jacket over a white tee, 10 polo, 11 turtleneck, 12 suit jacket with white shirt and tie.
