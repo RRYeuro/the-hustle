@@ -74,3 +74,12 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - Lose your girl and the bonus is gone, guns stay. 
 - Credit: credits page on the title screen + "Idea and art by +$HILLA" on the guns' own card.
 - ON HOLD (Dec 22): waiting on how Shilla wants to be credited. Do not add yet. All art is in and cut: /home/claude/hold/bonnie-clyde (c0-c3 hands, m*.npy skin and sleeve masks so gold never gets skin color, pair.png his drawing).
+
+## Buy and sell screens cleanup (Chris, Dec 22: "sum feels off") - build only on "build"
+- One same panel for buy and sell, from the bottom, no scrolling: picture + price, amount (- / +), quick sizes, cash after, profit, one big button that says the full deal ("Buy 50 for $450").
+- Do not start on max. Remember the last amount. Profit and heat shown before you tap. Still able to type an amount (tap the number).
+- Talk price, test (kit, yourself, a play, a J) and Hype go in small links under the button; test opens its own list.
+- Who you sell to is a switch at the top (Js / plug), only when both are there. Green = buy, gold = sell, everywhere.
+- After a buy go back to the plug's list (no "Anything else?" popup). Toast must not cover the next item. On the Block page "On you" moves up over the trap/snatch rows when you hold something.
+- Same panel for bulk, stash, traps, prison store. Keys: left/right amount, 1-5 sizes, Enter does the deal. Keep skills/traits/character price perks showing.
+- Mockup: /home/claude/out/buy and sell idea.png
