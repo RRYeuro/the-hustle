@@ -83,3 +83,7 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - After a buy go back to the plug's list (no "Anything else?" popup). Toast must not cover the next item. On the Block page "On you" moves up over the trap/snatch rows when you hold something.
 - Same panel for bulk, stash, traps, prison store. Keys: left/right amount, 1-5 sizes, Enter does the deal. Keep skills/traits/character price perks showing.
 - Mockup: /home/claude/out/buy and sell idea.png
+- Update Dec 22: Chris is a visual person, he wants to SEE it happen. Moving version: dev/creator/deal_demo.html (needs deal_sprites.py), video /home/claude/out/deal preview.mp4.
+  - Buy: the plug in front of you with his real face, bags drop on the table as you pick the amount, your cash slides over, bags go to you.
+  - Sell: people from the character maker line up on the block you are on, walk up, say what they want, hand cash, you hand the bag. Bags on you run down. Some lowball, cops roll by and everybody ducks.
+  - NOT a mini-game. Your skills decide who pays full, who lowballs, who shorts you. Serve next / Serve all (fast) / Stop. Tap to skip, setting to turn it off.
