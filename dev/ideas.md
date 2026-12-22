@@ -16,3 +16,14 @@ Last cleaned: Dec 18 (Chris deleted trailer clips, analytics and UI cleanup; sto
   4) Shootouts: cover to cover, peek, reload, flank.
   5) Serve the block: customers walk up with orders, serve fast, spot the undercover.
   Every one: tutorial card with Start, keyboard + touch, dev menu button, difficulty grows with rank and police level.
+
+## Stake out the house (Chris, Dec 22) - build only on "build"
+Before a break-in, when you have a house tip (tip lasts 3 days):
+- Choices: go in blind, or stake it out. Ways to watch: sit in your car (needs a car, warm, sees the front), walk past (free, risky, one fact), pay a kid on the corner ($), send a crew member (his lookout skill decides how good it is), fake delivery or knock on the door (Talk, see the inside, they may remember your face).
+- Each one costs energy and time and tells you facts, not everything: who lives there, how many, when they leave, dog, alarm, back door, what they brought home (TV box, chain), which room is the safe.
+- What you know shows up IN the break-in: map rooms already lit, sleepers and walkers marked on the small map, loot rooms marked, pick your door, pick your time (work hours = nobody home, 3 AM = all asleep, dinner = everybody up).
+- Risk: stay too long and a neighbor writes down your plate. Suspicion bar. Gets you a cop knock, or adds evidence to Burglary in the case file if you hit it after.
+- Some tips are bad: the house is a cop's, a plug's, or a setup. Staking out is how you find out.
+- The stakeout itself is a short game: watch the house from the car, tap what matters (lights, people, dog, delivery), duck when headlights pass.
+- Fix with it: the tip text says "nobody home" but the new break-in has people sleeping inside.
+- Later: use the same thing for stores, the pharmacy and plug spots (plug spots already have a plain "Case the spot, takes the day" button).
