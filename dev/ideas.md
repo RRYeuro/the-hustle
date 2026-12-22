@@ -69,3 +69,7 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - Mix: bonus when your girl rides with you (loyalty), Shooter/Aim skills, characters. Flashy: more respect, more heat, everybody knows whose they are. Police take them if you get caught. No machine gun charge.
 - Needs: 18+, slot in inventory, stash, dev button, how-to-play, first-person hands (g2 cells), gun list picture, old saves fine.
 - Credits screen on the title page ("Ideas from the community": +$HILLA, Bonnie & Clyde). The game has none yet.
+- Update Dec 22: Chris wants +$HILLA's EXACT pair, names on. Use his real drawing (cut out: /home/claude/out/bonnie clyde cut.png) for the gun list, inventory and reveal. Only the hands are new art.
+- How to get them (proposed): ride-or-die path. Girl at 80+ loyalty, 18+, 3 jobs or shootouts won with her. Then an old head, "Shilla" (only if he says yes to being in it), tells the story of the couple who carried them and offers one job for the pair: hit the collector who has them (sneak, talk or shoot, by skills), or pay $25,000 clean. One time per life.
+- Lose your girl and the bonus is gone, guns stay. 
+- Credit: credits page on the title screen + "Idea and art by +$HILLA" on the guns' own card.
