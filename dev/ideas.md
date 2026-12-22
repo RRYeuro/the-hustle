@@ -12,7 +12,7 @@ Last cleaned: Dec 18 (Chris deleted trailer clips, analytics and UI cleanup; sto
 - BETTER MINI-GAMES (Chris, Dec 21, waiting on "build"): there are about 40 and too many are the same "stop the bar in the zone". Go for a few big ones and cut or merge the weak ones.
   1) Lose the cops: DONE Dec 21 (skin263).
   2) Fights: the moves are already in (dodge, guard, combos, stamina, styles). Make it something you SEE: two fighters on screen that swing, duck and drop.
-  3) Break-ins: top-down house, sneak room to room, people and dogs move, pick what to carry (replaces the sneak bar).
+  3) DONE Break-ins: top-down house, sneak room to room, people and dogs move, pick what to carry (replaces the sneak bar).
   4) Shootouts: cover to cover, peek, reload, flank.
   5) Serve the block: customers walk up with orders, serve fast, spot the undercover.
   Every one: tutorial card with Start, keyboard + touch, dev menu button, difficulty grows with rank and police level.
