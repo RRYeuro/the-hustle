@@ -11,7 +11,7 @@ with sync_playwright() as p:
     for i,t in enumerate(S):o.paste(Image.open(io.BytesIO(g(t,.9))).resize((390,844)),(i*400,0))
     o.save('/tmp/claude-0/fr.png')
   else:
-    f=subprocess.Popen('ffmpeg -y -loglevel error -f image2pipe -framerate 30 -c:v mjpeg -i - -c:v libx264 -crf 20 -preset fast -pix_fmt yuv420p -movflags +faststart'.split()+['/home/claude/out/deal preview.mp4'],stdin=subprocess.PIPE)
-    for k in range(int(25*30)):f.stdin.write(g(k/30,.92))
+    f=subprocess.Popen('ffmpeg -y -loglevel error -f image2pipe -framerate 30 -c:v mjpeg -i - -c:v libx264 -crf 20 -preset fast -pix_fmt yuv420p -movflags +faststart'.split()+['/home/claude/out/deal preview 2.mp4'],stdin=subprocess.PIPE)
+    for k in range(int(pg.evaluate('()=>DUR')*30)):f.stdin.write(g(k/30,.92))
     f.stdin.close();f.wait()
   b.close()

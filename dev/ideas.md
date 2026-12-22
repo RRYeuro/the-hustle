@@ -88,3 +88,4 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
   - Sell: people from the character maker line up on the block you are on, walk up, say what they want, hand cash, you hand the bag. Bags on you run down. Some lowball, cops roll by and everybody ducks.
   - NOT a mini-game. Your skills decide who pays full, who lowballs, who shorts you. Serve next / Serve all (fast) / Stop. Tap to skip, setting to turn it off.
 - Update Dec 22: Chris wants newer art for the settings first. Prompt sent: /home/claude/out/settings prompt.txt (5 grids: 6 blocks day, same 6 at night, 6 plug spots with an empty table, 6 plugs in 2 poses on green, 12 items on green). Cut and hold, wait for "build".
+- Settings art is IN (Dec 22), cut and on hold in /home/claude/hold/deals (day0-5, night0-5, spot0-5, plug0-5 x2, it_*.png). Second preview: /home/claude/out/deal preview 2.mp4. Table shapes for each spot are TB in deal_demo.html. Waiting on "build".
