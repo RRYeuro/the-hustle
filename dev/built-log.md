@@ -605,3 +605,5 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - Fix: school lunch opens before class (class ends the day, so it could never open). College class days work in the School tab (clsWeek). Lunch odds use Charm, Talk, traits and character.
 - Fix: under-18 daily buy limit now says so (buy popup, size hint, text-a-plug) instead of 'can't afford it or hold it'.
 - skin273: plugs size you up under 18 (Low/Mid/Big tiers by units moved, trust, vouch), carry limit by pockets/bookbag/duffel/car with bag stops on foot and bus, two Glizzys (S.twin), machine gun charge. Inventory split into on you / at home / total. Safe base 20 to 60. Daily buy count is per plug now.
+- skin274: new shootout. Drawn first-person hands and guns, 4 shooters with poses, boss, crew, breakable cover, 6 places; 13 cards, enemy tells, Low/Up, reload; goals drop / hold / get out; skills, traits and characters feed in (sht area). Fits short screens.
+- Fix: 10 event buttons (turkeys etc.) had an old price in the name; now only the real price shows.
