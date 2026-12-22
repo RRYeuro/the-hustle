@@ -24,7 +24,8 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - What you know shows up IN the break-in: map rooms already lit, sleepers and walkers marked on the small map, loot rooms marked, pick your door, pick your time (work hours = nobody home, 3 AM = all asleep, dinner = everybody up).
 - Risk: stay too long and a neighbor writes down your plate. Suspicion bar. Gets you a cop knock, or adds evidence to Burglary in the case file if you hit it after.
 - Some tips are bad: the house is a cop's, a plug's, or a setup. Staking out is how you find out.
-- The stakeout itself is a short game: watch the house from the car, tap what matters (lights, people, dog, delivery), duck when headlights pass.
+- No mini-game. It runs on skills, traits and who you are (Chris, Dec 22).
 - Fix with it: the tip text says "nobody home" but the new break-in has people sleeping inside.
 - Later: use the same thing for stores, the pharmacy and plug spots (plug spots already have a plain "Case the spot, takes the day" button).
 - DONE (Dec 22): stakeout, built off skills and character instead of a mini-game (skin271).
+- RULE (Chris, Dec 22): everything new gets mixed with skills, traits and character perks from the start (skin272 table).
