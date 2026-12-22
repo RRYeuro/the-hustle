@@ -2,14 +2,15 @@
 /* skin272: one place where skills, traits and characters feed every new system. Add a row here and the math, the start card and the help all follow. */
 (function(){if(window._sk272)return;window._sk272=1;
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),f=(k,d)=>{try{return k()}catch(e){return d}},sk=k=>(S.sk&&S.sk[k])||3,tr=x=>()=>f(()=>hasT(x),false),is=c=>()=>S.char===c,hi=(k,n)=>()=>sk(k)>=(n||6),lo=k=>()=>sk(k)<=1;
-const AREA={brk:'Break-ins',fgt:'Fights',crt:'Court',net:'Scams',pri:'Prison',car:'Stolen cars and stops'};
+const AREA={brk:'Break-ins',fgt:'Fights',crt:'Court',net:'Scams',pri:'Prison',car:'Stolen cars and stops',soc:'Making friends'};
 /* numbers every skill moves a little, all the time. x_ multiplies, the rest adds */
 const BASE={brk:()=>({x_see:1,x_slow:cl(1-(sk('muscle')-3)*.05,.6,1.1),x_grab:1,x_creak:cl(1-(sk('discipline')-3)*.05,.6,1.1),x_run:1,cop:0,eye:0,rich:0,talk:0}),
  fgt:()=>({x_hit:1,x_his:1,x_tire:1,x_gas:cl(1+(sk('stamina')-3)*.05,.85,1.35),win:0,lean:0,x_fake:1,up:0,nofriend:0,crit:Math.max(0,sk('luck')-3)*.012}),
  crt:()=>({jury:(sk('charm')-3)*.006,stand:0}),
  net:()=>({x_v:1,time:(sk('discipline')-3)*1.5,life:0,path:0}),
  pri:()=>({x_shake:cl((1-(sk('muscle')-3)*.06)*(1-Math.min(150,S.rep||0)/375),.3,1.15),loyal:(sk('charm')-3)*.012,keep:(sk('biz')-3)*.01,app:(sk('smarts')-3)*.008,talk:cl(.15+sk('talk')*.06,.1,.75)}),
- car:()=>({cop:(sk('charm')-3)*.01,see:0,walk:0})};
+ car:()=>({cop:(sk('charm')-3)*.01,see:0,walk:0}),
+ soc:()=>({meet:(sk('charm')-3)*.03+(sk('talk')-3)*.02,close:(sk('charm')-3)*2})};
 /* [area, who, what it does, what it says, bad?] */
 const R=[
 ['brk',is('shade'),{x_see:.72,x_creak:.7},'Shade: you move like you are not even there'],
@@ -77,6 +78,8 @@ const R=[
 ['pri',tr('tongue'),{talk:.1},'Smooth Operator: you can talk people down'],
 ['pri',tr('locked'),{app:.03},'Locked In: you put real hours into your appeal'],
 ['pri',hi('muscle'),{},'Muscle: fewer people try you'],['pri',hi('charm'),{},'Charm: your people stay loyal longer'],['pri',hi('biz'),{},'Business: less money leaks outside'],['pri',hi('smarts'),{},'Street Smarts: better odds on appeal'],
+['soc',is('tank'),{meet:.1},'Tank: everybody wants to sit with the football star'],['soc',is('slick'),{meet:.08},'Slick: you can talk to anybody'],['soc',is('shade'),{meet:-.08,close:6},'Shade: you keep to yourself, but the friends you make are close'],['soc',is('val'),{close:4},'Val: you bring food from the taqueria, and people remember that'],['soc',is('country'),{meet:.05,close:4},'Casper: you grew up with half the lunchroom'],['soc',is('lucky'),{meet:.06},'Lucky: everybody wants to know the rich girl'],
+['soc',tr('bigp'),{meet:.1,close:4},'Big Personality: every table wants you'],['soc',tr('tongue'),{meet:.06},'Smooth Operator: you always know what to say'],['soc',tr('face'),{meet:.08},'Face Card: they already know your name'],['soc',tr('cold'),{meet:-.06},'Ice in Your Veins: people think you are cold',1],['soc',tr('sketchy'),{meet:-.12},'Got History: some people keep their distance',1],['soc',hi('charm'),{},'Charm: people like you fast'],['soc',hi('talk'),{},'Talk: you never run out of things to say'],
 ['car',is('slick'),{cop:.1},'Slick: cops believe you'],['car',is('val'),{cop:.04},'Val: you sound like a business owner'],['car',is('country'),{cop:.07},'Casper: staying cool with cops is easy for you'],['car',is('lucky'),{cop:.06,walk:.12},'Lucky: nobody thinks you stole anything'],['car',is('shade'),{see:.08,walk:.1},'Shade: eyes slide right past you'],['car',is('tank'),{cop:.03},'Tank: some cops remember you from football'],
 ['car',tr('tongue'),{cop:.07},'Smooth Operator: you talk well at a stop'],['car',tr('nosey'),{see:.18},'Nosey: you smell a bait car'],['car',tr('cold'),{cop:.04,walk:.05},'Ice in Your Veins: your face gives nothing away'],['car',tr('face'),{cop:-.06,walk:-.1},'Face Card: they know you on sight',1],['car',tr('sketchy'),{cop:-.05,walk:-.05},'Got History: your name comes up when they run it',1],['car',tr('hot'),{cop:-.06},'Short Fuse: you get smart with cops',1],['car',hi('charm'),{},'Charm: cops go easier on you']];
 const m=a=>{const o=BASE[a]();R.forEach(r=>{if(r[0]===a&&f(r[1],false))for(const k in r[2])o[k]=k[0]==='x'&&k[1]==='_'?o[k]*r[2][k]:(o[k]||0)+r[2][k]});return o},why=a=>R.filter(r=>r[0]===a&&f(r[1],false)).map(r=>({t:r[3],bad:!!r[4]}));
@@ -87,7 +90,7 @@ const pick=t=>/break-?in|their spot|sneak/i.test(t)?'brk':/tunnel|firewall|vpn/i
 try{const _g=gateGame;gateGame=function(t,x,go,art){const a=f(()=>pick(String(t)),null);return _g.call(this,t,a?String(x)+card(a):x,go,art)}}catch(e){}
 function all(){modal(`<h2>What you bring</h2><p class="s" style="color:var(--dim)">Your skills, traits and who you are change all of this.</p>${Object.keys(AREA).map(a=>{const w=why(a);return `<div class="w272"><b>${AREA[a]}</b>${w.length?w.map(q=>`<span class="${q.bad?'bad':''}">${q.bad?'▼':'▲'} ${esc(q.t)}</span>`).join(''):'<span class="no">Nothing special yet. Raise your skills.</span>'}</div>`}).join('')}<div class="btns"><button class="btn go" data-o265="ok" id="ok272">Okay</button></div>`);$('ok272').onclick=()=>{$('modal').hidden=true;render()}}
 L272.all=all;
-try{TUT.push(['What you bring','Your skills, your traits and your character change break-ins, fights, court, scams, prison and police stops. The start card of each game shows what is helping you and what is hurting you. Raising a skill to 6 or more is when you really feel it.'])}catch(e){}
+try{TUT.push(['What you bring','Your skills, your traits and your character change break-ins, fights, court, scams, prison, police stops and making friends. The start card of each game shows what is helping you and what is hurting you. Raising a skill to 6 or more is when you really feel it.'])}catch(e){}
 try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!mc.querySelector('[data-d272]')){const d=document.createElement('div');d.innerHTML='<div class="sec">Skills, traits and characters (new)</div><div class="btns"><button class="btn" data-d272="all">Show what I bring to everything</button><button class="btn" data-d272="next">Switch character</button><button class="btn" data-d272="tr">Random 3 traits</button></div>';mc.appendChild(d)}}catch(e){}return r}}catch(e){}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d272]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d272,C=['tank','slick','shade','val','country','lucky'];if(k==='next')S.char=C[(C.indexOf(S.char)+1)%6];if(k==='tr')S.traits=TRAITS.map(t=>t.id).sort(()=>Math.random()-.5).slice(0,3);all()},true);
 const css=document.createElement('style');css.textContent='.w272{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:10px 0}.w272 b{display:block;font-size:13px;color:var(--accent);margin-bottom:3px}.w272 span{display:block;font-size:13px;line-height:19px;color:var(--money)}.w272 span.bad{color:var(--blood)}.w272 span.no{color:var(--dim)}';document.head.appendChild(css);
