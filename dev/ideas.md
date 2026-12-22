@@ -27,3 +27,4 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - The stakeout itself is a short game: watch the house from the car, tap what matters (lights, people, dog, delivery), duck when headlights pass.
 - Fix with it: the tip text says "nobody home" but the new break-in has people sleeping inside.
 - Later: use the same thing for stores, the pharmacy and plug spots (plug spots already have a plain "Case the spot, takes the day" button).
+- DONE (Dec 22): stakeout, built off skills and character instead of a mini-game (skin271).
