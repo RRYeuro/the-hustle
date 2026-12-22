@@ -1,27 +1,37 @@
-👀 **SNEAK PEEK: WHAT I'M COOKING UP NEXT**
-None of this is in the game yet. I'm building it now, so this is the time to tell me what you want in it.
+<!--ping-->
+⚖️ **v229: CATCH A CASE** ⚖️
+Everything from the sneak peek is in. This one needs real testing, because court touches the whole game.
+📲 Refresh until it says **v229**: Ctrl+Shift+R on PC, aA > Reload Page on iPhone. Your old saves still work.
 
-**🪤 The map runs everything**
-Tap your trap, the school, the store or your house, and the whole screen turns into that place. Phone players: you're finally getting the real map with licks on it, and way less stuff crowding your screen.
+**🪤 The map**
+Tap your trap, the school or a store and the screen turns into that place. On your phone, is anything still crowded? Can you see the lick pins?
 
-**⚖️ Real cases**
-You get charged for what you *did*, not just what's in your pockets. Every charge can be fought, dealt down or beat. Your record follows you, but small stuff can get wiped.
+**📁 Charges**
+What you do builds its own charge, so robbing the store builds Robbery. Open **Case file** on the Me tab and make one move a day. Does evidence climb too fast or too slow?
 
-**💼 Pick your lawyer**
-One goes by the book. One lives for trial. One is shady and gets things done, but he might fold on you. Unless he's scared of you.
+**💼 Court**
+Get booked and try different lawyers: Harper, Cole, Marlow, Okafor, Sinclair & Brandt. Take a deal once, go to trial once, get out on bail once. Do the offers feel fair for how strong the case is?
 
-**📞 Who's picking up your money?**
-Get booked with cash on you and somebody has to come get it. Your girl, your people, your right hand. Better hope y'all are good.
+**🔒 Prison**
+- Pick who comes to get your money. Did they do you right?
+- Skip a week, a month or a year, and choose who runs the outside.
+- File an appeal, or give it up.
 
-**🔒 Big time isn't game over**
-Keep running things from inside, or give it up. Your call.
+**🚗 Stolos**
+You can steal and drive one from 14. Bring two to Unc's or your chop shop and build one car with a rebuilt title. Keep it or sell it clean.
 
-**🚨 Smarter cops, and RICO**
-The bigger you get, the harder they come. At the top, it's the feds.
+**🚨 Police levels**
+They get smarter as you rank up: bait cars, title checks, block sweeps, then RICO. You get three warnings before RICO hits.
 
-**💬 Now I need y'all. Answer any of these:**
-1. What's the first thing you'd do from inside a cell?
-2. Who would you trust with your money: your girl, your family or your right hand?
-3. What's one crime you want to be able to catch a charge for?
-4. Which place on the map needs more to do?
-5. What's one thing you'd add that I didn't say?
+**🤝 The middleman**
+Get your rep up and people ask you to fix things. Handle it, play both sides, or stay out of it.
+
+**🛠️ Dev menu buttons for this drop (scroll to the bottom)**
+- **Law:** Mixed charges, then Arrest me now. Arrest me for murder. +3 priors to see worse deals.
+- **Prison time:** 15 year sentence, Money pickup screen, Books shakedown, Win my appeal now, Release me.
+- **Police level, stolos, RICO, middleman:** Police 1 to 5, Two stolos + garage, Finish the rebuild, Next car is bait, Sweep my block, RICO to 74, RICO takedown, Middleman favor.
+
+**Tell me these 3 things 👇**
+1. Is it too easy or too hard to stay out of jail?
+2. Did any lawyer feel useless?
+3. Did anything get stuck, cut off or not make sense? Send a screenshot.

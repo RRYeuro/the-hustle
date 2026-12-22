@@ -576,7 +576,7 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - Dec 21 PART 1 (skin257): be at the place. S.place turns the Block tab into School / store / home / any place (built from the old popups by docking them into #pane). Map is the hub on phone and PC: trap icon per block (gold = here), pins, lick pins on phones, phone map slides sideways. School and Spots tabs gone; students can ride to school from any block. Phone: slim bar (#hud257, tap opens the rest), Circle and Me fold. Call home + $500/other amount are in the family contact in the phone; chores only at home. Dev menu "Places (new)". Keys: 1-9, M.
 - Dec 21 tester bugs: grounded blocks posting up, selling, snatching, re-up, licks, passing your number; roof run AC units only on long roofs where a hop can land; meet tone once a day per plug; cell search popup names what was taken; removed the wrong picture on passing your number.
 
-## Dec 21: the law rebuild (skins 257 to 261, all silent, still v228)
+## Dec 21: the law rebuild (skins 257 to 261, shipped in v229)
 - 257 places: the block turns into the place you go to, map icons, slimmer phone screen, lick pins on phone.
 - 258 law: 25 charges, evidence per charge, one Case file (old detective case merged in), record that follows you, expunge, fear.
 - 259 lawyers: Harper, Cole, Marlow, Okafor, Sinclair & Brandt. Deals, bail, trial with a verdict per charge. Marlow can fold unless he fears you.
@@ -584,3 +584,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - 261 police: 5 levels by rank, bait cars, title checks, task force sweeps, RICO on the same Case file, two stolos into one, stolos from 14, middleman favors.
 - Fixes: case could stick at 98 and never arrest; button preview was test-clicking court buttons; jail followers no longer explode; no street tips in jail.
 - Law art is in (12 pictures, Dec 21).
+- v229 bump (Catch a case). All story art in: 24 season and story pictures, sb_mirror and sb_top per character (skin262).
