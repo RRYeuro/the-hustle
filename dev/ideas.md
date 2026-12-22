@@ -44,3 +44,12 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - They say why in their own words (brush-off lines), and the plug screen shows what is left to earn it.
 - Mix in: Talk, Charm, Hustle, Slick (talks up), Face Card (heard of you), Born Entrepreneur, Got History hurts, Lucky (daddy's money gets a look), Casper vouched by the block, Val (family business), Tank (name).
 - Mess up a debt or bring heat to him while young and he drops you back down.
+
+## You need a bag for weight (Chris, Dec 22) - build only on "build", goes with plug tiers
+- Chris: for pounds and up you need a bag, by how much you are carrying.
+- Pockets: up to 1 oz or 100 pills. Bookbag (already sold, $150): up to about 1 lb. Duffel (new): up to about 5 lb. More than that needs a car trunk (16+).
+- No bag big enough = the plug will not hand it over: "Where you gonna put that, your pockets?" Buy screen shows the biggest amount you can carry and what bag you need.
+- Bigger bag = easier to stop. Duffel raises stop odds and heat on foot and the bus, less in a car. School bag search finds a bookbag.
+- Drop it at your stash or trap and the bag is empty again. Get robbed or caught and they take what is in it.
+- Mix in: Muscle carries heavy without slowing, Tank best, Shade and Discipline draw less attention, Lucky's designer bag looks normal, Face Card and Got History get stopped more.
+- Old saves: never delete product somebody is already holding, only limit new buys.
