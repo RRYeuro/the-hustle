@@ -61,3 +61,11 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - System: keep 4 cards. Everybody has cover that breaks. Enemies show what they do next (aiming at you, rushing, reloading, flanking). You pick who to shoot. Peeking gives better shots but leaves you open. Cards combo (Suppress then Flank). Crew are real people with own cover and shots.
 - Different fights: drive-by, trap defense, robbery, opps on the block. Different goals (hold out, drop the boss, get to the car).
 - Mix: guns, two guns, skills, traits, characters (skin272 gun rows), crew shooter skill. Keys 1-4, arrows pick target, Space fires, R reloads. Tutorial card with Start.
+
+## Bonnie & Clyde, gold and pearl pair (from +$HILLA on Discord, Dec 22) - build only on "build"
+- His words: "Bonnie & Clyde", gold & pearl, dual wielded, semi-auto, .45s. He said yes to using it, just wants to be in the credits. Never call them Colt in the game (brand), just "the .45s".
+- One of a kind pair, always two at once. Rare, not in the shop: a reveal like the Bloodhound.
+- Semi-auto: fewer shots than a switch, hits harder each. Two Glizzys < Bonnie & Clyde < Bloodhound. 7 in each, slow two-gun reload.
+- Mix: bonus when your girl rides with you (loyalty), Shooter/Aim skills, characters. Flashy: more respect, more heat, everybody knows whose they are. Police take them if you get caught. No machine gun charge.
+- Needs: 18+, slot in inventory, stash, dev button, how-to-play, first-person hands (g2 cells), gun list picture, old saves fine.
+- Credits screen on the title page ("Ideas from the community": +$HILLA, Bonnie & Clyde). The game has none yet.
