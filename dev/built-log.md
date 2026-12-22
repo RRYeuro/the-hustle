@@ -585,3 +585,6 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - Fixes: case could stick at 98 and never arrest; button preview was test-clicking court buttons; jail followers no longer explode; no street tips in jail.
 - Law art is in (12 pictures, Dec 21).
 - v229 bump (Catch a case). All story art in: 24 season and story pictures, sb_mirror and sb_top per character (skin262).
+
+## After v229
+- Dec 21: skin263 Lose the cops, silent. Top-down driving chase replaces the 3-lane car chase everywhere (stops, bait cars, licks, sweeps). Sight cones, green hiding spots, spike strips at police 4, helicopter at 5. Dev menu: Lose the cops.

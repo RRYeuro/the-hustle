@@ -15,7 +15,7 @@ Last cleaned: Dec 18 (Chris deleted trailer clips, analytics and UI cleanup; sto
   In game: your look shows on the header, Me tab, phone and popups. Story scenes use the through-your-eyes pictures, not another character. Clothes from the store change the look, barber changes hair, beard grows.
   Step 1: sample with a few hairs, beards and fits for Chris to approve before the full build.
 - BETTER MINI-GAMES (Chris, Dec 21, waiting on "build"): there are about 40 and too many are the same "stop the bar in the zone". Go for a few big ones and cut or merge the weak ones.
-  1) Lose the cops: top-down streets you really drive, cops have sight, break line of sight and hide until it cools off (replaces the lane chase, merges the GTA lose-the-cops idea).
+  1) Lose the cops: DONE Dec 21 (skin263).
   2) Fights: the moves are already in (dodge, guard, combos, stamina, styles). Make it something you SEE: two fighters on screen that swing, duck and drop.
   3) Break-ins: top-down house, sneak room to room, people and dogs move, pick what to carry (replaces the sneak bar).
   4) Shootouts: cover to cover, peek, reload, flank.
