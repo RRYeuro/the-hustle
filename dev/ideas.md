@@ -30,14 +30,14 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - DONE (Dec 22): stakeout, built off skills and character instead of a mini-game (skin271).
 - RULE (Chris, Dec 22): everything new gets mixed with skills, traits and character perks from the start (skin272 table).
 
-## Switches and dual wield (Chris, Dec 22) - build only on "build"
+## Switches and dual wield (Chris, Dec 22) DONE Dec 22 (skin273) - build only on "build"
 - Already in the game: Glizzy w/ Switch (Unc now and then, Raj at 65 trust), FRT for the Smitty, full auto on Micro/Baby/Drako.
 - Dual wield Glizzys: buy a second one, carry both. More hits and a double clip, but worse aim, slower reload, more heat, both hands full (no blocking or grabbing). Two switched ones = most power, most heat.
 - A switch gets you a fed charge in the case file if you get caught with it (machine gun charge).
 - 16+ like every gun. Muscle steadies the aim, Discipline cuts wasted shots. Tank handles two best, Short Fuse sprays, Ice in Your Veins stays accurate, Lucky/Shade perks to match (skin272 row 'gun').
 - Show both guns in the shootout and on the character card. Dev buttons, how-to-play.
 
-## Teen buying depends on the plug (Chris, Dec 22) - build only on "build"
+## Teen buying depends on the plug (Chris, Dec 22) DONE Dec 22 (skin273) - build only on "build"
 - Chris: bigger plugs do not take you seriously while you are young unless you are really moving weight and they fuck with you.
 - Replaces the flat under-18 daily limit. Limit = plug size x how much you have moved (S.st.sold / rank) x trust with THAT plug.
 - Low plug: sells to kids, small limit that grows with trust. Mid: brushes you off until you move product and earn trust, then more than a Low plug. Big: shuts the door on a kid unless somebody he trusts vouches, you are moving serious weight and trust is high; then the big buys open before 18.
@@ -45,7 +45,7 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - Mix in: Talk, Charm, Hustle, Slick (talks up), Face Card (heard of you), Born Entrepreneur, Got History hurts, Lucky (daddy's money gets a look), Casper vouched by the block, Val (family business), Tank (name).
 - Mess up a debt or bring heat to him while young and he drops you back down.
 
-## You need a bag for weight (Chris, Dec 22) - build only on "build", goes with plug tiers
+## You need a bag for weight (Chris, Dec 22) DONE Dec 22 (skin273) - build only on "build", goes with plug tiers
 - Chris: for pounds and up you need a bag, by how much you are carrying.
 - Pockets: up to 1 oz or 100 pills. Bookbag (already sold, $150): up to about 1 lb. Duffel (new): up to about 5 lb. More than that needs a car trunk (16+).
 - No bag big enough = the plug will not hand it over: "Where you gonna put that, your pockets?" Buy screen shows the biggest amount you can carry and what bag you need.

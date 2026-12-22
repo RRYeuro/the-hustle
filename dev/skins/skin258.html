@@ -1,0 +1,102 @@
+<script id="skin258js">
+/* skin258: the law. What you DO leaves evidence tied to a charge. One Case file (the old detective case was merged into it).
+   S.law = {ev:{id:{p,src:[],d}}, rec:[{c,d,x}], tr:{lawyer trust}, wr:{lawyer:[w,l]}, owe, act} */
+(function(){if(window._sk258)return;window._sk258=1;
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),pk=a=>a[Math.floor(Math.random()*a.length)],E=x=>esc(String(x==null?'':x));
+/* c=class for fines, w=weeks if convicted, x=can be expunged, g=group */
+const CH={
+ loiter:{n:'Loitering',c:'C',w:1,x:1,g:'petty'},larc:{n:'Shoplifting',c:'C',w:2,x:1,g:'theft'},poss:{n:'Drug possession',c:'A',w:4,x:1,g:'drug'},assault:{n:'Assault',c:'A',w:6,x:1,g:'viol'},
+ evade:{n:'Running from police',c:'A',w:8,x:1,g:'obs'},rsp:{n:'Receiving stolen property',c:'F',w:10,x:1,g:'theft'},pwi:{n:'Possession with intent',c:'F',w:12,g:'drug'},bribe:{n:'Bribery',c:'F',w:14,g:'obs'},
+ gun:{n:'Illegal gun possession',c:'F',w:18,g:'gun'},mg:{n:'Machine gun possession',c:'X',w:104,g:'fed'},gta:{n:'Car theft',c:'F',w:16,x:1,g:'theft'},title:{n:'Fake car title',c:'F',w:16,g:'theft'},burg:{n:'Burglary',c:'E',w:20,g:'theft'},fraud:{n:'Fraud',c:'E',w:22,g:'money'},
+ dist:{n:'Drug distribution',c:'E',w:26,g:'drug'},chop:{n:'Running a chop shop',c:'E',w:28,g:'theft'},trap:{n:'Running a trap house',c:'E',w:30,g:'drug'},tamper:{n:'Witness tampering',c:'E',w:26,g:'obs'},tax:{n:'Tax evasion',c:'E',w:32,g:'money'},
+ manuf:{n:'Making drugs',c:'D',w:40,g:'drug'},laund:{n:'Money laundering',c:'D',w:44,g:'money'},rob:{n:'Robbery',c:'D',w:60,g:'viol'},traf:{n:'Drug trafficking',c:'X',w:104,g:'drug'},
+ cons:{n:'Conspiracy',c:'X',w:130,g:'fed'},attm:{n:'Attempted murder',c:'X',w:208,g:'viol'},murder:{n:'Murder',c:'X',w:780,g:'viol'},rico:{n:'RICO',c:'X',w:780,g:'fed'}};
+const WHY={drug:['A buyer who talked','Undercover pictures','Your phone records'],theft:['A store camera','Fingerprints','A neighbor who saw you'],viol:['A witness','A street camera','Shell casings','Somebody talked'],money:['Bank records','A paper trail','A flagged deposit'],obs:['Body camera video','A recorded call'],gun:['The gun itself'],fed:['Wiretaps','A flipped crew member','Bank records'],petty:['An officer who saw you']};
+const L=()=>{const l=S.law=S.law&&typeof S.law==='object'?S.law:{};l.ev=l.ev||{};l.rec=l.rec||[];l.tr=l.tr||{};l.wr=l.wr||{};if(l.leg==null){const r=S.rec;l.leg=r?{n:Math.max(0,(r.n||0)-(r.f||0)),f:r.f||0}:{n:0,f:0}}return l};
+const teen=()=>!!(S.age&&S.age<18);
+/* how scared people are of you: rep, crew, bodies, and how you handled the last snitch */
+const fear=()=>{try{return cl((S.rep||0)/160+Math.min(.25,(S.soldiers||0)*.03)+Math.min(.2,(S.bodies||0)*.03)+(L().dealt||0)*.06,0,.95)}catch(e){return 0}};
+const fearN=f=>f>=.7?'Terrified of you':f>=.45?'Scared of you':f>=.2?'Wary of you':'Not scared of you';
+/* a crime leaves evidence. base = how messy that kind of crime is */
+function crime(id,base,o){o=o||{};if(!S||S.over||S.pr||S.inJail||!CH[id])return 0;const l=L();let m=.5+Math.random();
+  try{if((id==='rob'||id==='burg'||id==='larc')&&S.rob&&S.rob.mask)m*=.6;if(S.glasses)m*=.85;m*=[1,1.1,1.25,1.45][heatTier()]||1;if(teen())m*=.7;const lv=window.L261?L261.lv():1;m*=.85+lv*.12}catch(e){}
+  const p=Math.max(1,Math.round(base*m)),x=l.ev[id]=l.ev[id]||{p:0,src:[],d:S.day};x.p=cl(x.p+p,0,100);x.d=S.day;const w=o.why||pk(WHY[CH[id].g]);if(!x.src.includes(w)){x.src.push(w);if(x.src.length>3)x.src.shift()}
+  try{if(window.C100)C100.add(CH[id].n,Math.round(p*.4*10)/10)}catch(e){}return p}
+const list=min=>Object.keys(L().ev).filter(k=>CH[k]&&L().ev[k].p>=(min||1)).sort((a,b)=>CH[b].w-CH[a].w);
+const NEED=id=>id==='murder'?45:id==='rico'?60:30;
+const chargeable=()=>list().filter(k=>L().ev[k].p>=NEED(k));
+/* one year or more reads as years */
+try{const _pl=prLabel;prLabel=function(n){if(S&&S.cal){const w=Math.round(n/2);if(w>=52){const y=Math.floor(w/52),m=Math.round((w%52)/4.33);return `${y} year${y===1?'':'s'}${m?` ${m} month${m===1?'':'s'}`:''}`}if(w>=9){const m=Math.round(w/4.33);return `${m} months`}}return _pl.apply(this,arguments)}}catch(e){}
+const steps=w=>S.cal?Math.max(2,Math.round(w*2)):Math.max(1,Math.min(30,Math.round(Math.sqrt(w)*1.35)));
+const priors=()=>{const l=L();return l.rec.length+l.leg.n+l.leg.f};
+const wt=w=>S.cal?prLabel(steps(w)):prLabel(steps(w));
+/* sentence for a set of convictions: the worst one, plus a third of the rest, plus priors */
+function sentence(ids,k){const ws=ids.map(i=>CH[i].w*(i==='murder'?1:1)).sort((a,b)=>b-a);if(!ws.length)return 0;let w=ws[0]+ws.slice(1).reduce((a,b)=>a+b*.33,0);w*=1+Math.min(.6,priors()*.12);return Math.max(1,Math.round(w*(k||1)))}
+/* called at booking instead of the old "what is in your pockets" charge */
+function charge(R){const X=w4(),sn=X.snap;X.snap=null;const l=L(),cs=[];const put=(id,ev,src)=>{const h=cs.find(c=>c.id===id);if(h){h.ev=Math.max(h.ev,ev);return}cs.push({id,ev:Math.round(ev),src:src||[]})};
+  if(sn&&sn.d===S.day){if(sn.gun)put('gun',75,['The gun they found on you']);if(sn.car)put('rsp',70,['The stolen car you were in']);
+    if(sn.inv>=112)put('traf',72,['What they found on you']);else if(sn.inv>=28)put('dist',72,['What they found on you']);else if(sn.inv>=4)put('pwi',70,['What they found on you']);else if(sn.inv>0)put('poss',75,['What they found on you'])}
+  chargeable().forEach(k=>put(k,l.ev[k].p,l.ev[k].src));
+  if(cs.some(c=>c.id==='murder'))for(let i=cs.length-1;i>=0;i--)if(cs[i].id==='attm'&&cs[i].ev<50)cs.splice(i,1);
+  if(!cs.length)put('loiter',55,['An officer who saw you']);
+  cs.sort((a,b)=>CH[b.id].w-CH[a.id].w);R.charges=cs.slice(0,6);sync(R);
+  Object.keys(l.ev).forEach(k=>{if(R.charges.some(c=>c.id===k))delete l.ev[k]});try{const c=C100.get();c.ev=Math.min(c.ev,25);c.src={}}catch(e){}}
+function sync(R){const ids=R.charges.map(c=>c.id);if(!ids.length)return;const top=CH[ids[0]];R.cls=top.c;R.charge=top.n+(ids.length>1?` and ${ids.length-1} more`:'');R.len=steps(sentence(ids,1));R.until=R.start+R.len;R.place=CH[ids[0]].g==='fed'?'federal prison':CH[ids[0]].w>=26?'state prison':'county jail'}
+const light=()=>{try{return !chargeable().some(k=>CH[k].w>12)&&!(w4().snap&&(w4().snap.inv>=28||w4().snap.gun))}catch(e){return true}};
+const heavy=()=>chargeable().some(k=>CH[k].w>=26);
+/* convictions */
+function convict(ids){const l=L();ids.forEach(c=>l.rec.push({c,d:S.day,a:S.age||0}));recSync()}
+function recSync(){const l=L(),f=l.rec.filter(r=>CH[r.c]&&!CH[r.c].x).length+l.leg.f,n=l.rec.length+l.leg.n+l.leg.f;S.rec={n,f,last:Math.max(0,...l.rec.map(r=>r.d),(S.rec&&S.rec.last)||0)}}
+try{const _pe=prEnd;prEnd=function(){const r=_pe.apply(this,arguments);try{if(S.law)recSync()}catch(e){}return r}}catch(e){}
+const canExp=()=>{const l=L();return l.rec.filter(r=>CH[r.c]&&CH[r.c].x&&S.day-r.d>=recDays()).length+(S.day-((S.rec||{}).last||0)>=recDays()?l.leg.n:0)};
+recExpOk=function(){return !!S.rec&&canExp()>0&&!S.crt&&!S.pr};
+recExp=function(){if(!recExpOk()||S.cash<recFee())return;S.cash-=recFee();cleanCash();const l=L(),n=canExp();l.rec=l.rec.filter(r=>!(CH[r.c]&&CH[r.c].x&&S.day-r.d>=recDays()));if(S.day-((S.rec||{}).last||0)>=recDays())l.leg.n=0;recSync();try{relUp('law',4)}catch(e){}say(`Attorney Cole got ${n} small charge${n===1?'':'s'} expunged. They never happened, on paper.`);render()};
+recHTML=function(){recSync();const l=L(),R=S.rec;if(!R||R.n<1)return '';const ok=recExpOk(),by={};l.rec.forEach(r=>by[r.c]=(by[r.c]||0)+1);const small=l.rec.some(r=>CH[r.c]&&CH[r.c].x)||l.leg.n>0;
+  const t=Object.keys(by).map(k=>`${E(CH[k]?CH[k].n:k)}${by[k]>1?' ×'+by[k]:''}${CH[k]&&CH[k].x?'':' (stays forever)'}`).concat(l.leg.n+l.leg.f?[`${l.leg.n+l.leg.f} older conviction${l.leg.n+l.leg.f===1?'':'s'}`]:[]).join(' · ');
+  return `<div class="sec">Your record</div><div class="row" style="flex-direction:column;align-items:stretch;gap:6px"><div class="info"><div class="t">📁 ${R.n} conviction${R.n===1?'':'s'}</div><div class="s">${t}</div><div class="s">Every prior makes sentences longer and deals worse. Small ones can be expunged for ${money(recFee())} after ${recDays()} days without a new one. Violent and big ones never come off. Juvenile cases are sealed.</div></div>${small?`<div class="btns"><button class="btn go" data-a="recexp" ${!ok||S.cash<recFee()?'disabled':''}>${ok?`Have Cole expunge ${canExp()} (${money(recFee())})`:'Stay clean a while first'}</button></div>`:''}</div>`};
+/* the Case file: one meter, the charges behind it, and one move a day */
+function caseFile(){const c=C100.get(),l=L(),s=C100.stage(c.ev),ks=list(4),used=l.act===S.day,f=fear();
+  const bar=(k)=>{const x=l.ev[k],r=x.p>=NEED(k);return `<div class="cg258"><div><b>${E(CH[k].n)}</b><small>${r?'<span style="color:var(--blood)">Enough to charge you</span>':'Not enough yet'} · up to ${wt(CH[k].w)}</small><small>${E(x.src.join(', '))}</small></div><i><u style="width:${x.p}%;background:${r?'var(--blood)':'var(--accent)'}"></u></i></div>`};
+  const b=(k,t,sub,d)=>`<button class="btn mv258" data-l258="${k}" ${d||used?'disabled':''}><b>${t}</b><small>${sub}</small></button>`;
+  modal(`<h2>Case file</h2><p><b>${C100.SN[s]}</b> · evidence ${Math.round(c.ev)}/100${window.L261?` · on you: <b>${L261.LN[L261.lv()]}</b>`:''}</p><div class="bar"><i style="width:${c.ev}%;background:${s>=2?'var(--blood)':'var(--accent)'}"></i></div>
+  <p class="s" style="margin:8px 0">At 85 they can raid your place. At 100 they come arrest you for everything below. It drops when you lay low, stop selling, switch blocks and clean your money.</p>
+  ${ks.length?`<div class="sec">What they could charge</div>${ks.map(bar).join('')}`:'<p class="s">They have nothing on you.</p>'}
+  <div class="sec">Make a move ${used?'(done for today)':'(one a day)'}</div><div class="mg258">${b('law','⚖️ File motions',S.lawPay?'Free, Cole is on payroll':'$2,000. Safe, small drop',!S.lawPay&&S.cash<2000)}${b('wit','🤐 Lean on a witness',`$1,500. ${fearN(f)}`,S.cash<1500||!ks.length)}${b('des','🔥 Destroy evidence','15 energy. Can backfire',!ks.length||(S.en!=null&&S.en<15))}${b('bri','💵 Pay the detective','$2,500. Can add a bribery charge',S.cash<2500)}</div>
+  ${recHTML().replace(/<div class="btns">.*?<\/div>/s,'')}<div class="btns"><button class="btn go" data-l258="x">Close</button></div>`)}
+function move(k){const l=L(),c=C100.get(),top=list(1)[0],drop=n=>{c.ev=Math.max(0,c.ev-n)},cut=(n,id)=>{id=id||top;if(id==='rico')n*=.4;if(id&&l.ev[id]){l.ev[id].p-=n;if(l.ev[id].p<=3)delete l.ev[id]}};let m='';
+  if(l.act===S.day)return;
+  if(k==='law'){if(!S.lawPay){if(S.cash<2000)return;S.cash-=2000;cleanCash()}l.act=S.day;list().forEach(i=>cut(6,i));drop(12);m='Your lawyer filed motions. Some of what they had got tossed.'}
+  if(k==='wit'){if(S.cash<1500)return;S.cash-=1500;cleanCash();l.act=S.day;if(Math.random()<.45+fear()*.45){cut(28);drop(14);m=fear()>.45?'You did not even have to say much. The witness forgot everything.':'The witness changed the story.'}else{crime('tamper',34,{why:'A witness you tried to scare'});m='The witness went straight to the police. That is a new charge building.'}}
+  if(k==='des'){if(!spendEn(15))return;l.act=S.day;if(Math.random()<.66){cut(32);drop(15);m='It is gone. Nobody can bring that into court now.'}else{crime(top||'tamper',14,{why:'Somebody saw you getting rid of it'});S.heat=Math.min(100,S.heat+8);m='Somebody saw you. That made it worse.'}}
+  if(k==='bri'){if(S.cash<2500)return;S.cash-=2500;cleanCash();l.act=S.day;if(Math.random()<.68){drop(22);cut(10);S.heat=Math.max(0,S.heat-5);m='The detective took it. He is looking the other way for now.'}else{crime('bribe',36,{why:'The detective you paid'});m='He took your money and wrote it all down. Bribery is on the table now.'}}
+  if(m){say(m);caseFile();toast(m);try{save()}catch(e){}}}
+/* daily: evidence goes cold, big cases end in an arrest */
+try{const _ld=window.l100day;window.l100day=function(){try{const X=S.x8;if(X&&X.case){const c=C100.get();c.ev=Math.max(c.ev,Math.min(80,X.case.p||0));X.case=null}}catch(e){}
+  const n0=S.heat,note=_ld.apply(this,arguments);try{const l=L(),c=C100.get(),hot=heatTier();const sold=(()=>{try{return (L95.day(S.day-1).k||{}).sales||0}catch(e){return 0}})();
+   Object.keys(l.ev).forEach(k=>{const x=l.ev[k];if(!CH[k]){delete l.ev[k];return}if(k==='rico')return;x.p-=(CH[k].w>=200?.18:CH[k].w>=40?.4:.7)*(S.lawPay?1.4:1)*(S.day-x.d>10?1.5:1);if(x.p<=2)delete l.ev[k]});
+   if(sold===0&&hot===0)c.ev=Math.max(0,c.ev-1.2);else if(hot===0)c.ev=Math.max(0,c.ev-.4);
+   if((S.traps&&Object.keys(S.traps).length)&&Math.random()<.12)crime('trap',5);if(sold>=3&&Math.random()<.25)crime('dist',4);
+   if(S.auAl>0&&S.auAl%5===0)crime('tax',9);
+   if(!window.FF&&!teen()&&!S.pr&&!S.inJail&&!S.ha){const mu=l.ev.murder,go=c.ev>=95||(mu&&mu.p>=75&&Math.random()<.06);if(go&&chargeable().length){c.ev=30;S.ind258=1;x8Pop('raid','They came for you',`Detectives finished the case. The warrant says ${E(chargeable().slice(0,3).map(k=>CH[k].n).join(', '))}. They are at the door.`,[{l:'Go with them',c:'red',f:()=>busted()},{l:'Run (Street Smarts)',f:()=>{crime('evade',40);if(Math.random()<.2+((S.sk&&S.sk.smarts)||3)*.04){S.heat=Math.min(100,S.heat+35);c.ev=88;say('You got out the back. Every cop in the city has your picture now.')}else{say('You made it half a block.');busted()}}}])}else if(go)c.ev=70}
+  }catch(e){console.error('sk258 day',e)}return note}}catch(e){}
+/* crimes: hook what you do */
+try{const _lk=lick;lick=function(k){window._lk258=k;return _lk.apply(this,arguments)}}catch(e){}
+const LK={store:['rob',20],pharm:['rob',22],house:['burg',14],strap:['burg',16],car:['gta',14],scam:['fraud',10]};
+try{const _ld=lickDone;lickDone=function(t,x,good){try{const k=LK[window._lk258];if(k)crime(k[0],k[1]*(good?1:1.4));window._lk258=null}catch(e){}return _ld.apply(this,arguments)}}catch(e){}
+try{const _sg=shootoutGame;shootoutGame=function(a,b,who,done){const b0=S.bodies||0,armedUp=!noGun(),def=/shooters|jumped/i.test(String(who));return _sg.call(this,a,b,who,function(w){try{if(armedUp&&!window._dev258){const k=(S.bodies||0)-b0,m=def?.4:1;if(k>0){crime('murder',(9+k*3)*m);if(Math.random()<.1*m)crime('murder',30,{why:'A witness who saw your face'})}else crime('attm',11*m)}}catch(e){}return done.apply(this,arguments)})}}catch(e){}
+try{const _ac=act;act=function(a){const X=w4(),f0=X.flip,s0=X.strip,c0=S.cash;const r=_ac.apply(this,arguments);try{if((a==='w4_flip'&&X.flip!==f0)||(a==='w4_strip'&&X.strip!==s0))crime('chop',9)}catch(e){}return r}}catch(e){}
+try{const _sy=say;say=function(t){const r=_sy.apply(this,arguments);try{if(S&&!S._mute258){t=String(t);if(/^Washed /.test(t))crime('laund',5);else if(/^(Harvested|Cooked) /.test(t)&&!/edibles/.test(t))crime('manuf',7);else if(/^Snatched it/.test(t))crime('larc',11);else if(/^Punched cards/.test(t))crime('fraud',9)}}catch(e){}return r}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-l258]');if(!b||b.disabled)return;e.preventDefault();e.stopPropagation();const k=b.dataset.l258;if(k==='x'){close();return}if(k==='open')return caseFile();move(k)},true);
+/* always reachable from Me */
+try{const _pc=paneCrew;paneCrew=function(){let h=_pc.apply(this,arguments);try{if(!S.pr){const n=chargeable().length,c=C100.get();h=`<button type="button" class="cf100 ${n?'s2':''}" data-l258="open">🗂️ Case file <span>${n?`${n} charge${n===1?'':'s'} they could bring`:c.ev>=15?`evidence ${Math.round(c.ev)}/100`:'nothing serious'} · open</span></button>`+h}}catch(e){}return h}}catch(e){}
+window.L258={CH,L,crime,list,chargeable,charge,sync,steps,sentence,priors,convict,caseFile,fear,fearN,light,heavy,wt,teen,NEED};
+try{const T=TUT.find(x=>x&&/case file/i.test(x[0]));const t='What you do leaves evidence, and each kind of crime is its own charge: robbing the store builds Robbery, shootouts build Attempted murder or Murder, washing money builds Laundering. When a bar turns red, they have enough to charge you. Evidence goes cold over time, slower on the big stuff. At 85 they can raid you, at 100 they come get you. You get one move a day: motions, lean on a witness (easier when people fear you), destroy evidence, or pay the detective. Open it from Me, or the row on your block.';if(T)T[1]=t;else TUT.push(['Case file',t]);TUT.push(['Your record','Every conviction follows you: longer sentences and worse deals. Small ones like shoplifting, possession and car theft can be expunged by Attorney Cole after you stay clean for a while. Murder, robbery and trafficking never come off.'])}catch(e){}
+try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$('mcard');if(mc&&!$('modal').hidden&&!mc.querySelector('[data-d258]')){const d=document.createElement('div'),B=(k,l)=>`<button class="btn" data-d258="${k}">${l}</button>`;d.innerHTML=`<div class="sec">Law (new)</div><div class="btns">${B('open','Open case file')}${B('rob','+Robbery evidence')}${B('mur','+Murder evidence')}${B('mix','Mixed charges')}${B('bust','Arrest me now')}${B('bustm','Arrest me for murder')}${B('ind','Case to 100')}${B('rec','+3 priors')}${B('wipe','Wipe case and record')}</div>`;mc.appendChild(d)}}catch(e){}return r}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d258]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d258,l=L();const set=(i,p)=>l.ev[i]={p,src:[pk(WHY[CH[i].g])],d:S.day};S.age=S.age?Math.max(18,S.age):S.age;
+  if(k==='open')return caseFile();if(k==='rob')set('rob',55);if(k==='mur')set('murder',60);if(k==='mix'){set('rob',48);set('dist',40);set('fraud',35);set('gta',62)}
+  if(k==='bust'||k==='bustm'){if(k==='bustm')set('murder',62);else if(!chargeable().length)set('rob',50);$('modal').hidden=true;busted();render();return}
+  if(k==='ind'){if(!chargeable().length)set('rob',55);C100.get().ev=110;say('Dev: go to the next day.')}if(k==='rec'){l.rec.push({c:'larc',d:S.day-200},{c:'poss',d:S.day-200},{c:'burg',d:S.day-200});recSync()}if(k==='wipe'){l.ev={};l.rec=[];l.leg={n:0,f:0};C100.get().ev=0;recSync()}
+  say('Dev: law updated.');devPanel()},true);
+const css=document.createElement('style');css.textContent=`.cg258{padding:8px 0;border-bottom:1px solid var(--line)}.cg258 b{display:block;font-size:14px}.cg258 small{display:block;font-size:12px;color:var(--dim)}.cg258 i{display:block;height:6px;border-radius:3px;background:#2d2935;margin-top:5px;overflow:hidden}.cg258 u{display:block;height:100%}.mg258{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.mv258{text-align:left!important;display:block!important;padding:10px!important;white-space:normal!important;letter-spacing:0!important}.mv258 b{display:block;font-size:13px}.mv258 small{display:block;font-size:11px;opacity:.75;text-transform:none;font-weight:400}`;document.head.appendChild(css);
+})();
+</script>
