@@ -36,4 +36,11 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - A switch gets you a fed charge in the case file if you get caught with it (machine gun charge).
 - 16+ like every gun. Muscle steadies the aim, Discipline cuts wasted shots. Tank handles two best, Short Fuse sprays, Ice in Your Veins stays accurate, Lucky/Shade perks to match (skin272 row 'gun').
 - Show both guns in the shootout and on the character card. Dev buttons, how-to-play.
-- Maybe: teen daily buy limit goes up when a plug trusts you (60+ trust = 150 pills at 15).
+
+## Teen buying depends on the plug (Chris, Dec 22) - build only on "build"
+- Chris: bigger plugs do not take you seriously while you are young unless you are really moving weight and they fuck with you.
+- Replaces the flat under-18 daily limit. Limit = plug size x how much you have moved (S.st.sold / rank) x trust with THAT plug.
+- Low plug: sells to kids, small limit that grows with trust. Mid: brushes you off until you move product and earn trust, then more than a Low plug. Big: shuts the door on a kid unless somebody he trusts vouches, you are moving serious weight and trust is high; then the big buys open before 18.
+- They say why in their own words (brush-off lines), and the plug screen shows what is left to earn it.
+- Mix in: Talk, Charm, Hustle, Slick (talks up), Face Card (heard of you), Born Entrepreneur, Got History hurts, Lucky (daddy's money gets a look), Casper vouched by the block, Val (family business), Tank (name).
+- Mess up a debt or bring heat to him while young and he drops you back down.
