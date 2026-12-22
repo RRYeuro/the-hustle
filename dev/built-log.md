@@ -583,4 +583,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - 260 prison: who picks up your money, books, who runs the outside, skip a week to a year, appeals, give it up or keep playing.
 - 261 police: 5 levels by rank, bait cars, title checks, task force sweeps, RICO on the same Case file, two stolos into one, stolos from 14, middleman favors.
 - Fixes: case could stick at 98 and never arrest; button preview was test-clicking court buttons; jail followers no longer explode; no street tips in jail.
-- Art still missing: lawyer faces lw_harper, lw_marlow, lw_okafor, lw_sinclair, plus Rosco, Miss Ivy and six scenes (dev/law-prompt.txt).
+- Law art is in (12 pictures, Dec 21).
