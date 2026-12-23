@@ -104,5 +104,5 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - Rule for the build (Chris, Dec 22: "its clipping"): anything on a table lays flat (squashed, shadow) and stays fully between the back and front edge. See dev/creator/shilla_spot.py. Check every spot with big items (jug, pound bag, rifles).
 - Changed (Chris): laying flat looked bad. Guns at Shilla go UP on a wood and metal display stand (drawn in dev/creator/shilla_spot.py: posts behind, hooks in front, plaque line in gold), whole gun visible. Bags, bottles and cash stand up on the table with a shadow. Bonnie & Clyde get a two-gun stand.
 
-## Drone drop in prison (from Reta3rd, Dec 23) - build only on "build"
+## Drone drop in prison (from Reta3rd, Dec 23) - DONE Dec 23
 - His words: "unless you get a drone to bring it in you aint gettin no gun in jail". Idea: pay somebody outside to fly in a package (phone, drugs, tools). Can get caught: hole time and extra days.

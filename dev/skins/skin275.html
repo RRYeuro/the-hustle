@@ -130,6 +130,7 @@ function dress(kind,g,to){const mc=$('mcard'),q=$('q'),ok=$('ok');if(!mc||!q||!o
   const di=S.inv[g.id]-b.i,dc=S.cash-b.c;if(kind==='buy'?!(di>0&&dc<0):!(di<0&&dc>0))return;const ex=[];for(let i=0;i<Math.min(6,(S.log||[]).length);i++){const e=S.log[i];if(e===b.l)break;const s=String(e.t||'');if(!/^(Copped|Served the Js|Sold )/.test(s))ex.push(s.length>110?s.slice(0,107)+'...':s)}
   const o={kind:kind==='buy'?'buy':js?'js':'plug',g,n:Math.abs(di),bi,pull,cost:-dc,got:dc,profit:dc-b.paid*Math.abs(di),extra:ex.slice(0,2),pic:drugPic(g.id,40),sub:kind==='buy'?plugName(bi):js?'on '+BLOCKS[bi]:'to '+plugName(bi),line:kind==='buy'?(dc<-3000?pk(BIG):pk(OK)):pk(TD)};
   if(js){const c=look(g,o.n)[1];o.pieces=c>=7?4:c>=4?3:c>=2?2:1;o.R=deal(o);if(o.R.d){S.cash=Math.max(0,S.cash+o.R.d);say(o.R.d<0?`Somebody shorted you ${mny(-o.R.d)} on the block.`:`Tips on the block: +${mny(o.R.d)}.`)}if(o.R.cop===2){S.heat=Math.min(100,S.heat+2);say('A patrol car got a good look at you serving. Heat +2.')}}
+  f(()=>window.L278&&L278.did(kind==='buy'?'buy':js?'js':'plug',g.id,o.n,bi));
   show(o)};
 }
 try{const _q=qtyModal;qtyModal=function(kind,g,to,bl){const mc=$('mcard');mc.classList.remove('m275');$('modal').classList.remove('o275');const r=_q.apply(this,arguments);try{dress(kind,g,to)}catch(e){console.error('sk275 panel',e)}return r}}catch(e){console.error('sk275',e)}

@@ -1,0 +1,116 @@
+<script id="skin278js">
+(function(){if(window._sk278)return;window._sk278=1;
+{const st=document.createElement('style');st.id='skin278css';st.textContent=`#pane .btn:disabled,#mcard .btn:disabled,#pane button[data-a]:disabled{pointer-events:none}
+#q278{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:8600;width:min(430px,calc(100vw - 20px));display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.q278{pointer-events:auto;display:flex;gap:10px;align-items:center;background:var(--panel,#1c1a20);color:var(--fg,#efe9e1);border:1px solid var(--accent,#f5b72a);border-radius:12px;padding:9px 12px;box-shadow:0 8px 28px rgba(0,0,0,.6);font-size:14px;line-height:1.35;text-align:left;cursor:pointer;animation:q278 .22s ease-out}
+.q278.bad{border-color:var(--blood,#e8504a)}.q278 img{width:46px;height:46px;border-radius:8px;object-fit:cover;flex:none;margin:0}.q278 b{display:block;font-size:15px}.q278 .x{flex:1;min-width:0}.q278 .btn{flex:none;min-height:38px;padding:8px 12px}
+.q278.out{opacity:0;transform:translateY(-14px);transition:.2s}
+@keyframes q278{from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:none}}
+#sms.on{pointer-events:auto!important;cursor:pointer}
+.r278{display:flex;align-items:center;justify-content:space-between;gap:10px}
+@media(max-width:640px){#pane .btn,#mcard .btn{min-height:44px}#mcard.stk278>.btns.last278{position:sticky;bottom:calc(-1*var(--pb278,16px));background:linear-gradient(transparent,var(--panel,#1c1a20) 10px);padding:12px 0 var(--pb278,16px);margin-bottom:calc(-1*var(--pb278,16px));z-index:5}}
+@media(prefers-reduced-motion:reduce){.q278{animation:none}}`;document.head.appendChild(st)}
+/* Fewer presses. Daily moves are one tap, anything that can hurt you still asks. */
+const $=id=>document.getElementById(id),f=(a,b)=>{try{return a()}catch(e){return b}};
+const E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const quick=()=>!(S&&S.qt278==='off'),open=()=>!$('modal').hidden,en=()=>S.en==null?f(()=>enMax(),60):S.en,jail=()=>!!(S.pr||S.inJail);
+/* ---------- slide-in results ---------- */
+function note(o){let w=$('q278');if(!w){w=document.createElement('div');w.id='q278';w.setAttribute('role','status');document.body.appendChild(w)}
+ while(w.children.length>2)w.firstChild.remove();const d=document.createElement('div');d.className='q278'+(o.bad?' bad':'');d.innerHTML=(o.img?`<img src="${E(o.img)}" alt="">`:'')+`<div class="x">${o.h?`<b>${E(o.h)}</b>`:''}${E(o.t||'')}</div>`;
+ const bye=()=>{if(d._b)return;d._b=1;d.classList.add('out');setTimeout(()=>d.remove(),220)};
+ if(o.btn){const b=document.createElement('button');b.className='btn go';b.textContent=o.btn;b.onclick=e=>{e.stopPropagation();bye();o.go()};d.appendChild(b)}
+ d.onclick=()=>{bye();if(o.go&&!o.btn)o.go()};{const s=$('sms');w.style.top=s&&s.classList.contains('on')?Math.round(s.getBoundingClientRect().height+18)+'px':''}w.appendChild(d);setTimeout(bye,Math.min(8000,2600+String((o.h||'')+(o.t||'')).length*38+(o.btn?1800:0)));return d}
+/* only these small results turn into a slide-in. Fights, court, deaths, raids, story and first times stay full size. */
+const SMALL=/^(On lookout|Word is out|.* is too heavy|.* is done for today|.* is sold out|Already did that|"I'm open"|No strings|Keeping it casual|Not yet|Not today|Trap locked down|.* upgraded|Your fit is worn out|Squashed|Bad information|Parole check-in|.* is laying low|.* ain't budging|.* let you walk|.* is not serving you|.* said nah|.* said no|Good night|Curved|A teacher pulled you aside|You lost (them|em)|You got away|You talked it down|Clean press|Decent press|Sloppy press|Perfect batch|Decent batch|Daily goal done|Badge unlocked|You moved up to #.*|You dropped to #.*|It is open|You ain't the one|Checked in|No front yet|.* made a move|You got a tip|Already.*)$/i;
+function shrink(){if(!quick()||!open()||window.mgOn===true||f(()=>mgOn,false)||window.FF)return;const mc=$('mcard'),h=(mc.querySelector('h2')||{}).textContent||'',H=h.trim().replace(/\s+/g,' ');if(!SMALL.test(H))return;
+ const B=[...mc.querySelectorAll('button')].filter(b=>!b.classList.contains('xbtn'));if(B.length!==1||B[0].disabled||mc.querySelector('canvas,input,select'))return;
+ const im=mc.querySelector('img'),t=[...mc.querySelectorAll('p')].map(p=>p.textContent.trim()).filter(Boolean).join(' ').replace(/\s+/g,' ');if(t.length>230)return;const mon=(t.match(/\$[\d,]+/g)||[]).map(x=>+x.replace(/\D/g,''));if(mon.some(x=>x>=1000)&&!/upgraded$/.test(H))return;
+ const ts=window.toast,L0=S.log&&S.log[0];let hold=1;window.toast=function(){if(!hold)return ts.apply(this,arguments)};try{B[0].click()}finally{hold=0;window.toast=ts}
+ note({h:H,t,img:im&&im.getAttribute('src'),bad:/lookout|sold out|worn out|not serving|dropped|too heavy|made a move/i.test(H)})}
+/* ---------- the main button stays by your thumb ---------- */
+function thumb(){const mc=$('mcard');mc.classList.remove('stk278');mc.querySelectorAll('.last278').forEach(b=>b.classList.remove('last278'));if(!open()||mc.classList.contains('m275')||mc.querySelector('canvas'))return;
+ const D=[...mc.children].filter(d=>d.classList.contains('btns')),d=D[D.length-1];if(!d||d!==mc.lastElementChild)return;const n=d.querySelectorAll('.btn').length;if(n<1||n>3||d.offsetHeight>130||mc.scrollHeight<=mc.clientHeight+4)return;mc.style.setProperty('--pb278',getComputedStyle(mc).paddingBottom);d.classList.add('last278');mc.classList.add('stk278')}
+let born=0;
+try{const _m=modal;modal=function(){const r=_m.apply(this,arguments);born=Date.now();setTimeout(()=>{f(shrink);f(thumb)},0);return r}}catch(e){}
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.repeat||e.defaultPrevented||!open()||f(()=>mgOn,false)||Date.now()-born<350)return;const tg=e.target;if(tg&&/INPUT|TEXTAREA|SELECT|BUTTON/.test(tg.tagName))return;const G=[...$('mcard').querySelectorAll('.btn.go')].filter(b=>!b.disabled&&b.offsetParent);if(G.length!==1)return;const p=(G[0].textContent.match(/\$[\d,]+/)||['0'])[0].replace(/\D/g,'');if(+p>1000)return;e.preventDefault();G[0].click()});
+/* ---------- travel: one tap ---------- */
+const HOW={go:'Drove',goB:'Took the bus',walk:'Walked'};
+function best(){const age=S.age||18;if(S.cal&&age<18&&S.freeMv!==S.day&&!S.car)return ['go','Free walk'];if(S.car&&S.car!=='stolen'&&age>=16&&en()>=3&&S.cash>=5)return ['go','Drove · $5 gas, 3 energy'];if(S.bus>=S.day&&en()>=3)return ['goB','Took the bus · 3 energy'];if(S.cal&&age<18&&S.freeMv!==S.day&&!S.car)return ['go','Free walk'];return null}
+let ask=0;
+try{const _g=window.l58Go;window.l58Go=function(bi,after){if(bi===S.at||ask||!quick())return _g.apply(this,arguments);const o=best();if(!o)return _g.apply(this,arguments);
+ const a0=S.at,ts=window.toast;window._go58=1;window.toast=function(){};try{act(o[0],{dataset:{i:String(bi)}})}catch(e){console.error('sk278 go',e)}finally{window.toast=ts}window._go58=0;render();if(S.at!==bi)return;
+ if(window.L273&&a0!==bi&&!S.car)f(()=>L273.went(o[0]));S.tv278=(S.tv278||0)+1;if(S.tv278<=3)setTimeout(()=>note({h:o[1],t:'Hold a block to pick another way.'}),1900);if(after&&!open())after()}}catch(e){}
+/* hold (or right click) a block to choose */
+let hp=null;const blk=e=>e.target.closest&&e.target.closest('[data-b257],.mapb[data-a="go"],button[data-a="go"]'),bid=b=>+(b.dataset.b257!=null?b.dataset.b257:b.dataset.i);
+const choose=bi=>{ask=1;try{l58Go(bi,()=>{tab='block';render()})}finally{ask=0}};
+document.addEventListener('pointerdown',e=>{const b=blk(e);hp=null;if(!b||b.disabled||open())return;const bi=bid(b);if(isNaN(bi)||bi===S.at)return;const o=hp={x:e.clientX,y:e.clientY,t:setTimeout(()=>{if(hp!==o)return;o.done=1;choose(bi)},480)}},true);
+['pointermove','pointerup','pointercancel'].forEach(n=>document.addEventListener(n,e=>{if(!hp||hp.done)return;if(n==='pointermove'&&Math.hypot(e.clientX-hp.x,e.clientY-hp.y)<9)return;clearTimeout(hp.t);hp=null},true));
+window.addEventListener('click',e=>{if(hp&&hp.done){hp=null;e.preventDefault();e.stopImmediatePropagation()}},true);
+document.addEventListener('contextmenu',e=>{const b=blk(e);if(!b)return;e.preventDefault();if(open()||(hp&&hp.done))return;const bi=bid(b);if(hp){clearTimeout(hp.t);hp=null}if(!isNaN(bi)&&bi!==S.at)choose(bi)});
+/* ---------- bus pass lives in one place ---------- */
+function rides(){const p=S.bus>=S.day,au=!!S.busA,can=S.cash>=30;return `<div class="hus-today"><b>🚌 Bus pass</b><br>${p?`<b>${S.bus-S.day}</b> days left`:'You do not have one'} · Energy <b>${en()}</b></div>
+ <div class="row"><div class="info"><div class="t">${p?'Add 30 days':'Buy a 30 day pass'}</div><div class="s">$30. Any block for 3 energy, no day lost.</div></div><button class="btn go" data-a278="bus" ${can?'':'disabled'}>$30</button></div>
+ <div class="row"><div class="info"><div class="t">Auto-renew</div><div class="s">${au?'On. $30 comes out when it runs out.':'Off. It just runs out.'}</div></div><button class="btn ${au?'go':''}" data-a278="auto">${au?'On':'Off'}</button></div>
+ <div class="row"><div class="info"><div class="t">🗺️ Go somewhere</div><div class="s">Tap a block on the map and you go the cheapest way you have. Hold it to pick: drive, ride, bus or walk.</div></div><button class="btn" data-a278="map">Open map</button></div>`}
+function buyBus(auto){if(S.cash<30)return false;S.cash-=30;f(()=>cleanCash());S.bus=Math.max(S.day,S.bus||0)+30;say(auto?'Your bus pass renewed itself. $30, good for 30 more days.':'Bus pass: 30 days added for $30.');return true}
+try{const _n=nextDay;nextDay=function(){const r=_n.apply(this,arguments);f(()=>{if(S.busA&&!S.over&&!jail()&&!(S.bus>=S.day)){if(!buyBus(1)){S.busA=0;say('Your bus pass ran out and you were short on the $30. Auto-renew is off.')}}});return r}}catch(e){}
+/* ---------- do it again ---------- */
+function did(k,g,n,bi){if(k==='plug')return;S.lt278={k,g,n,bi}}
+function again(){const L=S.lt278;if(!L||jail()||S.meet&&S.meet.bi!==L.bi||S.over)return null;const g=f(()=>G(L.g));if(!g)return null;const a=n=>f(()=>amt(n,g),n+' '+g.name).replace(/ \(.*\)/,'');
+ if(L.k==='js'){const h=S.inv[L.g]||0;if(h<g.step||f(()=>jsLeftAt(S.at),1)<=0)return null;const n=Math.min(L.n,h);return {t:`Serve ${a(n)} of ${g.name} again`,s:`The Js on ${BLOCKS[S.at]}`,n,g,k:'js'}}
+ const nm=f(()=>plugName(L.bi),'');if(!nm||!(S.known||[]).includes(L.bi)||(S.recr&&S.recr[L.bi]))return null;if(!S.meet&&S.at!==L.bi&&(S.trust[L.bi]||0)<40)return null;return {t:`Re-up ${a(L.n)} of ${g.name} again`,s:`From ${nm}${S.meet||S.at===L.bi?'':', pulls up to you'}`,n:L.n,g,k:'buy',bi:L.bi}}
+function redo(){const o=again();if(!o)return;if(o.k==='buy'&&!S.meet){f(()=>S.at===o.bi?l31Meet(o.bi):l31PullUp(o.bi));if(!S.meet){if(!open())note({t:S.log&&S.log[0]&&S.log[0].t||'Not right now.',bad:1});return}}
+ const m=S.dq275=S.dq275||{},key=(o.k==='js'?'sellj':'buy')+o.g.id;window._k275=null;m[key]=o.n;qtyModal(o.k==='js'?'sell':'buy',o.g,o.k==='js'?'js':undefined);
+ const w=$('mcard').querySelector('.d5'),ok=$('ok');if(!open()||!w||!ok||ok.disabled)return;const c=+(($('qt')||{}).textContent||'').replace(/[^0-9.]/g,'')||0;if(o.k==='buy'&&(c>1000||+w._q.value<o.n))return;ok.click()}
+const rowA=()=>{const o=f(again,null);return o?`<div class="row" style="border-color:var(--accent)"><div class="info"><div class="t">🔁 ${E(o.t)}</div><div class="s">${E(o.s)}</div></div><button class="btn go" data-a278="again">Again</button></div>`:''};
+try{const _p=paneBlock;paneBlock=function(){const h=_p.apply(this,arguments);return rowA()+h}}catch(e){}
+/* ---------- greyed-out buttons say why ---------- */
+function why(b){const lb=b.textContent.trim().replace(/\s+/g,' '),r=b.closest('.row'),s=r&&r.querySelector('.s')?r.querySelector('.s').textContent.trim().replace(/\s+/g,' '):'',tt=r&&r.querySelector('.t')?r.querySelector('.t').textContent.trim():'',one=(s.match(/^.{8,120}?[.!?](?=\s|$)/)||[s.slice(0,120)])[0],all=lb+' '+s;
+ if(b.dataset.why)return {t:b.dataset.why};let m;
+ if((m=/(?:^|\D)(1[3-9]|2[01])\+/.exec(lb+' '+tt))&&S.age&&S.age<+m[1])return {t:`You have to be ${m[1]}. You are ${S.age}.`};
+ if(/done|today|tomorrow|already|wait|\d+ ?d(ays?)?$|used/i.test(lb))return {t:/^(done|already|used)/i.test(lb)?'You already did this. Try again another day.':`${lb}. Try again when it is back.`};
+ if((m=/(\d+) energy/i.exec(lb)||/(\d+) energy/i.exec(s))&&en()<+m[1])return {t:`Too tired. That takes ${m[1]} energy and you have ${en()}.`,nap:1};
+ if(m=/\$([\d,]+)/.exec(lb)||/\$([\d,]+)/.exec(tt)||/\$([\d,]+)/.exec(s)){const v=+m[1].replace(/,/g,''),cl=f(()=>cleanCash(),S.cash);if(S.pr&&S.pr.bal<v&&S.cash>=v)return {t:`You need ${money(v)}. ${one}`};if(S.cash<v)return {t:`You need ${money(v)}. You are ${money(v-S.cash)} short.`,safe:(S.safe||0)>=v-S.cash};if(/clean/i.test(all)&&cl<v)return {t:`That takes clean money. You are ${money(v-cl)} short on clean.`}}
+ if(m=/(trust|rep|level|lvl|relationship|closeness|smarts|talk|muscle|charm|stamina|discipline|business)\D{0,14}(\d+)/i.exec(lb)||/(\d+) (trust|rep|closeness)/i.exec(lb))return {t:`Not yet. You need: ${lb.replace(/^needs? /i,'')}.`};
+ if(/^(sell|serve)/i.test(lb))return {t:'You have nothing on you to sell. Re-up first.'};
+ if(en()<3&&/^(go|work|train|run|play|practice|study|hit)/i.test(lb))return {t:'You are too tired for that right now.',nap:1};
+ return {t:one?`Not yet. ${one}`:'You cannot do that right now.'}}
+window.addEventListener('click',e=>{if(!e.isTrusted&&!window._t278)return;if(f(()=>mgOn,false)||$('dl275'))return;const root=open()?$('mcard'):$('pane');if(!root||!root.contains(e.target)||e.target.closest('button,a,input,select,label,summary'))return;
+ const b=[...root.querySelectorAll('button:disabled')].find(b=>{if(!b.offsetParent)return false;const q=b.getBoundingClientRect();return e.clientX>=q.left&&e.clientX<=q.right&&e.clientY>=q.top&&e.clientY<=q.bottom});if(!b||b.closest('.c274,[class*=c274]')||b.classList.contains('c274'))return;
+ e.preventDefault();e.stopImmediatePropagation();const w=why(b),o={t:w.t,bad:1};if(w.nap&&!jail()){o.btn='Nap';o.go=()=>{if(open())$('modal').hidden=true;act('nap',{dataset:{}});render()}}else if(w.safe){o.t+=' It is in your safe.'}note(o)},true);
+/* ---------- texts open the right place ---------- */
+function route(who,txt){who=String(who||'').trim();if(jail()||f(()=>mgOn,false))return;if(open())return;
+ if(/^shilla$/i.test(who)&&window.L276){const go=()=>L276.shop();return S.at===3?go():l58Go(3,go)}
+ const n=who.toLowerCase();window._rph='messages';window._mcomp=false;const T=f(()=>[...new Set((S.inbox||[]).map(m=>m.f))],[]);window._mth=T.find(x=>String(x).toLowerCase()===n)||null;tab='phone';render()}
+document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('#sms');if(!s)return;const w=(s.querySelector('.f')||{}).textContent||'';s.classList.remove('on');route(w.replace(/^MESSAGES · /,''),(s.querySelector('.t')||{}).textContent)});
+/* ---------- drone drops: you pick what flies in ---------- */
+const PK=[['drugs','Product',1500,'Two to four packs each of three things to sell inside.'],['kit','Survival kit',1200,'A shank, 15 cigarettes and food. Good for trades and trouble.'],['strap','A strap',5000,'One small pistol. Show it once and a fight is over. If guards find it you catch 10 more days.']];
+const inAir=()=>f(()=>S.pr.inc.some(d=>d.k==='drone'),false),who=()=>f(()=>crewOk()[0].name,'')||f(()=>S.gf&&S.gf.rel>=60&&S.gf.name,'')||'A runner you paid';
+const odds=()=>Math.max(.05,.14+S.pr.heat*.003-(S.pr.job==='maint'?.08:0)-(S.sk.smarts||0)*.006-(S.char==='shade'?.03:0));
+function drone(){const R=S.pr;if(!R||!R.inv.phone)return;const im=f(()=>ARTX('drone'),'');modal(`${im?`<img src="${im}" alt="" data-rv76="0" style="width:100%;height:120px;object-fit:cover;border-radius:8px">`:''}<h2>Drone drop</h2><p>${E(who())} flies it over the fence at night. It lands in 2 days. About ${Math.round(odds()*100)}% chance a guard sees it. Lower heat, maintenance work and Street Smarts help.</p>${inAir()?'<p class="s">One is already on the way.</p>':''}${PK.map((p,i)=>`<div class="row"><div class="info"><div class="t">${p[1]}</div><div class="s">${p[3]}</div></div><button class="btn ${i===2?'red':'go'}" data-p278="${p[0]}" ${S.cash>=p[2]&&!inAir()&&!(p[0]==='strap'&&R.inv.strap)?'':'disabled'} ${inAir()?'data-why="One drone at a time. Wait for that one to land."':''}>${money(p[2])}</button></div>`).join('')}<div class="btns"><button class="btn" id="ok">Never mind</button></div>`);$('ok').onclick=()=>{$('modal').hidden=true;render()}}
+function send(k){const R=S.pr,p=PK.find(x=>x[0]===k);if(!R||S.cash<p[2]||inAir())return;$('modal').hidden=true;if(k==='drugs'){act('pzdrone',{dataset:{}});return render()}S.cash-=p[2];f(()=>cleanCash());R.inc.push({day:S.day+2,k:'drone',items:{},x:k});prHeat(k==='strap'?10:5);say(`${who()} is sending ${k==='strap'?'something small and heavy':'a kit'} over the fence. It lands in 2 days.`);render()}
+try{const _p=prisonDay;prisonDay=function(){const R=S.pr,x=R&&R.inc.find(d=>d.x&&d.day<=S.day),st=R&&R.inv.strap,h0=R&&R.hole,top=S.log&&S.log[0],keep=R&&R.heat;let r;if(x&&R)R.heat=Math.max(0,R.heat-(S.sk.smarts||0)*2);r=_p.apply(this,arguments);
+ f(()=>{if(!R)return;const nw=[];for(const l of S.log){if(l===top)break;nw.push(l.t)}
+  if(x&&!R.inc.includes(x)&&nw.some(t=>/drone drop landed/.test(t))){if(x.x==='strap'){R.inv.strap=1;say('It is wrapped in tape inside a sock. Hide it and pray.')}else{R.inv.shank=1;R.inv.cig=(R.inv.cig||0)+15;R.inv.ramen=(R.inv.ramen||0)+10;say('The kit had a shank, 15 cigarettes and food in it.')}}
+  if(st&&S.pr===R){const raid=R.hole!==h0&&R.hole>S.day,srch=!raid&&Math.random()<.04+R.heat*.0006;if(raid||srch){R.inv.strap=0;prAdd(10);R.infr++;if(srch)R.hole=S.day+2;R.heat=Math.min(100,R.heat+15);say('The guards found the strap. 10 more days and a trip to the hole.');f(()=>window.L258&&L258.crime&&L258.crime('gun',20))}}});return r}}catch(e){}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-a="pzdrone"],[data-p278]');if(!t||t.disabled)return;e.preventDefault();e.stopPropagation();t.dataset.p278?send(t.dataset.p278):drone()},true);
+/* show it once, nobody wants to fight anymore */
+try{const _f=fightGame;fightGame=function(a,b,w,done){const r=_f.apply(this,arguments);f(()=>{if(S.pr&&S.pr.inv.strap&&$('fl')&&!$('st278')){const x=document.createElement('button');x.className='btn';x.id='st278';x.textContent='Show the strap';x.onclick=()=>{S.pr.inv.strap=0;prHeat(20);S.rep=(S.rep||0)+4;$('modal').hidden=true;say(`You lifted your shirt. ${w} backed all the way up. You had to get rid of it after. Guard heat +20.`);if(done)done(true);render()};$('fl').after(x);const l=$('jl277');if(l)l.textContent='You got a strap on you. Nobody knows yet.'}});return r}}catch(e){}
+/* ---------- buttons ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a278]');if(!b||b.disabled)return;e.preventDefault();e.stopPropagation();const k=b.dataset.a278;
+ if(k==='bus'){buyBus();return render()}if(k==='auto'){S.busA=S.busA?0:1;if(S.busA&&!(S.bus>=S.day))buyBus();return render()}if(k==='map'){tab='move';return render()}if(k==='again')return redo();
+ if(k==='qt'){S.qt278=quick()?'off':'on';b.textContent='Quick taps: '+(quick()?'On':'Off');f(()=>save())}},true);
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='r'||e.repeat||e.ctrlKey||e.metaKey||e.altKey||open()||$('dl275')||f(()=>mgOn,false)||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;const b=document.querySelector('#pane [data-a278="again"]');if(b){e.preventDefault();b.click()}});
+try{const _m=mainMenu;mainMenu=function(cc){const r=_m.apply(this,arguments);f(()=>{const g=$('mcard').querySelector('.m93g2');if(cc&&S&&g&&!g.querySelector('[data-a278]')){const b=document.createElement('button');b.className='btn';b.dataset.a278='qt';b.textContent='Quick taps: '+(quick()?'On':'Off');g.appendChild(b)}});return r}}catch(e){}
+/* ---------- how to play, dev ---------- */
+f(()=>{TUT.forEach(t=>{if(t[0]==='Getting around')t[1]='Tap a block and you go the cheapest way you have: your free walk as a teen, your own car ($5, 3 energy) or the bus pass (3 energy). If the trip would cost the day or real money, it asks first. Hold a block (or right click) to pick drive, ride, bus or walk yourself. A stolen car always asks.';if(t[0]==='Bus pass')t[1]='Phone, Rides: a pass is $30 for 30 days, and Auto-renew keeps it going. Then any block on the map is 3 energy and no day lost.'});
+ TUT.push(['Quick taps','Small results slide in at the top and fade. Tap one to clear it. Again on the Block tab (or press R) repeats your last serve or re-up, and stops to ask if a re-up is over $1,000. Tap a greyed-out button to see why. Tap a text at the top to open it. Turn it off on the main menu.']);TUT.push(['Drone drops','In prison with a phone, your people can fly in product, a kit with a shank, or a strap. A strap ends one fight without throwing a punch, but if guards find it that is 10 more days.'])});
+try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const mc=$('mcard');if(mc.querySelector('#d278'))return;const d=document.createElement('div');d.id='d278';d.innerHTML='<div class="sec">Quick taps and drones (new)</div><div class="btns">'+[['note','Small result'],['bus','Give bus pass'],['out','Bus pass runs out'],['js','Set up Serve again'],['buy','Set up Re-up again'],['dr','Drone drop'],['st','Give jail strap'],['pic','Lookout at school']].map(x=>`<button class="btn" data-d278="${x[0]}">${x[1]}</button>`).join('')+'</div>';mc.appendChild(d)})}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d278]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d278;$('modal').hidden=true;
+ if(k==='note')return note({h:'You lost them',t:'A few hard turns and an empty alley.'});if(k==='bus')S.bus=S.day+30;if(k==='out')S.bus=S.day;if(k==='js'){const g=GOODS.find(x=>x.unit==='pills')||GOODS[0];S.inv[g.id]=Math.max(S.inv[g.id]||0,40);S.lt278={k:'js',g:g.id,n:10,bi:S.at};tab='block'}
+ if(k==='buy'){const bi=(S.known||[])[0];if(bi!=null){S.trust[bi]=Math.max(60,S.trust[bi]||0);S.cash=Math.max(S.cash,900);S.lt278={k:'buy',g:PINFO[bi].carries[0],n:G(PINFO[bi].carries[0]).step*5,bi};tab='block'}}
+ if(k==='dr'||k==='st'){if(!S.pr){S.strikes=2;prStart()}S.pr.inv.phone=1;S.cash=Math.max(S.cash,6000);if(k==='st'){S.pr.inv.strap=1;render();return fightGame(myStr(),16,'the dude in the dayroom',()=>render())}render();return drone()}
+ if(k==='pic'){S.lcd=S.lcd||{};S.lcd.phones=S.day+3;const q=S.qt278;S.qt278='off';f(()=>lkBlock('phones','The school'));setTimeout(()=>{S.qt278=q},50);return}render()},true);
+window.L278={rides,did,again,redo,note,why,best,choose,route,drone,quick};
+})();
+</script>
