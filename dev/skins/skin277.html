@@ -1,0 +1,30 @@
+<script id="skin277js">
+(function(){if(window._sk277)return;window._sk277=1;
+/* Locked up means no street guns and no street crew: hands, a shank, and whoever rides with you inside. */
+const jail=()=>{try{return !!(S&&S.pr)}catch(e){return false}};
+try{const _g=gunBonus;gunBonus=function(){return jail()?0:_g.apply(this,arguments)}}catch(e){}
+try{const _a=armed;armed=function(){return jail()?[]:_a.apply(this,arguments)}}catch(e){}
+/* your set inside and a cellmate who trusts you count, people on the street do not */
+const inside=()=>{const R=S.pr;let b=0;if(R.g)b+=3+(R.g.r||0)*3;const c=(R.npc||[]).find(n=>n.type==='cell');if(c&&c.trust>=40)b+=2;return b};
+try{const _m=myStr;myStr=function(){if(!jail())return _m.apply(this,arguments);return Math.round((6+S.sk.muscle*2+Math.floor((S.rep||0)/10)+inside())*(stressed()?.8:1))}}catch(e){}
+try{const _s=shootoutGame;shootoutGame=function(a,b,who,done){if(jail()){window.fgGun=0;return fightGame0(a,b,who,done)}return _s.apply(this,arguments)}}catch(e){}
+try{const _f=fightGame;fightGame=function(){if(!jail())return _f.apply(this,arguments);window.fgGun=0;const r=_f.apply(this,arguments);
+ try{const fl=document.getElementById('fl');if(fl&&!document.getElementById('jl277')){const im=document.querySelector('#mcard .rv76,#mcard img');if(im)im.remove();const p=document.createElement('p');p.id='jl277';p.className='s';const i=inside();p.textContent=(S.pr.inv&&S.pr.inv.shank?'You got your shank on you (+4). ':'No guns in here, just hands. ')+(i?`People inside have your back (+${i}).`:'');fl.closest('.btns').before(p)}}catch(e){}return r}}catch(e){}
+try{TUT.push(['Fights in jail','Your guns and your people stay on the street. Inside it is hands, a shank (+4), your set and a cellmate who trusts you. If a crew comes for your block while you are down, your people have to hold it.'])}catch(e){}
+/* street trouble waits outside: nobody jumps, robs or shoots you in a cell. Your people hold your blocks without you. */
+try{const _h=hitDay;hitDay=function(){if(!jail())return _h.apply(this,arguments);const X=X8();if(X.hit)X.hit.due++}}catch(e){}
+try{const _c=caseDay;caseDay=function(){if(!jail())return _c.apply(this,arguments)}}catch(e){}
+try{const _g=x8gf;x8gf=function(){if(!jail())return _g.apply(this,arguments)}}catch(e){}
+try{const _f=familyDay;familyDay=function(){if(!jail())return _f.apply(this,arguments)}}catch(e){}
+try{const _w=wearDay;wearDay=function(){if(!jail())return _w.apply(this,arguments);Object.keys(S.fitB||{}).forEach(k=>{S.fitB[k]+=7})}}catch(e){}
+try{const _x=x8Pop;x8Pop=function(img,title,body,btns,t){if(jail()){if(img==='carcrew')return;
+ if(img==='rvatk'){const n=S.soldiers||0,ch=Math.max(.1,Math.min(.85,.15+n*.09+((S.crewM||[]).length)*.05)),lose=btns[btns.length-1].f;
+  btns=[{l:`Tell your people to hold it (${Math.round(ch*100)}%)`,c:'red',f:()=>{if(Math.random()<ch){S.rep+=2;say('Your people held the block without you.')}else{lose();say('Your people could not hold it without you.')}}},...btns.slice(1)];body='You heard it over the jail phone. You are not there, so it is on your people.'}}
+ return _x.call(this,img,title,body,btns,t)}}catch(e){}
+window.L277={jail,inside};
+/* dev */
+try{const _dp=devPanel;devPanel=function(){_dp.apply(this,arguments);try{const mc=document.getElementById('mcard');if(!mc||mc.querySelector('#d277'))return;const d=document.createElement('div');d.id='d277';d.innerHTML='<div class="sec">Jail fights (new)</div><div class="btns"><button class="btn" data-d277="f">Jail fight</button><button class="btn" data-d277="s">Jail fight with a shank</button><button class="btn" data-d277="r">Block attacked while locked up</button></div>';mc.appendChild(d)}catch(e){}}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d277]');if(!b)return;e.preventDefault();e.stopPropagation();if(!S.pr){alert277();return}document.getElementById('modal').hidden=true;if(b.dataset.d277==='r'){S.soldiers=Math.max(2,S.soldiers||0);const o=S.at;x8Pop('rvatk','They are coming for '+BLOCKS[o],'',[{l:'x',f:()=>{}},{l:'Let them have it',f:()=>say('You let them take it.')}]);return}S.pr.inv.shank=b.dataset.d277==='s'?1:0;fightGame(myStr()+(S.pr.inv.shank?4:0),16,'the dude in the dayroom',()=>render())},true);
+function alert277(){modal('<h2>Get locked up first</h2><p>Use the jail button in this menu, then come back.</p><div class="btns"><button class="btn go" id="ok">Ok</button></div>');document.getElementById('ok').onclick=()=>{document.getElementById('modal').hidden=true;render()}}
+})();
+</script>
