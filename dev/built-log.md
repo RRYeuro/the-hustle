@@ -616,3 +616,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - Pictures: checked all 259 popup picture spots against their text, swapped about 40 that did not match (school lookout, 12 street events, crew drama, indictments, businesses, dice and more). All art was already in the game.
 - skin278 quick taps: one tap travel (hold to choose), bus pass with auto-renew in Rides, Again row (R key), small results slide in, greyed-out buttons say why, texts open their thread, 44px buttons, sticky main button, Enter hits main button. Main menu has Quick taps On/Off. Drone drops pick product, survival kit or a strap.
 - Dec 23: BUMPED v231 Shipment has arrived (skins 269 to 278).
+- After v231: trap screen uses the sunset house (stash_out), or the worker counting money (stash_in) when somebody works there, as a thin strip. Old green trap scene no longer used. Removed the repeated Trap house titles.

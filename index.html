@@ -8403,7 +8403,6 @@ const art=k=>URLS[k]||(URLS[k]=(SCN[k]||[]).filter((u,i)=>!(DROP[k]||[]).include
 function keyFor(mc){const h2=mc.querySelector('h2');if(!h2)return null;const t=h2.textContent||'';
  try{const P=PLACES.find(p=>t.indexOf(p.name)>-1&&SCN[p.id]);if(P)return{k:P.id,n:P.name,ic:P.ic,sub:BLOCKS[P.bi]}}catch(e){}
  if(/tire shop/i.test(t)&&SCN.tire)return{k:'tire',n:t.replace(/^\W+/,''),sub:''};
- if(/trap house/i.test(t)&&SCN.trap)return{k:'trap',n:'Trap house',sub:''};
  if(/night ?club|the club/i.test(t)&&SCN.club)return{k:'club',n:'Nightclub',sub:''};
  return null}
 function scene(){
@@ -9953,13 +9952,14 @@ try{const _op=openPlace;openPlace=function(){const r=_op.apply(this,arguments);t
 })();</script>
 <script id="skin61js">
 (function(){if(window._sk61)return;window._sk61=1;
+{const s=document.createElement('style');s.textContent='#mcard img.st61{display:block;width:100%!important;max-width:none!important;height:130px!important;object-fit:cover;object-position:50% 45%;border-radius:10px;margin:0 0 10px}@media(min-width:700px){#mcard img.st61{height:160px!important}}';document.head.appendChild(s)}
 const el=id=>document.getElementById(id);
 const mine=()=>{try{return BLOCKS.map((b,i)=>i).filter(myBlock)}catch(e){return []}};
 /* the trap house is run in person, on one of your blocks */
 window.l61open=function(){const M=mine();
  if(!M.length){modal(`<h2>🧺 Trap house</h2><p>You need a block first. Take one from a crew, then open a trap on it.</p><div class="btns"><button class="btn" id="x61">OK</button></div>`);el('x61').onclick=()=>{close();render()};return}
  if(!M.includes(S.at)){modal(`<h2>🧺 Trap house</h2><p>Your blocks: <b>${M.map(i=>BLOCKS[i]).join(', ')}</b>. You run the trap in person, so go to one of them first.</p><div class="btns">${M.map(i=>`<button class="btn go" data-g61="${i}">Go to ${BLOCKS[i]}</button>`).join('')}<button class="btn" id="x61">Not now</button></div>`);el('x61').onclick=()=>{close();render()};document.querySelectorAll('[data-g61]').forEach(b=>b.onclick=()=>{close();const bi=+b.dataset.g61;window.l58Go?l58Go(bi,l61open):act('go',{dataset:{i:String(bi)}})});return}
- modal(`<h2>🧺 Trap house · ${BLOCKS[S.at]}</h2><div class="pane tr61">${paneTraps()}</div><div class="btns"><button class="btn" id="x61">Done</button></div>`);el('x61').onclick=()=>{close();render()}};
+ const T61=S.traps&&S.traps[S.at],p61=ARTX(T61&&T61.w!=null?'stash_in':'stash_out');modal(`${p61?`<img class="st61" data-rv76="0" src="${p61}" alt="">`:''}<h2>🧺 ${T61?`Your ${BLOCKS[S.at]} trap`:`Open a trap on ${BLOCKS[S.at]}`}</h2><div class="pane tr61">${paneTraps().replace('<div class="sec">Trap houses</div>','').replace(/(Nobody working) ·\s*</,'$1<')}</div><div class="btns"><button class="btn" id="x61">Done</button></div>`);el('x61').onclick=()=>{close();render()}};
 /* keep the page fresh after each action */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#mcard .tr61 [data-a]');if(!b||b.disabled)return;setTimeout(()=>{try{const mc=el('mcard');if(el('modal').hidden||(mc&&mc.querySelector('.tr61')))l61open()}catch(er){}},90)},false);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a61],.tp61');if(!b)return;e.preventDefault();e.stopPropagation();if(b.classList.contains('tp61')){const bi=+b.dataset.bi;if(bi!==S.at&&window.l58Go)return l58Go(bi,l61open)}l61open()},true);
