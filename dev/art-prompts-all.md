@@ -1,3 +1,3 @@
-# Art list (missing: 0)
+# Art list (missing: 12 grids)
 
-All pictures are in.
+Spots in the deals style: 12 grids, one paste. Prompt is in "spots prompt.txt", send it with "spots reference.jpg".
