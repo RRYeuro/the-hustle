@@ -151,6 +151,7 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 ## OG testers painted (Chris, Dec 24: "I wanna make sure they actually look like character cause they the ogs") - WAITING ON PICTURES
 - 4 Gemini images, 8 panels each: portraits 1-8, 9-16 on green to cut out, scenes 1-8, 9-13 + officer + 2 group shots.
 - Order: Reta3rd, Rock Beno, Antwain, assistantcoachricky, BigOttoTv, DonMojo, fdrwetr, figgy, YGfullydrizzy39, LackNsee, Sdozier41, whiteboyheaven, Euro, Kessler, Ruiz, Dawkins. Shilla already painted.
+- Ricky look (Chris sent it Dec 24): long black locs, white cap brim up, black jacket, white shirt, skinny black tie. In the OG prompt.
 - When in: portraits replace art/np_*.webp, scene pops when they give you something, group shot for meeting all 14 (and next poster).
 
 ## More stash spots + gear (Reta3rd, Dec 24: "more stashspots ... i tried to buy more it wouldnt let me i just said move in", "upgrading the character in some way or having eqiptment or new stashpots in new citys") - WAITING ON "build"
