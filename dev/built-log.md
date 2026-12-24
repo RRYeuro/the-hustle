@@ -627,3 +627,5 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - skin281 v2: items are put down, slid, picked up (no fades), barber stands behind you, mirror shine reveal, one line of talk at a time. Still on spots-preview, not live.
 
 - skin281 v3: driving part taken out (Chris), custom characters fixed in the barber mirror, unlock tips wait for scenes to end. Live as v231f.
+
+- skin282 (v231g): the feds board. RICO = crew + pattern, 10 kinds of dirt, opens from Middle Man at 18+, big sales count, 12 to 20 years by counts, tied to smarts, discipline, traits, characters, lawyer, burners and songs. From fullydrizzy39 report.

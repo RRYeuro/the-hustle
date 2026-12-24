@@ -1,0 +1,77 @@
+<script id="skin282js">
+/* skin282: the feds' board. A RICO needs a group plus a pattern (two or more kinds of racketeering), same idea as the real law.
+   S.fed={k:{kind:{n,d}},g} : what they can pin on you, and what today added */
+(function(){if(window._sk282)return;window._sk282=1;
+const CSS=document.createElement('style');CSS.id='skin282css';CSS.textContent=`.fb282{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 6px;background:#6b4a2f;border:4px solid #3e2a19;border-radius:8px;padding:12px 8px;margin:8px 0}
+.fb282 button{position:relative;background:#e9e2d2;color:#1b1719;border:0;border-radius:2px;padding:9px 2px 5px;font:700 10px/1.15 Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;min-height:66px;cursor:pointer;opacity:.42;filter:grayscale(1)}
+.fb282 button i{display:block;font-style:normal;font-size:22px;line-height:1.2}
+.fb282 button.on{opacity:1;filter:none;box-shadow:0 2px 5px rgba(0,0,0,.5)}
+.fb282 button.on:nth-child(odd){transform:rotate(-2deg)}.fb282 button.on:nth-child(even){transform:rotate(1.6deg)}
+.fb282 button.on::before{content:"";position:absolute;top:-4px;left:50%;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:#d6202b;box-shadow:0 1px 2px #000}
+.fb282 button em{position:absolute;right:3px;top:2px;font:800 10px Inter,sans-serif;color:#b1121c}
+.fq282{display:flex;gap:6px;flex-wrap:wrap}.fq282 span{flex:1 1 90px;border:1px solid #444;border-radius:8px;padding:7px 8px;font-size:12px}.fq282 b{display:block;font-size:13px}
+#fi282{min-height:52px;font-size:13px}
+@media(max-width:360px){.fb282 button{font-size:9px}}`;document.head.appendChild(CSS);
+const $=i=>document.getElementById(i),f=(a,b)=>{try{const v=a();return v===undefined?b:v}catch(e){return b}},cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* i icon, n name, h how it gets on you, z how to keep it off, ev evidence ids that count, r crew ring */
+const W={
+ weight:{i:'🧱',n:'Moving weight',h:'Bring in $5,000 or more from sales in a day, or cook and grow your own. Bigger days count more, so bricks add up fast.',z:'Small sales do not count.',ev:['manuf','traf']},
+ trap:{i:'🏚️',n:'Trap houses',h:'Run a trap. Every trap adds a little each day it is open.',z:'Close your traps.',ev:['trap']},
+ body:{i:'🩸',n:'Bodies',h:'Shootouts, with or without a body.',z:'Walk away from beef or fight with your hands.',ev:['murder','attm']},
+ rob:{i:'🔫',n:'Robbery',h:'Rob a store, the pharmacy or a plug, or run a Robbery ring.',z:'Leave the licks alone.',ev:['rob'],r:'rob'},
+ shake:{i:'🤜',n:'Shakedowns',h:'Your Muscle ring collects protection money on your blocks.',z:'Shut the Muscle ring down.',ev:[],r:'mus'},
+ scam:{i:'💳',n:'Scams',h:'Punch cards, run scams or keep a Scam ring going.',z:'Drop the cards and the ring.',ev:['fraud'],r:'scam'},
+ wash:{i:'🧼',n:'Washing money',h:'Wash dirty cash. Sitting on a dirty pile makes the case grow too.',z:'Wash less at a time, or earn it clean.',ev:['laund']},
+ cars:{i:'🚗',n:'Stolen cars',h:'Steal cars, chop them, flip fake titles or run a Car ring.',z:'Stay out of the stolos.',ev:['gta','chop','title','rsp'],r:'car'},
+ bribe:{i:'🤝',n:'Paying cops',h:'Pay the detective from your Case file and have it blow up on you.',z:'Let your lawyer work instead.',ev:['bribe']},
+ tamper:{i:'🤐',n:'Scaring witnesses',h:'Lean on a witness from your Case file and have it go wrong.',z:'Let your lawyer work instead.',ev:['tamper']}};
+const KS=Object.keys(W),law=()=>window.L258.L(),F=()=>{const x=S.fed=S.fed&&S.fed.k?S.fed:{k:{},g:0};return x};
+const ring=k=>f(()=>{const r=S.rg74&&S.rg74[k];return !!(r&&r.on&&r.mem.length)},false),traps=()=>Object.keys(S.traps||{}).length;
+const kinds=()=>KS.filter(k=>F().k[k]);
+const crew=()=>Math.max(S.soldiers||0,(S.crewM||[]).length)>=2||(S.workers||[]).length>=2||['car','rob','scam','mus'].some(ring);
+const rk=()=>f(()=>Math.max(0,RANKS.indexOf(rank())),0),grown=()=>(S.age||18)>=18;
+/* the feds look at you once there is a group and a pattern, not only at the top rank */
+const open=()=>grown()&&(f(()=>L261.lv(),1)>=5||(rk()>=2&&crew()&&kinds().length>=2));
+/* what makes you harder or easier to pin. Skills, traits, character, lawyer, burners */
+function mods(){const L=[],p=(n,m)=>L.push([n,m]),s=(S.sk&&S.sk.smarts)||3;if(s>3)p('Street Smarts',1-Math.min(.3,(s-3)*.03));const d=(S.sk&&S.sk.discipline)||3;if(d>3)p('Discipline',1-Math.min(.12,(d-3)*.015));if(S.char==='shade')p('Shade: nobody has seen his face',.7);if(S.char==='country')p('Casper: cool with the cops',.9);if(S.char==='val')p('Val: runs it like a business',.9);if(S.lawPay)p('Lawyer on payroll',.85);if(f(()=>w4().burn>0,false))p('Burner phones',.9);if(f(()=>hasT('face'),false))p('Face Card: they know your face',1.2);if(f(()=>hasT('sketchy'),false))p('Got History',1.1);return L}
+const mod=()=>mods().reduce((a,x)=>a*x[1],1);
+/* the end of the day: what did you do today that counts */
+function tally(){if(!S||S.over||S.pr||S.inJail||(S.age||18)<14)return;f(()=>L95.flush());const x=F(),ev=law().ev,d=S.day,sales=f(()=>{const k=L95.day(d).k||{};const sh=L95.recent(80).filter(e=>e.d===d&&e.n>0&&e.k!=='sales'&&/ship|batch|bulk|brick|wholesale/i.test(e.l)).reduce((a,e)=>a+e.n,0);return Math.max(0,k.sales||0)+sh},0);let fresh=[],rep=0;
+ const hit=(k,v)=>{const o=x.k[k];if(o){o.n++;o.d=d;rep+=v}else{x.k[k]={n:1,d};fresh.push(k)}};
+ KS.forEach(k=>{const w=W[k],did=w.ev.some(i=>ev[i]&&ev[i].d===d&&ev[i].p>0);
+  if(k==='weight'){if(sales>=5000||did)hit(k,sales>=75000?1.7:sales>=25000?1.1:sales>=10000?.7:.45);return}
+  if(k==='trap'){if(traps())hit(k,Math.min(.4,traps()*.1));return}
+  if(did)hit(k,k==='body'?1.4:k==='bribe'||k==='tamper'?1:.6);else if(w.r&&ring(w.r))hit(k,.3)});
+ if(S.cal)KS.forEach(k=>{if(x.k[k]&&d-x.k[k].d>1040)delete x.k[k]});
+ let g=fresh.length*5+Math.min(2.4,rep);const song=f(()=>(S.rap.songs||[]).some(q=>q.day===d),false);if(song&&(x.k.body||x.k.weight)){g+=1;x.song=1}
+ x.g=g*mod();x.song=song?x.song:0;if(fresh.length&&open()&&kinds().length>1&&!window.FF)f(()=>say(`The feds can pin ${fresh.map(k=>W[k].n.toLowerCase()).join(' and ')} on you now. ${kinds().length} of ${KS.length} on their board.`));weigh()}
+/* called by the RICO day. g = lifestyle growth (crew, traps, dirty cash, flash, snitch) */
+function mix(g){const x=F(),p=(law().ev.rico||{}).p||0;if(f(()=>L261.lv(),1)<5&&g>0)g*=.6;g+=x.g||0;if(x.song)f(()=>{const e=law().ev.rico;if(e&&!e.src.includes('Your own lyrics'))e.src.push('Your own lyrics')});x.g=0;x.song=0;if(kinds().length<2||!crew())g=p>=45?Math.min(g,0):Math.min(g,45-p);return g}
+const real=()=>kinds().length>=2;
+/* more kinds, more time: 10 years up to 20 */
+function weigh(){const c=window.L258.CH.rico,n=S&&S.pr&&S.pr.fed282?S.pr.fed282:S?kinds().length:0;c.w=Math.min(1040,624+Math.max(0,n-2)*52);c.n=n>1?`RICO (${n} counts)`:'RICO'}
+function booked(){if(S&&S.pr&&!S.pr.fed282&&(S.pr.charges||[]).some(c=>c.id==='rico')){S.pr.fed282=Math.max(2,kinds().length);S.fed=null;weigh()}}
+try{const _n=nextDay;nextDay=function(){f(tally);const r=_n.apply(this,arguments);f(booked);return r}}catch(e){}
+try{const _p=prStart;prStart=function(){f(tally);f(weigh);const r=_p.apply(this,arguments);f(booked);return r}}catch(e){}
+try{const _r=render;render=function(){f(()=>S&&window.L258&&weigh());return _r.apply(this,arguments)}}catch(e){}
+/* ---------- the board ---------- */
+function board(sel){const x=F(),n=kinds().length,p=Math.round((law().ev.rico||{}).p||0),op=open(),c=crew();
+ const st=!grown()?'The feds do not build these on kids. At 18 it counts.':p>=80?'They have enough. The raid can come any morning.':p>=60?'Any arrest can stick you with it now.':op?(p>0?'They have a file open on you.':'They are looking at you.'):'The feds are not on you yet.';
+ const q=(ok,t,s)=>`<span style="border-color:${ok?'var(--blood)':'#444'}"><b>${ok?'📌':'▫️'} ${t}</b>${s}</span>`,m=mods();
+ modal(`<h2>The feds' board</h2><p><b>RICO ${p}/100</b> · ${st}</p><div class="bar"><i style="width:${p}%;background:${p>=60?'var(--blood)':'var(--accent)'}"></i></div>
+ <div class="fq282" style="margin-top:8px">${q(c,'A crew',c?'They can prove a group':'2 crew or workers, or a ring')}${q(n>1,'A pattern',`${n} of ${KS.length} kinds. They need 2`)}${q(f(()=>L261.lv(),1)>=5||rk()>=2,'A name','Middle Man or higher')}</div>
+ <div class="fb282">${KS.map(k=>`<button data-f282="${k}" class="${x.k[k]?'on':''}" aria-label="${W[k].n}${x.k[k]?', on the board':', not on the board'}"><i>${W[k].i}</i>${W[k].n}${x.k[k]&&x.k[k].n>1?`<em>x${x.k[k].n>99?99:x.k[k].n}</em>`:''}</button>`).join('')}</div>
+ <div id="fi282">${sel?info(sel):'<p class="s">Tap a card to see how it gets on you. New kinds hit the hardest.</p>'}</div>
+ <p class="s">Also feeding it: dirty cash over $50,000, a flashy car, house or jewelry, somebody in your crew talking, and putting it in your songs.${m.length?`<br><b>On you:</b> ${m.map(v=>`${v[0]} ${v[1]<1?'−':'+'}${Math.round(Math.abs(1-v[1])*100)}%`).join(', ')}`:''}</p>
+ <p class="s">Up to ${window.L258.wt(window.L258.CH.rico.w)}. Going quiet brings it down.</p><div class="btns"><button class="btn go" data-f282="x">Close</button></div>`)}
+const info=k=>{const o=F().k[k],w=W[k];return `<p><b>${w.i} ${w.n}</b> ${o?`<span style="color:var(--blood)">On the board${o.n>1?`, ${o.n} days of it`:''}</span>`:'<span style="color:var(--money)">Not on you</span>'}<br>${w.h} <span class="s">${o?'It stays for 10 years.':'<b>To keep it off:</b> '+w.z}</span></p>`};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-f282]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.f282;if(k==='x')return close();if(k==='open')return board();$('fi282').innerHTML=info(k)},true);
+/* in the Case file */
+try{const _m=modal;modal=function(h){if(typeof h==='string'&&h.startsWith('<h2>Case file</h2>')&&S&&!S.pr)h=h.replace('<div class="sec">Make a move',()=>`<div class="btns"><button class="btn" data-f282="open">📌 The feds' board · ${kinds().length} of ${KS.length}</button></div><div class="sec">Make a move`);const a=[...arguments];a[0]=h;return _m.apply(this,a)}}catch(e){}
+/* ---------- how to play, dev ---------- */
+f(()=>{const T=TUT.find(t=>t&&t[0]==='RICO');const s=`A RICO takes two things: a crew and a pattern. There are ${KS.length} kinds of dirt the feds can pin on you: ${KS.map(k=>W[k].n.toLowerCase()).join(', ')}. Get two or more kinds with a crew behind you as a Middle Man or higher, 18 and up, and they open a file. New kinds hit hardest, then every day you keep doing it adds more. Dirty cash, flashy stuff, snitches and your own songs feed it. At 60 any arrest can stick you with it. From 80 they can raid any morning. Open your Case file and tap The feds' board. Going quiet, a lawyer, Street Smarts and burner phones slow it down.`;if(T)T[1]=s;else TUT.push(['RICO',s])});
+try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const mc=$('mcard');if(mc.querySelector('#d282'))return;const d=document.createElement('div');d.id='d282';d.innerHTML='<div class="sec">Feds board (new)</div><div class="btns">'+[['b','Open board'],['3','Pin 3 kinds + crew'],['a','Pin all 10'],['c','Clear it']].map(q=>`<button class="btn" data-d282="${q[0]}">${q[1]}</button>`).join('')+'</div>';mc.appendChild(d)})}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d282]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d282;if(k==='c'){S.fed=null;delete law().ev.rico}if(k==='3'||k==='a'){(k==='a'?KS:KS.slice(0,3)).forEach(q=>F().k[q]=F().k[q]||{n:1,d:S.day});S.soldiers=Math.max(2,S.soldiers||0)}weigh();board()},true);
+window.L282={open,mix,real,kinds,board,tally,W,mod};
+})();
+</script>

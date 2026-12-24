@@ -106,3 +106,6 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 
 ## Drone drop in prison (from Reta3rd, Dec 23) - DONE Dec 23
 - His words: "unless you get a drone to bring it in you aint gettin no gun in jail". Idea: pay somebody outside to fly in a package (phone, drugs, tools). Can get caught: hole time and extra days.
+
+## /ask bot for the Discord - ON HOLD (Chris, Dec 24: "just wait on it")
+- Someone types /ask and it answers from How to Play and the game rules while he is at work. No AI bill, says when it does not know. Check free hosting (Cloudflare) first. He puts the token in himself.
