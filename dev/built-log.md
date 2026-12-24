@@ -623,3 +623,5 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - skin280 turned OFF Dec 23 (he said the cutout people and emoji props look goofy). Source kept in dev/skins/skin280.html. Being remade in the deals style: first person, big worker across from you, drawn items and hands, only shows on tap.
 
 - skin281: spots up close (deals style) with the 12 new grids. Built on branch spots-preview, waiting on Chris to OK the preview before it goes live. Cutter: dev/creator/cut_spots.py
+
+- skin281 v2: items are put down, slid, picked up (no fades), barber stands behind you, mirror shine reveal, one line of talk at a time. Still on spots-preview, not live.

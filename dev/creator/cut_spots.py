@@ -66,3 +66,18 @@ for n in('h0','h1'):
     p=((lu>138)&(s<34)&(im[...,3]>0)&((n=='h0')|(xx<206)|(yy<175)))
     lab,k=nd.label(p);z=nd.sum(p,lab,range(1,k+1));big=lab==1+int(np.argmax(z));im[...,3][nd.binary_dilation(big,iterations=2)]=0
     al=im[...,3];lab,k=nd.label(al>40);z=nd.sum(al>40,lab,range(1,k+1));al[~nd.binary_dilation(lab==1+int(np.argmax(z)),iterations=1)]=0;Image.fromarray(im).save(f'{n}_pen.png')
+# loose pieces: the cash alone, the thumb alone (goes over what you hold), one die
+info={}
+for n in('h0','h1'):
+    im=np.array(Image.open(f'{n}_pay.png'));lab,k=nd.label(im[...,3]>40)
+    if n=='h1': # only the hand with the money
+        z=nd.sum(im[...,3]>40,lab,range(1,k+1));im[...,3][lab!=1+int(np.argmax(z))]=0;Image.fromarray(im).save(f'{n}_pay.png')
+    r,g,b=[im[...,i].astype(int) for i in range(3)];m=(g>=r-4)&(g>b)&(im[...,3]>120)&(g>70);m=nd.binary_closing(m,iterations=4);lab,k=nd.label(m);z=nd.sum(m,lab,range(1,k+1));ys,xs=np.where(lab==1+int(np.argmax(z)))
+    info[n]=[round((xs.min()+xs.max())/2/im.shape[1],3),round((ys.min()+ys.max())/2/im.shape[0],3),round((ys.max()-ys.min())/im.shape[0],3)]
+    o=np.array(Image.open(f'{n}_open.png'));mk=np.zeros(o.shape[:2],np.uint8);cv2.fillPoly(mk,[np.array([[76,84],[106,86],[112,124],[118,160],[100,182],[70,190],[62,150]])],255);mk=cv2.GaussianBlur(mk,(0,0),1.2);o[...,3]=(o[...,3].astype(int)*mk//255).astype(np.uint8);Image.fromarray(o).save(f'{n}_thumb.png')
+print(info)
+a=A[10];p=np.array([[998,708],[1043,686],[1090,706],[1088,768],[1043,792],[998,768]]);mk=np.zeros(a.shape[:2],np.uint8);cv2.fillPoly(mk,[p],255);q=cut(a[660:800,985:1100]);q[...,3]=(q[...,3].astype(int)*mk[660:800,985:1100]//255).astype(np.uint8);im=Image.fromarray(q);im.crop(im.getchannel('A').getbbox()).save('it_die.png')
+im=np.array(Image.open('h0_pay.png'));quad=np.array([[108,76],[152,66],[216,84],[180,206],[118,200]]);mk=np.zeros(im.shape[:2],np.uint8);cv2.fillPoly(mk,[quad],255);r,g,b=[im[...,i].astype(int) for i in range(3)]
+sk=((r-b>45)&(r>g+18)|(r+g+b<130))&(mk>0);t=np.zeros_like(mk);cv2.fillPoly(t,[np.array([[100,118],[162,112],[166,140],[122,168],[100,170]])],255);t2=np.where((t>0)&nd.binary_dilation(sk,iterations=3),255,0).astype(np.uint8)
+f=cv2.inpaint(im[...,:3].copy(),t2,4,cv2.INPAINT_TELEA);al=np.where((im[...,3]>100)&(mk>0),255,0).astype(np.uint8);al[(r-b>45)&(r>g+18)&(t2==0)]=0;al=cv2.GaussianBlur(al,(0,0),.8);q=Image.fromarray(np.dstack([f,al]));pass
+im=np.array(Image.open('h1_pen.png'));yy,xx=np.mgrid[:im.shape[0],:im.shape[1]];c=im[...,:3].astype(int);w=(c.min(2)>205)&(xx<240)&(yy>215)&(c.max(2)-c.min(2)>5);im[...,3][nd.binary_dilation(w)]=0;Image.fromarray(im).save('h1_pen.png')
