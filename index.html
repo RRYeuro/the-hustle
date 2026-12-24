@@ -16927,7 +16927,7 @@ otto|BigOttoTv|mall|0 5 big twists 0 goat none none cap 1 none none ice hood 10 
 mojo|DonMojo|rec|0 4 fit locs 0 strap none none none 0 shades none cuban suit 3 2
 fdr|fdrwetr|stadium|0 6 big shaved 0 full none none beanie 0 none none none hood 4 4
 figgy|figgy|airport|0 3 fit waves 0 none none none none 0 none none none tee 6 0
-drizzy|fullydrizzy39|pawn|0 7 slim twists 0 none none none none 0 none none none hood 0 3
+drizzy|YGfullydrizzy39|pawn|0 3 slim twists 0 none none none none 0 none none thin tee 0 0
 lack|LackNsee|studio|0 5 slim afro 0 none none none none 0 round face none puff 8 1
 dozier|Sdozier41|carlot|0 4 reg fade 0 full none none none 0 round none none tee 2 3
 heaven|whiteboyheaven|mall|0 1 slim curlytop 3 none none none back 8 none none thin denim 8 0
@@ -17019,7 +17019,7 @@ const RL={shilla:[['You take care of a strap, it take care of you.','Real ones d
  mojo:[['Everybody got a price. Mine is just higher.','Blow on these for me.'],'hit a lucky roll and broke you off',()=>{const c=ri(6,15)*10;S.cash+=c;return[`+${money(c)}`]}],
  fdr:[['Heavy is the head, fam.','You eat today? Don\'t lie.'],'told you about a house',()=>{if(age()<14||(S.lt||{}).house>=S.day+2){S.cash+=50;return['+$50']}S.lt=S.lt||{};S.lt.house=S.day+3;return['House lick on your map']}],
  figgy:[['Discipline. That\'s the whole secret.','Up at five. Every day. No excuses.'],'got your mind right',()=>{addStress(-10);addXP(5);return['Stress −10','XP +5']}],
- drizzy:[['You trying to catch a RICO? Cause that\'s how you catch a RICO.','They writing everything down, bro. Everything.'],'told you what the feds got',()=>{const g=f(()=>Math.round((S.fed||{}).g||0),0),n=f(()=>Object.keys((S.fed||{}).k||{}).length,0);S.heat=Math.max(0,S.heat-6);if(S.fed&&S.fed.g>0)S.fed.g=Math.max(0,S.fed.g-3);return[`Feds got ${n} kind${n===1?'':'s'} of dirt`,'Heat −6']}],
+ drizzy:[['You trying to catch a RICO? Cause that\'s how you catch a RICO.','They writing everything down, bro. Everything.','Last run I did four years. Came home clean and cut the beard the same day.'],'told you what the feds got',()=>{const g=f(()=>Math.round((S.fed||{}).g||0),0),n=f(()=>Object.keys((S.fed||{}).k||{}).length,0);S.heat=Math.max(0,S.heat-6);if(S.fed&&S.fed.g>0)S.fed.g=Math.max(0,S.fed.g-3);return[`Feds got ${n} kind${n===1?'':'s'} of dirt`,'Heat −6']}],
  lack:[['You ain\'t see me. I ain\'t here.','Look again. Slower this time.'],'slid you something',()=>{S.cash+=100;return['+$100']}],
  dozier:[['Check the oil before you check the rims.','Good car, bad driver. I see it every day.'],'bought you a plate',()=>{S.hp=Math.min(100,S.hp+15);addStress(-4);return['Health +15','Stress −4']}],
  heaven:[['I been outside since noon, no cap.','You good? You look like you need a snack.'],'paid you back for that gas',()=>{S.cash+=80;return['+$80']}],
