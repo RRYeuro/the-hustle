@@ -640,3 +640,5 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - skin287 (v231k): surprise prison riots, bids of 15+ days, about 3.5 to 5.5% a day, 14 days apart. Two choices, odds from skills, set, cellmate, character. Then lockdown.
 
 - music (v231l): 3 songs from +$HILLA with his OK (Chris, Dec 24): Temptation (day), Undercover (heat), Toxic (raid). Two songs per mood, they alternate, a song ending plays the other one. Now playing line with his name and a skip button in Settings.
+
+- v232 bump (Dec 24): ON THE CLOCK. First patch notes with a poster (dev/posters, render.py). Every bump: make dev/posters/vNNN.jpg first, the Discord post picks it up.
