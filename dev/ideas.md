@@ -147,3 +147,8 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - AUDIT (Dec 24), already in the game, build on these: 5 jewelry pieces + getting robbed for them; nightclub you own (work the door, VIP room); block party $2,000; penthouse, exotic car and VIP table ONLY if you move to another city; flights to 7 cities (work trips); date night $150, take out $300, gift $1,000; casino; toy drive, food drive, turkey giveaway, bailing your crew; rentals $45K to $120K; mansion $30K a week rent, cannot be bought at home; plates + respray only drops heat.
 - NOT in the game: car looks (paint, rims, tint, sound), a garage (one car at a time), custom jewelry, renting a club out, trips for fun, yacht, jet, house rooms, a house for Mama.
 - Car lot problem: trade a Rolls ($204,000 credit) for a cheap car and the extra is lost.
+
+## OG testers painted (Chris, Dec 24: "I wanna make sure they actually look like character cause they the ogs") - WAITING ON PICTURES
+- 4 Gemini images, 8 panels each: portraits 1-8, 9-16 on green to cut out, scenes 1-8, 9-13 + officer + 2 group shots.
+- Order: Reta3rd, Rock Beno, Antwain, assistantcoachricky, BigOttoTv, DonMojo, fdrwetr, figgy, YGfullydrizzy39, LackNsee, Sdozier41, whiteboyheaven, Euro, Kessler, Ruiz, Dawkins. Shilla already painted.
+- When in: portraits replace art/np_*.webp, scene pops when they give you something, group shot for meeting all 14 (and next poster).
