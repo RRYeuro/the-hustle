@@ -159,7 +159,7 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - Gear: vest, better scanner, burner setup, money counter, hidden car compartment, night vision, each with levels. Goes in the Me screen as equipment slots. Tie to Muscle, Smarts, Shade, Casper.
 - Goes in with the Ball out pack as part 1.
 
-## THE EMPIRE (Chris, Dec 24: "Think bigger nd better") - PITCHED WITH A PICTURE, WAITING ON "build"
+## THE EMPIRE (Chris, Dec 24: "Think bigger nd better") - PART ONE LIVE (skin289, v232f): desk, map, spots. NEXT: part two, trucks + cameras + attacks
 Replaces the separate Ball out and stash lists. One system, three screens:
 1. THE EMPIRE: map of the 8 cities. Buy a building anywhere and pick what it is: stash, grow, chop shop, trap, studio. Product rides between them on trucks you can see, on the clock. Trucks can get hit. Rivals hit your spots and you hit theirs. Take a whole city.
 2. THE COMPOUND: a house you buy and build room by room: garage (keep every car, custom shop), vault, studio, gym, war room, gun room, theater, helipad, Mama's room. Rooms do something. Crew lives there. It can get run up in and you defend it.

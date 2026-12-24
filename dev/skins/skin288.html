@@ -140,7 +140,7 @@ const RL={
  lack:[['You ain\'t see me. I ain\'t here.','Look again. Slower this time.'],'slid you something',()=>{S.cash+=100;return['+$100']}],
  dozier:[['Check the oil before you check the rims.','Good car, bad driver. I see it every day.'],'bought you a plate',()=>{S.hp=Math.min(100,S.hp+15);addStress(-4);return['Health +15','Stress −4']}],
  heaven:[['I been outside since noon, no cap.','You good? You look like you need a snack.'],'paid you back for that gas',()=>{S.cash+=80;return['+$80']}],
- euro:[['I built all this. Found something broke? Tell me.','I just got off work. No days off, for real.'],'gave you a little something to keep going',()=>{S.cash+=250;f(()=>legit(250));addXP(15);return['+$250 clean','XP +15']}]};
+ euro:[['I built all this. Found something broke? Tell me.','I just got off work. No days off, for real.'],'gave you a little something to keep going',()=>{S.cash+=250;S.clean=Math.min(S.cash,cleanCash()+250);addXP(15);return['+$250 clean','XP +15']}]};
 function rl(p){const m=mem(p.id),q=RL[p.id],fr=!m.n,rdy=S.day-(m.pk==null?-99:m.pk)>=7;let fx=[];if(m.d!==S.day){m.n++;m.d=S.day;l82add(10);st(p.id,12)}if(rdy){m.pk=S.day;fx=q[2]();say(`${p.n} ${q[1]}.`)}
  const met=REALS.filter(r=>mem2(r.id).n>0).length+(S.sh&&S.sh.on?1:0),TOT=REALS.length+1;let all='';if(met===TOT&&!S.all288){S.all288=1;S.rep+=15;addXP(40);all=' You met every one of them. Rep +15, XP +40.'}
  show(p,pk(q[0]),[{k:'press',i:'😤',t:'Press them',s:'...you sure?'}].concat(out),{met:1,fx,txt:`${rdy?`${E(p.n)} ${q[1]}.`:''} <small class="s">${fr?'A real one from the Discord. ':''}You met ${met} of ${TOT} real ones.${all}</small>`});p.sub=''}
