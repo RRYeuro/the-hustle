@@ -14,7 +14,7 @@ const mgOnNow=()=>{try{return !!mgOn}catch(e){return false}};
 const mine=()=>S.car==='stolen'?'stolen':S.rb261&&S.rb261.k===S.car&&S.rb261.on?'rebuilt':'';
 function loseCar(){const k=S.car;if(!k)return;try{S.cap=Math.max(10,S.cap-((CARS[k]&&CARS[k].trunk)||0))}catch(e){}S.car=null;if(S.rob)S.rob.car=0;S.rb261=null}
 const p272=k=>{try{return L272.m('car')[k]||0}catch(e){return 0}};
-function stop(why){const k=mine();if(!k||!free())return false;const kid=age()<16,q=k==='rebuilt'?S.rb261.q:0,talk=cl((k==='rebuilt'?q*.75:.12)+sk('talk')*.035+p272('cop')-(kid?.12:0),.05,.95),crime=k==='rebuilt'?'title':'gta';
+function stop(why){const k=mine();if(!k||!free())return false;const kid=age()<16,q=k==='rebuilt'?S.rb261.q:0,talk=cl((k==='rebuilt'?q*.75:.12)+sk('talk')*.035+p272('cop')+(window.L288?L288.copB():0)-(kid?.12:0),.05,.95),crime=k==='rebuilt'?'title':'gta';
   box('Lights behind you',`<p>${why||pk(k==='rebuilt'?['The officer runs your title twice and looks at the numbers in the door.','"Rebuilt title, huh? Who did the work?"']:['A plate reader on the light pole flagged you.','The plates do not match the car, and the officer knows it.'])}${kid?' He also wants to know why a kid is behind the wheel.':''}</p>`,[
    {l:'Talk your way out',s:`About ${Math.round(talk*100)}%`,c:'go',f:()=>{if(ch(talk)){hot(3);say('He looked at you a long time and handed everything back.');shut()}else caught(crime)}},
    {l:'Get out of there',s:'Drive for it. A new charge if they catch you',c:'red',f:()=>{shut();chase(c=>{if(!c){Q.crime('evade',35);caught(crime)}else{hot(12);Q.crime('evade',12);say('You lost them, but they have the plate now.');shut()}})}},

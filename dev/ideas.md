@@ -131,3 +131,6 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 
 ## Instrumentals from +$HILLA (offered Dec 23) - 3 songs ADDED Dec 24
 - Free beats for the Studio, only with his OK in writing and how he wants credit.
+
+## GTA RP pack (Chris, Dec 24: "build it as a surprise all 3") - BUILT Dec 24, keep quiet until the next patch notes
+- Pick how you talk, walk up on people, real players in the city.

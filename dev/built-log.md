@@ -642,3 +642,5 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - music (v231l): 3 songs from +$HILLA with his OK (Chris, Dec 24): Temptation (day), Undercover (heat), Toxic (raid). Two songs per mood, they alternate, a song ending plays the other one. Now playing line with his name and a skip button in Settings.
 
 - v232 bump (Dec 24): ON THE CLOCK. First patch notes with a poster (dev/posters, render.py). Every bump: make dev/posters/vNNN.jpg first, the Discord post picks it up.
+
+- skin288 (v232b, silent surprise, not announced): the city has people. 30 regulars + 14 real ones (OG testers, looks are made up, not their photos) + 3 officers. "Who's here" strip on spots and blocks, walk up scene, talk (4 tones), press, rob, favors that get paid back, revenge visits. One memory (S.m288) shared by people, officers, plugs (each plug likes one tone and hates one) and your partner (lies catch up). Testers cannot be robbed. Faces: dev/creator/npcs.py paints art/np_*.webp. To change or remove a tester: the REAL list and RL in skin288, then rerun npcs.py.
