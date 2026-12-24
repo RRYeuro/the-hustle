@@ -110,7 +110,7 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 ## /ask bot for the Discord - ON HOLD (Chris, Dec 24: "just wait on it")
 - Someone types /ask and it answers from How to Play and the game rules while he is at work. No AI bill, says when it does not know. Check free hosting (Cloudflare) first. He puts the token in himself.
 
-## Energy redesign - PICKED (Chris, Dec 24): "Just the clock" + "Tired, not stuck" is the new system. Waiting on "build".
+## Energy redesign - PICKED (Chris, Dec 24): "Just the clock" + "Tired, not stuck" is the new system. BUILT Dec 24 (v231h).
 - Energy bar goes away. The clock (skin82, 10 AM to 10 PM) is the only limit: every action shows its time, not energy points.
 - "You're wiped" and "It's 10 PM" stop blocking you. Past 10 PM you can keep going, tired: worse odds and prices, slower, more stress, shorter next day. Sleep fixes it.
 - Energy drinks, snacks, naps, gym, stamina, muscle, traits (Couch), stress, health and habit change how tired you get instead of the bar.

@@ -629,3 +629,5 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - skin281 v3: driving part taken out (Chris), custom characters fixed in the barber mirror, unlock tips wait for scenes to end. Live as v231f.
 
 - skin282 (v231g): the feds board. RICO = crew + pattern, 10 kinds of dirt, opens from Middle Man at 18+, big sales count, 12 to 20 years by counts, tied to smarts, discipline, traits, characters, lawyer, burners and songs. From fullydrizzy39 report.
+
+- skin283 (v231h): no energy bar. Clock is the budget, trips by map distance (walk, bus, ride, car), tired never blocks (slower, lower prices, weaker, stress), out past 2 AM = wake up late, sun up at 6 AM ends the day, lights out at midnight in prison. S.en is now freshness, 12 min a point. Edits to old code came from a patch, so skins outside addall changed only in index.html.
