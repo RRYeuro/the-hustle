@@ -134,3 +134,13 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 
 ## GTA RP pack (Chris, Dec 24: "build it as a surprise all 3") - BUILT Dec 24, keep quiet until the next patch notes
 - Pick how you talk, walk up on people, real players in the city.
+
+## Ball out: late game money (Reta3rd, Dec 24, "really aint much to spend your money on late game as far as balling out") - WAITING ON "build"
+- Checked: only 5 jewelry pieces, top one $12,000. Priciest car is $340,000, then nothing. No custom cars, trips, parties, yacht or jet.
+1. Custom shop: paint, rims, tint, sound, plate. The car shows it in driving scenes.
+2. Jeweler: custom pieces up to $500K, your name on the chain, seen on your character.
+3. Throw a party / rent the club out: pay for the night, see who shows up, rep, fans, plugs, beef.
+4. Trips: Miami, Vegas, Dubai with your partner or crew.
+5. Big toys: yacht, private jet, mansion rooms (theater, studio, garage, court).
+6. Give back: buy Mama a house, block party, pay bail, Christmas for the hood.
+- Must have a downside: clean money only for the big ones, jack boys, taxes, the feds ask where it came from. Hook into Shade/Slick/Val etc and Charm, Discipline.
