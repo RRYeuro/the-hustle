@@ -115,3 +115,4 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - "You're wiped" and "It's 10 PM" stop blocking you. Past 10 PM you can keep going, tired: worse odds and prices, slower, more stress, shorter next day. Sleep fixes it.
 - Energy drinks, snacks, naps, gym, stamina, muscle, traits (Couch), stress, health and habit change how tired you get instead of the bar.
 - Touches about 94 spendEn calls, plus skin82, the spots scenes chips (skin281), tutorial and dev menu.
+- Travel by real distance (Chris, Dec 24: "if the spot is right beside you does it take that into consideration, even the blocks"): today every block move is a flat 1 hr (30 min with a car) and spots on your block are free. New: use where the spot sits on the map (POS and POSC in the map skin). Next door is a few minutes, across town is the longest. Walk, bus, ride and car each have their own speed. Show the minutes on the button before he taps.
