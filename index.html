@@ -16918,8 +16918,8 @@ lonnie|Lonnie|0|fien|chill|5|10|2|b2,b5,tire|Dude pushing a cart|0 3 slim llocs 
 scooter|Scooter|0|hust|chill|12|340|5|carlot,b5,airport|Dude leaning on somebody's car|0 6 reg rows 0 strap none none none 0 gold none cuban track 9 0
 earl|Earl|0|old|hot|9|90|3|pawn,store,b3|Old dude in the red flannel|0 1 big slick 11 stache none none cap 9 round none none flan 3 4
 denise|Denise|1|work|loud|6|100|1|barber,store,b1|Lady with the braids|1 6 reg boxb 0 none none hoop band 13 none none none polo 13 1`;
-const REAL=`shilla|SHILLA|tire|0 6 fit fade 0 stache none none none 0 shades none none suit 0 2
-reta|Reta3rd|store|0 5 slim fade 0 none none none none 0 round none none polo 8 0
+/* Shilla is not in this list on purpose: he is the arms dealer (skin276). Meeting him there counts as meeting him */
+const REAL=`reta|Reta3rd|store|0 5 slim fade 0 none none none none 0 round none none polo 8 0
 rock|Rock Beno|park|0 5 reg fade 0 stub none none bucket 1 none none none crew 2 2
 antwain|Antwain|barber|0 7 reg waves 0 full none none back 9 none none thin gtee 0 1
 ricky|assistantcoachricky|gym|0 2 fit taper 2 stub none none none 0 none none none track 6 0
@@ -17010,7 +17010,7 @@ function brawl(p,after){$('modal').hidden=true;$('mcard').classList.remove('m288
 function back(){const r=S.rv288;if(!r||S.day<r.d||S.pr||S.over)return false;const p=P[r.id];S.rv288=null;if(!p)return false;const due=Math.max(40,Math.round(p.c*1.5/10)*10);W={p,bg:f(()=>BLOCKART[S.at],''),rev:due};mem(p.id);
  show(p,'Remember me? Yeah. You got something that belong to me.',[{k:'fight',i:'👊',t:'Handle it',c:'red'},{k:'payb',i:'💵',t:`Give back ${money(due)}`,off:S.cash<due,s:'Squash it for good'},{k:'runb',i:'🏃',t:'Run',p:cl(.45+(sk('stamina')-3)*.05,.2,.9)}],{bad:1,met:1,txt:`${E(p.n)} caught you slipping on ${E(BLOCKS[S.at])}.`});return true}
 /* ---------- real ones ---------- */
-const RL={shilla:[['You take care of a strap, it take care of you.','Real ones don\'t rush. They wait on the right shipment.'],'puts a word in for you',()=>{S.rep+=3;return['Rep +3']}],
+const RL={
  reta:[['I told them the phone was sideways. Now look at it.','You ever been in a riot? I hope it catch you by surprise.'],'heard where the police at',()=>{S.heat=Math.max(0,S.heat-6);const p=f(()=>l36Pat(),[])||[];return[p.length?'Patrols: '+p.map(i=>E(BLOCKS[i])).join(', '):'No patrols out','Heat −6']}],
  rock:[['Time is the only thing you can\'t get back out here.','Sit down for a minute. The block will be there.'],'made you sit down for a minute',()=>{f(()=>L283.back(12));addStress(-8);return['You feel fresher','Stress −8']}],
  antwain:[['Your barber did that? On purpose?','Man I came in here for a lineup and stayed four hours.'],'had you crying laughing',()=>{addStress(-15);return['Stress −15']}],
@@ -17025,8 +17025,8 @@ const RL={shilla:[['You take care of a strap, it take care of you.','Real ones d
  heaven:[['I been outside since noon, no cap.','You good? You look like you need a snack.'],'paid you back for that gas',()=>{S.cash+=80;return['+$80']}],
  euro:[['I built all this. Found something broke? Tell me.','I just got off work. No days off, for real.'],'gave you a little something to keep going',()=>{S.cash+=250;f(()=>legit(250));addXP(15);return['+$250 clean','XP +15']}]};
 function rl(p){const m=mem(p.id),q=RL[p.id],fr=!m.n,rdy=S.day-(m.pk==null?-99:m.pk)>=7;let fx=[];if(m.d!==S.day){m.n++;m.d=S.day;l82add(10);st(p.id,12)}if(rdy){m.pk=S.day;fx=q[2]();say(`${p.n} ${q[1]}.`)}
- const met=REALS.filter(r=>mem2(r.id).n>0).length;let all='';if(met===REALS.length&&!S.all288){S.all288=1;S.rep+=15;addXP(40);all=' You met every one of them. Rep +15, XP +40.'}
- show(p,pk(q[0]),[{k:'press',i:'😤',t:'Press them',s:'...you sure?'}].concat(out),{met:1,fx,txt:`${rdy?`${E(p.n)} ${q[1]}.`:''} <small class="s">${fr?'A real one from the Discord. ':''}You met ${met} of ${REALS.length} real ones.${all}</small>`});p.sub=''}
+ const met=REALS.filter(r=>mem2(r.id).n>0).length+(S.sh&&S.sh.on?1:0),TOT=REALS.length+1;let all='';if(met===TOT&&!S.all288){S.all288=1;S.rep+=15;addXP(40);all=' You met every one of them. Rep +15, XP +40.'}
+ show(p,pk(q[0]),[{k:'press',i:'😤',t:'Press them',s:'...you sure?'}].concat(out),{met:1,fx,txt:`${rdy?`${E(p.n)} ${q[1]}.`:''} <small class="s">${fr?'A real one from the Discord. ':''}You met ${met} of ${TOT} real ones.${all}</small>`});p.sub=''}
 /* ---------- officers: same three every time, and they remember ---------- */
 const CHI={chard:['Where you headed? And don\'t lie to me.','You got ID on you?'],cfair:['Hey. Got a second? We had a call about this block.','Everything alright out here?'],cold:['Well look who it is. Staying out of trouble?','Evening. You live around here?']},CWM=['You again. You been straight with me so far. What\'s going on?','I remember you. You don\'t give me problems.'],CCD=['The comedian. Hands where I can see them.','You had a lot of mouth last time.'];
 const CME={r:'Evening, officer. Just heading home.',k:'Am I free to go, or am I being stopped?',j:'I thought y\'all were on lunch.',p:'You got nothing better to do?'},CTN={r:['🤝','Be polite'],k:['💯','Know your rights'],j:['😂','Joke with them'],p:['😤','Mouth off']};
