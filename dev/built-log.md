@@ -638,3 +638,5 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 
 - skin286 (v231k): phone pack. Full screen button (Android) and Add to Home Screen card (iPhone), real sideways layout (tabs on the left, slim top bar, two column mini games and scenes), no page bounce, page locked behind popups, quick actions in More, clock first in the top bar. Settings page: Auto / Smooth / Full performance (saved per device), custom keys on laptop (H). Phone sideways rule: (max-height:500px) and (orientation:landscape); min-width 900 rules also need min-height 501.
 - skin287 (v231k): surprise prison riots, bids of 15+ days, about 3.5 to 5.5% a day, 14 days apart. Two choices, odds from skills, set, cellmate, character. Then lockdown.
+
+- music (v231l): 3 songs from +$HILLA with his OK (Chris, Dec 24): Temptation (day), Undercover (heat), Toxic (raid). Two songs per mood, they alternate, a song ending plays the other one. Now playing line with his name and a skip button in Settings.

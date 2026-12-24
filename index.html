@@ -14129,9 +14129,16 @@ window.l252={check,CARDS};
 </script>
 
 <script id="skin253js">
-/* skin253: real music. 4 tracks by mood (menu, day, heat, raid), crossfade, volume slider, credit line. The old synth stays as a backup if the files cannot load. */
+/* skin253: real music. Two songs per mood (one for the menu), 4 moods (menu, day, heat, raid), crossfade, volume slider, credit line. The old synth stays as a backup if the files cannot load. */
 (function(){if(window._sk253)return;window._sk253=1;
-const SRC={menu:"audio/menu.mp3",day:"audio/day.mp3",heat:"audio/heat.mp3",raid:"audio/raid.mp3"};
+const SRC={menu:["audio/menu.mp3"],day:["audio/day.mp3","audio/day2.mp3"],heat:["audio/heat.mp3","audio/heat2.mp3"],raid:["audio/raid.mp3","audio/raid2.mp3"]};
+/* songs from people in the Discord get their name on them */
+const BY={"audio/day2.mp3":["Temptation","SHILLA"],"audio/heat2.mp3":["Undercover","SHILLA"],"audio/raid2.mp3":["Toxic","SHILLA"]};
+const IX={};Object.keys(SRC).forEach(k=>IX[k]=Math.floor(Math.random()*SRC[k].length));
+let cur=null;const file=k=>SRC[k][IX[k]%SRC[k].length];
+/* next song for this mood, called when one ends or you hit skip */
+function next(){const k=mood;if(!k||!on)return;IX[k]=(IX[k]+1)%SRC[k].length;mood=null;setMood(k,1)}
+function label(){const e=document.getElementById("np286");if(!e)return;const b=cur&&BY[cur];e.innerHTML=on?(b?`<span>🎵 ${b[0]} · from <b>${b[1]}</b></span>`:"<span>🎵 The Hustle</span>")+(mood&&SRC[mood].length>1?'<button type="button" id="nx286" aria-label="Next song">⏭</button>':""):"";const n=document.getElementById("nx286");if(n)n.onclick=ev=>{ev.preventDefault();ev.stopPropagation();next()}}
 const FADE=1.6;
 let M={},mood=null,forced=null,timer=null,raidUntil=0,since=0,bad=0,on=false,master=null,duckG=null,synthOn=false;
 const _ms=window.musicStart,_mx=window.musicStop;
@@ -14142,7 +14149,8 @@ function node(k){
   const a=ac();if(!a)return null;
   if(M[k])return M[k];
   try{
-    const el=new Audio();el.loop=true;el.preload="none";el.src=SRC[k];
+    const el=new Audio();el.loop=false;el.preload="none";el.src=k;
+    el.addEventListener("ended",()=>{if(cur!==k||!on)return;if(mood&&SRC[mood].length>1)next();else{try{el.currentTime=0;const p=el.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}});
     el.addEventListener("error",()=>{bad++;if(bad>=2&&on)fallback()});
     const src=a.createMediaElementSource(el),g=a.createGain();g.gain.value=0;
     src.connect(g);g.connect(master);
@@ -14150,13 +14158,16 @@ function node(k){
   }catch(e){return null}
 }
 function ramp(n,to,sec){const a=ac();if(!a)return;const t=a.currentTime;n.g.gain.cancelScheduledValues(t);n.g.gain.setValueAtTime(n.g.gain.value,t);n.g.gain.linearRampToValueAtTime(to,t+sec)}
-function setMood(k){
+function setMood(k,same){
   if(k===mood)return;const a=ac();if(!a||!master)return;
-  Object.keys(M).forEach(j=>{if(j!==k){const n=M[j];ramp(n,0,FADE);setTimeout(()=>{if(mood!==j)try{n.el.pause()}catch(e){}},FADE*1000+100)}});
-  const n=node(k);if(!n){fallback();return}
-  mood=k;since=Date.now();
+  /* a different song every time the mood comes back */
+  if(!same&&mood!==null)IX[k]=(IX[k]+1)%SRC[k].length;
+  const u=file(k);
+  Object.keys(M).forEach(j=>{if(j!==u){const n=M[j];ramp(n,0,FADE);setTimeout(()=>{if(cur!==j)try{n.el.pause()}catch(e){}},FADE*1000+100)}});
+  const n=node(u);if(!n){fallback();return}
+  mood=k;cur=u;since=Date.now();if(n.el.ended||same)try{n.el.currentTime=0}catch(e){}
   try{const p=n.el.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}
-  ramp(n,1,FADE);
+  ramp(n,1,FADE);label();
 }
 function pick(){
   if(forced)return forced;
@@ -14181,10 +14192,10 @@ window.musicStart=function(){
 window.musicStop=function(){
   on=false;clearInterval(timer);timer=null;
   Object.keys(M).forEach(j=>{const n=M[j];ramp(n,0,.5);setTimeout(()=>{if(!on)try{n.el.pause()}catch(e){}},700)});
-  mood=null;
+  mood=null;cur=null;label();
   if(synthOn){synthOn=false;try{_mx&&_mx()}catch(e){}}
 };
-document.addEventListener("visibilitychange",()=>{try{const n=M[mood];if(!n)return;if(document.hidden)n.el.pause();else if(on){const p=n.el.play();if(p&&p.catch)p.catch(()=>{})}}catch(e){}});
+document.addEventListener("visibilitychange",()=>{try{const n=M[cur];if(!n)return;if(document.hidden)n.el.pause();else if(on){const p=n.el.play();if(p&&p.catch)p.catch(()=>{})}}catch(e){}});
 /* bust, raid, court and ambush popups switch to the tense track for a bit */
 try{const _m=modal;modal=function(h){try{if(/<h2>[^<]*(Raid|Busted|Arrest|Ambush|Stop and search|Court|Jumped)/i.test(String(h))){raidUntil=Date.now()+40000;setTimeout(tick,300)}}catch(e){}return _m.apply(this,arguments)}}catch(e){}
 /* volume slider under the sound buttons on the main menu */
@@ -14195,15 +14206,17 @@ function inject(){
     d.style.cssText="display:flex;align-items:center;gap:8px;justify-content:center;margin:8px auto 0;max-width:300px;font-size:11px;color:var(--dim)";
     d.innerHTML='<span>Music volume</span><input type="range" min="0" max="100" value="'+Math.round(vol()*100)+'" style="flex:1;accent-color:#f5b82e"><span class="v253" style="min-width:26px;text-align:right">'+Math.round(vol()*100)+'</span>';
     row.insertAdjacentElement("afterend",d);
+    const np=document.createElement("div");np.id="np286";np.style.cssText="display:flex;align-items:center;gap:8px;justify-content:center;min-height:30px;font-size:12px;color:var(--dim)";d.insertAdjacentElement("afterend",np);label();
+    if(!document.getElementById("np286c")){const c=document.createElement("style");c.id="np286c";c.textContent="#np286 b{color:var(--accent)}#nx286{background:none;border:1px solid var(--line);border-radius:8px;color:var(--fg,#fff);min-width:44px;min-height:32px;font-size:14px;cursor:pointer}";document.head.appendChild(c)}
     const r=d.querySelector("input");
     r.oninput=()=>{const v=(+r.value)/100;SND.vol=v;sndSave();if(master)master.gain.value=v;d.querySelector(".v253").textContent=r.value};
   }catch(e){}
 }
 try{new MutationObserver(inject).observe(document.body,{childList:true,subtree:true})}catch(e){}
 /* dev menu */
-try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$("mcard");if(mc&&!$("modal").hidden&&!mc.querySelector("[data-d253]")){const d=document.createElement("div");const B=(k,l)=>'<button class="btn" data-d253="'+k+'">'+l+'</button>';d.innerHTML='<div class="sec">Music (new)</div><div class="btns">'+B("menu","Menu track")+B("day","Day track")+B("heat","Heat track")+B("raid","Raid track")+B("auto","Auto (by mood)")+'</div>';mc.appendChild(d)}}catch(e){}return r}}catch(e){}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-d253]");if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d253;forced=k==="auto"?null:k;SND.music=true;sndSave();if(!on)window.musicStart();else tick();say("Music: "+(forced?forced+" track":"auto by mood"))},true);
-window.l253={duck:function(v){try{if(!duckG)return;const a=ac(),t=a.currentTime;duckG.gain.cancelScheduledValues(t);duckG.gain.setValueAtTime(duckG.gain.value,t);duckG.gain.linearRampToValueAtTime(v,t+.35)}catch(e){}},setMood:setMood,pick:pick,tick:tick,state:()=>({mood:mood,forced:forced,on:on,bad:bad,synth:synthOn,raid:raidUntil>Date.now()})};
+try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try{const mc=$("mcard");if(mc&&!$("modal").hidden&&!mc.querySelector("[data-d253]")){const d=document.createElement("div");const B=(k,l)=>'<button class="btn" data-d253="'+k+'">'+l+'</button>';d.innerHTML='<div class="sec">Music (new)</div><div class="btns">'+B("menu","Menu track")+B("day","Day track")+B("heat","Heat track")+B("raid","Raid track")+B("next","Next song")+B("auto","Auto (by mood)")+'</div>';mc.appendChild(d)}}catch(e){}return r}}catch(e){}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-d253]");if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d253;if(k==="next"){if(!on){SND.music=true;window.musicStart()}else next();return}forced=k==="auto"?null:k;SND.music=true;sndSave();if(!on)window.musicStart();else tick();say("Music: "+(forced?forced+" track":"auto by mood"))},true);
+window.l253={next,label,now:()=>({mood,file:cur,by:cur&&BY[cur]}),vols:()=>Object.fromEntries(Object.keys(M).map(j=>[j,[+M[j].g.gain.value.toFixed(2),M[j].el.paused]])),duck:function(v){try{if(!duckG)return;const a=ac(),t=a.currentTime;duckG.gain.cancelScheduledValues(t);duckG.gain.setValueAtTime(duckG.gain.value,t);duckG.gain.linearRampToValueAtTime(v,t+.35)}catch(e){}},setMood:setMood,pick:pick,tick:tick,state:()=>({mood:mood,forced:forced,on:on,bad:bad,synth:synthOn,raid:raidUntil>Date.now()})};
 })();
 </script>
 <script id="skin254js">
@@ -16723,7 +16736,8 @@ function settings(pg){grab=null;const back=pg?'':'';
  modal(`<h2>⚙️ Settings</h2>${alone()&&!inFS()?'':`<div class="sec">Screen</div><button class="btn w286" data-s286="full">${inFS()?'Leave full screen':canFS()&&!(ios()&&!R.requestFullscreen)?'⛶ Full screen':'📲 Play full screen'}</button>`}
  <div class="sec">Performance</div><div class="p286">${P('auto','Auto',slow?'Picked Smooth':'Picked Full')}${P('smooth','Smooth','Slow phone')}${P('full','Full','Everything on')}</div><p class="s">Smooth turns off weather, glow and small animations, and draws scenes lighter. Saves battery too.</p>
  ${touch()?'':'<div class="sec">Controls</div><button class="btn w286" data-s286="keys">⌨️ Change keys</button>'}
- <div class="btns"><button class="btn go" data-s286="x">Done</button></div>`)}
+ ${window.l253?'<div class="sec">Now playing</div><div id="np286" class="np2"></div>':''}
+ <div class="btns"><button class="btn go" data-s286="x">Done</button></div>`);f(()=>{const e=$('np286');l253.label();if(e&&!e.innerHTML)e.textContent='Music is off. Turn it on in the main menu.'})}
 window.l230help=()=>settings(touch()?'':'keys');
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-s286],[data-p286],[data-k286],[data-a286]');if(!t)return;e.preventDefault();e.stopPropagation();const d=t.dataset;
  if(d.k286){grab=d.k286;document.querySelectorAll('[data-k286]').forEach(b=>b.classList.remove('go'));t.classList.add('go');t.textContent='Press a key';t.blur();return}
@@ -16752,7 +16766,7 @@ body:has(#modal:not([hidden])),body:has(#moreSheet){overflow:hidden}
 #hud257 small .ck286{display:inline!important;font-size:12px!important;color:var(--fg,#f3efe6)}
 #moreSheet .mbox{max-height:86vh;max-height:86dvh;overflow-y:auto}#moreSheet .mh286{grid-column:1/-1;font:700 11px var(--label,inherit);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-top:2px}
 .ol286{margin:0;padding-left:20px;line-height:1.7}.w286{width:100%}.p286{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.p286 .btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;white-space:normal}.p286 small{font-size:11px;font-weight:500;text-transform:none;letter-spacing:0;opacity:.8}
-.g286{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}.k286{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}.k286 .btn{min-width:84px;padding:7px 8px}
+#np286.np2{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;font-size:14px}#np286 b{color:var(--accent)}#nx286{background:none;border:1px solid var(--line);border-radius:8px;color:var(--fg,#fff);min-width:48px;min-height:36px;font-size:15px;cursor:pointer}.g286{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}.k286{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}.k286 .btn{min-width:84px;padding:7px 8px}
 body.lite286 #wsnow,body.lite286 #wrain{display:none!important}
 body.lite286 .app,body.lite286 .app *,body.lite286 .app *::before,body.lite286 .app *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 body.lite286 .app .btn,body.lite286 .app .row,body.lite286 .tabs,body.lite286 .tabs button{box-shadow:none!important}

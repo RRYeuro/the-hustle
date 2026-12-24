@@ -129,5 +129,5 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 ## Surprise prison riots on long sentences (Reta3rd, Dec 23) - BUILT Dec 24
 - Hits without warning on long bids. Pick: ride with your people, lock in your cell, or use the chaos (hit the commissary, settle beef, move your stash). Tie in Muscle, Smarts, Tank, prison rep, gang. Risks: hurt, hole time, extra days.
 
-## Instrumentals from +$HILLA (offered Dec 23)
+## Instrumentals from +$HILLA (offered Dec 23) - 3 songs ADDED Dec 24
 - Free beats for the Studio, only with his OK in writing and how he wants credit.

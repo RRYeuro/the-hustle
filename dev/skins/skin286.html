@@ -43,7 +43,8 @@ function settings(pg){grab=null;const back=pg?'':'';
  modal(`<h2>⚙️ Settings</h2>${alone()&&!inFS()?'':`<div class="sec">Screen</div><button class="btn w286" data-s286="full">${inFS()?'Leave full screen':canFS()&&!(ios()&&!R.requestFullscreen)?'⛶ Full screen':'📲 Play full screen'}</button>`}
  <div class="sec">Performance</div><div class="p286">${P('auto','Auto',slow?'Picked Smooth':'Picked Full')}${P('smooth','Smooth','Slow phone')}${P('full','Full','Everything on')}</div><p class="s">Smooth turns off weather, glow and small animations, and draws scenes lighter. Saves battery too.</p>
  ${touch()?'':'<div class="sec">Controls</div><button class="btn w286" data-s286="keys">⌨️ Change keys</button>'}
- <div class="btns"><button class="btn go" data-s286="x">Done</button></div>`)}
+ ${window.l253?'<div class="sec">Now playing</div><div id="np286" class="np2"></div>':''}
+ <div class="btns"><button class="btn go" data-s286="x">Done</button></div>`);f(()=>{const e=$('np286');l253.label();if(e&&!e.innerHTML)e.textContent='Music is off. Turn it on in the main menu.'})}
 window.l230help=()=>settings(touch()?'':'keys');
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-s286],[data-p286],[data-k286],[data-a286]');if(!t)return;e.preventDefault();e.stopPropagation();const d=t.dataset;
  if(d.k286){grab=d.k286;document.querySelectorAll('[data-k286]').forEach(b=>b.classList.remove('go'));t.classList.add('go');t.textContent='Press a key';t.blur();return}
@@ -72,7 +73,7 @@ body:has(#modal:not([hidden])),body:has(#moreSheet){overflow:hidden}
 #hud257 small .ck286{display:inline!important;font-size:12px!important;color:var(--fg,#f3efe6)}
 #moreSheet .mbox{max-height:86vh;max-height:86dvh;overflow-y:auto}#moreSheet .mh286{grid-column:1/-1;font:700 11px var(--label,inherit);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-top:2px}
 .ol286{margin:0;padding-left:20px;line-height:1.7}.w286{width:100%}.p286{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.p286 .btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;white-space:normal}.p286 small{font-size:11px;font-weight:500;text-transform:none;letter-spacing:0;opacity:.8}
-.g286{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}.k286{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}.k286 .btn{min-width:84px;padding:7px 8px}
+#np286.np2{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;font-size:14px}#np286 b{color:var(--accent)}#nx286{background:none;border:1px solid var(--line);border-radius:8px;color:var(--fg,#fff);min-width:48px;min-height:36px;font-size:15px;cursor:pointer}.g286{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}.k286{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}.k286 .btn{min-width:84px;padding:7px 8px}
 body.lite286 #wsnow,body.lite286 #wrain{display:none!important}
 body.lite286 .app,body.lite286 .app *,body.lite286 .app *::before,body.lite286 .app *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 body.lite286 .app .btn,body.lite286 .app .row,body.lite286 .tabs,body.lite286 .tabs button{box-shadow:none!important}
