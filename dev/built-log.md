@@ -633,3 +633,5 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - skin283 (v231h): no energy bar. Clock is the budget, trips by map distance (walk, bus, ride, car), tired never blocks (slower, lower prices, weaker, stress), out past 2 AM = wake up late, sun up at 6 AM ends the day, lights out at midnight in prison. S.en is now freshness, 12 min a point. Edits to old code came from a patch, so skins outside addall changed only in index.html.
 
 - skin284 (v231i): school on the clock. On time by 11, late = half credit, doors closed at 1 PM, out at 3 PM same day, halls empty at 4. College 3 hours before 6 PM. Football practice 2 hr 30, once a day.
+
+- skin285 (v231j): everything on the clock. Licks 3 hr, heists 5 to 6 (casing 4), shows 4, songs 3, collabs 3, flights 6, scouting 4, cookout 4, tribute 1, run with a crew 5, post up 5, kid's school 2, chores 45 min. Caps per day: 2 licks (Shade 3), 2 songs (Discipline 7: 3), 2 scams (Smarts 7: 3), run with a crew once. Smarts, Shade and getaway car speed up licks and heists. At 6 AM jobs stop until you sleep. Still move the day: sleep, lay low, detox, tour, hospital, jail.
