@@ -116,3 +116,18 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - Energy drinks, snacks, naps, gym, stamina, muscle, traits (Couch), stress, health and habit change how tired you get instead of the bar.
 - Touches about 94 spendEn calls, plus skin82, the spots scenes chips (skin281), tutorial and dev menu.
 - Travel by real distance (Chris, Dec 24: "if the spot is right beside you does it take that into consideration, even the blocks"): today every block move is a flat 1 hr (30 min with a car) and spots on your block are free. New: use where the spot sits on the map (POS and POSC in the map skin). Next door is a few minutes, across town is the longest. Walk, bus, ride and car each have their own speed. Show the minutes on the button before he taps.
+
+## Mobile comfort pack (Reta3rd, Dec 24) - WAITING ON "build"
+- His words: more actions in the ☰ More menu so he does not have to turn the phone sideways; or make sideways comfortable; the screen gets stuck in parts because it is in a browser; maybe fullscreen for mobile.
+- Plan: Fullscreen button (Android), "Add to Home Screen" card for iPhone (the game already opens without browser bars that way), stop the browser pull and bounce, real sideways layout, more actions in ☰ More.
+- Need from him: which screen made him turn the phone.
+
+## Performance mode + custom keybinds (Chris said it in #ideas, Dec 24) - WAITING ON "build"
+- Performance: Auto / Smooth / Full. Auto times the first seconds and drops weather, glow and scene motion on slow devices.
+- Keybinds: a Controls page to change any key, laptop only.
+
+## Surprise prison riots on long sentences (Reta3rd, Dec 23) - WAITING ON "build"
+- Hits without warning on long bids. Pick: ride with your people, lock in your cell, or use the chaos (hit the commissary, settle beef, move your stash). Tie in Muscle, Smarts, Tank, prison rep, gang. Risks: hurt, hole time, extra days.
+
+## Instrumentals from +$HILLA (offered Dec 23)
+- Free beats for the Studio, only with his OK in writing and how he wants credit.
