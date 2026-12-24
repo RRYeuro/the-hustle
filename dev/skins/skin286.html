@@ -1,0 +1,102 @@
+<script id="skin286js">
+/* skin286: phone comfort (full screen, sideways layout, no bounce, more in More), performance mode, your own keys. */
+(function(){if(window._sk286)return;window._sk286=1;
+const $=i=>document.getElementById(i),f=(a,b)=>{try{const v=a();return v===undefined?b:v}catch(e){return b}},mm=q=>f(()=>matchMedia(q).matches,false);
+const get=(k,d)=>f(()=>{const v=localStorage.getItem('hustle_'+k);return v==null?d:JSON.parse(v)},d),put=(k,v)=>f(()=>localStorage.setItem('hustle_'+k,JSON.stringify(v)));
+const touch=()=>mm('(pointer:coarse)'),alone=()=>mm('(display-mode:standalone)')||mm('(display-mode:fullscreen)')||navigator.standalone===true,ios=()=>/iPhone|iPod|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const R=document.documentElement,canFS=()=>!!(R.requestFullscreen||R.webkitRequestFullscreen),inFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+/* ---------- full screen ---------- */
+function homeCard(){modal(`<h2>📲 Play full screen</h2><p>${ios()?'iPhone does not let a web page go full screen by itself. Put the game on your Home Screen and it opens with no browser bars.':'Put the game on your Home Screen and it opens with no browser bars.'}</p><ol class="ol286">${ios()?'<li>Tap <b>Share</b> (the square with the arrow) at the bottom of Safari.</li><li>Tap <b>Add to Home Screen</b>.</li><li>Open <b>The Hustle</b> from your Home Screen.</li>':'<li>Open the browser menu (<b>⋮</b>).</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Open <b>The Hustle</b> from there.</li>'}</ol><p class="s">Your save may not follow you there. Go to Main menu, <b>Backup</b> first, and load that backup in the new one.</p><div class="btns"><button class="btn go" id="h286">Got it</button></div>`);$('h286').onclick=()=>{$('modal').hidden=true}}
+function full(){if(inFS()){const x=document.exitFullscreen||document.webkitExitFullscreen;f(()=>x.call(document));return}if(!canFS()||(ios()&&!R.requestFullscreen))return homeCard();try{const p=(R.requestFullscreen||R.webkitRequestFullscreen).call(R,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>homeCard())}catch(e){homeCard()}}
+/* ---------- performance ---------- */
+let mode=get('perf','auto'),slow=get('slow',0);
+const lite=()=>mode==='smooth'||(mode==='auto'&&!!slow);
+const paint=()=>document.body.classList.toggle('lite286',lite());
+f(()=>{const d=Object.getOwnPropertyDescriptor(window,'devicePixelRatio')||Object.getOwnPropertyDescriptor(Window.prototype,'devicePixelRatio');if(d&&d.get)Object.defineProperty(window,'devicePixelRatio',{configurable:true,get(){const v=d.get.call(window);return lite()?Math.min(1,v):v}})});
+function measure(ms,cb){let n=0,t0=0,bad=0,last=0;const go=t=>{if(document.hidden)return cb(null);if(!t0){t0=last=t}else{n++;if(t-last>50)bad++;last=t}if(t-t0<ms)requestAnimationFrame(go);else cb(n/((t-t0)/1000),bad/Math.max(1,n))};requestAnimationFrame(go)}
+let low=0;function check(){if(mode!=='auto'||slow||document.hidden)return;measure(2500,(fps,bad)=>{if(fps==null)return;low=fps<38||bad>.2?low+1:0;if(low>=2){slow=1;put('slow',1);paint();f(()=>say('Smooth mode turned on so the game runs better on this device. Change it in ☰ More, Settings.'))}})}
+setTimeout(check,6000);setTimeout(check,12000);setInterval(check,45000);
+/* ---------- keys ---------- */
+const MENU=[['block','Block','b'],['map','Map','m'],['biz','Business','u'],['phone','Phone','p'],['more','More','o'],['next','Next day','n'],['skip','Skip time','k'],['help','Settings and keys','h']];
+const GAME=[['up','Up','ArrowUp'],['down','Down','ArrowDown'],['left','Left','ArrowLeft'],['right','Right','ArrowRight'],['act','Action','  '.slice(1)],['ok','Confirm','Enter'],['close','Close','Escape']];
+const ALL=MENU.concat(GAME),DEF=Object.fromEntries(ALL.map(a=>[a[0],a[2]]));let K=Object.assign({},DEF,get('keys',{}));
+const nk=k=>k&&k.length===1?k.toLowerCase():k,nm=k=>({' ':'Space',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Escape:'Esc'})[k]||(k.length===1?k.toUpperCase():k);
+const CODE={' ':'Space'};let grab=null,sent=new WeakSet();const heldK={};
+const typing=t=>t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable);
+function onKey(e){if(sent.has(e)||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(grab&&e.type==='keydown'){e.preventDefault();e.stopImmediatePropagation();const k=nk(e.key);if(/^(Shift|Tab|CapsLock|Meta|Control|Alt)$/.test(e.key))return;const id=grab;grab=null;if(k!=='Escape'||id==='close'){const g=(MENU.some(a=>a[0]===id)?MENU:GAME).find(a=>a[0]!==id&&K[a[0]]===k);if(g)K[g[0]]=K[id];K[id]=k;put('keys',K)}return settings('keys')}
+ if(typing(e.target))return;const k=nk(e.key);
+ if(e.type==='keyup'&&heldK[k]){const to=heldK[k];delete heldK[k];return send(e,to)}
+ const m=$('modal'),open=(m&&!m.hidden)||window.mgOn||$('dl275'),set=open?GAME:MENU.concat(GAME);
+ const hit=set.find(a=>K[a[0]]===k);
+ if(hit){if(hit[2]===k)return;if(e.type==='keydown')heldK[k]=hit[2];return send(e,hit[2])}
+ /* a menu key you moved away from does nothing anymore */
+ if(!open&&MENU.some(a=>a[2]===k)){e.stopImmediatePropagation()}}
+function send(e,to){e.preventDefault();e.stopImmediatePropagation();const n=new KeyboardEvent(e.type,{key:to,code:CODE[to]||(to.length===1?'Key'+to.toUpperCase():to),bubbles:true,cancelable:true,repeat:e.repeat});sent.add(n);const t=e.target&&e.target.isConnected?e.target:document.body;
+ const dead=!t.dispatchEvent(n);if(!dead&&e.type==='keydown'&&(to===' '||to==='Enter')&&t.tagName==='BUTTON'&&!e.repeat)t.click()}
+window.addEventListener('keydown',onKey,true);window.addEventListener('keyup',onKey,true);
+/* ---------- settings page ---------- */
+function settings(pg){grab=null;const back=pg?'':'';
+ if(pg==='keys'){const row=a=>`<div class="k286"><span>${a[1]}</span><button class="btn" data-k286="${a[0]}">${nm(K[a[0]])}</button></div>`;
+  modal(`<h2>⌨️ Your keys</h2><p class="s">Click a key, then press the new one. If it is taken, they swap.</p><div class="sec">Getting around</div><div class="g286">${MENU.map(row).join('')}</div><div class="sec">Mini games and popups</div><div class="g286">${GAME.map(row).join('')}</div><p class="s">Number keys always pick a button. Arrow keys keep working too.</p><div class="btns"><button class="btn" data-s286="reset">Reset keys</button><button class="btn go" data-s286="main">Back</button></div>`);return}
+ const P=(k,t,s)=>`<button class="btn ${mode===k?'go':''}" data-p286="${k}"><b>${t}</b><small>${s}</small></button>`;
+ modal(`<h2>⚙️ Settings</h2>${alone()&&!inFS()?'':`<div class="sec">Screen</div><button class="btn w286" data-s286="full">${inFS()?'Leave full screen':canFS()&&!(ios()&&!R.requestFullscreen)?'⛶ Full screen':'📲 Play full screen'}</button>`}
+ <div class="sec">Performance</div><div class="p286">${P('auto','Auto',slow?'Picked Smooth':'Picked Full')}${P('smooth','Smooth','Slow phone')}${P('full','Full','Everything on')}</div><p class="s">Smooth turns off weather, glow and small animations, and draws scenes lighter. Saves battery too.</p>
+ ${touch()?'':'<div class="sec">Controls</div><button class="btn w286" data-s286="keys">⌨️ Change keys</button>'}
+ <div class="btns"><button class="btn go" data-s286="x">Done</button></div>`)}
+window.l230help=()=>settings(touch()?'':'keys');
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-s286],[data-p286],[data-k286],[data-a286]');if(!t)return;e.preventDefault();e.stopPropagation();const d=t.dataset;
+ if(d.k286){grab=d.k286;document.querySelectorAll('[data-k286]').forEach(b=>b.classList.remove('go'));t.classList.add('go');t.textContent='Press a key';t.blur();return}
+ if(d.p286){mode=d.p286;put('perf',mode);if(mode==='auto'){slow=0;low=0;put('slow',0);setTimeout(check,1500);setTimeout(check,5000)}paint();return settings()}
+ if(d.s286){const q=d.s286;if(q==='x'){$('modal').hidden=true;return}if(q==='main')return settings();if(q==='keys')return settings('keys');if(q==='reset'){K=Object.assign({},DEF);put('keys',{});return settings('keys')}if(q==='full'){full();if(canFS())setTimeout(()=>{const h=document.querySelector('#mcard h2');if(!$('modal').hidden&&h&&/Settings/.test(h.textContent))settings()},500);return}if(q==='nah'){put('fsx',1);const r=$('fs286');if(r)r.remove();return}}
+ if(d.a286){const sh=$('moreSheet');if(sh)sh.remove();const q=d.a286;if(q==='set')return settings();if(q==='full')return full();if(q==='help'){if(window.tutorial)tutorial(0,()=>{$('modal').hidden=true});return}
+  const b=find(q);if(b)b.click()}},true);
+/* ---------- More sheet: the things you do all day, from any tab ---------- */
+const ACT=[['next','🌙','Next day',/^next day$/i],['skip','⏩','Skip time',/skip time/i],['lay','🛑','Lay low',/^lay low$/i],['nap','😴','Nap',/^nap$/i],['re','🔌','Re-up',/^re-?up$/i],['menu','🏠','Main menu',/^menu$/i]];
+const live=()=>typeof S!=='undefined'&&S&&!S.over&&!S.ph&&!!S.char;
+const find=q=>{const a=ACT.find(x=>x[0]===q);if(!a)return null;const go=()=>[...document.querySelectorAll('.app button')].find(b=>!b.disabled&&!b.closest('.tabs')&&a[3].test(b.textContent.replace(/[^\w\s-]/g,'').trim()));let b=go();if(!b&&q!=='menu'){const t=document.querySelector('.tabs button[data-t="block"]');if(t){t.click();b=go()}}return b};
+new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.id==='moreSheet')fill(n)}).observe(document.body,{childList:true});
+function fill(d){const bx=d.querySelector('.mbox');if(!bx||bx.querySelector('[data-a286]'))return;const B=(k,i,n)=>`<button type="button" data-a286="${k}"><i>${i}</i>${n}</button>`,jail=!!(live()&&S.pr);
+ bx.insertAdjacentHTML('afterbegin',(live()&&!jail?`<div class="mh286">Do something</div>${ACT.map(a=>B(a[0],a[1],a[2])).join('')}`:'')+(bx.children.length?'<div class="mh286">Go to</div>':''));
+ bx.insertAdjacentHTML('beforeend','<div class="mh286">Game</div>'+(alone()&&!inFS()?'':B('full','⛶',inFS()?'Leave full screen':'Full screen'))+B('set','⚙️','Settings')+B('help','📖','How to play'))}
+/* one small row on phones, never a popup */
+function offer(){const p=$('pane');if(!p||!live()||!touch()||alone()||inFS()||get('fsx',0)||tab!=='block'||S.day<2||S.pr||$('fs286'))return;const r=document.createElement('div');r.className='row';r.id='fs286';r.innerHTML='<div class="info"><div class="t">⛶ Play full screen</div><div class="s">No browser bars, no bouncing around.</div></div><button class="btn go" data-s286="full">Do it</button><button class="btn" data-s286="nah" aria-label="Hide this">✕</button>';p.appendChild(r)}
+try{const _r=render;render=function(){const r=_r.apply(this,arguments);f(offer);return r}}catch(e){}
+/* turning the phone redraws the page so nothing keeps its old size */
+let rt=0,ow=innerWidth>innerHeight;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const n=innerWidth>innerHeight;if(n===ow)return;ow=n;const sh=$('moreSheet');if(sh)sh.remove();window.scrollTo(0,Math.min(scrollY,Math.max(0,R.scrollHeight-innerHeight)));if(live()&&$('modal').hidden&&!window.mgOn&&!$('dl275'))f(()=>render())},180)});
+const L='@media (max-height:500px) and (orientation:landscape)';
+const css=document.createElement('style');css.textContent=`
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overscroll-behavior:none}button,.btn,.row{touch-action:manipulation}
+#mcard,.modal,#moreSheet .mbox,.pan257{overscroll-behavior:contain}
+body:has(#modal:not([hidden])),body:has(#moreSheet){overflow:hidden}
+#hud257 small .ck286{display:inline!important;font-size:12px!important;color:var(--fg,#f3efe6)}
+#moreSheet .mbox{max-height:86vh;max-height:86dvh;overflow-y:auto}#moreSheet .mh286{grid-column:1/-1;font:700 11px var(--label,inherit);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.ol286{margin:0;padding-left:20px;line-height:1.7}.w286{width:100%}.p286{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.p286 .btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;white-space:normal}.p286 small{font-size:11px;font-weight:500;text-transform:none;letter-spacing:0;opacity:.8}
+.g286{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}.k286{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}.k286 .btn{min-width:84px;padding:7px 8px}
+body.lite286 #wsnow,body.lite286 #wrain{display:none!important}
+body.lite286 .app,body.lite286 .app *,body.lite286 .app *::before,body.lite286 .app *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.lite286 .app .btn,body.lite286 .app .row,body.lite286 .tabs,body.lite286 .tabs button{box-shadow:none!important}
+${L}{
+ body{padding-bottom:10px!important}#pane{padding-bottom:10px!important}
+ .app{max-width:none!important;padding:0 max(10px,env(safe-area-inset-right,0px)) 10px calc(82px + env(safe-area-inset-left,0px))!important;margin:0!important}
+ body.slim257 #hud257:not([hidden]){min-height:42px;padding:4px max(12px,env(safe-area-inset-right,0px)) 4px calc(84px + env(safe-area-inset-left,0px))}#hud257 img{width:30px;height:30px}#hud257 .c{display:flex;align-items:baseline;gap:12px}#hud257 .m{width:96px}
+ .tabs{top:0!important;bottom:0!important;left:0!important;right:auto!important;width:calc(74px + env(safe-area-inset-left,0px));border-top:0!important;border-right:1px solid var(--line);padding:6px 5px 6px calc(5px + env(safe-area-inset-left,0px))!important;display:flex!important;flex-direction:column!important;gap:4px!important;z-index:16!important}
+ .tabs button{flex:1 1 0!important;min-height:0;padding:2px 0!important;width:100%}
+ .totop{bottom:10px!important}body #moreSheet{align-items:stretch}body #moreSheet .mbox{border-radius:0;max-height:none;margin-left:calc(74px + env(safe-area-inset-left,0px));grid-template-columns:repeat(6,minmax(0,1fr));align-content:start;padding:10px;gap:7px;border-radius:0}body #moreSheet button{min-height:54px;padding:5px 3px;font-size:12px}body #moreSheet button i{font-size:20px}
+ .modal{padding:6px max(8px,env(safe-area-inset-right,0px)) 6px max(8px,env(safe-area-inset-left,0px))!important}#mcard:not(.m275){max-height:calc(100dvh - 12px)!important;max-width:660px!important;padding:12px 16px;gap:8px}
+ .tabs button{font-size:9px!important;letter-spacing:0!important}
+ #mcard:not(.m275)>img,#mcard:not(.m275)>.a2,#mcard:not(.m275)>div:first-child>img:only-child{max-height:34vh!important;width:auto!important;object-fit:contain;margin:0 auto}
+ #mcard canvas{max-width:100%}#mcard canvas[style*="max-width"]{max-height:calc(100dvh - 104px);width:auto!important}
+ #mcard:has(#cv)>h2,#mcard:has(#f7cv)>h2{display:none}#mcard:has(#cv),#mcard:has(#f7cv),#mcard:has(#s4v){max-width:none!important;width:100%;padding:8px 12px;gap:6px}
+ #mcard:has(#f7cv),#mcard:has(#s4v){display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-content:start;column-gap:12px}
+ #mcard:has(#f7cv)>.h267,#mcard:has(#s4v)>.h274{grid-column:1/-1;grid-row:1}#mcard:has(#f7cv)>div:has(#f7cv),#mcard:has(#s4v)>#s4v{grid-column:1;grid-row:2/6}#mcard:has(#f7cv)>#f7ms,#mcard:has(#f7cv)>.g267,#mcard:has(#s4v)>#s4p,#mcard:has(#s4v)>.k274,#mcard:has(#s4v)>.b274{grid-column:2;margin:0}
+ .d5w{display:flex!important;flex-direction:row!important;height:100dvh!important;max-height:none!important;width:100%}.d5w>.d5s{flex:1 1 56%!important;height:100%!important;max-height:none!important;min-height:0!important}.d5w>.d5p{flex:1 1 44%!important;height:100%;min-height:0!important;overflow-y:auto;border-top:0!important;border-left:2px solid var(--accent);padding:10px max(12px,env(safe-area-inset-right,0px)) 10px 12px!important}
+ .phx{height:calc(100dvh - 62px)!important;min-height:0!important;border-radius:22px!important}body[data-t257="phone"] #pane>.wq,body[data-t257="phone"] #pane>.s{display:none}
+ #modal.o275{padding:0!important}#mcard.m275{max-width:none!important;height:100dvh;max-height:none!important;border:0!important;border-radius:0!important}
+ .pan257 .fm26{width:100%!important}.hint257{display:none}
+}`;document.head.appendChild(css);paint();
+window.L286={settings,full,homeCard,lite,keys:()=>K,find,measure};
+f(()=>TUT.push(['Settings: screen, speed and keys','Open ☰ More for quick actions from any tab: next day, skip time, lay low, nap, re-up. Settings is in there too. Full screen gets rid of the browser bars (on iPhone you add the game to your Home Screen). You can play sideways, the tabs move to the left. Performance: Auto watches how the game runs and switches to Smooth on a slow device. On a laptop press H to change any key.']));
+try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const c=$('mcard');if(c.querySelector('#d286'))return;const d=document.createElement('div');d.id='d286';d.innerHTML='<div class="sec">Settings (new)</div><div class="btns"><button class="btn" data-a286="set">Open settings</button><button class="btn" data-s286="keys">Keys</button><button class="btn" data-p286="smooth">Force Smooth</button><button class="btn" data-p286="auto">Auto speed test</button></div>';c.appendChild(d)})}}catch(e){}
+})();
+</script>

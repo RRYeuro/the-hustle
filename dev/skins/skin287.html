@@ -1,0 +1,89 @@
+<script id="skin287js">
+/* skin287: surprise riots on long bids. No warning. Your skills, your people inside and your reputation decide how it goes. */
+(function(){if(window._sk287)return;window._sk287=1;
+const $=i=>document.getElementById(i),f=(a,b)=>{try{const v=a();return v===undefined?b:v}catch(e){return b}},cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pk=a=>a[Math.floor(Math.random()*a.length)],E=x=>esc(String(x==null?'':x));
+const sk=k=>(S.sk&&S.sk[k])||3,ch=k=>S.char===k,T=k=>f(()=>hasT(k),false),LONG=15;
+const cell=()=>(S.pr.npc||[]).find(n=>n.type==='cell')||{n:'Your cellmate',trust:0},gds=()=>(S.pr.npc||[]).filter(n=>n.role==='guard');
+/* ---------- odds: everything you built counts ---------- */
+const base=()=>(S.hp<40?-.1:0)+(f(()=>stressed(),0)?-.06:0)+(f(()=>L283.lvl(),0)>=2?-.05:0)+(sk('luck')-3)*.01+(ch('lucky')?.04:0);
+const od={
+ ride:()=>.4+(sk('muscle')-3)*.045+(S.pr.g?.1+(S.pr.g.r||0)*.05:0)+(S.pr.inv&&S.pr.inv.shank?.08:0)+(cell().trust>=40?.05:0)+(ch('tank')?.08:0)+Math.min(.08,(S.rep||0)/1500),
+ hide:()=>.66+(sk('smarts')-3)*.03+(cell().trust>=40?.1:0)+(ch('casper')?.12:0)+(sk('discipline')-3)*.015,
+ loot:()=>.42+(sk('smarts')-3)*.04+(sk('hustle')-3)*.015+(ch('shade')?.12:0)+(ch('casper')?.08:0)+(S.pr.job==='kitchen'?.06:0),
+ debt:()=>.45+(sk('muscle')-3)*.03+(sk('talk')-3)*.03+(ch('slick')?.08:0)+(S.pr.g?.08:0),
+ guard:()=>.45+(sk('talk')-3)*.035+(sk('charm')-3)*.02+(ch('val')?.12:0)+(ch('tank')?.05:0),
+ slip:()=>.5+(sk('smarts')-3)*.04+(ch('casper')?.12:0)+(ch('shade')?.08:0),
+ more:()=>.34+(sk('smarts')-3)*.03+(sk('muscle')-3)*.02+(ch('shade')?.08:0)};
+const P=k=>cl(od[k]()+base(),.08,.94),pct=k=>`${Math.round(P(k)*100)}%`;
+/* ---------- the scene: the yard going crazy ---------- */
+const SKN=['#dda87f','#c88a60','#96603c','#7d4d30','#694127','#573522'],NP=[3,4,5,6,7,8,3,5];let V=null,raf=0,bg=null;
+function scene(calm){return `<div class="r287${calm?' calm':''}"><canvas id="c287" width="720" height="380"></canvas><i></i></div>`}
+function start(mode){cancelAnimationFrame(raf);const cv=$('c287');if(!cv)return;const x=cv.getContext('2d');if(!bg){bg=new Image();bg.src=f(()=>BG267.jail,'')||'';bg.onload=()=>{if(V&&V.still)draw(performance.now())}}
+ const L=f(()=>L267),men=[];for(let i=0;i<9;i++)men.push({k:1+(i%3)+(i%4===3?2:0)>5?2:1+(i%3),x:.06+((i*37)%100)/100*.9,z:i<4?0:i<7?1:2,sk:SKN[(i*5)%6],n:NP[i%8],t:Math.random()*9,fl:i%2,s:.8+Math.random()*.6});men.sort((a,b)=>a.z-b.z);
+ const still=f(()=>matchMedia('(prefers-reduced-motion: reduce)').matches,false);V={men,mode,t0:performance.now(),still,ok:0,junk:[...Array(8)].map(()=>({x:Math.random(),t:Math.random()*2,v:.6+Math.random()*.6,r:Math.random()*6}))};
+ if(L)Promise.all([1,2,3].map(k=>L.loadA(k))).then(()=>{V&&(V.ok=1);if(still)draw(performance.now())}).catch(()=>{});
+ let last=0;function loop(t){if(!$('c287')||$('modal').hidden){V=null;return}const gap=f(()=>L286.lite(),false)?66:30;if(t-last>=gap){last=t;draw(t)}raf=requestAnimationFrame(loop)}
+ function draw(now){const W=720,H=380,t=(now-V.t0)/1000,calm=V.mode==='calm',al=calm?0:(Math.sin(t*5)+1)/2,sx=calm||still?0:Math.sin(t*31)*2.4,sy=calm||still?0:Math.cos(t*27)*2;x.setTransform(1,0,0,1,0,0);x.fillStyle='#1b1d22';x.fillRect(0,0,W,H);x.translate(sx,sy);
+  if(bg.complete&&bg.naturalWidth){const r=Math.max(W/bg.naturalWidth,H/bg.naturalHeight)*1.04;x.drawImage(bg,(W-bg.naturalWidth*r)/2,(H-bg.naturalHeight*r)*.4,bg.naturalWidth*r,bg.naturalHeight*r)}
+  x.fillStyle=calm?'rgba(8,10,16,.35)':`rgba(90,8,8,${.14+al*.22})`;x.fillRect(-9,-9,W+18,H+18);
+  if(V.ok&&L)V.men.forEach((m,i)=>{const sz=[190,250,340][m.z],beat=(t*m.s+m.t)%1.6,act=calm?2:beat<.35?m.n:beat<.5?1:2,lun=!calm&&beat<.35?Math.sin(beat/.35*Math.PI)*26*(m.fl?-1:1):0,down=calm&&i%3===0;let im;try{im=L.pose(m.k,down?8:act,m.sk,'#d9702b')}catch(e){return}
+   const px=m.x*W+lun+(calm?0:Math.sin(t*1.3+m.t)*10),py=H-sz*.86+[-34,8,96][m.z]+(calm?0:Math.abs(Math.sin(t*4+m.t))*-7)+(down?sz*.16:0);x.save();x.translate(px,py);if(m.fl)x.scale(-1,1);x.globalAlpha=1;x.filter=m.z===0?'brightness(.55)':m.z===1?'brightness(.8)':'none';x.drawImage(im,-sz/2,0,sz,sz);x.restore()});
+  if(!calm){V.junk.forEach(j=>{const q=((t+j.t)*j.v)%2;if(q>1.2)return;const jx=(j.x+q*.5-.2)*W,jy=H*.55-Math.sin(q/1.2*Math.PI)*170;x.save();x.translate(jx,jy);x.rotate(j.r+t*6);x.fillStyle='#e9e5da';x.fillRect(-9,-6,18,12);x.strokeStyle='#17110f';x.lineWidth=2;x.strokeRect(-9,-6,18,12);x.restore()});
+   const g=x.createRadialGradient(W*.5,-10,10,W*.5,-10,420);g.addColorStop(0,`rgba(255,60,40,${.55*al})`);g.addColorStop(1,'rgba(255,60,40,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+  else{x.fillStyle='rgba(210,215,220,.13)';for(let i=0;i<5;i++){x.beginPath();x.ellipse(W*(.1+i*.2)+Math.sin(t*.4+i)*30,H*.8,150,46,0,0,7);x.fill()}}}
+ if(still)draw(performance.now());else raf=requestAnimationFrame(loop)}
+/* ---------- what happens ---------- */
+let st=null;const add=(k,v)=>{st[k]=(st[k]||0)+v};
+const hurt=(a,b)=>{let d=vcut(ri(a,b));if(ch('tank'))d=Math.round(d*.8);d=Math.min(d,Math.max(0,Math.round(S.hp)-5));S.hp-=d;add('hp',d);return d};
+const gang=n=>{const g=S.pr.g;if(g){g.resp=cl((g.resp||0)+n,0,999);add('resp',n)}};
+const loot=big=>{const R=S.pr,q=big?2:1,a={ramen:ri(6,12)*q,coffee:ri(2,5)*q,mack:ri(3,7)*q,stamp:ri(4,9)*q};Object.keys(a).forEach(k=>{if(typeof PRI!=='undefined'&&PRI[k]){R.inv[k]=(R.inv[k]||0)+a[k]}});if(Math.random()<.3+(ch('shade')?.2:0)&&!R.inv.phone){R.inv.phone=1;add('phone',1)}add('loot',1);return `${a.ramen} ramen, ${a.coffee} coffee, ${a.mack} mackerel and ${a.stamp} stamps`};
+const OPT={
+ ride:{i:'✊',t:()=>S.pr.g?`Ride with ${E(S.pr.g.name)}`:'Swing with whoever has your back',s:()=>S.pr.g?'Respect and rank with your set. You can get hurt.':'Rep if you hold your own. You can get hurt.',
+  w:()=>{S.rep+=S.pr.g?5:4;add('rep',S.pr.g?5:4);gang(18);prHeat(12);const d=hurt(2,9);return `You held the line and nobody moved you. ${S.pr.g?`${E(S.pr.g.name)} saw all of it.`:'The whole block saw it.'} −${d} health.`},
+  l:()=>{prHeat(12);gang(6);const d=hurt(16,32);return `Three of them got you against the wall. −${d} health.${S.pr.g?' Your set still respects that you were there.':''}`}},
+ hide:{i:'🚪',t:()=>'Get in your cell and lock in',s:()=>`Safest move.${S.pr.g?' Your set will notice you were not there.':''}`,
+  w:()=>{prHeat(-6);if(S.pr.g){gang(-8);}const c=cell();c.trust=Math.min(100,c.trust+6);return `You and ${E(c.n)} jammed the door and waited. Nobody got in.${S.pr.g?` ${E(S.pr.g.name)} asked where you were at.`:''}`},
+  l:()=>{const R=S.pr,n=Math.floor((R.inv.ramen||0)/2);R.inv.ramen=(R.inv.ramen||0)-n;const d=hurt(8,18);if(S.pr.g)gang(-4);return `They popped the door before you could jam it. −${d} health${n?` and they took ${n} ramen`:''}.`}},
+ loot:{i:'🛒',t:()=>'Hit the commissary',s:()=>'The shutter is bent and nobody is watching it.',
+  w:()=>{prHeat(8);const l=loot();return `You were in and out with ${l}.`},
+  l:()=>{prHeat(14);const d=hurt(6,14);add('seen',1);return `Somebody else had the same idea and he was bigger. −${d} health, and a guard got a look at you.`}},
+ debt:{i:'🧾',t:()=>`Handle ${E(S.pr.fronts[0].who)}`,s:()=>`You owe ${money(S.pr.fronts[0].owe)}. Tonight nobody is counting.`,
+  w:()=>{const q=S.pr.fronts.shift();prHeat(8);S.rep+=2;add('rep',2);add('debt',q.owe);return `You found ${E(q.who)} by the showers. The debt is dead and he will not bring it up again.`},
+  l:()=>{const q=S.pr.fronts[0];q.owe=Math.round(q.owe*1.25);const d=hurt(12,24);return `${E(q.who)} was not alone. −${d} health, and now you owe ${money(q.owe)}.`}},
+ guard:{i:'🦺',t:()=>`Pull ${E(st.gd.n)} out of it`,s:()=>`He is on the floor. Time off if it works.${S.pr.g?' Your set will not like it.':''}`,
+  w:()=>{const R=S.pr,n=st.gd,c=Math.max(1,Math.round((R.until-S.day)*.12));n.trust=Math.min(100,n.trust+35);n.known=1;R.until=Math.max(S.day+2,R.until-c);add('cut',c);prHeat(-20);gang(-12);return `You dragged him to the gate and he made sure they wrote it down. ${prLabel(c)} off your time.${R.g?` ${E(R.g.name)} is looking at you different.`:''}`},
+  l:()=>{const d=hurt(12,26);st.gd.trust=Math.min(100,st.gd.trust+12);gang(-10);S.rep=Math.max(0,S.rep-2);add('rep',-2);return `You tried and they turned on you too. −${d} health. He knows you tried, and so does everybody else.`}}};
+const btn=(k,i,t,s,p)=>`<button class="btn b287" data-r287="${k}"><i>${i}</i><span><b>${t}</b><small>${s}</small></span>${p?`<em style="color:${parseInt(p)>=60?'var(--money)':parseInt(p)>=40?'var(--accent)':'var(--blood)'}">${p}</em>`:''}</button>`;
+const WHY=['Somebody swung on a guard and the whole yard went up.','The water has been off for two days. Tonight they stopped asking nice.','Two sets started swinging by the hoop and it spread.','A guard hit the wrong man in front of everybody.'];
+function show(h,mode){modal(h);$('mcard').classList.add('m287');start(mode);const xb=$('mcard').querySelector('.xbtn');if(xb)xb.remove()}
+function riot(){if(!S||!S.pr||S.over)return;const R=S.pr;R.riot=S.day;R.riots=(R.riots||0)+1;st={gd:pk(gds())||{n:'Officer Hale',trust:0},s:1};
+ const ks=['ride','hide','loot'];if((R.fronts||[]).length)ks.push('debt');ks.push('guard');
+ show(`${scene()}<h2 style="color:var(--blood)">🚨 Riot</h2><p>${pk(WHY)} The gates are locked and the guards pulled back. What do you do?</p><div class="l287">${ks.map(k=>btn(k,OPT[k].i,OPT[k].t(),OPT[k].s(),pct(k))).join('')}</div>`)}
+function pick1(k){if(!st||st.s!==1||!OPT[k])return;st.s=2;st.k=k;const w=Math.random()<P(k),t=w?OPT[k].w():OPT[k].l();st.w=w;addXP(w?6:3);addStress(w?6:12);say('Riot: '+t);
+ if(S.hp<=0)return over();
+ if(k==='hide'&&w)return end(t);
+ show(`${scene()}<h2 style="color:${w?'var(--money)':'var(--blood)'}">${w?'It worked':'It went bad'}</h2><p>${t}</p><p><b>Now the squad is coming through the gate with shields and gas.</b></p><div class="l287">${btn('down','🧎','Get on the ground','They zip tie you with everybody else. No extra charge.')}${btn('slip','🏃','Slip back to your cell','If it works, you were never out here.',pct('slip'))}${btn('more','🛍️','One more thing on the way out','Grab something from the desk. Big risk.',pct('more'))}</div>`)}
+function pick2(k){if(!st||st.s!==2)return;st.s=3;const R=S.pr;let t;
+ if(k==='down'){if(st.seen||(st.k==='ride'&&Math.random()<.25)){R.infr++;prAdd(2);add('days',2);t='You got down and kept your hands out. They wrote you up anyway, somebody pointed at you.'}else t='You got down and kept your hands out. They cut you loose in the morning.'}
+ else{const w=Math.random()<P(k);if(w){if(k==='slip'){prHeat(-15);t='You were on your bunk with a book when they came by. Nobody ever put you out there.'}else{const c=ri(60,180);R.bal+=c;const l=loot();t=`You cleared the desk on the way out: ${l}, and ${money(c)} moved to your books by a man who owes you now.`}}
+  else{const n=ri(3,6);R.infr++;R.hole=S.day+(k==='more'?3:2);prAdd(n);add('days',n);R.inv.phone=0;R.inv.shank=0;prHeat(10);const d=hurt(4,12);t=`The squad caught you moving. Gas in your face, knee in your back. −${d} health. The hole for ${prLabel(k==='more'?3:2)}, and they took what you had on you.`}}
+ say('Riot: '+t);end(t)}
+function end(t){const R=S.pr;R.lock=Math.max(R.lock||0,S.day+3);st.s=9;const c=[];if(st.rep)c.push(`Rep ${st.rep>0?'+':'−'}${Math.abs(st.rep)}`);if(st.resp)c.push(`Set respect ${st.resp>0?'+':'−'}${Math.abs(st.resp)}`);if(st.hp)c.push(`Health −${st.hp}`);if(st.cut)c.push(`${prLabel(st.cut)} off`);if(st.days)c.push(`${prLabel(st.days)} added`);if(st.debt)c.push('Debt gone');if(st.loot)c.push('Commissary stocked');if(st.phone)c.push('Got a phone');
+ show(`${scene(1)}<h2>The smoke clears</h2><p>${t}</p>${c.length?`<p class="c287">${c.map(z=>`<span>${z}</span>`).join('')}</p>`:''}<p class="s">Full lockdown for a few days. Prices inside go up and nothing gets delivered.</p><div class="btns"><button class="btn go" data-r287="ok">Back to your cell</button></div>`,'calm')}
+function over(){$('modal').hidden=true;checkEnd();render()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-r287]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.r287;if(k==='ok'){st=null;$('mcard').classList.remove('m287');return over()}if(k==='dev'){dev();return}if(st&&st.s===1)pick1(k);else if(st&&st.s===2)pick2(k)},true);
+/* ---------- when: long bids only, never announced ---------- */
+const chance=()=>{const R=S.pr;if(!R||(R.len||0)<LONG||S.day-R.start<5||S.day-(R.riot==null?-99:R.riot)<14||(R.hole||0)>=S.day||(R.lock||0)>=S.day||(R.until-S.day)<3)return 0;return .035+Math.min(.02,(R.heat||0)/5000)};
+try{const _n=nextDay;nextDay=function(){const r=_n.apply(this,arguments);f(()=>{if(S.pr&&!S.over&&!window.FF&&!window.DEVFF&&Math.random()<chance())wait(0)});return r}}catch(e){}
+function wait(n){setTimeout(()=>{if(!S||!S.pr||S.over)return;if(!$('modal').hidden||window.mgOn||$('dl275')){if(n<20)wait(n+1);return}riot()},700)}
+/* closing the page mid riot changes nothing: it is over when you come back */
+const css=document.createElement('style');css.textContent=`#mcard.m287 .r287{position:relative;margin:-4px -4px 0;border-radius:10px;overflow:hidden;flex:none}.r287 canvas{display:block;width:100%;height:auto;aspect-ratio:720/380}.r287 i{position:absolute;inset:0;box-shadow:inset 0 0 60px 12px rgba(120,0,0,.55);pointer-events:none}.r287.calm i{box-shadow:inset 0 0 60px 10px rgba(0,0,0,.6)}
+.l287{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}.b287{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 12px;text-transform:none;letter-spacing:0;white-space:normal;min-height:52px;text-transform:none!important;letter-spacing:0!important;font-family:var(--body,inherit)}.b287 i{font-style:normal;font-size:22px;flex:none}.b287,.b287 *{white-space:normal!important}.b287 span{flex:1;min-width:0}.b287 b{display:block;font-size:15px}.b287 small{display:block;font-size:12px;font-weight:500;opacity:.75;line-height:1.3}.b287 em{font-style:normal;font-weight:800;font-size:16px}
+.c287{display:flex;flex-wrap:wrap;gap:6px}.c287 span{border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:13px}
+@media (max-height:500px) and (orientation:landscape){#mcard.m287:has(.r287){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);max-width:none!important;align-content:start;column-gap:14px}.m287 .r287{grid-column:1;grid-row:1/9;align-self:start}.m287:has(.r287)>:not(.r287){grid-column:2;margin:0}.l287{gap:5px}.b287{min-height:44px;padding:5px 10px}}`;document.head.appendChild(css);
+window.L287={riot,chance,P,wait,st:()=>st};
+f(()=>TUT.push(['Prison riots','On a long bid (about 8 weeks or more) a riot can jump off with no warning. You get one move while the guards are gone: ride with your people, lock in, hit the commissary, settle a debt, or pull a guard out of it. Then the squad comes in and you decide how you leave. The odds use your Muscle, Smarts, Talk and Charm, your set, your cellmate and who you are: Tank fights and takes less damage, Shade and Casper move unseen, Slick talks a debt down, Val gets through to a guard. After, the whole place is on lockdown.']));
+function dev(){$('modal').hidden=true;if(!S.pr){prStart();S.pr.len=40;S.pr.until=S.day+40;S.pr.place='state prison';S.pr.intro=0}render();riot()}
+try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const c=$('mcard');if(c.querySelector('#d287'))return;const d=document.createElement('div');d.id='d287';d.innerHTML='<div class="sec">Prison riot (new)</div><div class="btns"><button class="btn" data-r287="dev">Start a riot (puts you inside)</button></div>';c.appendChild(d)})}}catch(e){}
+})();
+</script>
