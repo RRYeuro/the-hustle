@@ -158,3 +158,13 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - Plan: "Buy as stash spot" next to Move in, one per block, plus one in every city you fly to. Each has its own room, guard, raid chance and picture. Split your product so one raid does not take it all.
 - Gear: vest, better scanner, burner setup, money counter, hidden car compartment, night vision, each with levels. Goes in the Me screen as equipment slots. Tie to Muscle, Smarts, Shade, Casper.
 - Goes in with the Ball out pack as part 1.
+
+## THE EMPIRE (Chris, Dec 24: "Think bigger nd better") - PITCHED WITH A PICTURE, WAITING ON "build"
+Replaces the separate Ball out and stash lists. One system, three screens:
+1. THE EMPIRE: map of the 8 cities. Buy a building anywhere and pick what it is: stash, grow, chop shop, trap, studio. Product rides between them on trucks you can see, on the clock. Trucks can get hit. Rivals hit your spots and you hit theirs. Take a whole city.
+2. THE COMPOUND: a house you buy and build room by room: garage (keep every car, custom shop), vault, studio, gym, war room, gun room, theater, helipad, Mama's room. Rooms do something. Crew lives there. It can get run up in and you defend it.
+3. LOADOUT: gear slots on your character, 5 levels each, set bonuses that change with who you are.
+- Money: big buys clean cash, weekly upkeep, and the feds' board counts what you own.
+- Late game goal: run all 8 cities, then pick how it ends: go legit, pass it to your kid, or war with the feds.
+- Fold in, no duplicates: stash house, trap houses, city contacts and penthouse/exotic/VIP perks, chop shop, crew rings, safe, nightclub, jeweler.
+- Mock: /home/claude/mock/mk.py
