@@ -625,3 +625,5 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - skin281: spots up close (deals style) with the 12 new grids. Built on branch spots-preview, waiting on Chris to OK the preview before it goes live. Cutter: dev/creator/cut_spots.py
 
 - skin281 v2: items are put down, slid, picked up (no fades), barber stands behind you, mirror shine reveal, one line of talk at a time. Still on spots-preview, not live.
+
+- skin281 v3: driving part taken out (Chris), custom characters fixed in the barber mirror, unlock tips wait for scenes to end. On spots-preview, not live.
