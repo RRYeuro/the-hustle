@@ -46,8 +46,8 @@ jobs:
           line = re.sub(r'\n{3,}', '\n\n', line).strip()
           role = os.environ.get('ROLE', '').strip()
           body = {
-            'content': f'<@&{role}>' if role else '',
-            'allowed_mentions': {'roles': [role]} if role else {'parse': []},
+            'content': '@everyone',
+            'allowed_mentions': {'parse': ['everyone']},
             'embeds': [{
               'title': f'🔥 {build} JUST DROPPED 🔥',
               'description': (line + '\n\n' if line else '') + '\n⏳ Live in 10-20 min\n🔄 Restart to get it: PC Ctrl+Shift+R (Mac Cmd+Shift+R). iPhone: Safari aA > Reload Page. Home Screen app: swipe it closed and reopen (twice if still old). Check the version number.\n🎮 Run it: https://rryeuro.github.io/the-hustle/\n💬 Found a bug or a bad take? Drop it in the chat.',
