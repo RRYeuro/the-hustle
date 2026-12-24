@@ -1,0 +1,30 @@
+<script id="skin284js">
+/* skin284: school runs on the clock. Doors 10 AM, late after 11, closed at 1 PM, out at 3 PM. College is a 3 hour class, any time before 6 PM.
+   What counts is when you walked in (S.sa284), so hustles between classes do not make you late. */
+(function(){if(window._sk284)return;window._sk284=1;
+const f=(a,b)=>{try{const v=a();return v===undefined?b:v}catch(e){return b}},sk=k=>(S.sk&&S.sk[k])||3,col=()=>S.college==='in'&&S.school!=='in',now=()=>l82abs();
+const LATE=660,SHUT=780,OUT=900,CSHUT=1080;
+const arr=()=>{const a=S.sa284;return a&&a.d===S.day?a.t:null},there=()=>S.place==='school'||S.at===4;
+const ride=()=>S.place==='school'?0:L283.trip(4,'school',S.at===4?'walk':'bus');
+/* when you get to class if you go right now */
+const eta=()=>arr()!=null?arr():now()+ride();
+const st=()=>{const t=eta();return col()?(t>CSHUT?'shut':'ok'):t>SHUT?'shut':t>LATE?'late':'ok'};
+/* late: half credit, Smarts and Discipline win some of it back */
+const cut=()=>Math.min(.9,.5+Math.max(0,sk('smarts')-3)*.04+Math.max(0,sk('discipline')-3)*.04);
+function gain(n){return st()==='late'?Math.max(1,Math.round(n*cut())):n}
+function no(){if(st()!=='shut')return false;say(col()?'Classes are done for today. Get there before 6 PM.':'The doors close at 1 PM. You missed school today.');return true}
+function sit(){const late=st()==='late',c=col();if(S.place!=='school'){if(S.at===4)L283.walkTo('school');else l82add(ride())}const m=c?180:Math.max(120,OUT-now());l82add(m);
+ say(c?`Went to class. Out at ${l82clock(0)}.`:late?`You walked in late. Half credit, more or less. Out at ${l82clock(0)}.`:`On time for school. Out at ${l82clock(0)}, the rest of the day is yours.`);S.lt284=late?(S.lt284||0)+1:0;if(late&&S.lt284===3&&S.par){S.lt284=0;S.par.trust=Math.max(0,S.par.trust-4);f(()=>phoneMsg(S.par.name,'The school called. Late three times in a row? Get up in the morning.'))}
+ S.lk284=0;f(()=>checkEnd())}
+/* the halls empty out an hour after the bell */
+const halls=()=>!(S.classDay===S.day&&now()>OUT+60)&&now()<=OUT+60;
+const CSS=document.createElement('style');CSS.textContent='body:has(#dl275) #toast,body:has(#dl275) #hToast{display:none!important}';document.head.appendChild(CSS);
+window.L284={no,gain,sit,st,eta,halls,note(){if(S.classDay===S.day)return '';const s=st(),c=col();return s==='shut'?(c?'Classes are over for today.':'The doors closed at 1 PM. You missed today.'):s==='late'?`You are late. You get about ${Math.round(cut()*100)}% credit. Out at 3 PM.`:c?'Takes 3 hours.':arr()!=null?'You are on time. Out at 3 PM.':'Be there by 11 AM. Out at 3 PM.'}};
+try{const _w=L283.walkTo;L283.walkTo=function(id){const r=_w.apply(this,arguments);if(id==='school'&&S&&!S.pr&&arr()==null)S.sa284={d:S.day,t:now()};return r}}catch(e){}
+/* school hustles need people in the halls */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button[data-a^="sh_"]');if(!b||b.disabled||!S||S.school!=='in'||halls())return;e.preventDefault();e.stopImmediatePropagation();say('Everybody went home. Catch them tomorrow.');render()},true);
+f(()=>TUT.push(['A school day','School is open 10 AM to 3 PM. Walk in by 11 and you are on time. After that you are late and get about half credit, and after 1 PM the doors are closed and it counts as skipping. You are out at 3 PM with the rest of the day to yourself. Do your hustles between classes, the halls are empty by 4. Stay out past 2 AM on a school night and you wake up late. Smarts and Discipline win back some credit when you are late. College is a 3 hour class, any time before 6 PM.']));
+try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const mc=document.getElementById('mcard');if(mc.querySelector('#d284'))return;const d=document.createElement('div');d.id='d284';d.innerHTML='<div class="sec">School clock (new)</div><div class="btns">'+[['600','10 AM'],['690','11:30 AM'],['800','1:20 PM'],['950','3:50 PM']].map(q=>`<button class="btn" data-d284="${q[0]}">School at ${q[1]}</button>`).join('')+'</div>';mc.appendChild(d)})}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d284]');if(!b)return;e.preventDefault();e.stopPropagation();document.getElementById('modal').hidden=true;S.age=Math.min(16,S.age||16);S.school='in';S.college=null;S.cal=S.cal||1;for(let i=0;i<120&&!schoolWeek();i++)S.day++;S.classDay=-1;S.sa284=null;S.late283=0;S.tmd82=S.day;S.tm82=+b.dataset.d284-600;S.at=4;S.place='school';S.ps283=null;S.sa284={d:S.day,t:+b.dataset.d284};tab='block';render()},true);
+})();
+</script>
