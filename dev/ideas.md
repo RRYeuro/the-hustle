@@ -144,3 +144,6 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 5. Big toys: yacht, private jet, mansion rooms (theater, studio, garage, court).
 6. Give back: buy Mama a house, block party, pay bail, Christmas for the hood.
 - Must have a downside: clean money only for the big ones, jack boys, taxes, the feds ask where it came from. Hook into Shade/Slick/Val etc and Charm, Discipline.
+- AUDIT (Dec 24), already in the game, build on these: 5 jewelry pieces + getting robbed for them; nightclub you own (work the door, VIP room); block party $2,000; penthouse, exotic car and VIP table ONLY if you move to another city; flights to 7 cities (work trips); date night $150, take out $300, gift $1,000; casino; toy drive, food drive, turkey giveaway, bailing your crew; rentals $45K to $120K; mansion $30K a week rent, cannot be bought at home; plates + respray only drops heat.
+- NOT in the game: car looks (paint, rims, tint, sound), a garage (one car at a time), custom jewelry, renting a club out, trips for fun, yacht, jet, house rooms, a house for Mama.
+- Car lot problem: trade a Rolls ($204,000 credit) for a cheap car and the extra is lost.
