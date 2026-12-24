@@ -39,10 +39,11 @@ jobs:
               print('Build number unchanged, no ping')
               raise SystemExit(0)
           build = build or 'new build'
-          lines = [l.rstrip() for l in (os.environ.get('MSG') or '').split('\n') if l.strip() and not l.startswith(('Co-Authored-By','Claude-Session'))]
+          lines = [l.rstrip() for l in (os.environ.get('MSG') or '').split('\n') if not l.startswith(('Co-Authored-By','Claude-Session'))]
           head = lines[0].strip() if lines else ''
           if head.lower() == 'game update': head = ''
           line = '\n'.join(([('**' + re.sub(r'^v\d+:\s*', '', head) + '**')] if head else []) + lines[1:])[:3800]
+          line = re.sub(r'\n{3,}', '\n\n', line).strip()
           role = os.environ.get('ROLE', '').strip()
           body = {
             'content': f'<@&{role}>' if role else '',
@@ -51,6 +52,10 @@ jobs:
               'title': f'🔥 {build} JUST DROPPED 🔥',
               'description': (line + '\n\n' if line else '') + '\n⏳ Live in 10-20 min\n🔄 Restart to get it: PC Ctrl+Shift+R (Mac Cmd+Shift+R). iPhone: Safari aA > Reload Page. Home Screen app: swipe it closed and reopen (twice if still old). Check the version number.\n🎮 Run it: https://rryeuro.github.io/the-hustle/\n💬 Found a bug or a bad take? Drop it in the chat.',
               'color': 0xE74C3C}]}
+          # poster for this build, if there is one
+          if os.path.exists(f'dev/posters/{build}.jpg'):
+              body['embeds'][0]['image'] = {'url': f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.environ['GITHUB_SHA']}/dev/posters/{build}.jpg"}
+              body['embeds'][0]['color'] = 0xF5B82E
           req = urllib.request.Request(os.environ['HOOK'], json.dumps(body).encode(),
                   {'Content-Type': 'application/json', 'User-Agent': 'hustle-ci'})
           urllib.request.urlopen(req)
