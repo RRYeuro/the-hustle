@@ -152,3 +152,9 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 - 4 Gemini images, 8 panels each: portraits 1-8, 9-16 on green to cut out, scenes 1-8, 9-13 + officer + 2 group shots.
 - Order: Reta3rd, Rock Beno, Antwain, assistantcoachricky, BigOttoTv, DonMojo, fdrwetr, figgy, YGfullydrizzy39, LackNsee, Sdozier41, whiteboyheaven, Euro, Kessler, Ruiz, Dawkins. Shilla already painted.
 - When in: portraits replace art/np_*.webp, scene pops when they give you something, group shot for meeting all 14 (and next poster).
+
+## More stash spots + gear (Reta3rd, Dec 24: "more stashspots ... i tried to buy more it wouldnt let me i just said move in", "upgrading the character in some way or having eqiptment or new stashpots in new citys") - WAITING ON "build"
+- Checked: only ONE stash house can be owned ($4,000, 3 upgrades $5K/$12K/$25K). Houses at the real estate office only say Move in, and moving in replaces where you live.
+- Plan: "Buy as stash spot" next to Move in, one per block, plus one in every city you fly to. Each has its own room, guard, raid chance and picture. Split your product so one raid does not take it all.
+- Gear: vest, better scanner, burner setup, money counter, hidden car compartment, night vision, each with levels. Goes in the Me screen as equipment slots. Tie to Muscle, Smarts, Shade, Casper.
+- Goes in with the Ball out pack as part 1.
