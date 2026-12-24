@@ -621,3 +621,9 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - After v231: map icons about 30 percent smaller with full size tap areas, home moves to open space instead of sitting under the hospital, extra trap pins removed (the sign badge shows it).
 - skin280 (Dec 23): spots come alive. Every place on the map (17 spots plus the nightclub) opens on a live room with your character and the worker, 27 action scenes play when you tap (cut, lift, spar, buy, eat, rob, car, fly, keys...). Clothes, chains, muscle, heat and rep show. Uses S.dl275 (scenes auto, fast, off). Map emojis unchanged (he likes them).
 - skin280 turned OFF Dec 23 (he said the cutout people and emoji props look goofy). Source kept in dev/skins/skin280.html. Being remade in the deals style: first person, big worker across from you, drawn items and hands, only shows on tap.
+
+- skin281: spots up close (deals style) with the 12 new grids. Built on branch spots-preview, waiting on Chris to OK the preview before it goes live. Cutter: dev/creator/cut_spots.py
+
+- skin281 v2: items are put down, slid, picked up (no fades), barber stands behind you, mirror shine reveal, one line of talk at a time. Still on spots-preview, not live.
+
+- skin281 v3: driving part taken out (Chris), custom characters fixed in the barber mirror, unlock tips wait for scenes to end. On spots-preview, not live.
