@@ -187,3 +187,12 @@ Replaces the separate Ball out and stash lists. One system, three screens:
 - Day 1 ends on a pull: somebody robs you, or a plug sees you. One clear goal instead of "Win 2 price talks".
 - Tease the Empire early: Lil Dre shows the map with 8 cities.
 - Bug to fix with it: on phones tutorial step 8 "tap Buy" sits on top of the Buy button.
+
+## ACHIEVEMENTS (Chris, Dec 25: "We need achievements") - WAITING ON "build"
+- Today: ACH list of plain badge names in the Me tab, per life only. Upgrade that, do not add a second system.
+- Own page from the main menu and Me tab: groups (Street, Money, Empire, Love and life, Music, Jail, OGs, Secret), picture or icon, how to get it, progress bar, gray until earned, count on top.
+- Saved for the PLAYER across all lives, not one save. Existing badges carry over.
+- Bronze, silver, gold. Points add up to a player title.
+- Rewards that do not break money: outfits, chains, car paint, titles, a gold frame on your picture. No cash.
+- Secret ones show as ???. Each character gets their own set. OG ones: meet all 14.
+- A clean pop when you earn one, share button that makes a card for Discord.
