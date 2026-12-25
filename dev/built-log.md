@@ -664,3 +664,5 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - skin90 no longer test-presses the character picker. Tutorial box no longer covers Buy.
 
 - v232n (silent): THE EMPIRE part two (skin292). Trucks (S.emp.tk): load product, sells in the city, brings back spot cash with no runner cut, ride it (highway/back roads, troopers, tail, robbers, real driving game) or send a driver. Live attacks at home spots (S.emp.atk, queue S.emp.q): pull up and fight, guards, let go; police version. First attack about 5 days after a home spot has something in it. Rival spots weekly (S.emp.rv), one hit a day, take the building (p.hot = 8 days of extra risk). em_s_top is used in the opening, em_s_sit still unused.
+
+- v232o (silent): Achievements (skin293). 63 of them, 8 groups, bronze/silver/gold points, player titles. Saved for the player in localStorage tl-ach, not per life. Pop in the bottom right (#ap293). Ways in: main menu, More, Me tab. Old ACH badges still fill X8().ach for the final score only. S.c293 = counters from skin292. Raid picture sideways fixed.

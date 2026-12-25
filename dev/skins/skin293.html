@@ -1,0 +1,117 @@
+<script id="skin293js">
+/* skin293: Achievements. One page, saved for the player across every life (localStorage tl-ach), a small pop in the bottom right corner. Replaces the badge chips in the Me tab. */
+(function(){if(window._sk293)return;window._sk293=1;
+const $=i=>document.getElementById(i),f=(a,b)=>{try{const v=a();return v===undefined?b:v}catch(e){return b}},E=x=>esc(String(x==null?'':x)),st=k=>(S.st&&S.st[k])||0,c=k=>(S.c293&&S.c293[k])||0,em=()=>S.emp||{sp:[]};
+const og=()=>f(()=>L288.REALS.filter(r=>((S.m288||{})[r.id]||{}).n>0).length+(S.sh&&S.sh.on?1:0),0),wins=k=>S.over?0:k;
+const G=[['street','🔪','Street'],['money','💵','Money'],['emp','🚚','Empire'],['life','❤️','Life'],['fame','🎤','Fame'],['law','🚔','Law'],['og','⭐','OGs'],['sec','❓','Secret']];
+/* id, icon, name, how, group, tier 1-3, [now, need], old badge name */
+const A=[
+['firstsale','🌿','First Flip','Make your first sale','street',1,()=>[st('sold')>0?1:0,1]],
+['lick1','🧤','First Lick','Pull off a lick','street',1,()=>[st('licks'),1],'First lick'],
+['lick10','🥷','Ten Licks','Pull off 10 licks in one life','street',2,()=>[st('licks'),10],'Ten licks'],
+['fight5','👊','Hands','Win 5 fights in one life','street',1,()=>[st('fights'),5]],
+['fight25','🥊','Do Not Try Him','Win 25 fights in one life','street',2,()=>[st('fights'),25]],
+['block1','🏴','Block Owner','Own a block','street',1,()=>[f(()=>x8Turf().length,0),1],'Block owner'],
+['block6','👑','All Six Blocks','Own every block in the city','street',3,()=>[f(()=>x8Turf().length,0),6],'Six blocks'],
+['held','🛡️','Held the Block','Hold a block when a crew comes for it','street',2,()=>[X8().hold?1:0,1],'Held a block'],
+['hit','🩹','Still Breathing','Survive a hit on you','street',2,()=>[X8().survive?1:0,1],'Survived a hit'],
+['crew5','🤜','Five Deep','Have 5 people in your crew','street',2,()=>[f(()=>crewList().length,0),5],'Crew of 5'],
+['rep100','📣','They Know You','Reach 100 rep','street',1,()=>[S.rep||0,100],'Rep 100'],
+['rep500','🔥','City Legend','Reach 500 rep','street',3,()=>[S.rep||0,500],'Rep 500'],
+['move1k','📦','Heavy Mover','Move 1,000 units of product in one life','street',2,()=>[Math.round(st('sold')),1000]],
+['c10k','💵','Ten Bands','Have $10,000 cash','money',1,()=>[S.cash,1e4],'Made $10k',1],
+['c100k','💰','Six Figures','Have $100,000 cash','money',2,()=>[S.cash,1e5],'Six figures',1],
+['c1m','🏦','Millionaire','Have $1,000,000 cash','money',3,()=>[S.cash,1e6],'Millionaire',1],
+['clean100','🧼','Clean Hundred','Have $100,000 clean','money',2,()=>[f(()=>cleanCash(),0),1e5],'Clean $100k',1],
+['biz1','🏪','Open for Business','Own a business','money',1,()=>[Object.keys(S.biz||{}).length,1]],
+['biz3','🏢','On Paper','Own 3 businesses at once','money',2,()=>[Object.keys(S.biz||{}).length,3]],
+['car','🚗','Got a Whip','Own a car','money',1,()=>[S.car&&S.car!=='stolen'?1:0,1]],
+['stash','🏠','Stash House','Own a stash house','money',1,()=>[S.stashH&&S.stashH.own||em().sp.some(p=>p.t==='stash')?1:0,1],'Stash house'],
+['emp','🖥️','Sit Down','Open the Empire','emp',1,()=>[S.emp&&S.emp.on?1:0,1]],
+['spot1','🔑','First Spot','Own your first Empire spot','emp',1,()=>[em().sp.length,1]],
+['spot6','🗝️','Landlord','Own 6 spots at once','emp',2,()=>[em().sp.length,6]],
+['city1','✈️','Out of State','Own a spot in another city','emp',2,()=>[em().sp.some(p=>p.c)?1:0,1]],
+['city8','🗺️','The Whole Country','Own a spot in all 8 cities at once','emp',3,()=>[new Set(em().sp.map(p=>p.c||'home')).size,8]],
+['truck1','🚚','Long Way Home','Ride a truck past the state line','emp',1,()=>[c('truck'),1]],
+['truck10','🛣️','Road Dog','Ride 10 trucks past the state line in one life','emp',2,()=>[c('truck'),10]],
+['held1','🚪','Not My Spot','Stop people from robbing your spot','emp',1,()=>[c('held'),1]],
+['take1','🏚️','Under New Management','Take a building from another crew','emp',2,()=>[c('take'),1]],
+['take5','🏗️','Hostile Takeover','Take 5 buildings in one life','emp',3,()=>[c('take'),5]],
+['lvl10','📈','Supplier','Reach level 10','life',2,()=>[S.lvl||1,10],'Level 10'],
+['lvl20','🏆','The Connect','Reach level 20','life',3,()=>[S.lvl||1,20],'Level 20'],
+['day100','📅','Still Here','Last 100 days in one life','life',1,()=>[S.day||0,100],'Still here'],
+['day365','🎂','A Full Year','Last 365 days in one life','life',2,()=>[S.day||0,365],'A full year'],
+['grad','🎓','Walked the Stage','Get your diploma','life',2,()=>[S.diploma||S.school==='grad'&&(S.yrs||0)>=1?1:0,1]],
+['gf','💕','Locked In','Get to 90 with your partner','life',2,()=>[S.gf?S.gf.rel||0:0,90]],
+['kid','👶','Little One','Have a kid','life',2,()=>[(S.kids||[]).length,1]],
+['perk','🧠','Perked Up','Pick a level perk','life',1,()=>[f(()=>w6().pk.length,0),1],'Perk picked'],
+['wk','✅','Challenge Done','Finish a weekly challenge','life',1,()=>[f(()=>w6().wkDone,0)||0,1],'Challenge done'],
+['hard100','😤','Hard Way','Last 100 days on Hard','life',3,()=>[S.diff==='hard'?S.day:0,100],'Hard 100'],
+['iron60','⛓️','Iron Sixty','Last 60 days on Ironman','life',3,()=>[f(()=>w6Iron(),0)?S.day:0,60],'Ironman 60'],
+['song1','🎙️','In the Booth','Drop a song','fame',1,()=>[(S.rap&&S.rap.songs||[]).length,1]],
+['song10','💿','Got a Catalog','Drop 10 songs in one life','fame',2,()=>[(S.rap&&S.rap.songs||[]).length,10]],
+['fans10','🌟','Famous','Reach 10,000 fans','fame',2,()=>[S.rap&&S.rap.fans||0,1e4],'Famous'],
+['fans100','🏟️','Sold Out','Reach 100,000 fans','fame',3,()=>[S.rap&&S.rap.fans||0,1e5]],
+['pro','🏀','Went Pro','Make it to the pros in a sport','fame',3,()=>[S.sp&&S.sp.stage||0,5],'Went pro'],
+['cops5','🏃','Too Fast','Get away from the cops 5 times','law',2,()=>[st('cops'),5]],
+['case','⚖️','Case Dismissed','Beat a case','law',2,()=>[X8().beat?1:0,1],'Beat a case'],
+['jail','🔒','First Bid','Get locked up','law',1,()=>[S.pr||S.strikes||S.strikesTot?1:0,1]],
+['riot','🔥','Riot Season','Live through a prison riot','law',2,()=>[f(()=>S.pr.riots,0)||0,1]],
+['cool','😇','Ghost Mode','Have $50,000 and zero heat','law',2,()=>[S.cash>=5e4&&S.heat<1?1:0,1]],
+['og1','⭐','Real One','Meet somebody from the Discord','og',1,()=>[og(),1]],
+['og7','🌠','Half the Lounge','Meet 7 real ones','og',2,()=>[og(),7]],
+['og14','👥','Everybody Outside','Meet all 14 real ones','og',3,()=>[S.all288?14:og(),14]],
+['shilla','🟩','Green Car','Get the call from Shilla','og',2,()=>[S.sh&&S.sh.on?1:0,1]],
+['bonnie','🌹','One of a Kind','Own the Bonnie & Clyde','og',3,()=>[S.guns&&S.guns.bonnie?1:0,1]],
+['nothing','🍜','Came From Nothing','Start with $0 and get to $100,000','sec',3,()=>[S.traits&&S.traits.includes('brokestart')&&S.cash>=1e5?1:0,1]],
+['fr1','🤝','Good on My Word','Pay your plug back after he fronts your first quarter','sec',1,()=>[S.fr1&&!(S.debt||[]).length&&S.day>S.fr1?1:0,1]],
+['back1','🚨','Give Me My Truck','Take your truck back from robbers','sec',2,()=>[c('back'),1]],
+['sneak1','🌙','Never Heard a Thing','Clean out a crew spot without a fight','sec',2,()=>[c('sneak'),1]],
+['broke','🪙','Down Bad','Wake up with $0 at level 10 or higher','sec',1,()=>[S.lvl>=10&&S.cash<=0?1:0,1]],
+['legit','🕊️','Got Out','Go legit and walk away','sec',3,()=>[S.legit?1:0,1]]
+].map(a=>({id:a[0],i:a[1],n:a[2],h:a[3],g:a[4],t:a[5],f:a[6],old:a[7],m:a[8]}));
+const PT=[0,10,25,50],TN=['','Bronze','Silver','Gold'],TT=[[0,'Nobody'],[60,'New Face'],[150,'Corner Boy'],[300,'Shooter'],[500,'Shot Caller'],[800,'Kingpin'],[1200,'The Hustle']];
+let D=null;const db=()=>{if(!D)D=f(()=>JSON.parse(localStorage.getItem('tl-ach')),null)||{};return D},put=()=>{try{localStorage.setItem('tl-ach',JSON.stringify(D))}catch(e){}};
+const pts=()=>A.reduce((n,a)=>n+(db()[a.id]?PT[a.t]:0),0),cntA=()=>A.filter(a=>db()[a.id]).length,title=()=>{const p=pts();let r=TT[0];TT.forEach(t=>{if(p>=t[0])r=t});return r},nextT=()=>TT.find(t=>t[0]>pts());
+/* ---------- check: quiet, at most once every 2 seconds ---------- */
+let last=0,Q=[],busy=0;
+function check(force){if(!S||!S.char||S.ph||window.FF||window.__sim90||window.DEVFF)return;const n=Date.now();if(!force&&n-last<2000)return;last=n;const got=[];A.forEach(a=>{if(db()[a.id])return;const v=f(()=>a.f(),[0,1]);if(!v||!(v[0]>=v[1]))return;db()[a.id]={t:n,c:S.char,d:S.day,l:f(()=>S.custom&&S.custom.name,'')||''};got.push(a)});
+ if(!got.length)return;put();if(got.length>3)Q.push({many:got.length});else got.forEach(a=>Q.push(a));pop()}
+function pop(){if(busy||!Q.length)return;if(typeof mgOn!=='undefined'&&mgOn||$('dl275')||$('op291')){setTimeout(pop,1500);return}busy=1;const a=Q.shift(),o=$('ap293')||document.body.appendChild(Object.assign(document.createElement('button'),{id:'ap293',type:'button'}));o.className='t'+(a.many?3:a.t);o.setAttribute('aria-live','polite');
+ o.innerHTML=a.many?`<i>🏆</i><span><small>Achievements unlocked</small><b>${a.many} from this life</b></span>`:`<i>${a.i}</i><span><small>Achievement unlocked</small><b>${E(a.n)}</b></span><em>+${PT[a.t]}</em>`;const T=$('toast');o.style.setProperty('--up',T&&T.getBoundingClientRect().height>0&&+getComputedStyle(T).opacity>.1&&innerWidth<700?T.offsetHeight+10+'px':'0px');o.hidden=false;o.classList.remove('go');void o.offsetWidth;o.classList.add('go');o.onclick=()=>{o.hidden=true;open(a.many?null:a.g)};f(()=>sfx('win'));setTimeout(()=>{o.hidden=true;busy=0;pop()},4200)}
+/* ---------- the page ---------- */
+let tb='all';const num=(v,m)=>m?money(Math.max(0,Math.round(v))):Math.max(0,Math.round(v)).toLocaleString('en-US');
+function card(a){const d=db()[a.id],sec=a.g==='sec'&&!d,v=!d&&S&&S.char&&!S.ph?f(()=>a.f(),[0,1]):[0,1],p=d?1:Math.max(0,Math.min(1,v[0]/v[1]));const who=d?(d.l||f(()=>CHARS.find(c=>c.id===d.c).name,'')):'';
+ return `<div class="ac293 t${a.t} ${d?'on':''}"><i>${sec?'❔':a.i}</i><div><b>${sec?'???':E(a.n)}</b><small>${sec?'Keep playing. You will know when you get it.':E(a.h)}</small>${d?`<u>Unlocked ${new Date(d.t).toLocaleDateString('en-US',{month:'short',day:'numeric'})}${who?' as '+E(who):''}</u>`:!sec&&v[1]>1?`<span class="pb293"><q style="width:${p*100}%"></q></span><u>${num(Math.min(v[0],v[1]),a.m)} of ${num(v[1],a.m)}</u>`:''}</div><em>${TN[a.t]}<br>${PT[a.t]}</em></div>`}
+function draw(){const w=$('ach293');if(!w)return;const L=(tb==='all'?A:tb==='got'?A.filter(a=>db()[a.id]):A.filter(a=>a.g===tb)).slice().sort((a,b)=>!!db()[b.id]-!!db()[a.id]),n=nextT(),p=pts(),t0=title();
+ w.querySelector('.hd293').innerHTML=`<div><b>${cntA()}<span> of ${A.length}</span></b><small>unlocked</small></div><div class="ti293"><b>${t0[1]}</b><span class="pb293"><q style="width:${n?(p-t0[0])/(n[0]-t0[0])*100:100}%"></q></span><small>${n?`${n[0]-p} points to ${n[1]}`:'You got the top title'}</small></div>`;
+ w.querySelector('.tb293').innerHTML=[['all','🏆','All'],['got','✅','Unlocked'],...G].map(g=>`<button type="button" data-a293="t:${g[0]}" class="${g[0]===tb?'on':''}"><i>${g[1]}</i>${g[2]}${g[0]==='all'||g[0]==='got'?'':` <small>${A.filter(a=>a.g===g[0]&&db()[a.id]).length}/${A.filter(a=>a.g===g[0]).length}</small>`}</button>`).join('');
+ w.querySelector('.ls293').innerHTML=L.map(card).join('')||'<p>Nothing yet. Go make some noise.</p>'}
+function open(g){check(1);if($('ach293')){tb=g||tb;return draw()}tb=g||'all';const w=document.createElement('div');w.id='ach293';w.setAttribute('role','dialog');w.setAttribute('aria-label','Achievements');w.innerHTML='<header><h2>Achievements</h2><button type="button" data-a293="x" aria-label="Close">✕</button></header><div class="hd293"></div><div class="tb293"></div><div class="ls293"></div>';document.body.appendChild(w);draw();f(()=>sfx('tap'))}
+const shut=()=>{const w=$('ach293');if(w)w.remove()};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a293]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.a293;if(k==='x')shut();else if(k==='open'){const s=$('moreSheet');if(s)s.remove();open()}else if(k==='reset'){D={};put();$('modal').hidden=true;last=0;open()}else if(k==='test'){$('modal').hidden=true;render();Q.push(A[0],A[13],A[24]);pop()}else if(k.startsWith('t:')){tb=k.slice(2);draw();$('ach293').querySelector('.ls293').scrollTop=0}},true);
+document.addEventListener('keydown',e=>{if(!$('ach293'))return;const T=['all','got',...G.map(g=>g[0])];if(e.key==='Escape')shut();else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){tb=T[(T.indexOf(tb)+(e.key==='ArrowRight'?1:T.length-1))%T.length];draw()}else if(e.key==='ArrowDown'||e.key==='ArrowUp')$('ach293').querySelector('.ls293').scrollBy(0,e.key==='ArrowDown'?140:-140);else return;e.preventDefault();e.stopImmediatePropagation()},true);
+/* the old badge list stays as numbers for the score, but it does not pop or list itself anymore */
+try{achDay=function(){const X=X8();X.ach=X.ach||{};ACH.forEach(([n,g])=>{if(!X.ach[n]&&f(g,0))X.ach[n]=S.day});check(1)};badgesHTML=function(){return `<div class="row"><div class="info"><div class="t">🏆 Achievements</div><div class="s">${cntA()} of ${A.length} · ${title()[1]}</div></div><button class="btn go" data-a293="open">Open</button></div>`}}catch(e){console.error('293 old',e)}
+/* badges a save already earned carry over */
+function carry(){const a=f(()=>S.x8.ach,null);if(!a)return;let n=0;A.forEach(q=>{if(q.old&&a[q.old]&&!db()[q.id]){db()[q.id]={t:Date.now(),c:S.char,d:a[q.old]};n++}});if(n){put();Q.push({many:n});pop()}}
+let seen=null;try{const _r=render;render=function(){const r=_r.apply(this,arguments);f(()=>{if(S&&S.char&&!S.ph&&seen!==S){seen=S;carry()}check()});return r};const _c=checkEnd;checkEnd=function(){const r=_c.apply(this,arguments);f(()=>{if(S&&S.over)check(1)});return r}}catch(e){}
+/* ways in: main menu, More */
+new MutationObserver(l=>{const g=document.querySelector('#mcard .m93g2');if(g&&!g.querySelector('[data-a293]')){const b=document.createElement('button');b.className='btn';b.id='mhach';b.dataset.a293='open';b.textContent=`Achievements ${cntA()}/${A.length}`;g.appendChild(b)}
+ for(const m of l)for(const n of m.addedNodes)if(n.id==='moreSheet')setTimeout(()=>f(()=>{const b=n.querySelector('.mbox');if(b&&!b.querySelector('[data-a293]'))b.insertAdjacentHTML('beforeend','<button type="button" data-a293="open"><i>🏆</i>Achievements</button>')}),0)}).observe(document.body,{childList:true,subtree:true});
+const css=document.createElement('style');css.textContent=`
+#ap293{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px) + var(--up,0px));z-index:9300;display:flex;align-items:center;gap:11px;max-width:min(330px,calc(100vw - 24px));padding:9px 14px 9px 10px;border-radius:14px;border:2px solid var(--tc);background:#131017;color:#fff;box-shadow:0 8px 26px #000b;text-align:left;cursor:pointer;font:inherit}#ap293[hidden]{display:none}#ap293.go{animation:ap293 4.2s linear both}@keyframes ap293{0%{transform:translateX(115%)}6%,94%{transform:none}100%{transform:translateX(115%)}}#ap293 i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:24px;background:#2a2433;box-shadow:0 0 0 2px var(--tc)}#ap293 small{display:block;font-size:11.5px;color:var(--tc);font-weight:700}#ap293 b{display:block;font-size:16px;line-height:1.2}#ap293 em{font-style:normal;font-weight:800;color:var(--tc)}
+.t1{--tc:#d08a52}.t2{--tc:#c3cad6}.t3{--tc:#ffcc3d}
+#ach293{position:fixed;inset:0;z-index:9200;display:flex;flex-direction:column;gap:11px;background:#0d0b11;color:var(--fg,#f3efe6);padding:calc(12px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) 0 calc(14px + env(safe-area-inset-left,0px))}#ach293>*{width:100%;max-width:1080px;margin:0 auto}#ach293 header{display:flex;align-items:center;justify-content:space-between}#ach293 h2{margin:0;font:400 30px/1 var(--display);color:var(--accent)}#ach293 header button{width:44px;height:44px;border-radius:11px;border:1px solid var(--line);background:#1b1822;color:inherit;font-size:17px;cursor:pointer}
+.hd293{display:flex;gap:20px;align-items:center;background:#1b1822;border-radius:14px;padding:12px 16px}.hd293 b{display:block;font:400 30px/1.05 var(--display)}.hd293 b span{font-size:19px;color:var(--dim)}.hd293 small{color:var(--dim);font-size:12.5px}.ti293{flex:1;min-width:0}.ti293 b{font-size:22px;color:var(--accent)}.pb293{display:block;height:7px;border-radius:9px;background:#322b3d;overflow:hidden;margin:5px 0 4px}.pb293 q{display:block;height:100%;background:var(--accent);quotes:none}.pb293 q::before,.pb293 q::after{content:none}
+.tb293{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;flex:none}.tb293::-webkit-scrollbar{display:none}.tb293 button{flex:none;min-height:44px;border:1px solid var(--line);border-radius:11px;background:#17141d;color:inherit;font:600 13.5px var(--body,inherit);padding:0 13px;cursor:pointer}.tb293 i{font-style:normal;margin-right:5px}.tb293 small{opacity:.65}.tb293 .on{background:var(--accent);color:#1a1408}
+.ls293{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:9px;align-content:start;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}.ac293{display:flex;gap:12px;align-items:center;background:#17141d;border-radius:13px;padding:11px 13px;border:1px solid #2a2433}.ac293>i{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:26px;background:#221d2b;filter:grayscale(1) brightness(.6)}.ac293>div{flex:1;min-width:0}.ac293 b{display:block;font-size:15.5px}.ac293 small{display:block;font-size:13px;line-height:1.3;color:var(--dim)}.ac293 u{display:block;text-decoration:none;font-size:12px;color:var(--dim);margin-top:3px}.ac293 em{flex:none;font-style:normal;text-align:right;font-size:12px;line-height:1.3;color:var(--tc);opacity:.55}
+.ac293.on{border-color:var(--tc);background:#1f1a26}.ac293.on>i{filter:none;box-shadow:0 0 0 2px var(--tc)}.ac293.on em{opacity:1;font-weight:700}.ac293.on u{color:var(--tc)}
+@media (min-width:1000px) and (min-height:501px){#ap293{bottom:70px;right:20px}}
+@media (max-height:500px) and (orientation:landscape){#ap293{bottom:12px}#ach293{gap:7px;padding-top:8px}#ach293 h2{font-size:23px}.hd293{padding:7px 14px}.hd293 b{font-size:22px}.hd293>div:first-child{display:flex;gap:7px;align-items:baseline}}
+body.lite286 #ap293.go{animation:none}`;document.head.appendChild(css);
+window.L293={A,open,check,pop,pts,title,q:a=>{Q.push(a);pop()}};
+f(()=>TUT.push(['Achievements','The trophy page is on the main menu, in ☰ More and in the Me tab. It counts everything you ever did in any life, not just this save. When you earn one it pops up in the bottom right corner, and you can tap it to see the page. Bronze is 10 points, silver 25, gold 50, and points raise your title.']));
+try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const c=$('mcard');if($('d293'))return;const d=document.createElement('div');d.id='d293';d.innerHTML='<div class="sec">Achievements (new)</div><div class="btns"><button class="btn" data-a293="open">Open the page</button><button class="btn" data-a293="test">Show 3 corner pops</button><button class="btn" data-a293="reset">Wipe my achievements</button></div>';c.appendChild(d)})}}catch(e){}
+})();
+</script>

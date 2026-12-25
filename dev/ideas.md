@@ -188,7 +188,7 @@ Replaces the separate Ball out and stash lists. One system, three screens:
 - Tease the Empire early: Lil Dre shows the map with 8 cities.
 - Bug to fix with it: on phones tutorial step 8 "tap Buy" sits on top of the Buy button.
 
-## ACHIEVEMENTS (Chris, Dec 25: "We need achievements") - WAITING ON "build"
+## ACHIEVEMENTS (Chris, Dec 25: "We need achievements", own page, pop in the bottom right corner) - BUILT Dec 25 (v232o), except: rewards (outfits, chains, paint, gold frame), a set per character, share card
 - Today: ACH list of plain badge names in the Me tab, per life only. Upgrade that, do not add a second system.
 - Own page from the main menu and Me tab: groups (Street, Money, Empire, Love and life, Music, Jail, OGs, Secret), picture or icon, how to get it, progress bar, gray until earned, count on top.
 - Saved for the PLAYER across all lives, not one save. Existing badges carry over.
