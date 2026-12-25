@@ -648,3 +648,5 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - skin289 (v232f, silent): THE EMPIRE part one. Unlock call at level 6 (16+, stash house, 1 block; level 10+ gets it anyway). Desk = map, cameras (2 spots), money (level 10), laptop. Types: stash, grow, chop, trap (cities only), studio. S.emp.sp. Pictures drop into PIC{} at the top of skin289. Also: tips no longer block taps while the desk is open, "You're a The Connect" fixed, Euro's clean $250 is clean now.
 
 - v232g (silent): OG testers + 3 officers use Gemini painted portraits (og_cut.py). Scenes came back with the wrong people, waiting on a reprint from OG-scenes-prompt.txt.
+
+- v232h (silent): Sdozier41 uses the look he posted (locs, freckles, dark hoodie, two chains). Painted one comes as IMAGE 3 of OG-scenes-prompt.txt.
