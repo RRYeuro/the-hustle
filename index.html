@@ -445,7 +445,7 @@ function paneBlock(){
     const p=plugPrice('buy',g), sp=plugPrice('sell',g);
     const have=S.inv[g.id], of=S.offer[S.at][g.id];
     const val=street(g)*gmult(of.q), tag=p<val*.85?'<span class="chip mine">Deal</span>':p>val*1.15?'<span class="chip war">Overpriced</span>':'';
-    const ttag=of.tip?` <span class="chip here">New load · ${Math.round((1-of.tip)*100)}% off</span>`:'';
+    const ttag=of.tip?` <span class="chip here">New load${of.tip<1?` · ${Math.round((1-of.tip)*100)}% off`:''}</span>`:'';
     const dm=demand(S.at,g.id),dtag=ttag+(dm>=1.4?' <span class="chip here">Hot right now</span>':dm>1?' <span class="chip mine">In demand</span>':dm<1?' <span class="chip">Low demand</span>':'');
     const look=is('shade')&&of.fake?` <span class="chip war">Looks like ${FAKE[g.id]}</span>`:'';
     const carry=!recd&&(P.carries.includes(g.id)||offMenu(S.at,g.id));
@@ -453,7 +453,7 @@ function paneBlock(){
     if(!carry&&!have&&!held)return '';
     const no=!carry;
     return `<div class="row">${drugPic(g.id,34)}<div class="info" style="min-width:0"><div class="t">${g.name}${!no&&of.v&&String(grade(of.q,g)).toLowerCase()!==String(of.v).toLowerCase()?` <span style="color:var(--dim);font-weight:400">· ${of.v}</span>`:''} ${no?(held?`<span class="chip mine">Holding ${amt(held,g)} for you</span>`:recd?`<span class="chip">Not holding any</span>`:`<span class="chip">${plugFem(S.at)?'She':'He'} don't carry it</span>`):`<span title="what ${plugFem(S.at)?'she':'he'} says">${plugFem(S.at)?'Says':'Says'}:</span> ${gchip(of.q,g)} ${tag}${look}`}${dtag}</div>
-      <div class="s">${!no?(stockOf(S.at,g)>=g.step?`${plugFem(S.at)?'She':'He'} got ${amt(stockOf(S.at,g),g)} · `:'<b style="color:var(--blood)">Sold out today</b> · '):''}Street ~${money(street(g))} · You got ${have?amt(have,g):'0'}${have?` (${grade(S.q[g.id],g)})`:''}${have?(S.paid[g.id]?` · paid ~${money(S.paid[g.id])}`:' · got it free'):''}${have?` · ${!P.carries.includes(g.id)&&P.lvl==='Low'?'plug won\'t take it':`plug pays ${money(sp)}${!P.carries.includes(g.id)?' (30% less, '+(plugFem(S.at)?'she':'he')+' don\'t carry it)':''}`}, Js pay ~${money(Math.round(plugPrice('sell',g,true)*1.55*(is('val')?1.1:1)*(checkDay()?1.15:1)))}`:''}</div></div>
+      <div class="s">${!no?(stockOf(S.at,g)>=g.step?`${plugFem(S.at)?'She':'He'} got ${amt(stockOf(S.at,g),g)} · `:'<b style="color:var(--blood)">Sold out today</b> · '):''}Street ~${money(no?street(g):Math.max(1,Math.round(val)))} · You got ${have?amt(have,g):'0'}${have?` (${grade(S.q[g.id],g)})`:''}${have?(S.paid[g.id]?` · paid ~${money(S.paid[g.id])}`:' · got it free'):''}${have?` · ${!P.carries.includes(g.id)&&P.lvl==='Low'?'plug won\'t take it':`plug pays ${money(sp)}${!P.carries.includes(g.id)?' (30% less, '+(plugFem(S.at)?'she':'he')+' don\'t carry it)':''}`}, Js pay ~${money(Math.round(plugPrice('sell',g,true)*1.55*(is('val')?1.1:1)*(checkDay()?1.15:1)))}`:''}</div></div>
       <div class="price ${cls}">${no?'<span style="color:var(--dim)">—</span>':money(p)}</div>
       <div class="btns"><button class="btn green" data-a="buy" data-g="${g.id}" ${carry&&!locked&&stockOf(S.at,g)>=g.step?'':'disabled'}>Buy</button>
       <button class="btn" data-a="sell" data-g="${g.id}" ${have&&!burnt?'':'disabled'}>Sell</button></div></div>`;
@@ -7125,7 +7125,7 @@ function ckReport(){try{ckState()}catch(e){}const done=CKL.filter(x=>{try{return
 $('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||b.onclick||!$('mcard').contains(b))return;sfx('tap');try{act(b.dataset.a,b)}catch(err){console.error(err)}});
 $('pane').onclick=e=>{sfx('tap');const pp=e.target.closest('.mapp');if(pp)return openPlace(pp.dataset.p);const m=e.target.closest('.mapb');if(m){if(m.dataset.a==='go')act('go',m);return}const b=e.target.closest('button[data-a]');if(b&&!b.disabled){let ak=null;try{ak=ACTART[b.dataset.a+(b.dataset.k?':'+b.dataset.k:'')]||ACTART[b.dataset.a]||null}catch(_){};const top=S&&S.log&&S.log[0];let pk=null;try{if(b.closest('#pane'))pk=artFor(b)}catch(_){}act(b.dataset.a,b);try{if(pk&&$('modal').hidden)setTimeout(()=>{try{if($('modal').hidden)artPop(pk)}catch(_){}},80)}catch(_){}const nw=S&&S.log&&S.log[0];if(nw&&nw!==top&&$('modal').hidden){if(ak&&ARTX(ak)&&!(ak===_apk&&Date.now()-_apt<2500)){_apk=ak;_apt=Date.now();modal(`${a2(ak,340)}<p>${esc(nw.t)}</p><div class="btns"><button class="btn go" id="apk">OK</button></div>`);$('apk').onclick=close}else toast(nw.t)}}};
 $('retire').onclick=()=>{modal(`${a2('retire',320)}<h2>Retire your career?</h2><p>This ends the run and shows your final score. You cannot undo it.</p><div class="btns"><button class="btn red" id="rok">Retire</button><button class="btn" id="rno">Keep playing</button></div>`);$('rok').onclick=()=>{$('modal').hidden=true;S.over=true;checkEnd()};$('rno').onclick=close};
-const BUILD='v232';
+const BUILD='v233';
 const DISCORD_INVITE='https://discord.gg/bVsvWzbGW';const OG_UNTIL=Infinity;
 
 

@@ -669,3 +669,5 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 
 - v232p (silent): FIRST WEEK (skin294). Goal bar shows one next step with a Show me button that lights up the real button: first money, (pay your plug if fronted), re-up, school, talk to somebody, bold move, stack $600. S.wk1, runs while S.o291 is set, day 16 or less, not sandbox. Then unknown number texts again. Also: Yesterday box repeated lines two days in a row (fixed), 2 lines max in week one, no phone texts in it. First missed school day is a warning, not -7. "Weekend almost over" text only sometimes.
 - v232q (silent): logic pass. Front can only be taken once on a double tap. Can't sell a spot while it's being hit. Truck never loads more than you got.
+
+- v233 bump (Dec 25): THE EMPIRE. Poster = og_all from behind. Plug screen: Street price is now for that exact batch, so Deal and Overpriced always match it; New load only shows a percent when there is one.
