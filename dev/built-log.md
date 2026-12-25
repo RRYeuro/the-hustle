@@ -654,3 +654,5 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v232i (silent): Ricky asked for a black hat, done. Shilla asked for: bald, dark skin, full beard, salt and pepper goatee, gold ankh, black suit with gold trim. Swap skin276 A.face, shilla0, shilla1, ship when IMAGE ONE comes back (panels 4,2,3,5; 6 = the first phone call; 1 = np_dozier).
 
 - v232j (silent): OG scenes live (art/og_*.webp, sliced by og_scenes.py) when they have something for you, Kessler scene on stops, group picture for meeting all 14, OGs you met text you when they are out. Shilla new look everywhere (art/sh_*). Sdozier painted. fdrwetr feeds you now, Sdozier pays you to move a car. Front group shot not used: it repeats some people and misses others.
+
+- v232k (silent): Empire art live. On a computer: painted desk (em_desk) with the live screens fitted into the monitors, pick one to pull it up; starter kitchen laptop (em_start) until 2 spots or level 10. Painted US map, building outsides, camera insides, attack pictures, city skylines. em_s_* story scenes: only "plug" used so far; sit, truck, tail, robbed, take, feds, top wait for part two.
