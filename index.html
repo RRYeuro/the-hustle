@@ -3876,7 +3876,7 @@ function hotwireGame(done){mgOn=true;const R=3,cols=['#e8504a','#f5b72a','#4aa3e
   modal(`<h2>Hotwire it</h2><p id="hm" class="s" style="text-align:center;min-height:20px"></p><div id="hw" style="position:relative;height:84px">${cols.map((c,i)=>`<button class="btn" id="hv${i}" style="position:absolute;top:8px;width:26%;height:64px;left:${X[i]}%;transition:left .22s;background:${c};border-color:${c};color:#0b0b10;font-size:22px"></button>`).join('')}</div><p id="hs" class="s" style="text-align:center">Round 1 of ${R}</p>`);
   const up=()=>{for(let i=0;i<3;i++){const b=$('hv'+i);if(b)b.style.left=X[pos[i]]+'%'}},alive=()=>mgOn&&$('hw');
   const round=()=>{can=0;live=rnd(0,2);$('hm').textContent='Watch the live wire.';$('hv'+live).textContent='⚡';
-    setTimeout(()=>{if(!alive())return;$('hv'+live).textContent='';$('hm').textContent='Shuffling...';let n=4+r*2+(S.sk.smarts<3?1:0),sp=Math.max(230,420-S.sk.smarts*14-r*30);
+    setTimeout(()=>{if(!alive())return;$('hv'+live).textContent='';$('hm').textContent='Shuffling...';const st=window._st297&&window.L297?Math.min(9,L297.n()):0;let n=4+r*2+(S.sk.smarts<3?1:0)+Math.floor(st/3),sp=Math.max(200,(st||window._st297?430+(S.sk.smarts-3)*10:420-S.sk.smarts*14)-r*30-st*14);
       const sw=()=>{if(!alive())return;if(n--<=0){can=1;$('hm').textContent='Which one is live?';return}let a=rnd(0,2),b=(a+rnd(1,2))%3;const t=pos[a];pos[a]=pos[b];pos[b]=t;up();setTimeout(sw,sp)};sw()},1100)};
   for(let i=0;i<3;i++)$('hv'+i).onclick=()=>{if(!can||!alive())return;can=0;const hit=i===live;if(hit)ok++;$('hv'+live).textContent='⚡';$('hm').textContent=hit?'Spark.':'Wrong wire.';r++;
     setTimeout(()=>{if(!alive())return;if(r>=R){mgOn=false;$('modal').hidden=true;return done(ok>=2)}$('hs').textContent='Round '+(r+1)+' of '+R;round()},800)};
@@ -8446,14 +8446,14 @@ const ch=p=>Math.random()<p;
 /* ---------- Sort: tap 1 to 16 in order ---------- */
 function sortGame(o,done){o=o||{};const N=o.n||16,TL=Math.max(8,(o.sec||22)+sm()*.6-strs()*2)*1000,ttl=o.title||'Sort it';
  gate(ttl,(o.txt?o.txt+' ':'')+'Tap the numbers 1 to '+N+' in order before the bar runs out. A wrong tap costs you a second. Keyboard: arrow keys move the box, Enter or Space picks, Esc gives up. Street Smarts gives you more time.',()=>{
-  mgOn=true;const ord=Array.from({length:N},(_,i)=>i+1).sort(()=>Math.random()-.5);let next=1,cur=0,pen=0,over=false,raf=0,lastBad=0;const t0=performance.now();
+  mgOn=true;const ord=Array.from({length:N},(_,i)=>i+1).sort(()=>Math.random()-.5);let next=1,wr=0,cur=0,pen=0,over=false,raf=0,lastBad=0;const t0=performance.now();
   modal(`<h2>${ttl}</h2><div class="bar" style="height:8px"><i id="srt" style="width:100%;background:var(--heat)"></i></div><div class="sr27" id="srg">${ord.map((n,i)=>`<button class="btn${i?'':' cu'}" data-sr="${i}">${n}</button>`).join('')}</div><p id="srm" class="s" style="text-align:center">Next: <b>1</b></p><div class="btns" style="justify-content:center"><button class="btn" id="srx">Give up</button></div>`);
   const bs=[...el('srg').children];
   const stop=()=>{over=true;mgOn=false;document.removeEventListener('keydown',kd,true);cancelAnimationFrame(raf)};
   const fin=ok=>{if(over)return;stop();el('modal').hidden=true;done(!!ok)};
   const pickT=i=>{if(over)return;const b=bs[i];if(!b||b.classList.contains('dn'))return;
    if(ord[i]===next){b.classList.add('dn');next++;if(next>N)return fin(true);el('srm').innerHTML='Next: <b>'+next+'</b>'}
-   else{const n=performance.now();if(n-lastBad<250)return;lastBad=n;pen+=1000;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),200)}};
+   else{const n=performance.now();if(n-lastBad<250)return;lastBad=n;pen+=1000;wr++;if(o.miss){el('srm').innerHTML='Next: <b>'+next+'</b> · Wrong taps '+wr+' of '+o.miss;if(wr>=o.miss)return fin(false)}b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),200)}};
   const mv=d=>{bs[cur].classList.remove('cu');cur=(cur+d+N)%N;bs[cur].classList.add('cu')};
   function kd(e){if(e.ctrlKey||e.metaKey||e.altKey)return;if(!el('srg')){stop();return}e.preventDefault();e.stopPropagation();const k=e.key;
    if(k==='ArrowLeft')mv(-1);else if(k==='ArrowRight')mv(1);else if(k==='ArrowUp')mv(-4);else if(k==='ArrowDown')mv(4);
@@ -8592,7 +8592,7 @@ window.l27Scam=function(fin){
  modal(`${art('g_phone')}<h2>He dropped his phone</h2><p>The buyer left his phone on the seat. His money app is still logged in behind the lock screen.</p><p class="s" style="color:var(--dim)">Break in and you can send yourself what is in there. Take too long and the account gets flagged.</p><div class="btns"><button class="btn red" id="l27a">Break into it</button><button class="btn" id="l27b">Leave it</button></div>`);
  el('l27b').onclick=()=>{el('modal').hidden=true;fin('')};
  el('l27a').onclick=()=>{el('modal').hidden=true;sortGame({title:'Break into the phone',txt:'Beat the lock screen before the account flags.',sec:20,art:'g_phone'},ok=>{if(ok){const v=rnd(300,1500);S.cash+=v;heatUp(4);fin(` You got into his phone and sent yourself ${money(v)} more. Dirty.`)}else{heatUp(6);fin(' You tried his phone, but the account flagged and locked. Heat +6.')}})}};
-window.l27Car=function(hot,cb){if(!(forced()||ch(.5)))return hot(cb);sortGame({title:'Bypass the ignition',txt:'This one is push to start. Sort the ignition wiring to bypass it.',sec:22,art:'g_hotwire'},cb)};
+window.l27Car=function(hot,cb){if(!(forced()||ch(.5)))return hot(cb);sortGame({title:'Bypass the ignition',txt:(window._tx297||'')+'Push to start, so you have to bypass the ignition.'+(window.L297?` ${L297.miss()} wrong taps and the alarm goes off.`:''),sec:window.L297?L297.secs():22,miss:window.L297?L297.miss():0,art:'g_hotwire'},cb)};
 
 /* heist safes: half are keypad safes */
 try{const _sg=safeGame;safeGame=function(o,done){if(o&&o.title&&!o.dial&&(forced()||ch(.5)))return pinGame({title:o.title,txt:'This one has a keypad, not a dial.',tries:o.tumblers>=3?5:6,sec:o.tumblers>=3?45:50},done);return _sg.apply(this,arguments)}}catch(e){console.error('l27 safe',e)}
@@ -17669,5 +17669,39 @@ try{const _r=render;render=function(){f(soft);const r=_r.apply(this,arguments);f
 window.L296={gr,home};
 f(()=>TUT.push(['Grounded','When you are grounded you can still go to school, do chores, work your phone and lay low. Every chore takes a day off. After class, Go home is right at the top. Or go out the window at night and take your chances.']));
 try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const c=$('mcard');if(c.querySelector('#d296'))return;const d=document.createElement('div');d.id='d296';d.innerHTML='<div class="sec">Grounded (new)</div><div class="btns"><button class="btn">Ground me 3 days</button></div>';d.querySelector('button').onclick=()=>{S.grounded=S.day+3;$('modal').hidden=true;render()};c.appendChild(d)})}}catch(e){}
+})();
+</script><script id="skin297js">
+/* skin297: nothing sits on top of a mini game, lick pins leave the map when you take them, and striking cars gets harder the more you take. S.cs297 = cars struck this life */
+(function(){if(window._sk297)return;window._sk297=1;
+const $=i=>document.getElementById(i),f=(a,b)=>{try{const v=a();return v===undefined?b:v}catch(e){return b}},cl=(v,a,b)=>Math.max(a,Math.min(b,v)),sk=k=>(S.sk&&S.sk[k])||3;
+/* pop ups wait while you play. The class is on for any game and for the Start card */
+const busy=()=>(typeof mgOn!=='undefined'&&mgOn)||!!(!$('modal').hidden&&$('gst'))||!!$('dg295');
+setInterval(()=>f(()=>document.body.classList.toggle('mg297',busy())),120);
+const css=document.createElement('style');css.textContent=`body.mg297 #q278,body.mg297 #rd76,body.mg297 #toast,body.mg297 #sms,body.mg297 #hToast,body.mg297 #ap293{display:none!important}
+#modal:not([hidden])~#q278,body:has(#modal:not([hidden])) #q278,body:has(#modal:not([hidden])) .q278{pointer-events:none!important}
+#modal #mcard:has(#gst)>img,#modal #mcard:has(#gst)>div:first-child>img{height:min(150px,20vh)!important;min-height:0!important;max-height:none!important;width:100%!important;max-width:100%!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center 45%!important;display:block}
+#modal #mcard:has(#gst)>div:first-child:has(>img){height:auto!important;max-height:none!important;width:100%!important;aspect-ratio:auto!important}
+@media(max-height:700px){#modal #mcard:has(#gst)>img,#modal #mcard:has(#gst)>div:first-child>img{height:96px!important}}`;document.head.appendChild(css);
+/* pins: once you took it, it is gone */
+const took=k=>{if(k!=='car')return;const C=(S.lk59||{}).car;if(!C||!C.l)return;C.l=C.l.filter(b=>b!==S.at);C.x=(C.x||[]).concat(S.at)};
+let sig='';
+function pins(){const m=$('fm26');if(!m||tab!=='move')return;const L=window.l59spots?l59spots():[],full=f(()=>L285.full('lick',2),false),n=L.map(p=>p.k+p.bi);m.querySelectorAll('.lk59').forEach(b=>{if(full||!n.includes(b.dataset.lk59+b.dataset.bi))b.remove()})}
+try{const _r=render;render=function(){const r=_r.apply(this,arguments);f(pins);if($('modal').hidden&&!busy())window._st297=0;return r}}catch(e){}
+/* ---------- striking ---------- */
+const N=()=>S.cs297||0,easy=()=>S.char==='slick'?1:0;
+const TIER=()=>N()<2?['Easy one','No alarm worth worrying about.']:N()<5?['Regular car','Word is out, people park under lights now.']:N()<9?['Newer car','Factory alarm. Work fast.']:['The good stuff','Alarm, tracker, and somebody always watching.'];
+const secs=()=>Math.max(12,20-Math.min(8,Math.floor(N()*.9))+easy()*2),miss=()=>(N()<5?3:2)+easy(),seen=()=>cl(.1+N()*.025-(sk('smarts')-3)*.02-(S.char==='shade'?.06:0)-(f(()=>l82night(),false)?.05:0),.04,.35);
+function owner(cb){const him=22+Math.min(24,N()*2),w=pk(['The owner',"Somebody's uncle",'The owner and his cousin']);
+ modal(`<h2>Somebody came outside</h2><p>${w} is running at the car yelling. The engine is already on.</p><div class="btns" style="flex-direction:column;align-items:stretch"><button class="btn go" id="o97a">Pull off</button><button class="btn red" id="o97b">Get out and fight</button><button class="btn" id="o97c">Leave the car and run</button></div>`);
+ $('o97c').onclick=()=>{$('modal').hidden=true;S.heat=Math.min(100,S.heat+4);addStress(4);say('You left the car running and got out of there.');lickDone('You let it go','No car, but nobody got a good look at you. Heat +4.',false)};
+ $('o97a').onclick=()=>{$('modal').hidden=true;window.__laneChase=1;window.chaseWho='The owner';chase(c=>{if(c){S.heat=Math.min(100,S.heat+4);return cb(true)}gone('He cut you off and snatched the door open.')})};
+ $('o97b').onclick=()=>{$('modal').hidden=true;fightGame(myStr(),him,w,win=>{if(win){S.rep+=2;S.heat=Math.min(100,S.heat+8);say('You put him down and took the car anyway. Rep +2.');return cb(true)}gone('He was not letting that car go.')})}}
+function gone(t){const d=f(()=>vcut(rnd(10,22)),14);S.hp-=d;addStress(8);lickDone('He got his car back',`${t} −${d} health.`,false);f(()=>{const o=$('ok').onclick;$('ok').onclick=()=>{o();checkEnd()}})}
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+try{const _c=window.l27Car;window.l27Car=function(hot,cb){took('car');window._st297=1;const T=TIER();window._tx297=`${T[0]}. ${T[1]} `;return _c.call(this,hot,ok=>{window._st297=0;if(!ok)return cb(false);const s=seen(),got=()=>{S.cs297=N()+1;cb(true)};if(Math.random()<s&&!window.FF)return owner(got);got()})}}catch(e){console.error('297',e)}
+window.L297={secs,miss,seen,n:N,owner,took};
+f(()=>TUT.push(['Striking cars','The first couple of cars are easy. Every car you take after that is newer: less time, fewer wrong taps before the alarm goes, faster wires, and a better chance the owner comes outside. If he does you can pull off, fight him for it, or leave it. Slick gets more time and an extra mistake, Shade gets seen less, Street Smarts helps with everything, and night time is quieter.']));
+try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const c=$('mcard');if(c.querySelector('#d297'))return;const d=document.createElement('div');d.id='d297';d.innerHTML=`<div class="sec">Striking (new) · ${N()} cars</div><div class="btns"><button class="btn" data-d297="0">Reset to 0 cars</button><button class="btn" data-d297="10">Set 10 cars</button><button class="btn" data-d297="o">Owner comes outside</button></div>`;c.appendChild(d)})}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d297]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d297;$('modal').hidden=true;if(k==='o')return owner(()=>{lickDone('Got the whip','Dev test.',false)});S.cs297=+k;render()},true);
 })();
 </script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>

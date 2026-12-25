@@ -1,0 +1,35 @@
+<script id="skin297js">
+/* skin297: nothing sits on top of a mini game, lick pins leave the map when you take them, and striking cars gets harder the more you take. S.cs297 = cars struck this life */
+(function(){if(window._sk297)return;window._sk297=1;
+const $=i=>document.getElementById(i),f=(a,b)=>{try{const v=a();return v===undefined?b:v}catch(e){return b}},cl=(v,a,b)=>Math.max(a,Math.min(b,v)),sk=k=>(S.sk&&S.sk[k])||3;
+/* pop ups wait while you play. The class is on for any game and for the Start card */
+const busy=()=>(typeof mgOn!=='undefined'&&mgOn)||!!(!$('modal').hidden&&$('gst'))||!!$('dg295');
+setInterval(()=>f(()=>document.body.classList.toggle('mg297',busy())),120);
+const css=document.createElement('style');css.textContent=`body.mg297 #q278,body.mg297 #rd76,body.mg297 #toast,body.mg297 #sms,body.mg297 #hToast,body.mg297 #ap293{display:none!important}
+#modal:not([hidden])~#q278,body:has(#modal:not([hidden])) #q278,body:has(#modal:not([hidden])) .q278{pointer-events:none!important}
+#modal #mcard:has(#gst)>img,#modal #mcard:has(#gst)>div:first-child>img{height:min(150px,20vh)!important;min-height:0!important;max-height:none!important;width:100%!important;max-width:100%!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center 45%!important;display:block}
+#modal #mcard:has(#gst)>div:first-child:has(>img){height:auto!important;max-height:none!important;width:100%!important;aspect-ratio:auto!important}
+@media(max-height:700px){#modal #mcard:has(#gst)>img,#modal #mcard:has(#gst)>div:first-child>img{height:96px!important}}`;document.head.appendChild(css);
+/* pins: once you took it, it is gone */
+const took=k=>{if(k!=='car')return;const C=(S.lk59||{}).car;if(!C||!C.l)return;C.l=C.l.filter(b=>b!==S.at);C.x=(C.x||[]).concat(S.at)};
+let sig='';
+function pins(){const m=$('fm26');if(!m||tab!=='move')return;const L=window.l59spots?l59spots():[],full=f(()=>L285.full('lick',2),false),n=L.map(p=>p.k+p.bi);m.querySelectorAll('.lk59').forEach(b=>{if(full||!n.includes(b.dataset.lk59+b.dataset.bi))b.remove()})}
+try{const _r=render;render=function(){const r=_r.apply(this,arguments);f(pins);if($('modal').hidden&&!busy())window._st297=0;return r}}catch(e){}
+/* ---------- striking ---------- */
+const N=()=>S.cs297||0,easy=()=>S.char==='slick'?1:0;
+const TIER=()=>N()<2?['Easy one','No alarm worth worrying about.']:N()<5?['Regular car','Word is out, people park under lights now.']:N()<9?['Newer car','Factory alarm. Work fast.']:['The good stuff','Alarm, tracker, and somebody always watching.'];
+const secs=()=>Math.max(12,20-Math.min(8,Math.floor(N()*.9))+easy()*2),miss=()=>(N()<5?3:2)+easy(),seen=()=>cl(.1+N()*.025-(sk('smarts')-3)*.02-(S.char==='shade'?.06:0)-(f(()=>l82night(),false)?.05:0),.04,.35);
+function owner(cb){const him=22+Math.min(24,N()*2),w=pk(['The owner',"Somebody's uncle",'The owner and his cousin']);
+ modal(`<h2>Somebody came outside</h2><p>${w} is running at the car yelling. The engine is already on.</p><div class="btns" style="flex-direction:column;align-items:stretch"><button class="btn go" id="o97a">Pull off</button><button class="btn red" id="o97b">Get out and fight</button><button class="btn" id="o97c">Leave the car and run</button></div>`);
+ $('o97c').onclick=()=>{$('modal').hidden=true;S.heat=Math.min(100,S.heat+4);addStress(4);say('You left the car running and got out of there.');lickDone('You let it go','No car, but nobody got a good look at you. Heat +4.',false)};
+ $('o97a').onclick=()=>{$('modal').hidden=true;window.__laneChase=1;window.chaseWho='The owner';chase(c=>{if(c){S.heat=Math.min(100,S.heat+4);return cb(true)}gone('He cut you off and snatched the door open.')})};
+ $('o97b').onclick=()=>{$('modal').hidden=true;fightGame(myStr(),him,w,win=>{if(win){S.rep+=2;S.heat=Math.min(100,S.heat+8);say('You put him down and took the car anyway. Rep +2.');return cb(true)}gone('He was not letting that car go.')})}}
+function gone(t){const d=f(()=>vcut(rnd(10,22)),14);S.hp-=d;addStress(8);lickDone('He got his car back',`${t} −${d} health.`,false);f(()=>{const o=$('ok').onclick;$('ok').onclick=()=>{o();checkEnd()}})}
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+try{const _c=window.l27Car;window.l27Car=function(hot,cb){took('car');window._st297=1;const T=TIER();window._tx297=`${T[0]}. ${T[1]} `;return _c.call(this,hot,ok=>{window._st297=0;if(!ok)return cb(false);const s=seen(),got=()=>{S.cs297=N()+1;cb(true)};if(Math.random()<s&&!window.FF)return owner(got);got()})}}catch(e){console.error('297',e)}
+window.L297={secs,miss,seen,n:N,owner,took};
+f(()=>TUT.push(['Striking cars','The first couple of cars are easy. Every car you take after that is newer: less time, fewer wrong taps before the alarm goes, faster wires, and a better chance the owner comes outside. If he does you can pull off, fight him for it, or leave it. Slick gets more time and an extra mistake, Shade gets seen less, Street Smarts helps with everything, and night time is quieter.']));
+try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const c=$('mcard');if(c.querySelector('#d297'))return;const d=document.createElement('div');d.id='d297';d.innerHTML=`<div class="sec">Striking (new) · ${N()} cars</div><div class="btns"><button class="btn" data-d297="0">Reset to 0 cars</button><button class="btn" data-d297="10">Set 10 cars</button><button class="btn" data-d297="o">Owner comes outside</button></div>`;c.appendChild(d)})}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d297]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d297;$('modal').hidden=true;if(k==='o')return owner(()=>{lickDone('Got the whip','Dev test.',false)});S.cs297=+k;render()},true);
+})();
+</script>
