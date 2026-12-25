@@ -1,0 +1,26 @@
+<script id="skin296js">
+/* skin296: school and being grounded make sense together. The card says School when you are there, there is a way home, and the goal bar knows you are grounded. */
+(function(){if(window._sk296)return;window._sk296=1;
+const $=i=>document.getElementById(i),f=(a,b)=>{try{const v=a();return v===undefined?b:v}catch(e){return b}};
+const gr=()=>!!(S&&S.grounded>S.day&&S.sneakOK!==S.day&&S.home==='family'&&!S.pr),sch=()=>S&&S.place==='school'&&!S.pr&&!S.over;
+const nm=()=>S.par?S.par.name:'Your people',done=()=>S.classDay===S.day;
+/* the first two weeks of a new life: never more than 3 days at a time */
+function soft(){if(S&&S.o291&&S.day<=16&&S.grounded>S.day+3&&!S.djjG)S.grounded=S.day+3}
+function home(){const h=f(()=>homeBlock(),S.at),m=f(()=>S.at===4?L283.trip(h,'home','bus'):L283.trip(4,'school','bus'),15)||15;l82add(m);S.place=null;if(S.at!==h){window._mode283='car';window._skip296=1;S.at=h}S.ps283=null;tab='block';say(`Went home from school. ${m} min.`);f(()=>save());render();scrollTo(0,0)}
+function row(){const p=$('pane');if(!sch()||tab!=='block'||!p||p.querySelector('.h296'))return;const b=document.createElement('button');b.type='button';b.className='cf100 h296';b.dataset.h296='1';b.innerHTML=done()?`🔔 School is out${gr()?`. ${nm()} wants you straight home`:''} <span>Go home</span>`:`🚪 Leave without going to class <span>Go home</span>`;const h=p.querySelector('.ph257');if(h)h.after(b);else p.prepend(b)}
+function card(){const w=document.querySelector('.where');if(!w)return;w.classList.toggle('s296',!!sch());if(!sch())return;const n=$('here');n.innerHTML=`School<div class="s" style="font:500 13px/1.35 Inter,system-ui,sans-serif;margin-top:5px;color:#e9e3da">${done()?'Class is over.':'Doors close at 1 PM.'}${gr()?' You are grounded.':''}</div>`;const a=f(()=>L281.A.bg_school);if(a){w.style.backgroundImage=`linear-gradient(90deg,rgba(20,17,24,.92) 30%,rgba(20,17,24,.45)),url(${a})`;w.style.backgroundSize='cover';w.style.backgroundPosition='center 40%'}}
+/* the goal bar while you are grounded */
+function goal(){const m=$('mission');if(!m||!m.classList.contains('m294')||!gr())return;const c=f(()=>L294.cur());if(!c||c[0]==='school')return;const cd=S.choreDay===S.day,left=S.grounded-S.day,t=m.querySelector('.t'),s=m.querySelector('.s'),b=m.querySelector('[data-w294]');if(!t||!s||!b)return;
+ t.textContent=`Grounded, ${left} more day${left===1?'':'s'}`;s.textContent=sch()?done()?'Go home first':'Go to class, that is allowed':cd?'You did your chore. End the day, or text your plays to come to you':'Do a chore and it is one day less';delete b.dataset.w294;b.dataset.g296=sch()?done()?'home':'class':cd?'next':'chore'}
+const lit=(q,x)=>setTimeout(()=>{const e=[...document.querySelectorAll(q)].find(e=>!e.disabled&&e.getBoundingClientRect().width>0);if(!e)return toast(x.replace(/<[^>]+>/g,''));document.querySelectorAll('[data-l296]').forEach(z=>z.removeAttribute('data-l296'));e.dataset.l296=1;f(()=>e.scrollIntoView({block:'center'}));l73mini('[data-l296]',x)},350);
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('[data-h296]');if(h){e.preventDefault();e.stopPropagation();return home()}const b=e.target.closest&&e.target.closest('[data-g296]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.g296;
+ if(k==='home'){tab='block';render();return lit('.h296','Tap here and head home.')}if(k==='class'){tab='block';render();return lit('#pane [data-a="class"]','Tap <b>Go to class</b>.')}
+ if(k==='next'){S.place=null;tab='block';render();return lit('#pane [data-a="next"],[data-a="next"]','Tap <b>Next day</b>. Tomorrow is one day closer.')}
+ S.at=homeBlock();S.place='home';tab='block';render();setTimeout(()=>{if(!document.querySelector('[data-a="chore"]')){S.place=null;tab='crew';render()}lit('[data-a="chore"]','Pick a chore. It knocks a day off.')},80)},true);
+const css=document.createElement('style');css.textContent='.where.s296 #owner,.where.s296 .st290,.where.s296>div>*:not(.sec):not(#here){display:none!important}.h296{border-color:var(--accent)!important}.h296 span{color:var(--accent)!important;font-weight:700!important}';document.head.appendChild(css);
+try{const _r=render;render=function(){f(soft);const r=_r.apply(this,arguments);f(row);f(card);f(goal);return r}}catch(e){console.error('296',e)}
+window.L296={gr,home};
+f(()=>TUT.push(['Grounded','When you are grounded you can still go to school, do chores, work your phone and lay low. Every chore takes a day off. After class, Go home is right at the top. Or go out the window at night and take your chances.']));
+try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const c=$('mcard');if(c.querySelector('#d296'))return;const d=document.createElement('div');d.id='d296';d.innerHTML='<div class="sec">Grounded (new)</div><div class="btns"><button class="btn">Ground me 3 days</button></div>';d.querySelector('button').onclick=()=>{S.grounded=S.day+3;$('modal').hidden=true;render()};c.appendChild(d)})}}catch(e){}
+})();
+</script>

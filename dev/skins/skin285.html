@@ -15,9 +15,12 @@ function done(t,noLick){if(L285.next){const n=L285.next;L285.next=0;return m(n)}
 function t(n){if(S&&!S.over&&!S.pr&&n>0)l82add(n)}
 const po=()=>f(()=>S.at===PO_BI?0:2*L283.quick(PO_BI),60)||60;
 window.L285={t,m,done,count,full,po,next:0,left:(k,n)=>Math.max(0,cap(k,n)-(box()[k]||0))};
+/* time with people: the ones that never moved the clock. Matched on what the game just told you. */
+const PT=[[/^Kicked it with .*(Trust \+6|knows you now|Getting to know)/,40],[/^Spent a few hours with/,240],[/ curved you\./,10],[/^You and .* made it official|^You and .* are keeping it casual/,60],[/^Chilled with/,90],[/^Took .* out to eat/,120],[/^Bought .* something nice/,40],[/^Spent time with .* Stress/,90],[/^One night with|is on your side list now, and still/,180]];
+try{const _s=say;say=function(x){const q=typeof x==='string'&&S&&!S.pr&&!S.over&&!window.FF&&PT.find(z=>z[0].test(x));if(q){const n=q[1]>=180?q[1]:Math.round(q[1]*f(()=>L283.slow(),1)/5)*5;f(()=>t(n));if(n>=30)x+=` ${n%60?(n>60?Math.floor(n/60)+' hr ':'')+n%60+' min':n/60+' hr'}.`;arguments[0]=x}return _s.apply(this,arguments)}}catch(e){}
 /* 6 AM: no more work until you sleep */
 const up=()=>S&&!S.over&&!S.pr&&l82abs()>=l82end();
-const WK=/^(lick|heist|resp|show|rec|diss|rv_scout|hack|scam|chore|class|practice)$/;
+const WK=/^(lick|heist|resp|show|rec|diss|rv_scout|hack|scam|chore|class|practice|pkick|phook|pdate|gfdo|kidtime|flink)$/;
 try{const _l=lick;lick=function(){if(up())return L283.crash();return _l.apply(this,arguments)}}catch(e){}
 try{const _h=heist;heist=function(){if(up())return L283.crash();return _h.apply(this,arguments)}}catch(e){}
 try{const _a=act;act=function(a){if(WK.test(a||'')&&up())return L283.crash();return _a.apply(this,arguments)}}catch(e){}

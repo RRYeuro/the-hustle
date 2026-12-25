@@ -1,0 +1,95 @@
+<script id="skin295js">
+/* skin295: shooting dice for real. Hold to shake, let go to throw, the dice bounce off the wall and tumble. Same rules and odds as before. */
+(function(){if(window._sk295)return;window._sk295=1;
+const $=i=>document.getElementById(i),f=(a,b)=>{try{const v=a();return v===undefined?b:v}catch(e){return b}},cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),L=(a,b,t)=>a+(b-a)*t,EO=t=>1-Math.pow(1-cl(t),3),R=Math.random,pk=a=>a[Math.floor(R()*a.length)];
+const W=390,H=430,WY=152,GY=206,P=.9,SP=Math.sin(P),CP=Math.cos(P),SZ=46;
+const css=document.createElement('style');css.textContent=`#dg295{position:fixed;inset:0;z-index:70;background:#0c0910;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#dg295 .st{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line,#332d3a);flex:none;touch-action:none}#dg295 canvas{display:block;width:100%;height:100%}
+#dg295 .hd{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;font-weight:700}
+#dg295 .hd span{background:rgba(12,9,16,.82);border-radius:9px;padding:7px 11px;font-size:14px}#dg295 .hd .pt{background:#f5b82e;color:#17120a;font-size:17px}
+#dg295 .bb{position:absolute;right:9%;top:38.2%;max-width:62%;background:#fff;color:#17131c;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.3;font-weight:600}#dg295 .bb:after{content:"";position:absolute;right:16px;top:-9px;border:8px solid transparent;border-bottom-color:#fff;border-top:0;border-bottom-width:10px}
+#dg295 .nn{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:400 54px/1 Anton,Impact,sans-serif;color:#fff;text-shadow:0 4px 0 #0c0910,0 0 18px #000;pointer-events:none}#dg295 .nn small{display:block;font:700 16px/1.3 Inter,system-ui,sans-serif;margin-top:4px;text-shadow:0 2px 4px #000}
+#dg295 .nn.w{color:#5fd68a}#dg295 .nn.l{color:#ff6b5e}
+#dg295 .ct{width:100%;display:flex;flex-direction:column;gap:9px}#dg295 .ct p{margin:0;text-align:center;font-size:15px;min-height:42px;display:flex;align-items:center;justify-content:center;line-height:1.35}
+#dg295 .ct .btn{width:100%;min-height:52px;font-size:17px;touch-action:none}#dg295 .ct .rw{display:flex;gap:9px}#dg295 .ct .rw .btn{font-size:15px}
+@media(max-height:500px) and (orientation:landscape){#dg295{flex-direction:row}#dg295 .ct{width:min(300px,40vw)}#dg295 .ct .btn{font-size:14px;padding:8px}}`;document.head.appendChild(css);
+/* ---------- a die ---------- */
+const N={1:[0,1,0],6:[0,-1,0],2:[0,0,1],5:[0,0,-1],3:[1,0,0],4:[-1,0,0]},UV={1:[[1,0,0],[0,0,1]],6:[[1,0,0],[0,0,1]],2:[[1,0,0],[0,1,0]],5:[[1,0,0],[0,1,0]],3:[[0,0,1],[0,1,0]],4:[[0,0,1],[0,1,0]]};
+const o=.27,PIP={1:[[0,0]],2:[[-o,-o],[o,o]],3:[[-o,-o],[0,0],[o,o]],4:[[-o,-o],[o,o],[-o,o],[o,-o]],5:[[-o,-o],[o,o],[-o,o],[o,-o],[0,0]],6:[[-o,-o],[-o,0],[-o,o],[o,-o],[o,0],[o,o]]};
+const rot=(a,t)=>{const [x,y,z]=a,c=Math.cos(t),s=Math.sin(t),k=1-c;return [c+x*x*k,x*y*k-z*s,x*z*k+y*s,y*x*k+z*s,c+y*y*k,y*z*k-x*s,z*x*k-y*s,z*y*k+x*s,c+z*z*k]};
+const mm=(a,b)=>{const r=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)r.push(a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j]);return r},mv=(m,v)=>[m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]];
+const up=(n,yaw)=>mm(rot([0,1,0],yaw),n===1?rot([1,0,0],0):n===6?rot([1,0,0],Math.PI):n===2?rot([1,0,0],-Math.PI/2):n===5?rot([1,0,0],Math.PI/2):n===3?rot([0,0,1],Math.PI/2):rot([0,0,1],-Math.PI/2));
+const C8=[];for(const a of[-.5,.5])for(const b of[-.5,.5])for(const c of[-.5,.5])C8.push([a,b,c]);
+/* world: x right, y up, z to you. z 0 is the foot of the wall */
+const pr=(X,Y,Z)=>{const k=1+Z*.05;return [W/2+X*SZ*k,GY+(Z*SP-Y*CP)*SZ*k]};
+const foot=m=>Math.max(...C8.map(v=>-mv(m,v)[1]));
+function die(x,X,Y,Z,m,s){s=s||1;const pt=v=>pr(X+v[0]*s,Y+v[1]*s,Z+v[2]*s);
+ for(let n=1;n<=6;n++){const nn=mv(m,N[n]),d=nn[1]*SP+nn[2]*CP;if(d<=.01)continue;const u=mv(m,UV[n][0]),w=mv(m,UV[n][1]),q=(a,b,e)=>pt([0,1,2].map(i=>nn[i]*(e||.5)+u[i]*a+w[i]*b)),r=.41,c=.5,l=cl(.52+nn[1]*.42+nn[0]*-.1+nn[2]*.06,.4,1);
+  x.beginPath();[[-r,-c],[r,-c],[c,-c,c,-r],[c,r],[c,c,r,c],[-r,c],[-c,c,-c,r],[-c,-r],[-c,-c,-r,-c]].forEach((e,i)=>{const a=q(e[0],e[1]);if(e.length>2){const b=q(e[2],e[3]);x.quadraticCurveTo(a[0],a[1],b[0],b[1])}else x[i?'lineTo':'moveTo'](a[0],a[1])});x.closePath();
+  x.fillStyle=`rgb(${Math.round(252*l)},${Math.round(247*l)},${Math.round(236*l)})`;x.fill();x.lineWidth=2.2;x.lineJoin='round';x.strokeStyle='#1b151f';x.stroke();
+  x.fillStyle=n===1?'#c3271d':'#1b151f';const z=n===1?.13:.092;PIP[n].forEach(e=>{x.beginPath();for(let i=0;i<14;i++){const t=i/14*6.2832,a=q(e[0]+Math.cos(t)*z,e[1]+Math.sin(t)*z);x[i?'lineTo':'moveTo'](a[0],a[1])}x.fill()})}}
+function shade(x,X,Z,h,s){const a=pr(X+h*.12,0,Z),k=(s||1)*(1+h*.25);x.save();x.globalAlpha=cl(.42-h*.16,.08,.42);x.fillStyle='#000';x.beginPath();x.ellipse(a[0]+3,a[1]+3,SZ*.62*k,SZ*.42*k,0,0,7);x.fill();x.restore()}
+/* where a thrown die is at u 0..1 */
+function path(d,u){const h1=.36,z0=5.2,zw=.62;let X,Z,h;if(u<h1){const q=u/h1;X=L(d.x0,d.xw,q);Z=L(z0,zw,q);h=L(1.5,.7,q)+Math.sin(q*Math.PI)*.75}else{const q=EO((u-h1)/(1-h1));X=L(d.xw,d.x,q);Z=L(zw,d.z,q);h=u<.58?.7*(1-Math.pow((u-h1)/.22,2)):u<.76?Math.sin((u-.58)/.18*Math.PI)*.42:u<.88?Math.sin((u-.76)/.12*Math.PI)*.13:0}return [X,h,Z]}
+/* ---------- the spot ---------- */
+let BG=null;function ground(){if(BG)return BG;const c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.scale(2,2);const g=x.createLinearGradient(0,GY,0,H);g.addColorStop(0,'#6f6470');g.addColorStop(1,'#51485a');x.fillStyle=g;x.fillRect(0,GY,W,H);
+ x.fillStyle='#8b4a38';x.fillRect(0,WY,W,GY-WY);x.strokeStyle='#4a241c';x.lineWidth=2;let sd=7;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let r=0;r<4;r++){const y=WY+10+r*11.2;for(let i=-1;i<10;i++){const X=i*46+(r%2?23:0);x.fillStyle=`hsl(${12+rr()*6},${38+rr()*8}%,${33+rr()*9}%)`;x.fillRect(X,y,46,11.2);x.strokeRect(X,y,46,11.2)}}
+ x.fillStyle='#b9aeb0';x.fillRect(-4,WY-2,W+8,12);x.strokeStyle='#1b151f';x.lineWidth=2.5;x.strokeRect(-4,WY-2,W+8,12);x.beginPath();x.moveTo(0,GY);x.lineTo(W,GY);x.stroke();
+ x.strokeStyle='rgba(27,21,31,.42)';x.lineWidth=2;[[[0,300],[W,292]],[[96,GY],[40,H]],[[292,GY],[352,H]]].forEach(l=>{x.beginPath();x.moveTo(...l[0]);x.lineTo(...l[1]);x.stroke()});x.lineWidth=1.5;[[70,330,95,342,104,362,130,370],[300,240,312,256,306,270]].forEach(q=>{x.beginPath();x.moveTo(q[0],q[1]);for(let i=2;i<q.length;i+=2)x.lineTo(q[i],q[i+1]);x.stroke()});
+ for(let i=0;i<150;i++){x.fillStyle=rr()<.5?'rgba(255,240,220,.07)':'rgba(0,0,0,.13)';x.beginPath();x.arc(rr()*W,GY+4+rr()*(H-GY),.6+rr()*1.7,0,7);x.fill()}
+ const s=x.createLinearGradient(0,GY,0,GY+26);s.addColorStop(0,'rgba(0,0,0,.45)');s.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=s;x.fillRect(0,GY,W,26);const l=x.createRadialGradient(W/2,300,20,W/2,300,230);l.addColorStop(0,'rgba(255,196,110,.36)');l.addColorStop(1,'rgba(12,9,16,.34)');x.fillStyle=l;x.fillRect(0,GY,W,H);return BG=c}
+function bill(x,X,Y,r,a){x.save();x.translate(X,Y);x.rotate(r);x.scale(1,.72);x.globalAlpha=a==null?1:a;x.fillStyle='#7fae6b';x.strokeStyle='#1b151f';x.lineWidth=1.8;x.fillRect(-19,-9,38,18);x.strokeRect(-19,-9,38,18);x.strokeStyle='#4c7a40';x.lineWidth=1.2;x.strokeRect(-15.5,-5.8,31,11.6);x.fillStyle='#cfe3bd';x.beginPath();x.ellipse(0,0,4.6,4.6,0,0,7);x.fill();x.stroke();x.restore()}
+/* ---------- the game ---------- */
+const SAY={hi:['Put it down. Let me see something.','You sure you want this smoke?','Money on the ground, my boy.'],pt:n=>[`${n}? You ain't hitting that.`,`${n} is the point. Good luck.`,`Aight, ${n}. Sweat a little.`],no:['Nope. Keep going.','That don\'t count.','You cold.','I can wait all day.'],l:['Run me mine!','Thank you for shopping.','Appreciate the donation.'],w:['Man, how you do that?','Let me see them dice.','Ain\'t no way.'],b:['Bro, that\'s all I had on me.'],s:['Nah, that hit my shoe. Roll it again.']};
+let G=null;
+function play(bet){f(()=>{$('modal').hidden=true});if(G)leave(1);S.cash-=bet;f(()=>cleanCash());f(()=>save());
+ const d=document.createElement('div');d.id='dg295';d.innerHTML=`<div class="st"><canvas></canvas><div class="hd"><span>Bet ${money(bet)}</span><span class="pt" hidden></span></div><div class="bb"></div><div class="nn"></div></div><div class="ct"></div>`;document.body.appendChild(d);
+ G={bet,d,c:d.querySelector('canvas'),pt:0,saved:false,st:'idle',t0:performance.now(),seed:Array.from({length:14},()=>[R(),R(),R()]),net:0,big:0};
+ size();talk(pk(SAY.hi));bar('First roll: 7 or 11 wins. 2, 3 or 12 loses.');requestAnimationFrame(loop)}
+function size(){if(!G)return;const ls=innerHeight<=500&&innerWidth>innerHeight,h=Math.min(ls?innerHeight-24:innerHeight-190,560),w=Math.min(ls?innerWidth*.55:innerWidth-24,h*W/H),q=G.d.querySelector('.st');q.style.width=w+'px';q.style.height=w*H/W+'px';const dp=Math.min(2.5,(window.devicePixelRatio||1)*1.2);G.c.width=Math.round(w*dp);G.c.height=Math.round(w*H/W*dp);if(!ls)G.d.querySelector('.ct').style.width=Math.max(w,Math.min(330,innerWidth-24))+'px';else G.d.querySelector('.ct').style.width=''}
+addEventListener('resize',size);
+const talk=t=>{const b=G.d.querySelector('.bb');b.textContent=t;b.hidden=!t},num=(t,s,c)=>{const n=G.d.querySelector('.nn');n.className='nn '+(c||'');n.innerHTML=t?`${t}<small>${s||''}</small>`:''};
+function bar(t){G.d.querySelector('.ct').innerHTML=`<p>${t}</p><button type="button" class="btn go" id="rl295">Hold to shake, let go to throw</button>`;const b=$('rl295');b.onpointerdown=e=>{e.preventDefault();f(()=>b.setPointerCapture(e.pointerId));shake()};b.onpointerup=b.onpointercancel=()=>toss();b.oncontextmenu=e=>e.preventDefault()}
+function shake(){if(!G||G.st!=='idle')return;G.st='shake';G.ts=performance.now();G.go=0;num('');const b=$('rl295');if(b)b.textContent='Let go!'}
+function toss(){if(!G||G.st!=='shake'||G.go)return;G.go=Math.max(performance.now(),G.ts+420)}
+function roll(){const a=1+Math.floor(R()*6),b=1+Math.floor(R()*6);const c=(R()-.5)*.9;G.r=[a,b];
+ G.D=[a,b].map((n,i)=>{const s=i?1:-1;return {n,x0:.5+s*.3,xw:c*1.4+s*(.55+R()*.35),x:c+s*(.78+R()*.5),z:2.15+R()*.95+(i?.25:0),yaw:R()*6.28,sp:9+R()*4,ax:[Math.cos(R()*.7-.35),0,Math.sin(R()*.7-.35)],dl:i*.05,hit:0}});G.st='fly';G.tf=performance.now();G.hands=performance.now();const q=$('rl295');if(q){q.disabled=true;q.textContent='Rolling'}talk('')}
+function land(){const [a,b]=G.r,t=a+b,p=G.pt,bad=p?t===7:t===2||t===3||t===12;
+ if(bad&&!G.saved&&R()<S.sk.luck*.02+(is('lucky')?.06:0)+(hasT('charm')?.03:0)){G.saved=true;G.st='idle';num(t,'It hit a shoe. Free roll.');talk(SAY.s[0]);say(`The dice hit a shoe on ${t}. Free roll. Luck is on your side.`);return bar('That one does not count. Go again.')}
+ if(!p){if(t===7||t===11)return end(true,`${t} on the first roll`);if(bad)return end(false,`${t} on the first roll`);G.pt=t;const e=G.d.querySelector('.pt');e.hidden=false;e.textContent=`Hit ${t}`;num(t,'That is your number now');talk(pk(SAY.pt(t)));G.st='idle';return bar(`Roll <b>&nbsp;${t}&nbsp;</b> again to win. A 7 loses.`)}
+ if(t===p)return end(true,`You hit your ${t}`);if(t===7)return end(false,'Seven. You lose');num(t,'Does not count');talk(pk(SAY.no));G.st='idle';bar(`Still need <b>&nbsp;${p}&nbsp;</b>. A 7 loses.`)}
+function end(win,m){const bet=G.bet;let gw=0;G.st='end';G.win=win;G.te=performance.now();if(win){gw=gWin(bet);S.cash+=bet+gw;addXP(2);G.net+=gw;G.big=Math.max(G.big,bet);say(`Won ${money(gw)} shooting dice.${gRem()<=0?' He ran out of money.':''}`);f(()=>sfx('win'))}else{G.net-=bet;addStress(3);say(`Lost ${money(bet)} shooting dice.`);f(()=>sfx('bad'))}
+ num(win?`+${money(gw)}`:`−${money(bet)}`,m,win?'w':'l');talk(win?gRem()<=0?SAY.b[0]:pk(SAY.w):pk(SAY.l));f(()=>save());const left=gRem();
+ G.d.querySelector('.ct').innerHTML=`<p>You got ${money(S.cash)}. ${left>0?`He got about ${money(left)} left to lose.`:'He is out of money for today.'}</p><button type="button" class="btn go" id="ag295" ${S.cash>=bet&&left>0?'':'disabled'}>Run it back, ${money(bet)}</button><div class="rw"><button type="button" class="btn" id="cb295" ${S.cash>=1&&left>0?'':'disabled'}>Change bet</button><button type="button" class="btn" id="dn295">Done</button></div>`;
+ $('ag295').onclick=()=>again(bet);$('cb295').onclick=()=>{const n=G.net,b=G.big;tick();leave(1);K={net:n,big:b};window.dice295?window.dice295():0};$('dn295').onclick=()=>leave()}
+let K=null;const tick=()=>f(()=>l82add(10));
+function again(bet){const n=G.net,b=G.big;if(f(()=>l82abs()>=l82end(),false)){leave(1);render();return L283.crash()}tick();leave(1);play(bet);G.net=n;G.big=b}
+function leave(q){if(!G)return;const g=G;G=null;g.d.remove();if(q)return;f(()=>close());render();if(g.net>0)setTimeout(()=>f(()=>winRisk(g.big,g.net,'dice')),50);f(()=>checkEnd())}
+/* ---------- drawing ---------- */
+const SM=()=>window.L281&&L281.img;
+function ppl(x,k,X,h,y){const m=f(()=>SM()('pp_'+k),null);if(!m)return;const w=h*m.width/m.height;x.drawImage(m,X-w/2,WY+8-h+(y||0),w,h)}
+function loop(now){if(!G)return;if(!G.d.isConnected){G=null;return}const x=G.c.getContext('2d'),t=(now-G.t0)/1000,k=G.c.width/W,won=G.st==='end'&&G.win,lost=G.st==='end'&&!G.win,te=G.st==='end'?(now-G.te)/1000:0;x.setTransform(k,0,0,k,0,0);x.fillStyle='#e6a66a';x.fillRect(0,0,W,H);
+ const b=f(()=>SM()('bg_park'),null);if(b){const w=W*1.12;x.drawImage(b,-W*.06,-86,w,w*b.height/b.width)}x.fillStyle='rgba(60,24,70,.26)';x.fillRect(0,0,W,WY);
+ const by=Math.sin(t*2)*1.6,hop=won?-Math.abs(Math.sin(te*7))*9:0,hp2=lost?-Math.abs(Math.sin(te*7))*8:0;ppl(x,won?'girl1':'girl0',84,won?128:112,by+hop+(won?0:2));ppl(x,lost?'friend1':'friend0',300,140,-by+hp2+2);
+ x.drawImage(ground(),0,0,W*2,H*2,0,0,W,H);
+ /* the money */
+ const nb=Math.min(7,3+Math.floor(Math.log10(Math.max(10,G.bet)))),mvd=G.st==='end'?EO((te-.35)/.8):0;for(let i=0;i<nb*2;i++){const s=G.seed[i%14],X=52+s[0]*46+(i%2?4:0),Y=242+s[1]*34,r=s[2]*2-1,TX=G.win?230+s[0]*70:300+s[0]*20,TY=G.win?H+30:WY-10;bill(x,L(X,TX,mvd),L(Y,TY,mvd)-(G.st==='end'?Math.sin(mvd*Math.PI)*40:0),r+mvd*2,mvd>=1?0:1)}
+ /* the dice */
+ let hx=286,hy=0,hr=0,hu=1;if(G.st==='fly'){const el=(now-G.tf)/1000,o=[];let all=true;G.D.forEach(d=>{const u=cl((el-d.dl)/1.5);if(u<1)all=false;const [X,h,Z]=path(d,u),q=u<.36?1:Math.pow(1-cl((u-.36)/.6),1.7),th=(u<.36?d.sp+(.36-u)*16:d.sp*q)*(u<.36?1:-1),m=mm(rot(d.ax,-th),up(d.n,d.yaw)),ft=foot(m);[.36,.58,.76].forEach((z,i)=>{if(u>=z&&d.hit<=i){d.hit=i+1;f(()=>sfx('tap'))}});o.push([Z,X,Math.max(ft,h+ft),Z,m,h])});o.forEach(e=>shade(x,e[1],e[3],e[5]));o.sort((a,b)=>a[0]-b[0]).forEach(e=>die(x,e[1],e[2],e[3],e[4]));hu=1-cl((el-.12)/.35);hy=-90*Math.sin(cl(el/.3)*Math.PI);hr=-.35*cl(el/.2);if(all&&!G.ld){G.ld=now}if(G.ld&&now-G.ld>230){G.ld=0;G.rest=G.D;land();if(!G)return}}
+ else if(G.rest&&G.st!=='shake'){const o=G.rest.slice().sort((a,b)=>a.z-b.z);o.forEach(d=>shade(x,d.x,d.z,0));o.forEach(d=>die(x,d.x,.5,d.z,up(d.n,d.yaw)))}
+ if(G.st==='shake'){hu=EO((now-G.ts)/160);const s=(now-G.ts)/1000;hy=Math.sin(s*31)*11;hr=Math.sin(s*24)*.07;if(Math.floor(s*8)!==G.rt){G.rt=Math.floor(s*8);f(()=>sfx('tap'))}}
+ else if(G.st==='idle'){hu=G.rest?0:EO(t/.4);hy=Math.sin(t*2.2)*3}else if(G.st==='end')hu=0;
+ if(hu>0){const h=230,m=f(()=>L281.hand('open'),null),Y0=H+h*.2+(1-hu)*h+hy;if(m){const w=h*m.width/m.height;x.save();x.translate(hx,Y0);x.rotate(hr);x.drawImage(m,-w/2,-h,w,h);x.restore()}
+  if(G.st!=='fly'){const sh=G.st==='shake',s=sh?(now-G.ts)/1000:0,cy=Y0-h*.53;[[-20,0],[21,-5]].forEach((q,i)=>{const px=hx+14+q[0]+(sh?Math.sin(s*37+i*2)*7:0),py=cy+q[1]-(sh?Math.abs(Math.sin(s*31+i*1.3))*15:0),Z=3.2,k2=1+Z*.05,X=(px-W/2)/(SZ*k2),Y=((GY-py)/(SZ*k2)+Z*SP)/CP;die(x,X,Y,Z,sh?mm(rot([.7,.3,.64],s*(17+i*6)),up(3+i,i)):up(3+i,.5+i*.7),.82)})}}
+ if(G.st==='shake'&&G.go&&now>=G.go)roll();requestAnimationFrame(loop)}
+/* ---------- keys ---------- */
+const inG=e=>G&&!e.metaKey&&!e.ctrlKey;
+addEventListener('keydown',e=>{if(!inG(e))return;const a=[' ','Enter','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Escape'];if(!a.includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;if(G.st==='end'){if(performance.now()-G.te<500)return;if(e.key==='Escape'||e.key==='ArrowLeft')return leave();const b=e.key==='ArrowDown'||e.key==='ArrowRight'?$('cb295'):$('ag295');if(b&&!b.disabled)b.click();return}if(e.key!=='Escape'&&e.key!=='ArrowDown'&&e.key!=='ArrowLeft'&&e.key!=='ArrowRight')shake()},true);
+addEventListener('keyup',e=>{if(!inG(e)||![' ','Enter','ArrowUp'].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();toss()},true);
+addEventListener('blur',()=>toss());
+window.L295={play,leave,G:()=>G,keep:()=>{const k=K;K=null;return k},set:(a,b)=>{G.r=[a,b]},roll:R};
+f(()=>TUT.push(['Shooting dice','Hold the button (or Space) to shake, let go to throw. The first roll wins on 7 or 11 and loses on 2, 3 or 12. Any other number becomes your number: roll it again before a 7. Luck, Lucky and the Charm trait can get you a free roll when a bad one hits a shoe. Sitting down takes about 40 minutes, every game after that is 10. Win big and somebody might follow you.']));
+try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const c=$('mcard');if(c.querySelector('#d295'))return;const d=document.createElement('div');d.id='d295';d.innerHTML='<div class="sec">Dice (new)</div><div class="btns"><button class="btn" data-d295="1">Shoot dice for $100</button></div>';c.appendChild(d)})}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d295]');if(!b)return;e.preventDefault();e.stopPropagation();if(S.cash<100)S.cash+=1000;play(100)},true);
+})();
+</script>

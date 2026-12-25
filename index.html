@@ -385,7 +385,7 @@ function readSlot(n){try{const s=JSON.parse(localStorage.getItem(slotKey(n)));if
 function load(n){const raw=readSlot(n||curSlot());if(!raw)return null;let s=null;try{s=migrate(raw);if(s&&!CHARS.find(c=>c.id===s.char))s=null}catch(e){console.error('load',e);s=null}if(s&&!s.slot)s.slot=n||curSlot();return s}
 
 /* ---------- render ---------- */
-function groundSend(){if(S&&S.par&&S.home==='family'&&S.grounded>S.day&&S.sneakOK!==S.day&&S.at!==homeBlock()&&!(S.at===4&&S.school==='in'&&S.classDay===S.day)){S.at=homeBlock();say(`${S.par.name} came and got you. You're grounded, so you're back at the house on ${BLOCKS[S.at]}.`)}}
+function groundSend(){if(S&&S.par&&S.home==='family'&&S.grounded>S.day&&S.sneakOK!==S.day&&S.at!==homeBlock()&&!(S.at===4&&S.school==='in'&&S.classDay===S.day)&&!(S.at===4&&S.place==='school')){S.at=homeBlock();S.meet=null;S.place=null;say(`${S.par.name} came and got you. You're grounded, so you're back at the house on ${BLOCKS[S.at]}.`)}}
 /*F2 heat tells you why*/
 const HEATWHY=[[/shipment|package|just dropped|landing|load of|drop/i,'drops'],[/chop|strip|flip/i,'the chop shop'],[/shoot|shot|fight|ambush|jumped|robbed/i,'violence'],[/posted|social|post\b/i,'posting'],[/lick|heist|stole|robbery|broke into/i,'licks'],[/trap/i,'the trap house'],[/sold|served|pulled up for|moved|weight/i,'selling'],[/cops|raid|warrant|officer|patrol/i,'police']];
 function heatSync(){try{if(!S||S.over||S.heat==null)return;if(S.hbase==null){S.hbase=S.heat;S.hsT=(S.log&&S.log[0]||{}).t;S.hsD=(S.log&&S.log[0]||{}).d;return}
@@ -4200,7 +4200,7 @@ function plugRevenge(k,bi){const nm=plugName(bi);S.rev=S.rev||{};
       else{S.hp=Math.max(5,S.hp-rnd(18,30));addStress(12);S.cash=Math.round(S.cash*.92);say(`${nm} beat you down and ${plugFem(bi)?'her':'his'} people took some cash.`);shResult('Beat down',`${nm} got the best of you. You lost some cash and some pride.`)}});return}}
 function plugActions(bi){const k=S.pk[bi]||{},kn=S.known.includes(bi),fem=plugFem(bi);const favCool=k.fav&&S.day-k.fav<3;
   const canHook=adult()&&(isF()?!fem:fem)&&kn&&S.trust[bi]>=50;const cool=k.hook&&S.day-k.hook<3;
-  return `<div class="btns" style="margin-top:6px"><button class="btn" data-a="pkick" data-i="${bi}" ${k.kick===S.day?'disabled':''}>${k.kick===S.day?'Kicked it today':'Kick it'}</button>${(S.recr&&S.recr[bi])?'':frontBtn(bi)}
+  return `<div class="btns" style="margin-top:6px"><button class="btn" data-a="pkick" data-i="${bi}" ${k.kick===S.day?'disabled':''}>${k.kick===S.day?'Kicked it today':'Kick it · 40 min'}</button>${(S.recr&&S.recr[bi])?'':frontBtn(bi)}
     ${adult()&&(isF()?!fem:fem)?`<button class="btn" data-a="phook" data-i="${bi}" ${canHook&&!cool?'':'disabled'}>${!kn||S.trust[bi]<50?'Flirt (need 50 trust)':cool?'Give it a few days':'Shoot your shot'}</button>`:''}
     ${recruitBtn(bi)}
     ${kn&&!(S.recr&&S.recr[bi])?`<button class="btn" data-a="ppitch" data-i="${bi}" ${k.pitch===S.day?'disabled':''}>${k.pitch===S.day?'Already pitched today':`Pitch ${fem?'her':'him'} your stuff`}</button>`:''}
@@ -4375,8 +4375,8 @@ function plugHook(bi){if(!adult())return;const nm=plugName(bi),fem=plugFem(bi),s
     modal(`<h2>Curved</h2><p>${nm} laughed and said ${she} keeps business and pleasure separate. Awkward.</p><div class="btns"><button class="btn go" id="ok">My bad</button></div>`);$('ok').onclick=close;return}
   S.trust[bi]=Math.min(100,S.trust[bi]+15);addStress(-20);k.disc=1;k.hooked=1;let extra='';
   if(S.gf&&Math.random()<.4){S.gf.rel=Math.max(0,S.gf.rel-30),gfMem('cheat');extra=` ${S.gf.name} found out. Relationship −30.`}
-  say(`Spent the night with ${nm}. Trust +15, and your next buy from ${her} is 30% off.${extra}`);
-  modal(`<h2>Late night</h2><p>One drink turned into a few, and you ended up staying at ${nm}'s place. ${she[0].toUpperCase()+she.slice(1)} made you breakfast in the morning.</p>
+  say(`Spent a few hours with ${nm}. Trust +15, and your next buy from ${her} is 30% off.${extra}`);
+  modal(`<h2>Late night</h2><p>One drink turned into a few, and you ended up back at ${nm}'s place for a few hours. ${she[0].toUpperCase()+she.slice(1)} fed you before you left.</p>
     <p>Trust +15. Stress down. ${she[0].toUpperCase()+she.slice(1)} is looking out: your next buy from ${her} is 30% off.${extra}</p><div class="btns"><button class="btn go" id="ok">Continue</button></div>`);$('ok').onclick=close}
 /* ---------- life mode ---------- */
 function badKnee(){return is('tank')&&(!(S.cal||S.age)||!!(S.fate||{}).knee)}
@@ -4978,7 +4978,7 @@ function paneGF0(){const p=PR(),g=S.gf;
   const ok=g.rel>=60,live=S.home==='gfplace';
   h+=`<div class="row" style="flex-wrap:wrap">${faceImg(g.name,isF()?'b':'g',64)}<div class="info" style="flex:1 1 180px;min-width:0"><div class="t">${g.name} <span class="chip ${g.rel>=60?'mine':g.rel<25?'war':''}">${g.rel>=80?'Ride or die':g.rel>=60?'Solid':g.rel>=25?'Talking':'On thin ice'}</span> ${gfCrazy()?'<span class="chip war">Jealous</span>':'<span class="chip">Laid back</span>'}</div>
     <div class="s">${g.dad?`${g.dad.t==='plug'?'Plug':'Connect'} ${dadName(g.dad)}'s daughter. Break ${PR().his==='her'?'her':'their'} heart and ${dadName(g.dad)} will not forget it. `:''}Relationship ${g.rel}/100. It slips a little every day you don't show love.</div><div class="bar"><i style="width:${g.rel}%;background:var(--money)"></i></div></div>
-    <div class="btns"><button class="btn" data-a="gfdo" data-k="chill" ${S.chill===S.day?'disabled':''}>Chill</button><button class="btn green" data-a="gfdo" data-k="out" ${S.cash>=300?'':'disabled'}>Take out $300</button><button class="btn green" data-a="gfdo" data-k="gift" ${S.cash>=1000&&S.gf.gifted!==S.day?'':'disabled'}>${S.gf.gifted===S.day?'Gifted today':'Gift $1,000'}</button><button class="btn" data-a="gfdo" data-k="leave">Break up</button></div></div>`;
+    <div class="btns"><button class="btn" data-a="gfdo" data-k="chill" ${S.chill===S.day?'disabled':''}>Chill · 1.5 hr</button><button class="btn green" data-a="gfdo" data-k="out" ${S.cash>=300?'':'disabled'}>Take out $300 · 2 hr</button><button class="btn green" data-a="gfdo" data-k="gift" ${S.cash>=1000&&S.gf.gifted!==S.day?'':'disabled'}>${S.gf.gifted===S.day?'Gifted today':'Gift $1,000'}</button><button class="btn" data-a="gfdo" data-k="leave">Break up</button></div></div>`;
   h+=live?`<div class="row" style="padding:8px 12px"><div class="info"><div class="t">Living together <span class="chip mine">Home</span></div><div class="s">$300 a week for your half. Stress drops every day. If y'all fall out, you're back on the couch.${g.plug!==undefined?` ${g.name} still runs ${BLOCKS[g.plug]}: 15% off and ${p.he} always tells you if it's fake.`:''}</div></div><button class="btn" data-a="gfdo" data-k="moveout">Move out</button></div>`
     :g.rel>=80?`<div class="row" style="padding:8px 12px"><div class="info"><div class="t">Move in with ${g.name}</div><div class="s">Y'all are ride or die. Split the bills, get a stash spot at home, and less stress every day.</div></div><button class="btn green" data-a="gfdo" data-k="movein" ${S.cash>=300?'':'disabled'}>Move in $300</button></div>`
     :`<div class="row" style="padding:8px 12px"><div class="info"><div class="s">Get to 80 and you can move in together.</div></div></div>`;
@@ -5058,14 +5058,15 @@ function lick(k){if(proStop())return;if(stuckHome())return;if(L285.full('lick',2
     $('bl').onclick=()=>{const odds=.25+S.sk.talk*.05+(S.sk.smarts-3)*.02-(stressed()?.1:0);const line=pick(['"I\'m with the cable company, I got the wrong address."','"My cousin lives here, he told me to grab his charger."','"Wrong house, bro. I\'m drunk, my fault."','"I\'m just looking for my dog, have you seen a pit bull?"']);
       if(Math.random()<odds){addStress(4);say(`Bluffed your way out: ${line}`);return lickDone('They bought it',`You said ${line} and walked off like nothing happened. Nobody called it in.`,false)}
       addStress(12);lickBust('Nobody believed you',`You said ${line} They looked at you like you were crazy and held you there until twelve pulled up.`,false)}};
+  const pk=x=>!!(window.L271&&L271.has('pharm',x)),pn=['code','quiet','cam','guard'].filter(pk).length;
   if(k==='pharm')return grabGame((got,alarm)=>{
     if(alarm||got<4){S.heat=Math.min(100,S.heat+25);return alarmRun('Alarm tripped',alarm?'You grabbed right in front of the camera. Cops are on the way.':'You were too slow. The pharmacist hit the silent alarm.','You got away','Empty handed, but free.')}
-    if(Math.random()<.3){S.heat=Math.min(100,S.heat+25);return alarmRun('The pharmacist saw you','He came out from the back with the phone in his hand. You dropped half the bags running.','You got away','They almost had you.')}
+    if(Math.random()<.3-(pk('quiet')?.12:0)-(pk('guard')?.1:0)){S.heat=Math.min(100,S.heat+25);return alarmRun('The pharmacist saw you','He came out from the back with the phone in his hand. You dropped half the bags running.','You got away','They almost had you.')}
     const a=got*rnd(9,18),b2=got*rnd(7,14);const room=Math.floor((window.L273?L273.room():S.cap-used())/.02);
     const pa=Math.min(a,room),pb=Math.min(b2,Math.max(0,room-pa));
     [['percs',pa],['bars',pb]].forEach(([id,n])=>{if(n<=0)return;const real=Math.max(0,S.inv[id]-(S.fake[id]||0)),q=rnd(84,97);S.q[id]=Math.round((S.q[id]*real+q*n)/(real+n));S.paid[id]=Math.round((S.paid[id]||0)*S.inv[id]/(S.inv[id]+n));S.inv[id]+=n});
     S.heat=Math.min(100,S.heat+35-(window.L271?L271.cut('pharm'):0));addXP(5);addStress(10);
-    const _f=x=>lickDone('Cleaned out the shelves',`You grabbed ${got} bags. That's ${pa} Percs and ${pb} Xans, pharm grade.${pa+pb<a+b2?' Your stash was too full for the rest.':''}`+(x||''),true);return window.l27Pharm?l27Pharm(_f,t=>alarmRun('Alarm tripped',t,'You got away','Out the door with what you grabbed.')):_f()},{T:window.L271&&L271.has('pharm','quiet')?9000:7000,redAdd:window.L271&&L271.has('pharm','cam')?.03:.14,spd:.82,title:'Pharmacy, camera on you',txt:'Tap the shelves when a bag of pills shows up. The cameras cover more of the shelves here, the pharmacist is watching and you got less time. Need at least 4 bags.'});
+    const _f=x=>lickDone('Cleaned out the shelves',`You grabbed ${got} bags. That's ${pa} Percs and ${pb} Xans, pharm grade.${pa+pb<a+b2?' Your stash was too full for the rest.':''}`+(x||''),true);return window.l27Pharm?l27Pharm(_f,t=>alarmRun('Alarm tripped',t,'You got away','Out the door with what you grabbed.')):_f()},{T:9000+pn*1000+(pk('quiet')?2000:0),redAdd:pk('cam')?-.04:.1,spd:1.1+pn*.09,max:10+pn,title:pn?'Pharmacy, you know this place':'Pharmacy, camera on you',txt:`Tap the shelves when a bag of pills shows up. Leave the red cameras alone. Need at least 4 bags. ${pn?`You watched this place first, so you got more time to grab${pk('cam')?' and you know where the cameras look':''}.`:'Stake it out first next time and you get more time to grab.'}`});
   if(k==='store'){const _go=()=>seqGame(ok=>{
     if(ok){const pay=rnd(400,1500);S.cash+=pay;S.heat=Math.min(100,S.heat+15-(window.L271?L271.cut('store'):0));addXP(3);addStress(5);const _f=x=>lickDone('Register emptied',`You moved too fast for him. Walked out with ${money(pay)}.`+(x||''),true);return window.l27StoreSafe?l27StoreSafe(_f,t=>alarmRun('Alarm tripped',t,'You got away','Out the door with the register money.')):_f()}
     const bk=window.L271&&L271.has('store','clerk'),dmg=Math.round(vcut(rnd(10,25))*(bk?.35:1));if(window.L271)L271.done('store');S.hp-=dmg;S.heat=Math.min(100,S.heat+10);addStress(10);
@@ -5156,10 +5157,12 @@ function grabGame(done,o){o=o||{};
     <p id="gs" style="text-align:center">Bags 0 · 8s</p><p class="s" style="text-align:center;color:var(--dim);font-size:12px">Keyboard: Q W E / A S D / Z X C, or the number pad.</p>`);
   const cells=[...$('gg').children];
   const show=()=>{prev=lit>=0?{i:lit,red:red,t:performance.now()}:null;cells.forEach(c=>{c.textContent='';c.style.background=''});lit=rnd(0,8);red=Math.random()<redP;cells[lit].textContent=red?(o.bad||'📷'):(o.icon||'💊');cells[lit].style.background=red?'var(--blood)':'var(--money)'};
+  /* how long each one stays up: Street Smarts and what you learned give you more, and the next one comes quick once you grab */
+  const UP=Math.round((640+S.sk.smarts*15)*(o.spd||1)*(is('shade')?1.1:1)*(stressed()?.92:1));let iv=0,nx=0,at=0;
   const fin=()=>{if(!mgOn)return;mgOn=false;clearInterval(iv);setTimeout(()=>done(got,alarm),200)};
-  const iv=setInterval(()=>{if(!mgOn||!$('gg'))return clearInterval(iv);const el=performance.now()-t0;if(el>=T)return fin();show();$('gs').textContent=`${o.unit||'Bags'} ${got}${o.max?' of '+o.max:''} · ${Math.ceil((T-el)/1000)}s`},Math.max(o.spd?340:420,Math.round((700-S.sk.smarts*15)*(o.spd||1))));
-  cells.forEach((c,i)=>c.onclick=()=>{const gr=prev&&i===prev.i&&i!==lit&&performance.now()-prev.t<170;if(!mgOn||(i!==lit&&!gr))return;if(gr?prev.red:red){alarm=true;return fin()}got++;lit=-1;c.textContent='';c.style.background='';$('gs').textContent=`${o.unit||'Bags'} ${got}${o.max?' of '+o.max:''}`;if(o.max&&got>=o.max)return fin()});
-  show();
+  iv=setInterval(()=>{if(!mgOn||!$('gg'))return clearInterval(iv);const n=performance.now(),el=n-t0;if(el>=T)return fin();if(n>=nx){show();at=n;nx=n+UP}$('gs').textContent=`${o.unit||'Bags'} ${got}${o.max?' of '+o.max:''} · ${Math.ceil((T-el)/1000)}s`},40);
+  cells.forEach((c,i)=>c.onclick=()=>{const gr=prev&&i===prev.i&&i!==lit&&performance.now()-prev.t<260;if(!mgOn||(i!==lit&&!gr))return;if(!gr&&red&&performance.now()-at<230)return;if(gr&&prev.red)return;if(!gr&&red){alarm=true;return fin()}got++;if(gr)prev=null;else{lit=-1;nx=performance.now()+190}if(gr){$('gs').textContent=`${o.unit||'Bags'} ${got}${o.max?' of '+o.max:''}`;if(o.max&&got>=o.max)return fin();return}c.textContent='';c.style.background='';$('gs').textContent=`${o.unit||'Bags'} ${got}${o.max?' of '+o.max:''}`;if(o.max&&got>=o.max)return fin()});
+  show();at=performance.now();nx=at+UP+250;
 }
 function seqGame(done){
   mgOn=true;const A=['◀','▲','▶','▼'],n=4+(S.lvl>=6?1:0),seq=Array.from({length:n},()=>rnd(0,3));let i=0;const lim=4000+S.sk.muscle*300-(stressed()?800:0);
@@ -6006,8 +6009,10 @@ function hoops(){if(stuckHome())return;if(!spendEn('game'))return;
         modal(`<h2>${win?'You cooked him':tie?'Push':'You got cooked'}</h2><p>You made ${made}, he made ${opp}.</p><p>${win?'+'+money(bet):tie?'Money back.':'−'+money(bet)}</p><div class="btns"><button class="btn go" id="ok">Done</button></div>`);$('ok').onclick=close}};
   });
 }
-function dice(){if(stuckHome())return;if(!spendEn('dice'))return;
+function dice(){if(stuckHome())return;if(!spendEn('dice'))return;dice295()}
+function dice295(){
   betPicker('Shoot dice','Street craps. First roll: 7 or 11 wins, 2, 3 or 12 loses. Anything else is your point. After that, only your point wins and 7 loses. Every other number (even 11) means roll again.',bet=>{
+    if(window.L295){const k=L295.keep();L295.play(bet);if(k){const g=L295.G();g.net=k.net;g.big=k.big}return}
     S.cash-=bet;let point=0,saved=false;const F=['⚀','⚁','⚂','⚃','⚄','⚅'];
     const show=(a,b,msg)=>{modal(`${a2('dice',300)}<h2>Shoot dice · ${money(bet)}</h2><p style="font-size:64px;line-height:1;text-align:center;margin:4px 0">${a?F[a-1]+' '+F[b-1]:'🎲'}</p>
       <p>${msg}</p>${point?`<p>Your point: <b>${point}</b></p>`:''}<div class="btns"><button class="btn red" id="rl" style="font-size:20px;padding:12px 28px">Roll</button></div>`);$('rl').onclick=roll};
@@ -6483,7 +6488,8 @@ function act(a,el){
   if(a.slice(0,2)==='pz')return prAct(a,el);
   if(a==='buy'||a==='sell')return qtyModal(a,GOODS.find(g=>g.id===el.dataset.g));
   if(S.ha&&S.haOK!==S.day&&!S.pr&&HAACT.includes(a)){haGate(a,el);return}
-  if(S.grounded>S.day&&S.sneakOK!==S.day&&['go','lick','heist','hoops','dice','fmeet','pkick','pfav','phit','hit','gjoin','pcard','sell','w4_post','w4_dog','w4_race','w4_tow','w4_inf','w4_bnt','resp'].includes(a)){
+  if(S.grounded>S.day&&S.sneakOK!==S.day&&['go','lick','heist','hoops','dice','fmeet','pkick','pfav','phit','hit','gjoin','pcard','sell','w4_post','w4_dog','w4_race','w4_tow','w4_inf','w4_bnt','resp'].includes(a)&&!(S.place==='school'&&['pcard','phit','hit'].includes(a))){
+    if(S.place==='school'){toast(`You're grounded. ${S.par?S.par.name:'They'} wants you straight home after school.`);return}
     const nm=S.par?S.par.name:'They',snap={dataset:{...(el&&el.dataset||{})}};
     if(S.sneakTry===S.day){say(`You're grounded and you already tried sneaking out today. ${nm} is up now.`);render();return}
     modal(`<h2>You're grounded</h2><p>${nm} ain't letting you leave. You can wait it out, lay low, or try to sneak out the window. Get caught and it's worse: trust drops and you stay in longer.</p><div class="btns"><button class="btn red" id="sn">Sneak out</button><button class="btn go" id="sx">Stay in</button></div>`);
@@ -6623,7 +6629,7 @@ function act(a,el){
   if(a==='parcar')return parCarModal();
   if(a==='parmove'){if(!S.par||S.parOut||cashAvail()<15000)return;if(needClean(15000,`Moving ${S.par.name} out the hood`))return;pullSafeCash(15000,S.par.who);{const c0=cleanCash();S.cash-=15000;S.clean=Math.max(0,c0-15000)}S.parOut=1;S.par.trust=Math.min(100,S.par.trust+20);S.rep=Math.min(100,S.rep+2);say(`You moved ${S.par.name} out the hood into a nice place. Trust +20, rep +2. When you move back in, the neighbors are better.`);return render()}
   if(a==='runaway'){if(!S.par||S.home!=='family'||!(S.age>=16))return;const P=S.par;P.trust=Math.max(0,P.trust-25);S.kicked=S.day;S.gHist=[];moveIn('couch');say(`You ran away from ${P.name}'s house. You're on your cousin's couch now. Trust −25.`);if(ARTX('runaway')&&$('modal').hidden){render();modal(`${a2('runaway',340)}<h2>You ran away</h2><p>Out the window with one bag. Your cousin's couch is the next stop.</p><div class="btns"><button class="btn go" id="ok">Keep moving</button></div>`);$('ok').onclick=close;return}return render()}
-  if(a==='chore'){const c=CHORES[el.dataset.k];if(!c||!S.par||S.choreDay===S.day)return;if(!atParents()){say(`You gotta be at the house on ${BLOCKS[S.home==='family'?homeBlock():famBlk()]} to do chores.`);return render()}S.choreDay=S.day;L285.t(45);S.par.trust=Math.min(100,S.par.trust+c.t);addStress(c.s);if(c.c){S.cash+=c.c}if(S.grounded>S.day)S.grounded=Math.max(S.day,S.grounded-1);say(`${c.n}. ${S.par.name} noticed. Trust +${c.t}${c.c?`, and slid you ${money(c.c)} for gas`:''}${S.grounded>S.day?'. One less day grounded':''}.`);save();return render()}
+  if(a==='chore'){const c=CHORES[el.dataset.k];if(!c||!S.par||S.choreDay===S.day)return;if(!atParents()){say(`You gotta be at the house on ${BLOCKS[S.home==='family'?homeBlock():famBlk()]} to do chores.`);return render()}S.choreDay=S.day;L285.t(45);S.par.trust=Math.min(100,S.par.trust+c.t);addStress(c.s);if(c.c){S.cash+=c.c}if(S.grounded>S.day)S.grounded=Math.max(S.day,S.grounded-1);say(`${({dishes:'Washed the dishes',trash:'Took out the trash and did the yard',errand:'Ran errands'})[el.dataset.k]||c.n}. ${S.par.name} noticed. Trust +${c.t}${c.c?`, and slid you ${money(c.c)}${S.car?' for gas':' for it'}`:''}${S.grounded>S.day?'. One less day grounded':''}.`);save();return render()}
   if(a==='pdrop')return plugDrop(+el.dataset.i);
   if(a==='moveback'){moveIn('family');S.par.trust=Math.max(0,S.par.trust-5);say(`Moved back in with ${S.par.name}. "My house, my rules."`)}
   if(a==='pignore'){const r=S.texts.splice(+el.dataset.i,1)[0];const c=S.custos[r.ci];if(c)c.loy=Math.max(0,c.loy-6);say(`Left ${c?c.name:'them'} on read.`)}
@@ -9708,7 +9714,7 @@ document.addEventListener('click',e=>{
  const r=e.target.closest&&e.target.closest('[data-rb51]');if(r)S.rb51=null;
  const b=e.target.closest&&e.target.closest('button[data-p51]');if(!b||b.disabled)return;const bi=+b.dataset.i,a=b.dataset.p51;
  if(a==='setup'){e.preventDefault();e.stopPropagation();setup(bi);render();return}
- if(S.at!==bi&&a!=='ppay'){e.preventDefault();e.stopPropagation();remote(bi,a);render();return}
+ if((S.at!==bi||S.place==='school')&&a!=='ppay'){e.preventDefault();e.stopPropagation();remote(bi,a);render();return}
  /* you are there: the action runs, the plug answers */
  const n=plugName(bi);later(()=>{const L=lvl(bi);const R={pkick:L==='Big'?'Good talk.':'That was cool. Come back through.',pfav:'Appreciate that. I owe you.',ppitch:'',pasks:'',pfront:'',phook:'😏',pdate:'',ppay:'We good.'}[a];if(R)inbox(n,R)},1200)},true);
 /* thread: plug options + gray game notes */
@@ -16475,7 +16481,7 @@ function map(o){const pl=o.pl||'',z=pid(),w=NP[z],p=thing(o),n=Math.abs(o.d.cash
  if(pl==='wcut')return ['cut',{}];if(pl==='wtip')return ['tip',{w,n:30,say:pk(['Good looking out. I hear things in here.','My guy. I will remember that.'])}];if(pl==='wrumor')return ['talk',{w,me:'What they saying out here?',say:o.log}];if(pl==='wsweep')return ['sweep',{w}];
  if(pl==='gwork')return ['lift',{}];if(pl==='gspar')return ['spar',{}];if(pl==='grec')return ['rest',{w}];if(pl==='snack'||pl==='sdrink')return ['eat',{w,p:pl==='sdrink'?'drink':z==='gym'?'shake':'snackbar',drink:pl==='sdrink'||z==='gym'}];
  if(pl==='schat')return ['talk',{w,me:pk(['How is the family?','How is business, Raj?']),say:pk(['Cannot complain. You stay safe out there.','Slow week, but we make it.','My daughter got straight As! Best news all year.'])}];if(pl==='stip')return ['tip',{w,n:50,say:'Too kind, my friend. I keep an eye out for you.'}];if(/^l(store|pharm)$/.test(pl))return ['rob',{w}];
- if(pl==='dice')return ['dice',{good:o.d.cash>0,even:!o.d.cash}];if(pl==='bparty')return ['party',{}];if(pl==='fmeet'||o.a49==='lunch')return ['meet',{w:pk(['friend','girl']),say:pk(['I seen you around. You cool.','Put my number in your phone.','We should link up.'])}];if(pl==='wyouth')return ['camp',{}];if(pl==='zsjoin'||o.a==='zsjoin')return ['team',{}];
+ if(pl==='dice')return null;if(pl==='bparty')return ['party',{}];if(pl==='fmeet'||o.a49==='lunch')return ['meet',{w:pk(['friend','girl']),say:pk(['I seen you around. You cool.','Put my number in your phone.','We should link up.'])}];if(pl==='wyouth')return ['camp',{}];if(pl==='zsjoin'||o.a==='zsjoin')return ['team',{}];
  if(pl==='heal')return ['heal',{}];if(pl==='detox')return ['heal',{say:'First days are the hardest. Proud of you.'}];if(o.a==='class')return ['clas',{}];
  if(o.a==='chore')return [o.k==='trash'?'trash':o.k==='errand'?'groc':'dish',{}];if(o.a==='wq'&&o.k==='nap'&&z==='home')return ['nap',{}];if(o.a==='wq'||o.sk64)return null;
  if(/^buycar:/.test(pl))return ['car',{p:o.im||null,n}];if(/^rm:/.test(pl))return ['pack',{}];if(/^rb:/.test(pl))return ['keys',{w,n}];if(/^rc:/.test(pl)||o.fl!=null)return ['fly',{name:(o.name||'').replace(/[^\w .']/g,'').trim().slice(0,22)}];
@@ -16681,9 +16687,12 @@ function done(t,noLick){if(L285.next){const n=L285.next;L285.next=0;return m(n)}
 function t(n){if(S&&!S.over&&!S.pr&&n>0)l82add(n)}
 const po=()=>f(()=>S.at===PO_BI?0:2*L283.quick(PO_BI),60)||60;
 window.L285={t,m,done,count,full,po,next:0,left:(k,n)=>Math.max(0,cap(k,n)-(box()[k]||0))};
+/* time with people: the ones that never moved the clock. Matched on what the game just told you. */
+const PT=[[/^Kicked it with .*(Trust \+6|knows you now|Getting to know)/,40],[/^Spent a few hours with/,240],[/ curved you\./,10],[/^You and .* made it official|^You and .* are keeping it casual/,60],[/^Chilled with/,90],[/^Took .* out to eat/,120],[/^Bought .* something nice/,40],[/^Spent time with .* Stress/,90],[/^One night with|is on your side list now, and still/,180]];
+try{const _s=say;say=function(x){const q=typeof x==='string'&&S&&!S.pr&&!S.over&&!window.FF&&PT.find(z=>z[0].test(x));if(q){const n=q[1]>=180?q[1]:Math.round(q[1]*f(()=>L283.slow(),1)/5)*5;f(()=>t(n));if(n>=30)x+=` ${n%60?(n>60?Math.floor(n/60)+' hr ':'')+n%60+' min':n/60+' hr'}.`;arguments[0]=x}return _s.apply(this,arguments)}}catch(e){}
 /* 6 AM: no more work until you sleep */
 const up=()=>S&&!S.over&&!S.pr&&l82abs()>=l82end();
-const WK=/^(lick|heist|resp|show|rec|diss|rv_scout|hack|scam|chore|class|practice)$/;
+const WK=/^(lick|heist|resp|show|rec|diss|rv_scout|hack|scam|chore|class|practice|pkick|phook|pdate|gfdo|kidtime|flink)$/;
 try{const _l=lick;lick=function(){if(up())return L283.crash();return _l.apply(this,arguments)}}catch(e){}
 try{const _h=heist;heist=function(){if(up())return L283.crash();return _h.apply(this,arguments)}}catch(e){}
 try{const _a=act;act=function(a){if(WK.test(a||'')&&up())return L283.crash();return _a.apply(this,arguments)}}catch(e){}
@@ -17509,6 +17518,8 @@ try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const 
 const $=i=>document.getElementById(i),f=(a,b)=>{try{const v=a();return v===undefined?b:v}catch(e){return b}},vis=q=>{for(const e of document.querySelectorAll(q)){const r=e.getBoundingClientRect();if(r.width>0&&!e.disabled)return q}return ''};
 const W=()=>S.wk1=S.wk1||{},bare=()=>!GOODS.some(g=>(S.inv[g.id]||0)>0),owe=()=>(S.debt||[])[0],sold=()=>(S.st&&S.st.sold)||0,met=()=>Object.values(S.m288||{}).some(m=>m&&m.n>0),homeB=()=>f(()=>homeBlock(),-1);
 const go=(t,q,x)=>()=>{S.place=null;tab=t;render();setTimeout(()=>{const s=q.map(vis).find(Boolean);if(s&&window.l73mini)l73mini(s,x);else toast(x)},350)};
+/* same, but stay in the spot you are standing in */
+const at=(q,x)=>{tab='block';render();setTimeout(()=>{const s=q.map(vis).find(Boolean);if(s&&window.l73mini){f(()=>document.querySelector(s).scrollIntoView({block:'center'}));l73mini(s,x)}else toast(x)},350)};
 const PLUG=['#pane [data-re89b]','#pane [data-a31="go"]','#pane [data-a31="tx"]','#pane [data-a31="ps"]'];
 /* light up the closest block that is not this one */
 function other(){S.place=null;tab='move';render();setTimeout(()=>{const B=[...document.querySelectorAll('#pane button')].filter(b=>{const t=b.innerText||'',r=b.getBoundingClientRect();return /\d+ min/.test(t)&&t.length<40&&r.width>0&&r.left>=0&&r.right<=innerWidth&&BLOCKS.some((n,i)=>i!==S.at&&i!==homeB()&&t.toLowerCase().includes(n.toLowerCase()))}).sort((a,b)=>+/(\d+) min/.exec(a.innerText)[1]-+/(\d+) min/.exec(b.innerText)[1]);document.querySelectorAll('[data-w294b]').forEach(b=>b.removeAttribute('data-w294b'));if(B[0]){B[0].dataset.w294b=1;l73mini('[data-w294b]','Tap another block and head over there.')}else toast('Tap another block on the map and go there.')},500)}
@@ -17517,7 +17528,7 @@ const L=[
 ['sell',()=>'Make your first money',()=>bare()?'Buy from your plug, then sell on your block':'Tap Sell and serve the Js',()=>sold()>0,()=>bare()?go('block',PLUG,'Get something from your plug first.')():go('block',['#pane [data-a="sell"]'],'Tap <b>Sell</b>. The Js on this block want it.')()],
 ['pay',()=>`Pay ${f(()=>plugName(owe().bi),'your plug')} his ${money(f(()=>owe().owe,42))}`,()=>`Due ${owe()&&owe().due>S.day?'tomorrow':'today'}. Sell what you got, then pull up on him`,()=>!S.fr1||!owe(),()=>go('move',['#pane [data-a31="go"]','#pane [data-a31="tx"]','#pane [data-a31="ps"]'],'Pull up on your plug and tap <b>Pay</b>.')(),()=>!!(S.fr1&&owe())],
 ['flip',()=>'Re-up and flip it again',()=>bare()?'Buy a little more than last time':'You got more. Go serve it',()=>sold()>=18,()=>bare()?go('block',PLUG,'Tap here and buy some more.')():go('block',['#pane [data-a="sell"]'],'Tap <b>Sell</b>.')()],
-['school',()=>'Show your face at school',()=>'Doors open at 8 and close at 1. It keeps your people off your back',()=>S.school!=='in'||S.classDay>0,()=>go('block',['#pane .sch257'],'Tap <b>Go to school</b>. Get there before 1 PM.')(),()=>f(()=>schoolWeek(),false)&&f(()=>l82abs()<770,true)],
+['school',()=>S.place==='school'?'Go to class':'Show your face at school',()=>S.place==='school'?'You are here. Now sit down in class, you are out at 3':S.grounded>S.day?'Grounded does not get you out of class. Be there by 11, doors close at 1':'Be there by 11, doors close at 1. It keeps your people off your back',()=>S.school!=='in'||S.classDay>0,()=>S.place==='school'?at(['#pane [data-a="class"]'],'Tap <b>Go to class</b>.'):go('block',['#pane .sch257'],'Tap <b>Go to school</b>. Get there before 1 PM.')(),()=>f(()=>schoolWeek(),false)&&f(()=>l82abs()<770,true)],
 ['talk',()=>'Talk to somebody outside',()=>'Everybody remembers how you treat them',()=>met(),()=>go('block',['#pane .w288 button'],'These people are out here right now. Tap one.')()],
 ['snatch',()=>'Make a bold move',()=>S.at===homeB()?'Leave your block first, people know you here':'Snatch something. Your first one opens the Heists tab',()=>!!S.robOn||(S.st.licks||0)>0,()=>S.at===homeB()?other():go('block',['#pane [data-sn84]'],'Tap <b>Snatch</b> and run.')()],
 ['stack',()=>'Stack up $600',()=>`${money(Math.max(0,S.cash))} of $600`,()=>S.cash>=600,()=>bare()?go('block',PLUG,'Buy low, sell high. Re-up here.')():go('block',['#pane [data-a="sell"]'],'Sell what you got.')()]];
@@ -17533,5 +17544,124 @@ const css=document.createElement('style');css.textContent='#mission.m294{display
 window.L294={cur,L,bar,finish};
 f(()=>TUT.push(['Your first week','A new life starts with a short list at the top of the screen: make money, re-up, go to school, meet somebody, make a move, stack $600. Tap Show me and the game lights up the right button. After that the bar goes back to your story missions.']));
 try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const c=$('mcard');if($('d294'))return;const d=document.createElement('div');d.id='d294';d.innerHTML='<div class="sec">First week goals (new)</div><div class="btns"><button class="btn">Start them over on this life</button></div>';d.querySelector('button').onclick=()=>{S.wk1={};S.o291=2;S.day=Math.min(S.day,16);$('modal').hidden=true;render()};c.appendChild(d)})}}catch(e){}
+})();
+</script><script id="skin295js">
+/* skin295: shooting dice for real. Hold to shake, let go to throw, the dice bounce off the wall and tumble. Same rules and odds as before. */
+(function(){if(window._sk295)return;window._sk295=1;
+const $=i=>document.getElementById(i),f=(a,b)=>{try{const v=a();return v===undefined?b:v}catch(e){return b}},cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),L=(a,b,t)=>a+(b-a)*t,EO=t=>1-Math.pow(1-cl(t),3),R=Math.random,pk=a=>a[Math.floor(R()*a.length)];
+const W=390,H=430,WY=152,GY=206,P=.9,SP=Math.sin(P),CP=Math.cos(P),SZ=46;
+const css=document.createElement('style');css.textContent=`#dg295{position:fixed;inset:0;z-index:70;background:#0c0910;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#dg295 .st{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line,#332d3a);flex:none;touch-action:none}#dg295 canvas{display:block;width:100%;height:100%}
+#dg295 .hd{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;font-weight:700}
+#dg295 .hd span{background:rgba(12,9,16,.82);border-radius:9px;padding:7px 11px;font-size:14px}#dg295 .hd .pt{background:#f5b82e;color:#17120a;font-size:17px}
+#dg295 .bb{position:absolute;right:9%;top:38.2%;max-width:62%;background:#fff;color:#17131c;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.3;font-weight:600}#dg295 .bb:after{content:"";position:absolute;right:16px;top:-9px;border:8px solid transparent;border-bottom-color:#fff;border-top:0;border-bottom-width:10px}
+#dg295 .nn{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:400 54px/1 Anton,Impact,sans-serif;color:#fff;text-shadow:0 4px 0 #0c0910,0 0 18px #000;pointer-events:none}#dg295 .nn small{display:block;font:700 16px/1.3 Inter,system-ui,sans-serif;margin-top:4px;text-shadow:0 2px 4px #000}
+#dg295 .nn.w{color:#5fd68a}#dg295 .nn.l{color:#ff6b5e}
+#dg295 .ct{width:100%;display:flex;flex-direction:column;gap:9px}#dg295 .ct p{margin:0;text-align:center;font-size:15px;min-height:42px;display:flex;align-items:center;justify-content:center;line-height:1.35}
+#dg295 .ct .btn{width:100%;min-height:52px;font-size:17px;touch-action:none}#dg295 .ct .rw{display:flex;gap:9px}#dg295 .ct .rw .btn{font-size:15px}
+@media(max-height:500px) and (orientation:landscape){#dg295{flex-direction:row}#dg295 .ct{width:min(300px,40vw)}#dg295 .ct .btn{font-size:14px;padding:8px}}`;document.head.appendChild(css);
+/* ---------- a die ---------- */
+const N={1:[0,1,0],6:[0,-1,0],2:[0,0,1],5:[0,0,-1],3:[1,0,0],4:[-1,0,0]},UV={1:[[1,0,0],[0,0,1]],6:[[1,0,0],[0,0,1]],2:[[1,0,0],[0,1,0]],5:[[1,0,0],[0,1,0]],3:[[0,0,1],[0,1,0]],4:[[0,0,1],[0,1,0]]};
+const o=.27,PIP={1:[[0,0]],2:[[-o,-o],[o,o]],3:[[-o,-o],[0,0],[o,o]],4:[[-o,-o],[o,o],[-o,o],[o,-o]],5:[[-o,-o],[o,o],[-o,o],[o,-o],[0,0]],6:[[-o,-o],[-o,0],[-o,o],[o,-o],[o,0],[o,o]]};
+const rot=(a,t)=>{const [x,y,z]=a,c=Math.cos(t),s=Math.sin(t),k=1-c;return [c+x*x*k,x*y*k-z*s,x*z*k+y*s,y*x*k+z*s,c+y*y*k,y*z*k-x*s,z*x*k-y*s,z*y*k+x*s,c+z*z*k]};
+const mm=(a,b)=>{const r=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)r.push(a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j]);return r},mv=(m,v)=>[m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]];
+const up=(n,yaw)=>mm(rot([0,1,0],yaw),n===1?rot([1,0,0],0):n===6?rot([1,0,0],Math.PI):n===2?rot([1,0,0],-Math.PI/2):n===5?rot([1,0,0],Math.PI/2):n===3?rot([0,0,1],Math.PI/2):rot([0,0,1],-Math.PI/2));
+const C8=[];for(const a of[-.5,.5])for(const b of[-.5,.5])for(const c of[-.5,.5])C8.push([a,b,c]);
+/* world: x right, y up, z to you. z 0 is the foot of the wall */
+const pr=(X,Y,Z)=>{const k=1+Z*.05;return [W/2+X*SZ*k,GY+(Z*SP-Y*CP)*SZ*k]};
+const foot=m=>Math.max(...C8.map(v=>-mv(m,v)[1]));
+function die(x,X,Y,Z,m,s){s=s||1;const pt=v=>pr(X+v[0]*s,Y+v[1]*s,Z+v[2]*s);
+ for(let n=1;n<=6;n++){const nn=mv(m,N[n]),d=nn[1]*SP+nn[2]*CP;if(d<=.01)continue;const u=mv(m,UV[n][0]),w=mv(m,UV[n][1]),q=(a,b,e)=>pt([0,1,2].map(i=>nn[i]*(e||.5)+u[i]*a+w[i]*b)),r=.41,c=.5,l=cl(.52+nn[1]*.42+nn[0]*-.1+nn[2]*.06,.4,1);
+  x.beginPath();[[-r,-c],[r,-c],[c,-c,c,-r],[c,r],[c,c,r,c],[-r,c],[-c,c,-c,r],[-c,-r],[-c,-c,-r,-c]].forEach((e,i)=>{const a=q(e[0],e[1]);if(e.length>2){const b=q(e[2],e[3]);x.quadraticCurveTo(a[0],a[1],b[0],b[1])}else x[i?'lineTo':'moveTo'](a[0],a[1])});x.closePath();
+  x.fillStyle=`rgb(${Math.round(252*l)},${Math.round(247*l)},${Math.round(236*l)})`;x.fill();x.lineWidth=2.2;x.lineJoin='round';x.strokeStyle='#1b151f';x.stroke();
+  x.fillStyle=n===1?'#c3271d':'#1b151f';const z=n===1?.13:.092;PIP[n].forEach(e=>{x.beginPath();for(let i=0;i<14;i++){const t=i/14*6.2832,a=q(e[0]+Math.cos(t)*z,e[1]+Math.sin(t)*z);x[i?'lineTo':'moveTo'](a[0],a[1])}x.fill()})}}
+function shade(x,X,Z,h,s){const a=pr(X+h*.12,0,Z),k=(s||1)*(1+h*.25);x.save();x.globalAlpha=cl(.42-h*.16,.08,.42);x.fillStyle='#000';x.beginPath();x.ellipse(a[0]+3,a[1]+3,SZ*.62*k,SZ*.42*k,0,0,7);x.fill();x.restore()}
+/* where a thrown die is at u 0..1 */
+function path(d,u){const h1=.36,z0=5.2,zw=.62;let X,Z,h;if(u<h1){const q=u/h1;X=L(d.x0,d.xw,q);Z=L(z0,zw,q);h=L(1.5,.7,q)+Math.sin(q*Math.PI)*.75}else{const q=EO((u-h1)/(1-h1));X=L(d.xw,d.x,q);Z=L(zw,d.z,q);h=u<.58?.7*(1-Math.pow((u-h1)/.22,2)):u<.76?Math.sin((u-.58)/.18*Math.PI)*.42:u<.88?Math.sin((u-.76)/.12*Math.PI)*.13:0}return [X,h,Z]}
+/* ---------- the spot ---------- */
+let BG=null;function ground(){if(BG)return BG;const c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.scale(2,2);const g=x.createLinearGradient(0,GY,0,H);g.addColorStop(0,'#6f6470');g.addColorStop(1,'#51485a');x.fillStyle=g;x.fillRect(0,GY,W,H);
+ x.fillStyle='#8b4a38';x.fillRect(0,WY,W,GY-WY);x.strokeStyle='#4a241c';x.lineWidth=2;let sd=7;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let r=0;r<4;r++){const y=WY+10+r*11.2;for(let i=-1;i<10;i++){const X=i*46+(r%2?23:0);x.fillStyle=`hsl(${12+rr()*6},${38+rr()*8}%,${33+rr()*9}%)`;x.fillRect(X,y,46,11.2);x.strokeRect(X,y,46,11.2)}}
+ x.fillStyle='#b9aeb0';x.fillRect(-4,WY-2,W+8,12);x.strokeStyle='#1b151f';x.lineWidth=2.5;x.strokeRect(-4,WY-2,W+8,12);x.beginPath();x.moveTo(0,GY);x.lineTo(W,GY);x.stroke();
+ x.strokeStyle='rgba(27,21,31,.42)';x.lineWidth=2;[[[0,300],[W,292]],[[96,GY],[40,H]],[[292,GY],[352,H]]].forEach(l=>{x.beginPath();x.moveTo(...l[0]);x.lineTo(...l[1]);x.stroke()});x.lineWidth=1.5;[[70,330,95,342,104,362,130,370],[300,240,312,256,306,270]].forEach(q=>{x.beginPath();x.moveTo(q[0],q[1]);for(let i=2;i<q.length;i+=2)x.lineTo(q[i],q[i+1]);x.stroke()});
+ for(let i=0;i<150;i++){x.fillStyle=rr()<.5?'rgba(255,240,220,.07)':'rgba(0,0,0,.13)';x.beginPath();x.arc(rr()*W,GY+4+rr()*(H-GY),.6+rr()*1.7,0,7);x.fill()}
+ const s=x.createLinearGradient(0,GY,0,GY+26);s.addColorStop(0,'rgba(0,0,0,.45)');s.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=s;x.fillRect(0,GY,W,26);const l=x.createRadialGradient(W/2,300,20,W/2,300,230);l.addColorStop(0,'rgba(255,196,110,.36)');l.addColorStop(1,'rgba(12,9,16,.34)');x.fillStyle=l;x.fillRect(0,GY,W,H);return BG=c}
+function bill(x,X,Y,r,a){x.save();x.translate(X,Y);x.rotate(r);x.scale(1,.72);x.globalAlpha=a==null?1:a;x.fillStyle='#7fae6b';x.strokeStyle='#1b151f';x.lineWidth=1.8;x.fillRect(-19,-9,38,18);x.strokeRect(-19,-9,38,18);x.strokeStyle='#4c7a40';x.lineWidth=1.2;x.strokeRect(-15.5,-5.8,31,11.6);x.fillStyle='#cfe3bd';x.beginPath();x.ellipse(0,0,4.6,4.6,0,0,7);x.fill();x.stroke();x.restore()}
+/* ---------- the game ---------- */
+const SAY={hi:['Put it down. Let me see something.','You sure you want this smoke?','Money on the ground, my boy.'],pt:n=>[`${n}? You ain't hitting that.`,`${n} is the point. Good luck.`,`Aight, ${n}. Sweat a little.`],no:['Nope. Keep going.','That don\'t count.','You cold.','I can wait all day.'],l:['Run me mine!','Thank you for shopping.','Appreciate the donation.'],w:['Man, how you do that?','Let me see them dice.','Ain\'t no way.'],b:['Bro, that\'s all I had on me.'],s:['Nah, that hit my shoe. Roll it again.']};
+let G=null;
+function play(bet){f(()=>{$('modal').hidden=true});if(G)leave(1);S.cash-=bet;f(()=>cleanCash());f(()=>save());
+ const d=document.createElement('div');d.id='dg295';d.innerHTML=`<div class="st"><canvas></canvas><div class="hd"><span>Bet ${money(bet)}</span><span class="pt" hidden></span></div><div class="bb"></div><div class="nn"></div></div><div class="ct"></div>`;document.body.appendChild(d);
+ G={bet,d,c:d.querySelector('canvas'),pt:0,saved:false,st:'idle',t0:performance.now(),seed:Array.from({length:14},()=>[R(),R(),R()]),net:0,big:0};
+ size();talk(pk(SAY.hi));bar('First roll: 7 or 11 wins. 2, 3 or 12 loses.');requestAnimationFrame(loop)}
+function size(){if(!G)return;const ls=innerHeight<=500&&innerWidth>innerHeight,h=Math.min(ls?innerHeight-24:innerHeight-190,560),w=Math.min(ls?innerWidth*.55:innerWidth-24,h*W/H),q=G.d.querySelector('.st');q.style.width=w+'px';q.style.height=w*H/W+'px';const dp=Math.min(2.5,(window.devicePixelRatio||1)*1.2);G.c.width=Math.round(w*dp);G.c.height=Math.round(w*H/W*dp);if(!ls)G.d.querySelector('.ct').style.width=Math.max(w,Math.min(330,innerWidth-24))+'px';else G.d.querySelector('.ct').style.width=''}
+addEventListener('resize',size);
+const talk=t=>{const b=G.d.querySelector('.bb');b.textContent=t;b.hidden=!t},num=(t,s,c)=>{const n=G.d.querySelector('.nn');n.className='nn '+(c||'');n.innerHTML=t?`${t}<small>${s||''}</small>`:''};
+function bar(t){G.d.querySelector('.ct').innerHTML=`<p>${t}</p><button type="button" class="btn go" id="rl295">Hold to shake, let go to throw</button>`;const b=$('rl295');b.onpointerdown=e=>{e.preventDefault();f(()=>b.setPointerCapture(e.pointerId));shake()};b.onpointerup=b.onpointercancel=()=>toss();b.oncontextmenu=e=>e.preventDefault()}
+function shake(){if(!G||G.st!=='idle')return;G.st='shake';G.ts=performance.now();G.go=0;num('');const b=$('rl295');if(b)b.textContent='Let go!'}
+function toss(){if(!G||G.st!=='shake'||G.go)return;G.go=Math.max(performance.now(),G.ts+420)}
+function roll(){const a=1+Math.floor(R()*6),b=1+Math.floor(R()*6);const c=(R()-.5)*.9;G.r=[a,b];
+ G.D=[a,b].map((n,i)=>{const s=i?1:-1;return {n,x0:.5+s*.3,xw:c*1.4+s*(.55+R()*.35),x:c+s*(.78+R()*.5),z:2.15+R()*.95+(i?.25:0),yaw:R()*6.28,sp:9+R()*4,ax:[Math.cos(R()*.7-.35),0,Math.sin(R()*.7-.35)],dl:i*.05,hit:0}});G.st='fly';G.tf=performance.now();G.hands=performance.now();const q=$('rl295');if(q){q.disabled=true;q.textContent='Rolling'}talk('')}
+function land(){const [a,b]=G.r,t=a+b,p=G.pt,bad=p?t===7:t===2||t===3||t===12;
+ if(bad&&!G.saved&&R()<S.sk.luck*.02+(is('lucky')?.06:0)+(hasT('charm')?.03:0)){G.saved=true;G.st='idle';num(t,'It hit a shoe. Free roll.');talk(SAY.s[0]);say(`The dice hit a shoe on ${t}. Free roll. Luck is on your side.`);return bar('That one does not count. Go again.')}
+ if(!p){if(t===7||t===11)return end(true,`${t} on the first roll`);if(bad)return end(false,`${t} on the first roll`);G.pt=t;const e=G.d.querySelector('.pt');e.hidden=false;e.textContent=`Hit ${t}`;num(t,'That is your number now');talk(pk(SAY.pt(t)));G.st='idle';return bar(`Roll <b>&nbsp;${t}&nbsp;</b> again to win. A 7 loses.`)}
+ if(t===p)return end(true,`You hit your ${t}`);if(t===7)return end(false,'Seven. You lose');num(t,'Does not count');talk(pk(SAY.no));G.st='idle';bar(`Still need <b>&nbsp;${p}&nbsp;</b>. A 7 loses.`)}
+function end(win,m){const bet=G.bet;let gw=0;G.st='end';G.win=win;G.te=performance.now();if(win){gw=gWin(bet);S.cash+=bet+gw;addXP(2);G.net+=gw;G.big=Math.max(G.big,bet);say(`Won ${money(gw)} shooting dice.${gRem()<=0?' He ran out of money.':''}`);f(()=>sfx('win'))}else{G.net-=bet;addStress(3);say(`Lost ${money(bet)} shooting dice.`);f(()=>sfx('bad'))}
+ num(win?`+${money(gw)}`:`−${money(bet)}`,m,win?'w':'l');talk(win?gRem()<=0?SAY.b[0]:pk(SAY.w):pk(SAY.l));f(()=>save());const left=gRem();
+ G.d.querySelector('.ct').innerHTML=`<p>You got ${money(S.cash)}. ${left>0?`He got about ${money(left)} left to lose.`:'He is out of money for today.'}</p><button type="button" class="btn go" id="ag295" ${S.cash>=bet&&left>0?'':'disabled'}>Run it back, ${money(bet)}</button><div class="rw"><button type="button" class="btn" id="cb295" ${S.cash>=1&&left>0?'':'disabled'}>Change bet</button><button type="button" class="btn" id="dn295">Done</button></div>`;
+ $('ag295').onclick=()=>again(bet);$('cb295').onclick=()=>{const n=G.net,b=G.big;tick();leave(1);K={net:n,big:b};window.dice295?window.dice295():0};$('dn295').onclick=()=>leave()}
+let K=null;const tick=()=>f(()=>l82add(10));
+function again(bet){const n=G.net,b=G.big;if(f(()=>l82abs()>=l82end(),false)){leave(1);render();return L283.crash()}tick();leave(1);play(bet);G.net=n;G.big=b}
+function leave(q){if(!G)return;const g=G;G=null;g.d.remove();if(q)return;f(()=>close());render();if(g.net>0)setTimeout(()=>f(()=>winRisk(g.big,g.net,'dice')),50);f(()=>checkEnd())}
+/* ---------- drawing ---------- */
+const SM=()=>window.L281&&L281.img;
+function ppl(x,k,X,h,y){const m=f(()=>SM()('pp_'+k),null);if(!m)return;const w=h*m.width/m.height;x.drawImage(m,X-w/2,WY+8-h+(y||0),w,h)}
+function loop(now){if(!G)return;if(!G.d.isConnected){G=null;return}const x=G.c.getContext('2d'),t=(now-G.t0)/1000,k=G.c.width/W,won=G.st==='end'&&G.win,lost=G.st==='end'&&!G.win,te=G.st==='end'?(now-G.te)/1000:0;x.setTransform(k,0,0,k,0,0);x.fillStyle='#e6a66a';x.fillRect(0,0,W,H);
+ const b=f(()=>SM()('bg_park'),null);if(b){const w=W*1.12;x.drawImage(b,-W*.06,-86,w,w*b.height/b.width)}x.fillStyle='rgba(60,24,70,.26)';x.fillRect(0,0,W,WY);
+ const by=Math.sin(t*2)*1.6,hop=won?-Math.abs(Math.sin(te*7))*9:0,hp2=lost?-Math.abs(Math.sin(te*7))*8:0;ppl(x,won?'girl1':'girl0',84,won?128:112,by+hop+(won?0:2));ppl(x,lost?'friend1':'friend0',300,140,-by+hp2+2);
+ x.drawImage(ground(),0,0,W*2,H*2,0,0,W,H);
+ /* the money */
+ const nb=Math.min(7,3+Math.floor(Math.log10(Math.max(10,G.bet)))),mvd=G.st==='end'?EO((te-.35)/.8):0;for(let i=0;i<nb*2;i++){const s=G.seed[i%14],X=52+s[0]*46+(i%2?4:0),Y=242+s[1]*34,r=s[2]*2-1,TX=G.win?230+s[0]*70:300+s[0]*20,TY=G.win?H+30:WY-10;bill(x,L(X,TX,mvd),L(Y,TY,mvd)-(G.st==='end'?Math.sin(mvd*Math.PI)*40:0),r+mvd*2,mvd>=1?0:1)}
+ /* the dice */
+ let hx=286,hy=0,hr=0,hu=1;if(G.st==='fly'){const el=(now-G.tf)/1000,o=[];let all=true;G.D.forEach(d=>{const u=cl((el-d.dl)/1.5);if(u<1)all=false;const [X,h,Z]=path(d,u),q=u<.36?1:Math.pow(1-cl((u-.36)/.6),1.7),th=(u<.36?d.sp+(.36-u)*16:d.sp*q)*(u<.36?1:-1),m=mm(rot(d.ax,-th),up(d.n,d.yaw)),ft=foot(m);[.36,.58,.76].forEach((z,i)=>{if(u>=z&&d.hit<=i){d.hit=i+1;f(()=>sfx('tap'))}});o.push([Z,X,Math.max(ft,h+ft),Z,m,h])});o.forEach(e=>shade(x,e[1],e[3],e[5]));o.sort((a,b)=>a[0]-b[0]).forEach(e=>die(x,e[1],e[2],e[3],e[4]));hu=1-cl((el-.12)/.35);hy=-90*Math.sin(cl(el/.3)*Math.PI);hr=-.35*cl(el/.2);if(all&&!G.ld){G.ld=now}if(G.ld&&now-G.ld>230){G.ld=0;G.rest=G.D;land();if(!G)return}}
+ else if(G.rest&&G.st!=='shake'){const o=G.rest.slice().sort((a,b)=>a.z-b.z);o.forEach(d=>shade(x,d.x,d.z,0));o.forEach(d=>die(x,d.x,.5,d.z,up(d.n,d.yaw)))}
+ if(G.st==='shake'){hu=EO((now-G.ts)/160);const s=(now-G.ts)/1000;hy=Math.sin(s*31)*11;hr=Math.sin(s*24)*.07;if(Math.floor(s*8)!==G.rt){G.rt=Math.floor(s*8);f(()=>sfx('tap'))}}
+ else if(G.st==='idle'){hu=G.rest?0:EO(t/.4);hy=Math.sin(t*2.2)*3}else if(G.st==='end')hu=0;
+ if(hu>0){const h=230,m=f(()=>L281.hand('open'),null),Y0=H+h*.2+(1-hu)*h+hy;if(m){const w=h*m.width/m.height;x.save();x.translate(hx,Y0);x.rotate(hr);x.drawImage(m,-w/2,-h,w,h);x.restore()}
+  if(G.st!=='fly'){const sh=G.st==='shake',s=sh?(now-G.ts)/1000:0,cy=Y0-h*.53;[[-20,0],[21,-5]].forEach((q,i)=>{const px=hx+14+q[0]+(sh?Math.sin(s*37+i*2)*7:0),py=cy+q[1]-(sh?Math.abs(Math.sin(s*31+i*1.3))*15:0),Z=3.2,k2=1+Z*.05,X=(px-W/2)/(SZ*k2),Y=((GY-py)/(SZ*k2)+Z*SP)/CP;die(x,X,Y,Z,sh?mm(rot([.7,.3,.64],s*(17+i*6)),up(3+i,i)):up(3+i,.5+i*.7),.82)})}}
+ if(G.st==='shake'&&G.go&&now>=G.go)roll();requestAnimationFrame(loop)}
+/* ---------- keys ---------- */
+const inG=e=>G&&!e.metaKey&&!e.ctrlKey;
+addEventListener('keydown',e=>{if(!inG(e))return;const a=[' ','Enter','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Escape'];if(!a.includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;if(G.st==='end'){if(performance.now()-G.te<500)return;if(e.key==='Escape'||e.key==='ArrowLeft')return leave();const b=e.key==='ArrowDown'||e.key==='ArrowRight'?$('cb295'):$('ag295');if(b&&!b.disabled)b.click();return}if(e.key!=='Escape'&&e.key!=='ArrowDown'&&e.key!=='ArrowLeft'&&e.key!=='ArrowRight')shake()},true);
+addEventListener('keyup',e=>{if(!inG(e)||![' ','Enter','ArrowUp'].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();toss()},true);
+addEventListener('blur',()=>toss());
+window.L295={play,leave,G:()=>G,keep:()=>{const k=K;K=null;return k},set:(a,b)=>{G.r=[a,b]},roll:R};
+f(()=>TUT.push(['Shooting dice','Hold the button (or Space) to shake, let go to throw. The first roll wins on 7 or 11 and loses on 2, 3 or 12. Any other number becomes your number: roll it again before a 7. Luck, Lucky and the Charm trait can get you a free roll when a bad one hits a shoe. Sitting down takes about 40 minutes, every game after that is 10. Win big and somebody might follow you.']));
+try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const c=$('mcard');if(c.querySelector('#d295'))return;const d=document.createElement('div');d.id='d295';d.innerHTML='<div class="sec">Dice (new)</div><div class="btns"><button class="btn" data-d295="1">Shoot dice for $100</button></div>';c.appendChild(d)})}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d295]');if(!b)return;e.preventDefault();e.stopPropagation();if(S.cash<100)S.cash+=1000;play(100)},true);
+})();
+</script><script id="skin296js">
+/* skin296: school and being grounded make sense together. The card says School when you are there, there is a way home, and the goal bar knows you are grounded. */
+(function(){if(window._sk296)return;window._sk296=1;
+const $=i=>document.getElementById(i),f=(a,b)=>{try{const v=a();return v===undefined?b:v}catch(e){return b}};
+const gr=()=>!!(S&&S.grounded>S.day&&S.sneakOK!==S.day&&S.home==='family'&&!S.pr),sch=()=>S&&S.place==='school'&&!S.pr&&!S.over;
+const nm=()=>S.par?S.par.name:'Your people',done=()=>S.classDay===S.day;
+/* the first two weeks of a new life: never more than 3 days at a time */
+function soft(){if(S&&S.o291&&S.day<=16&&S.grounded>S.day+3&&!S.djjG)S.grounded=S.day+3}
+function home(){const h=f(()=>homeBlock(),S.at),m=f(()=>S.at===4?L283.trip(h,'home','bus'):L283.trip(4,'school','bus'),15)||15;l82add(m);S.place=null;if(S.at!==h){window._mode283='car';window._skip296=1;S.at=h}S.ps283=null;tab='block';say(`Went home from school. ${m} min.`);f(()=>save());render();scrollTo(0,0)}
+function row(){const p=$('pane');if(!sch()||tab!=='block'||!p||p.querySelector('.h296'))return;const b=document.createElement('button');b.type='button';b.className='cf100 h296';b.dataset.h296='1';b.innerHTML=done()?`🔔 School is out${gr()?`. ${nm()} wants you straight home`:''} <span>Go home</span>`:`🚪 Leave without going to class <span>Go home</span>`;const h=p.querySelector('.ph257');if(h)h.after(b);else p.prepend(b)}
+function card(){const w=document.querySelector('.where');if(!w)return;w.classList.toggle('s296',!!sch());if(!sch())return;const n=$('here');n.innerHTML=`School<div class="s" style="font:500 13px/1.35 Inter,system-ui,sans-serif;margin-top:5px;color:#e9e3da">${done()?'Class is over.':'Doors close at 1 PM.'}${gr()?' You are grounded.':''}</div>`;const a=f(()=>L281.A.bg_school);if(a){w.style.backgroundImage=`linear-gradient(90deg,rgba(20,17,24,.92) 30%,rgba(20,17,24,.45)),url(${a})`;w.style.backgroundSize='cover';w.style.backgroundPosition='center 40%'}}
+/* the goal bar while you are grounded */
+function goal(){const m=$('mission');if(!m||!m.classList.contains('m294')||!gr())return;const c=f(()=>L294.cur());if(!c||c[0]==='school')return;const cd=S.choreDay===S.day,left=S.grounded-S.day,t=m.querySelector('.t'),s=m.querySelector('.s'),b=m.querySelector('[data-w294]');if(!t||!s||!b)return;
+ t.textContent=`Grounded, ${left} more day${left===1?'':'s'}`;s.textContent=sch()?done()?'Go home first':'Go to class, that is allowed':cd?'You did your chore. End the day, or text your plays to come to you':'Do a chore and it is one day less';delete b.dataset.w294;b.dataset.g296=sch()?done()?'home':'class':cd?'next':'chore'}
+const lit=(q,x)=>setTimeout(()=>{const e=[...document.querySelectorAll(q)].find(e=>!e.disabled&&e.getBoundingClientRect().width>0);if(!e)return toast(x.replace(/<[^>]+>/g,''));document.querySelectorAll('[data-l296]').forEach(z=>z.removeAttribute('data-l296'));e.dataset.l296=1;f(()=>e.scrollIntoView({block:'center'}));l73mini('[data-l296]',x)},350);
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('[data-h296]');if(h){e.preventDefault();e.stopPropagation();return home()}const b=e.target.closest&&e.target.closest('[data-g296]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.g296;
+ if(k==='home'){tab='block';render();return lit('.h296','Tap here and head home.')}if(k==='class'){tab='block';render();return lit('#pane [data-a="class"]','Tap <b>Go to class</b>.')}
+ if(k==='next'){S.place=null;tab='block';render();return lit('#pane [data-a="next"],[data-a="next"]','Tap <b>Next day</b>. Tomorrow is one day closer.')}
+ S.at=homeBlock();S.place='home';tab='block';render();setTimeout(()=>{if(!document.querySelector('[data-a="chore"]')){S.place=null;tab='crew';render()}lit('[data-a="chore"]','Pick a chore. It knocks a day off.')},80)},true);
+const css=document.createElement('style');css.textContent='.where.s296 #owner,.where.s296 .st290,.where.s296>div>*:not(.sec):not(#here){display:none!important}.h296{border-color:var(--accent)!important}.h296 span{color:var(--accent)!important;font-weight:700!important}';document.head.appendChild(css);
+try{const _r=render;render=function(){f(soft);const r=_r.apply(this,arguments);f(row);f(card);f(goal);return r}}catch(e){console.error('296',e)}
+window.L296={gr,home};
+f(()=>TUT.push(['Grounded','When you are grounded you can still go to school, do chores, work your phone and lay low. Every chore takes a day off. After class, Go home is right at the top. Or go out the window at night and take your chances.']));
+try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const c=$('mcard');if(c.querySelector('#d296'))return;const d=document.createElement('div');d.id='d296';d.innerHTML='<div class="sec">Grounded (new)</div><div class="btns"><button class="btn">Ground me 3 days</button></div>';d.querySelector('button').onclick=()=>{S.grounded=S.day+3;$('modal').hidden=true;render()};c.appendChild(d)})}}catch(e){}
 })();
 </script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
