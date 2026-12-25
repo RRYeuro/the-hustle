@@ -174,3 +174,6 @@ Replaces the separate Ball out and stash lists. One system, three screens:
 
 ## OG looks from profile pictures (Chris, Dec 25: "go off vibe", he told the OG chat too)
 - Leave alone: Reta3rd, Antwain, Ricky, YGfullydrizzy39, Sdozier41, whiteboyheaven, Euro, Shilla. New: Rock Beno, BigOttoTv, DonMojo, fdrwetr, figgy, LackNsee. Prompt: OG-new-looks-prompt.txt. Clothes and vibe only, not copies of real faces.
+
+## Next bump poster (Chris, Dec 25)
+- Use the group shot from BEHIND (art/og_all.webp, all 14 walking into the sunrise). It is a SURPRISE: do not show it to the OGs or post it before the bump. (The front shot og_crew is not the poster.)
