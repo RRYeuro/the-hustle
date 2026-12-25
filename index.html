@@ -619,7 +619,7 @@ function waveAct(a,el){
 /* snapshot and morning summary */
 function waveSummary(){const w=W();if(!S||S.day<2||S.pr)return '';
   if(w.snapD!==S.day){const o=w.snap;if(o&&w.snapD===S.day-1){const L=[];const dc=Math.round(S.cash-o.cash);if(dc)L.push(`Cash ${dc>0?'+':'-'}${money(Math.abs(dc)).replace('-','')}`);const dh=Math.round(S.heat-o.heat);if(dh)L.push(`Heat ${dh>0?'+':''}${dh}`);const dr=S.rep-o.rep;if(dr)L.push(`Rep ${dr>0?'+':''}${dr}`);const dp=Math.round(S.hp-o.hp);if(dp)L.push(`Health ${dp>0?'+':''}${dp}`);
-      const ev=[];for(const l of S.log){if(l.d===S.day-1||l.d===S.day){if(ev.length<4&&!/Let the day/.test(l.t))ev.push(l.t)}}
+      const ev=[],pv=w.evP||[];for(const l of S.log){if(l.d===S.day-1||l.d===S.day){if(ev.length<(S.day<8?2:4)&&!/Let the day|📱|New app/.test(l.t)&&!pv.includes(l.t)&&!ev.includes(l.t))ev.push(l.t)}}w.evP=ev.concat(pv).slice(0,8);
       w.sum={d:S.day,L,ev}}
     w.snapD=S.day;w.snap={cash:S.cash,heat:S.heat,rep:S.rep,hp:S.hp}}
   const m=w.sum;if(!m||m.d!==S.day||w.sumSeen===S.day||(!m.L.length&&!m.ev.length))return '';
@@ -3222,7 +3222,7 @@ function missionUI(){
   if(cur>=m.n&&$('modal').hidden&&!S.over)return finishMission(m);
   const show=m.n>=1000?money(cur)+' / '+money(m.n):cur+' / '+m.n;
   $('mission').innerHTML=`<div class="info"><div class="sec" style="margin:0;color:var(--accent)">${teenCount()?(S.ms<teenCount()?'Chapter 1 · ':'Chapter 2 · '):''}Mission ${S.ms+1} of ${list.length} · ${m.name}</div>
-    <div class="t">${S.o291&&S.ms===0&&!(S.st&&S.st.sold)?'Make your first money':m.goal}</div><div class="s">${S.o291&&S.ms===0&&!(S.st&&S.st.sold)?'Buy from your plug, then sell on your block':show}</div><div class="bar"><i style="width:${cur/m.n*100}%;background:var(--accent)"></i></div></div>`;
+    <div class="t">${m.goal}</div><div class="s">${show}</div><div class="bar"><i style="width:${cur/m.n*100}%;background:var(--accent)"></i></div></div>`;
 }
 // adult story missions finished while still a teen get age-right text (no 'years inside' at 14)
 const TEENB={
@@ -4432,8 +4432,8 @@ function lifeDay(){
   if(S.cal){calTick();if(!S.inJail){if(fate())return;if(t16due())return turned16();if(S.age>=18&&S.fate&&!S.fate.eighteenShown){S.fate.eighteenShown=1;return eighteen()}}}
   else if(S.age&&S.day>1&&(S.day-1)%30===0){S.age++;say(`Happy birthday. You're ${S.age} now.`);bdayPop();if(fate())return;if(t16due())return turned16();if(S.age===18)return eighteen()}
   fateWeekly();
-  if(S.cal&&S.school==='in'&&S.par&&isWknd()&&!schoolBreak(calDate(S.day+1))&&!(S.suspended>S.day+1))phoneMsg(S.par.name,"Weekend almost over. School tomorrow, be ready.");
-  if(S.cal){const prevSchool=!((S.day-2)%2)&&S.school==='in'&&!schoolBreak(calDate(S.day-1));if(prevSchool&&!S.inJail&&!window.DEVFF&&S.classDay!==S.day-1&&S.day>1&&!(S.suspended>=S.day-1)){S.grades=Math.max(0,(S.grades||0)-7);if(S.grades<15){S.school='out';phoneMsg('School','You missed too much school. You are out.')}else phoneMsg(S.par?S.par.name:'Your people','The school called. They said you skipped. Grades −7.')}}
+  if(S.cal&&S.school==='in'&&S.par&&isWknd()&&!schoolBreak(calDate(S.day+1))&&!(S.suspended>S.day+1)&&(S.day<4||S.day%8===0))phoneMsg(S.par.name,"Weekend almost over. School tomorrow, be ready.");
+  if(S.cal){const prevSchool=!((S.day-2)%2)&&S.school==='in'&&!schoolBreak(calDate(S.day-1));if(prevSchool&&!S.inJail&&!window.DEVFF&&S.classDay!==S.day-1&&S.day>1&&!(S.suspended>=S.day-1)){if(S.o291&&!S.gr1){S.gr1=1;phoneMsg(S.par?S.par.name:'Your people','School called. First one is free. Doors open at 8 and close at 1. Tap Go to school on your block, or the school on the Map.')}else{S.grades=Math.max(0,(S.grades||0)-7);if(S.grades<15){S.school='out';phoneMsg('School','You missed too much school. You are out.')}else phoneMsg(S.par?S.par.name:'Your people','The school called. They said you skipped. Grades −7.')}}}
   else if(S.age&&S.age<18&&S.school==='in'&&!window.DEVFF&&S.classDay!==S.day-1){S.grades=Math.max(0,(S.grades||0)-1);if(S.grades<15){S.school='out';phoneMsg('School','You missed too much school. You are out.')}}
   if(S.job&&weekTick()&&!S.pr&&!S.inJail){const pay=Math.round(JOBS[S.job].pay*(S.cal&&S.school==='in'&&!schoolBreak()?.5:1));S.cash+=pay;legit(pay);say(`Got paid ${money(pay)} from the ${JOBS[S.job].name.toLowerCase()} job.`);if(!S.firstPay){S.firstPay=1;setTimeout(()=>{if(!$('modal').hidden||S.over||window.FF)return;modal(`${a2('payday',340)}<h2>First paycheck</h2><p>You got paid ${money(pay)} from the ${JOBS[S.job]?JOBS[S.job].name.toLowerCase():'job'}. Real money, clean money.</p><div class="btns"><button class="btn go" id="ok">Nice</button></div>`);$('ok').onclick=close},300)}}
   if(S.job)addStress(1);
@@ -17501,5 +17501,36 @@ body.lite286 #ap293.go{animation:none}`;document.head.appendChild(css);
 window.L293={A,open,check,pop,pts,title,q:a=>{Q.push(a);pop()}};
 f(()=>TUT.push(['Achievements','The trophy page is on the main menu, in ☰ More and in the Me tab. It counts everything you ever did in any life, not just this save. When you earn one it pops up in the bottom right corner, and you can tap it to see the page. Bronze is 10 points, silver 25, gold 50, and points raise your title.']));
 try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const c=$('mcard');if($('d293'))return;const d=document.createElement('div');d.id='d293';d.innerHTML='<div class="sec">Achievements (new)</div><div class="btns"><button class="btn" data-a293="open">Open the page</button><button class="btn" data-a293="test">Show 3 corner pops</button><button class="btn" data-a293="reset">Wipe my achievements</button></div>';c.appendChild(d)})}}catch(e){}
+})();
+</script><script id="skin294js">
+/* skin294: the first week. The goal bar tells a new player the next thing to do and "Show me" lights up the button. Nothing new to do, just pointed at what is there. S.wk1 = {step:1}, done = all */
+(function(){if(window._sk294)return;window._sk294=1;
+const $=i=>document.getElementById(i),f=(a,b)=>{try{const v=a();return v===undefined?b:v}catch(e){return b}},vis=q=>{for(const e of document.querySelectorAll(q)){const r=e.getBoundingClientRect();if(r.width>0&&!e.disabled)return q}return ''};
+const W=()=>S.wk1=S.wk1||{},bare=()=>!GOODS.some(g=>(S.inv[g.id]||0)>0),owe=()=>(S.debt||[])[0],sold=()=>(S.st&&S.st.sold)||0,met=()=>Object.values(S.m288||{}).some(m=>m&&m.n>0),homeB=()=>f(()=>homeBlock(),-1);
+const go=(t,q,x)=>()=>{S.place=null;tab=t;render();setTimeout(()=>{const s=q.map(vis).find(Boolean);if(s&&window.l73mini)l73mini(s,x);else toast(x)},350)};
+const PLUG=['#pane [data-re89b]','#pane [data-a31="go"]','#pane [data-a31="tx"]','#pane [data-a31="ps"]'];
+/* light up the closest block that is not this one */
+function other(){S.place=null;tab='move';render();setTimeout(()=>{const B=[...document.querySelectorAll('#pane button')].filter(b=>{const t=b.innerText||'',r=b.getBoundingClientRect();return /\d+ min/.test(t)&&t.length<40&&r.width>0&&r.left>=0&&r.right<=innerWidth&&BLOCKS.some((n,i)=>i!==S.at&&i!==homeB()&&t.toLowerCase().includes(n.toLowerCase()))}).sort((a,b)=>+/(\d+) min/.exec(a.innerText)[1]-+/(\d+) min/.exec(b.innerText)[1]);document.querySelectorAll('[data-w294b]').forEach(b=>b.removeAttribute('data-w294b'));if(B[0]){B[0].dataset.w294b=1;l73mini('[data-w294b]','Tap another block and head over there.')}else toast('Tap another block on the map and go there.')},500)}
+/* id, title, how, done?, show me, can it be done today? */
+const L=[
+['sell',()=>'Make your first money',()=>bare()?'Buy from your plug, then sell on your block':'Tap Sell and serve the Js',()=>sold()>0,()=>bare()?go('block',PLUG,'Get something from your plug first.')():go('block',['#pane [data-a="sell"]'],'Tap <b>Sell</b>. The Js on this block want it.')()],
+['pay',()=>`Pay ${f(()=>plugName(owe().bi),'your plug')} his ${money(f(()=>owe().owe,42))}`,()=>`Due ${owe()&&owe().due>S.day?'tomorrow':'today'}. Sell what you got, then pull up on him`,()=>!S.fr1||!owe(),()=>go('move',['#pane [data-a31="go"]','#pane [data-a31="tx"]','#pane [data-a31="ps"]'],'Pull up on your plug and tap <b>Pay</b>.')(),()=>!!(S.fr1&&owe())],
+['flip',()=>'Re-up and flip it again',()=>bare()?'Buy a little more than last time':'You got more. Go serve it',()=>sold()>=18,()=>bare()?go('block',PLUG,'Tap here and buy some more.')():go('block',['#pane [data-a="sell"]'],'Tap <b>Sell</b>.')()],
+['school',()=>'Show your face at school',()=>'Doors open at 8 and close at 1. It keeps your people off your back',()=>S.school!=='in'||S.classDay>0,()=>go('block',['#pane .sch257'],'Tap <b>Go to school</b>. Get there before 1 PM.')(),()=>f(()=>schoolWeek(),false)&&f(()=>l82abs()<770,true)],
+['talk',()=>'Talk to somebody outside',()=>'Everybody remembers how you treat them',()=>met(),()=>go('block',['#pane .w288 button'],'These people are out here right now. Tap one.')()],
+['snatch',()=>'Make a bold move',()=>S.at===homeB()?'Leave your block first, people know you here':'Snatch something. Your first one opens the Heists tab',()=>!!S.robOn||(S.st.licks||0)>0,()=>S.at===homeB()?other():go('block',['#pane [data-sn84]'],'Tap <b>Snatch</b> and run.')()],
+['stack',()=>'Stack up $600',()=>`${money(Math.max(0,S.cash))} of $600`,()=>S.cash>=600,()=>bare()?go('block',PLUG,'Buy low, sell high. Re-up here.')():go('block',['#pane [data-a="sell"]'],'Sell what you got.')()]];
+const on=()=>S&&S.o291&&S.char&&!S.pr&&!S.over&&!S.ph&&!W().done&&S.day<=16&&f(()=>S.mode!=='sandbox',true);
+function cur(){if(!on())return null;const w=W();for(const s of L)if(!w[s[0]]&&f(s[3],false)&&!(s[0]==='pay'&&!S.fr1))w[s[0]]=1;if(!S.fr1)w.pay=2;const left=L.filter(s=>!w[s[0]]);if(!left.length){finish();return null}return left.find(s=>!s[5]||f(s[5],false))||left[0]}
+function finish(){const w=W();if(w.done)return;w.done=1;S.rep+=3;addXP(12);say('First week handled. Rep +3.');f(()=>phoneMsg('Unknown number','Told you I was watching. You ain\'t like the rest of them. Get your name up and I\'m gonna put you in a room.'));f(()=>sfx('win'))}
+let lastId='';
+function bar(){const c=cur(),m=$('mission');if(!c||!m)return;const w=W(),T=L.filter(s=>w[s[0]]!==2),n=T.filter(s=>w[s[0]]===1).length;if(lastId&&lastId!==c[0]&&w[lastId]===1){const o=L.find(s=>s[0]===lastId);f(()=>toast('✅ Next: '+c[1]().replace(/<[^>]+>/g,''),1))}lastId=c[0];
+ m.innerHTML=`<div class="info"><div class="sec" style="margin:0;color:var(--accent)">Next up · ${n+1} of ${T.length}</div><div class="t">${c[1]()}</div><div class="s">${c[2]()}</div><div class="bar"><i style="width:${n/T.length*100}%;background:var(--accent)"></i></div></div><button type="button" class="btn go sm294" data-w294="1">Show me</button>`;m.classList.add('m294')}
+try{const _m=missionUI;missionUI=function(){const m=$('mission');if(m)m.classList.remove('m294');const r=_m.apply(this,arguments);f(bar);return r}}catch(e){console.error('294',e)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-w294]');if(!b)return;e.preventDefault();e.stopPropagation();const c=cur();if(c)c[4]()},true);
+const css=document.createElement('style');css.textContent='#mission.m294{display:flex!important;align-items:center;gap:10px;white-space:normal}#mission.m294 .info{flex:1;min-width:0}#mission.m294 .t,#mission.m294 .s{white-space:normal!important;overflow:visible!important}.sm294{flex:none;min-height:44px;padding:8px 12px!important;font-size:13px}';document.head.appendChild(css);
+window.L294={cur,L,bar,finish};
+f(()=>TUT.push(['Your first week','A new life starts with a short list at the top of the screen: make money, re-up, go to school, meet somebody, make a move, stack $600. Tap Show me and the game lights up the right button. After that the bar goes back to your story missions.']));
+try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const c=$('mcard');if($('d294'))return;const d=document.createElement('div');d.id='d294';d.innerHTML='<div class="sec">First week goals (new)</div><div class="btns"><button class="btn">Start them over on this life</button></div>';d.querySelector('button').onclick=()=>{S.wk1={};S.o291=2;S.day=Math.min(S.day,16);$('modal').hidden=true;render()};c.appendChild(d)})}}catch(e){}
 })();
 </script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
