@@ -650,3 +650,5 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v232g (silent): OG testers + 3 officers use Gemini painted portraits (og_cut.py). Scenes came back with the wrong people, waiting on a reprint from OG-scenes-prompt.txt.
 
 - v232h (silent): Sdozier41 uses the look he posted (locs, freckles, dark hoodie, two chains). Painted one comes as IMAGE 3 of OG-scenes-prompt.txt.
+
+- v232i (silent): Ricky asked for a black hat, done. Shilla asked for: bald, dark skin, full beard, salt and pepper goatee, gold ankh, black suit with gold trim. Swap skin276 A.face, shilla0, shilla1, ship when IMAGE ONE comes back (panels 4,2,3,5; 6 = the first phone call; 1 = np_dozier).
