@@ -177,3 +177,12 @@ Replaces the separate Ball out and stash lists. One system, three screens:
 
 ## Next bump poster (Chris, Dec 25)
 - Use the group shot from BEHIND (art/og_all.webp, all 14 walking into the sunrise). It is a SURPRISE: do not show it to the OGs or post it before the bump. (The front shot og_crew is not the poster.)
+
+## THE HOOK: first 5 minutes (Chris, Dec 25: "do you feel like the early game is good enough") - WAITING ON "build"
+- Played a fresh New Story: about 14 taps of menus and text before you leave the block, about 20 before the first deal, about 25 before the first money. Buying from Lil Dre and serving is the first fun part.
+- Cold open: 30 seconds at the TOP (balcony art em_s_top, desk, money), feds kick the door (em_s_feds), cut to "11 years earlier". Skippable, once.
+- Pick a face and go: slot picks itself, Normal by default, traits come after day 1.
+- First deal inside a minute. Tutorial teaches while you do it, drop the 3 reading cards.
+- Day 1 ends on a pull: somebody robs you, or a plug sees you. One clear goal instead of "Win 2 price talks".
+- Tease the Empire early: Lil Dre shows the map with 8 cities.
+- Bug to fix with it: on phones tutorial step 8 "tap Buy" sits on top of the Buy button.
