@@ -1,0 +1,17 @@
+<script id="skin290js">
+/* skin290: broke on day one. "Came From Nothing" (or broke in the tutorial): the first plug you pull up on fronts you a quarter. S.fr1 = day it happened. */
+(function(){if(window._sk290)return;window._sk290=1;
+const $=i=>document.getElementById(i),f=(a,b)=>{try{const v=a();return v===undefined?b:v}catch(e){return b}},E=x=>esc(String(x==null?'':x));
+const bare=()=>!GOODS.some(g=>(S.inv[g.id]||0)>0);
+const due=()=>S&&!S.over&&!S.pr&&!S.fr1&&S.fr1n!==S.day&&S.meet&&S.day<=7&&bare()&&S.cash<25&&!(S.debt||[]).length&&(hasT('brokestart')||S.tut73==='on')&&f(()=>PINFO[S.meet.bi].carries.includes('loud'),false);
+function ask(){const bi=S.meet.bi,g=G('loud'),n=7,u=Math.min(7,Math.max(3,f(()=>plugPrice('buy',g),6))),owe=Math.round(u*n),nm=plugName(bi),im=f(()=>faceOf(nm,'c'),'')||f(()=>ART3.c[nm.toLowerCase()],'')||'';
+ modal(`${im?`<img src="${im}" alt="" data-rv76="1" class="f290">`:''}<div class="sec" style="margin:0;color:var(--accent)">${E(nm)}</div><h2>"You ain't got nothing, huh?"</h2><p>"I came from nothing too. Take this quarter. Bring me my <b>${money(owe)}</b> by tomorrow. Don't play with me."</p><div class="btns"><button class="btn go" id="fr1y">Take it</button><button class="btn" id="fr1n">I'm good</button></div>`);
+ $('fr1y').onclick=()=>{$('modal').hidden=true;S.fr1=S.day;S.q.loud=58;S.paid.loud=u;S.inv.loud=(S.inv.loud||0)+n;S.debt=S.debt||[];S.debt.push({bi,princ:owe,owe,due:S.day+1,ran:0,late:0,g:'loud',n});S.pk=S.pk||{};S.pk[bi]=S.pk[bi]||{};S.pk[bi].fronts=(S.pk[bi].fronts||0)+1;say(`${nm} fronted you a quarter. You owe ${money(owe)} by tomorrow.`);f(()=>phoneMsg(nm,`${money(owe)} by tomorrow. Sell it on your block and come see me.`));f(()=>sfx('win'));render();f(()=>save())};
+ if(window.l73on73&&l73on73())$('fr1n').hidden=true;$('fr1n').onclick=()=>{S.fr1n=S.day;$('modal').hidden=true;render()}}
+let t=0;const chk=()=>{if(!f(due,false))return;clearTimeout(t);t=setTimeout(()=>{if(f(due,false)&&$('modal').hidden&&!window.mgOn&&!$('dl275'))ask()},500)};
+try{const _r=render;render=function(){const r=_r.apply(this,arguments);chk();return r}}catch(e){}
+const css=document.createElement('style');css.textContent='.f290{width:130px;height:130px;border-radius:12px;object-fit:cover}';document.head.appendChild(css);
+window.L290={due,ask};
+try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const c=$('mcard');if($('d290'))return;const d=document.createElement('div');d.id='d290';d.innerHTML='<div class="sec">First day broke (new)</div><div class="btns"><button class="btn">Go broke, plug fronts you next meet</button></div>';d.querySelector('button').onclick=()=>{S.fr1=0;S.cash=0;S.clean=0;S.debt=[];GOODS.forEach(g=>S.inv[g.id]=0);S.day=Math.min(S.day,7);S.traits=[...new Set([...(S.traits||[]),'brokestart'])];$('modal').hidden=true;render()};c.appendChild(d)})}}catch(e){}
+})();
+</script>

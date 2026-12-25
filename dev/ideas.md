@@ -178,7 +178,7 @@ Replaces the separate Ball out and stash lists. One system, three screens:
 ## Next bump poster (Chris, Dec 25)
 - Use the group shot from BEHIND (art/og_all.webp, all 14 walking into the sunrise). It is a SURPRISE: do not show it to the OGs or post it before the bump. (The front shot og_crew is not the poster.)
 
-## THE HOOK: first 5 minutes (Chris, Dec 25: "do you feel like the early game is good enough") - WAITING ON "build"
+## THE HOOK: first 5 minutes (Chris, Dec 25: "do you feel like the early game is good enough") - BUILT Dec 25 (v232m): first money at tap 8, was about 25. He wants it optimized, not more stuff added early.
 - Played a fresh New Story: about 14 taps of menus and text before you leave the block, about 20 before the first deal, about 25 before the first money. Buying from Lil Dre and serving is the first fun part.
 - Cold open: 30 seconds at the TOP (balcony art em_s_top, desk, money), feds kick the door (em_s_feds), cut to "11 years earlier". Skippable, once.
 - Pick a face and go: slot picks itself, Normal by default. Traits stay up front but quick.

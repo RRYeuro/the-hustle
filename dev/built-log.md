@@ -658,3 +658,7 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v232k (silent): Empire art live. On a computer: painted desk (em_desk) with the live screens fitted into the monitors, pick one to pull it up; starter kitchen laptop (em_start) until 2 spots or level 10. Painted US map, building outsides, camera insides, attack pictures, city skylines. em_s_* story scenes: only "plug" used so far; sit, truck, tail, robbed, take, feds, top wait for part two.
 
 - v232l (silent): six OGs got looks from their profile picture vibe (og_looks2.py): rock, otto, mojo, fdr, figgy, lack. Group shot with all 14 (og_crew front, og_all from behind). og_crew is the pick for the next bump poster.
+
+- v232m (silent): THE OPENING (skin291). 8 second intro once per device (em_s_top, em_s_feds, "11 years earlier"), face picker with difficulty on it, empty slot picks itself, no confirm screen, no "New here?" question for new players, plug pulls up on you (S.meet how 'pull'), tutorial starts in the deal and the reading cards come after the first money (skin73 FAST). First day weed buys at $6 or less and sells at $13 base. No family money asks before day 11. Unknown number texts after night one. S.o291: 1 = day one, 2 = after.
+- skin290: Came From Nothing or broke in the tutorial: plug fronts a quarter, $42 or less, due tomorrow. S.fr1.
+- skin90 no longer test-presses the character picker. Tutorial box no longer covers Buy.
