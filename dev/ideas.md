@@ -181,9 +181,9 @@ Replaces the separate Ball out and stash lists. One system, three screens:
 ## THE HOOK: first 5 minutes (Chris, Dec 25: "do you feel like the early game is good enough") - WAITING ON "build"
 - Played a fresh New Story: about 14 taps of menus and text before you leave the block, about 20 before the first deal, about 25 before the first money. Buying from Lil Dre and serving is the first fun part.
 - Cold open: 30 seconds at the TOP (balcony art em_s_top, desk, money), feds kick the door (em_s_feds), cut to "11 years earlier". Skippable, once.
-- Pick a face and go: slot picks itself, Normal by default, traits come after day 1.
+- Pick a face and go: slot picks itself, Normal by default. Traits stay up front but quick.
 - First deal inside a minute. Tutorial teaches while you do it, drop the 3 reading cards.
-- START WITH NOTHING (Chris, Dec 25): pick your character card and you start at $0, not $400. Lil Dre fronts you the first quarter and you owe him by tonight. That debt is the day 1 goal. Easy keeps a few dollars. Old saves not touched.
+- Trait "Came From Nothing" (already in the game, $0 start) is the one that starts broke, NOT everybody (Chris corrected this Dec 25). Everybody else keeps $400. With that trait: Lil Dre fronts the first quarter, $42 due tonight, that is the day 1 goal. So traits must stay BEFORE day 1, one tap to skip.
 - Day 1 ends on a pull: somebody robs you, or a plug sees you. One clear goal instead of "Win 2 price talks".
 - Tease the Empire early: Lil Dre shows the map with 8 cities.
 - Bug to fix with it: on phones tutorial step 8 "tap Buy" sits on top of the Buy button.
