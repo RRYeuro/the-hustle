@@ -3,7 +3,7 @@
 (function(){if(window._sk297)return;window._sk297=1;
 const $=i=>document.getElementById(i),f=(a,b)=>{try{const v=a();return v===undefined?b:v}catch(e){return b}},cl=(v,a,b)=>Math.max(a,Math.min(b,v)),sk=k=>(S.sk&&S.sk[k])||3;
 /* pop ups wait while you play. The class is on for any game and for the Start card */
-const busy=()=>(typeof mgOn!=='undefined'&&mgOn)||!!(!$('modal').hidden&&$('gst'))||!!$('dg295');
+const busy=()=>(typeof mgOn!=='undefined'&&mgOn)||!!(!$('modal').hidden&&$('gst'))||!!$('dg295')||!!$('hb304');
 setInterval(()=>f(()=>document.body.classList.toggle('mg297',busy())),120);
 const css=document.createElement('style');css.textContent=`body.mg297 #q278,body.mg297 #rd76,body.mg297 #toast,body.mg297 #sms,body.mg297 #hToast,body.mg297 #ap293{display:none!important}
 #modal:not([hidden])~#q278,body:has(#modal:not([hidden])) #q278,body:has(#modal:not([hidden])) .q278{pointer-events:none!important}
