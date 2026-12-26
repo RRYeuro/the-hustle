@@ -196,3 +196,15 @@ Replaces the separate Ball out and stash lists. One system, three screens:
 - Rewards that do not break money: outfits, chains, car paint, titles, a gold frame on your picture. No cash.
 - Secret ones show as ???. Each character gets their own set. OG ones: meet all 14.
 - A clean pop when you earn one, share button that makes a card for Discord.
+
+## Deep gang members: track, grab, question (Chris, Dec 26 2026, NOT built, waiting on "build")
+Chris: "We need crew members we can track kidnap interrogate... they need to run deep, at least some of them."
+- Each gang gets about 10 to 12 named adults: Boss, Underboss, Enforcer (deep), 3 to 4 middle (stash man, shooter, driver, plug runner), rest are light corner guys. Same people every time, saved, can die, get locked up, quit, get replaced or promoted.
+- Deep ones have: face, personality, a weakness (greedy, scared, loyal, hothead), a home block, a daily routine, who they are tight with, what they know, how they feel about you.
+- Track: ask around, pay an informant, put a crew lookout on them, or tail them yourself (tail game). Fills a file: where he is by time of day, car, who he is with. Can get spotted.
+- Grab: needs file, crew and a car, plus a spot to hold him (trap or stash house). Driver, muscle and lookout roles use crew skills. Can go wrong: shootout, witness, he gets away.
+- Question: talk game like talk out/haggle. Read him: pressure, money, fear, trust. Wrong read and he shuts down or lies. Keep it words only, nothing graphic.
+- What he can give up: stash location, war plans, who snitched, the Boss routine, a plug, weak block.
+- After: let him go, trade him back for money or a block, flip him to work for you inside, or worse. Each changes beef, respect, heat.
+- Consequences: clock while you hold him (his crew looks for him), kidnapping charge and evidence, RICO, they do it back to your crew or your people, and you have to go get them.
+- Tie in: Talk, Street Smarts, Muscle, traits, characters, Empire cameras, informant, lawyers, The Streets page (People list per gang), dev menu, tutorial. 18+ only for grabbing.
