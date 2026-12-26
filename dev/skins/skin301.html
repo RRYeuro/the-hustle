@@ -1,0 +1,78 @@
+<script id="skin301js">
+/* skin301: less tapping. Small news, tips and plug calls show in a bar instead of stopping you, one ask per day, shorter Me page, head home button, money help on Expenses, screens fit the laptop */
+(function(){if(window._sk301)return;window._sk301=1;
+const $=i=>document.getElementById(i),f=(a,d)=>{try{return a()}catch(e){return d}},E=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st=document.createElement('style');st.id='s301';st.textContent=`
+#nb301{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom,0px));width:min(520px,calc(100vw - 20px));z-index:45;background:rgba(18,16,26,.97);border:1px solid var(--accent);border-radius:12px;padding:9px 10px 9px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.6);box-sizing:border-box;pointer-events:none}#nb301 button{pointer-events:auto}
+#nb301 .n{flex:1;min-width:0;font-size:13px;line-height:1.35;color:#e9e4f2}#nb301 .n b{color:var(--accent)}#nb301 .n span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}#nb301.op .n span{-webkit-line-clamp:12}
+#nb301 .btn{padding:8px 12px!important;min-height:38px;flex:none}#nb301 .x{background:none;border:0;color:#a9a3b8;font-size:16px;min-width:36px;min-height:38px;cursor:pointer;flex:none}
+@media (min-width:900px){#nb301{left:max(10px,calc(50% - 590px));transform:none;width:360px}}
+body:has(#nb301) .totop{display:none!important}
+body.mg297 #nb301{display:none!important}
+.gl301{outline:3px solid var(--accent)!important;outline-offset:3px;border-radius:8px}
+#clk82{margin-right:9px}.where .turf,.where .chip{white-space:nowrap}
+.rl48:not(.all301) .rk48.h301{display:none}.t301{display:block;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);color:var(--accent);padding:10px 0 4px;font:600 12px/1 inherit;cursor:pointer;min-height:36px}
+.sk301 .d301{display:none}.sk301.op .d301{display:block}
+body[data-t301="crew"] #pane .g301{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+body[data-t301="crew"] #pane .g301>details{margin:0!important;min-width:0}body[data-t301="crew"] #pane .g301>details[open]{grid-column:1/-1}
+body[data-t301="crew"] #pane .g301>details>summary{font-size:13px}
+@media (min-width:900px){body[data-t301="crew"] #pane .g301{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px) and (min-height:501px){.fm26{width:min(100%,calc((100vh - 150px)*1.3333))!important;margin-left:auto!important;margin-right:auto!important}.phx{height:min(760px,calc(100vh - 185px))!important;min-height:0!important}.tabs button{gap:5px}.tabs button i{margin-right:4px}}
+@media (max-width:899px){body[data-t301="phone"] .btns.late,body[data-t301="crew"] .btns.late{display:none!important}}
+.hm301{display:flex;align-items:center;gap:10px}`;document.head.appendChild(st);
+/* ---------- the news bar: one at a time, never blocks, leaves by itself ---------- */
+const Q=[];let cur=null,tm=0;
+const quiet=()=>!S||S.over||window.FF||!!$('emp289')||!!f(()=>l73on73(),0)||document.body.classList.contains('mg297')||(typeof mgOn!=='undefined'&&mgOn);
+function bar(o){if(Q.some(q=>q.x===o.x)||cur&&cur.x===o.x)return;if(Q.length>3)Q.pop();if(o.b){if(cur&&!cur.b){Q.unshift(cur);drop()}Q.unshift(o)}else Q.push(o);next()}
+function drop(){clearTimeout(tm);const b=$('nb301');if(b)b.remove();document.querySelectorAll('.gl301').forEach(e=>e.classList.remove('gl301'));cur=null}
+function next(){if(cur||!Q.length)return;if(quiet()){clearTimeout(tm);tm=setTimeout(next,900);return}cur=Q.shift();const d=document.createElement('div');d.id='nb301';d.setAttribute('role','status');
+ d.innerHTML=`<div class="n"><b>${E(cur.t)}</b><span>${E(cur.x)}</span></div>${cur.b?`<button class="btn go" data-nb="go">${E(cur.b)}</button>`:''}<button class="x" data-nb="x" aria-label="Close">✕</button>`;document.body.appendChild(d);
+ const e=cur.el&&f(cur.el);if(e)e.classList.add('gl301');clearTimeout(tm);tm=setTimeout(()=>{drop();next()},cur.ms||Math.min(12000,4500+cur.x.length*28))}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#nb301');if(!b)return;e.preventDefault();e.stopPropagation();const k=(e.target.closest('[data-nb]')||{dataset:{}}).dataset.nb,c=cur;if(k==='go'){drop();c&&f(c.fn);setTimeout(next,600)}else if(k==='x'){drop();setTimeout(next,250)}else b.classList.toggle('op')},true);
+window.l301tip=(el,txt)=>{const d=document.createElement('div');d.innerHTML=txt;bar({t:'💡 Tip',x:d.textContent,el,ms:11000})};
+/* ---------- which popups are only news ---------- */
+const NEWS=/^(🚨 Task force|🚓 Patrol on your block|📻 Police scanner|Badge unlocked|👀 Watched|Your flex post blew up|.* got raided$)/i,BIG=/court|trial|warrant|evict|parole|bail|expel|dropped out|repo/i;
+let phase=0,cnt=0;
+function sift(){const M=$('modal'),c=$('mcard');if(!M||M.hidden||!c||quiet()||S.pr||S.inJail||document.querySelector('#dvp,.devp'))return false;
+ const h=((c.querySelector('h2')||{}).textContent||'').trim(),sec=((c.querySelector('.sec')||{}).textContent||'').trim(),B=[...c.querySelectorAll('button')].filter(b=>!/^✕?$/.test(b.textContent.trim())),body=[...c.querySelectorAll('p,.s')].map(p=>p.textContent.trim()).filter((t,i,a)=>t&&a.indexOf(t)===i).join(' ');
+ if(/ is calling$/.test(h)&&$('c31a')){const keep=[...c.childNodes],day=S.day;M.hidden=true;bar({t:'📞 '+h,x:((c.querySelector('p')||{}).textContent||'').trim(),b:'Answer',ms:12000,fn:()=>{if(S.day!==day||!M.hidden)return;c.replaceChildren(...keep);M.hidden=false}});return true}
+ const tip=/^(tip|new)$/i.test(sec),wd=/^word on the street$/i.test(sec),hu=/^heads up$/i.test(h);
+ if(!(NEWS.test(h)||tip||wd||hu&&!BIG.test(body)))return false;if(B.length>2||!B.length)return false;
+ const ok=B.find(b=>/^(ok|okay|got it|nice|bet|good|close|alright|noted)/i.test(b.textContent.trim()));if(!ok)return false;
+ bar({t:tip?'💡 '+h:wd?'📰 Word on the street':h||sec,x:body||h});M.hidden=true;try{ok.click()}catch(e){}M.hidden=true;return true}
+try{const _m=modal;modal=function(){const r=_m.apply(this,arguments);queueMicrotask(()=>f(()=>{if(!sift()&&phase&&!$('modal').hidden)cnt++}));return r}}catch(e){}
+/* ---------- one ask per day: people do not line up to ask you for something back to back ---------- */
+try{const _n=nextDay;nextDay=function(){phase=1;cnt=0;return _n.apply(this,arguments)}}catch(e){}
+document.addEventListener('pointerdown',e=>{if(phase&&$('modal')&&$('modal').hidden&&e.target.closest&&!e.target.closest('#nb301')&&!/next day|skip/i.test(e.target.textContent||''))phase=0},true);
+const full=()=>phase&&(cnt>0||!$('modal').hidden);
+try{const _w=wCard;wCard=function(a,t,x,o,tag){if(/^(Family|Street|DMs)$/.test(tag||'')&&full())return;return _w.apply(this,arguments)}}catch(e){}
+try{const _d=favorRoll;favorRoll=function(){if(full())return;return _d.apply(this,arguments)}}catch(e){}
+try{const _d=dtrOffer;dtrOffer=function(){if(full())return;return _d.apply(this,arguments)}}catch(e){}
+try{const _d=favorUI;favorUI=function(){if(S.favPop&&full())S.favPop=null;return _d.apply(this,arguments)}}catch(e){}
+try{const _d=stDay;stDay=function(){if(full())return;return _d.apply(this,arguments)}}catch(e){}
+try{const _d=gfText;gfText=function(){if(full())return;return _d.apply(this,arguments)}}catch(e){}
+/* events that can wait move to the next day instead of lining up behind each other */
+const WT=[];try{const _x=x8Pop;x8Pop=function(i,t,b,bt){if(full()&&bt&&bt.length>1&&WT.length<3){WT.push([...arguments]);return}return _x.apply(this,arguments)};
+const _n=nextDay;nextDay=function(){const r=_n.apply(this,arguments);if(WT.length)setTimeout(()=>f(()=>{if(!full()&&!quiet()&&!S.pr&&!S.inJail){const a=WT.shift();_x.apply(null,a)}}),900);return r}}catch(e){}
+/* level perk asks once per level tier, then waits on Me */
+try{const _p=w6PerkCard;w6PerkCard=function(force){const k=Math.floor((S.lvl||1)/5);if(!force){if(S.pk301===k||full())return;if(w6Pend()>0&&$('modal').hidden&&!S.pr&&!window.FF)S.pk301=k}return _p.apply(this,arguments)}}catch(e){}
+/* ---------- screens ---------- */
+function home(){tab='move';render();const p=document.querySelector('.mapp[data-p="home"]');if(p)p.click()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-h301],.t301,.sk301 .info');if(!b)return;
+ if(b.dataset.h301){e.preventDefault();e.stopPropagation();return home()}
+ if(b.classList.contains('t301')){e.preventDefault();e.stopPropagation();const r=b.closest('.rl48');window._al301=!r.classList.contains('all301');r.classList.toggle('all301');b.textContent=window._al301?'Show less':'See every rank';return}
+ b.closest('.sk301').classList.toggle('op')},true);
+function crew(p){const L=p.querySelector('.rl48');if(L&&!L.querySelector('.t301')){const R=[...L.querySelectorAll('.rk48')],i=R.findIndex(r=>r.classList.contains('cur'));R.forEach((r,n)=>{if(n!==i&&n!==i+1)r.classList.add('h301')});const b=document.createElement('button');b.className='t301';b.type='button';if(window._al301)L.classList.add('all301');b.textContent=window._al301?'Show less':'See every rank';L.appendChild(b)}
+ const D=[...p.querySelectorAll(':scope>details.acc')];if(D.length>4){[...D[0].querySelectorAll('.row')].forEach(r=>{const t=r.querySelector('.info .t'),s=r.querySelector('.info .s');if(!t||!s||!/\/10/.test(t.textContent)||r.classList.contains('sk301'))return;r.classList.add('sk301');s.classList.add('d301');r.querySelector('.info').style.cursor='pointer';r.title='Tap to read what it does'});
+  const g=document.createElement('div');g.className='g301';D[0].after(g);D.slice(1).forEach(d=>g.appendChild(d))}}
+function money(p){if(p.querySelector('.mo301'))return;const h=f(()=>window._SR6m(),'')||'';if(!h)return;const d=document.createElement('div');d.className='mo301';d.innerHTML=h;d.querySelectorAll('img').forEach(i=>i.remove());p.appendChild(d)}
+window._SR6m=()=>['loanHTML','recHTML','crtHTML','auditHTML'].map(n=>f(()=>(0,eval)('typeof '+n+'==="function"?'+n+'():""'),'')||'').join('');
+try{const _r=render;render=function(){const r=_r.apply(this,arguments);f(()=>{document.body.dataset.t301=tab;const p=$('pane');if(!p||!S||S.over||S.pr)return;
+ if(tab==='crew')crew(p);if(tab==='exp')money(p);
+ if(tab==='block'&&!S.place&&!S.ph&&!S.meet&&!S.inJail&&!p.querySelector('.hm301')&&S.at!==homeBlock()&&!f(()=>cityAway(),0)){const m=f(()=>Math.round(L283.quick(S.at,'home')),0),d=document.createElement('div');d.className='row hm301';d.innerHTML=`<div class="info"><div class="t">🏠 Done for today?</div><div class="s">Home is on ${E(BLOCKS[homeBlock()])}${m?`, about ${m} min`:''}. You sleep there.</div></div><button class="btn" data-h301="1">Head home</button>`;p.appendChild(d)}});return r}}catch(e){}
+/* dev */
+try{const _d=devPanel;devPanel=function(){const r=_d.apply(this,arguments);f(()=>{const c=$('mcard');if(!c||c.querySelector('[data-d301]'))return;const d=document.createElement('div');d.innerHTML='<div class="sec">News bar</div><div class="btns"><button class="btn" data-d301="n">Show news</button><button class="btn" data-d301="c">Plug calls</button><button class="btn" data-d301="p">Level perk again</button></div>';c.appendChild(d)});return r}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d301]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d301;$('modal').hidden=true;if(k==='n')bar({t:'🚓 Patrol on your block',x:'Dev test. This goes away by itself.'});if(k==='c')f(()=>l31Call(S.known[0],1));if(k==='p'){S.pk301=null;w6PerkCard()}},true);
+window.L301={full,bar,drop,Q,home,st:()=>({phase,cnt,cur})};
+})();
+</script>
