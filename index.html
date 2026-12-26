@@ -7131,7 +7131,7 @@ function ckReport(){try{ckState()}catch(e){}const done=CKL.filter(x=>{try{return
 $('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||b.onclick||!$('mcard').contains(b))return;sfx('tap');try{act(b.dataset.a,b)}catch(err){console.error(err)}});
 $('pane').onclick=e=>{sfx('tap');const pp=e.target.closest('.mapp');if(pp)return openPlace(pp.dataset.p);const m=e.target.closest('.mapb');if(m){if(m.dataset.a==='go')act('go',m);return}const b=e.target.closest('button[data-a]');if(b&&!b.disabled){let ak=null;try{ak=ACTART[b.dataset.a+(b.dataset.k?':'+b.dataset.k:'')]||ACTART[b.dataset.a]||null}catch(_){};const top=S&&S.log&&S.log[0];let pk=null;try{if(b.closest('#pane'))pk=artFor(b)}catch(_){}act(b.dataset.a,b);try{if(pk&&$('modal').hidden)setTimeout(()=>{try{if($('modal').hidden)artPop(pk)}catch(_){}},80)}catch(_){}const nw=S&&S.log&&S.log[0];if(nw&&nw!==top&&$('modal').hidden){if(ak&&ARTX(ak)&&!(ak===_apk&&Date.now()-_apt<2500)){_apk=ak;_apt=Date.now();modal(`${a2(ak,340)}<p>${esc(nw.t)}</p><div class="btns"><button class="btn go" id="apk">OK</button></div>`);$('apk').onclick=close}else toast(nw.t)}}};
 $('retire').onclick=()=>{modal(`${a2('retire',320)}<h2>Retire your career?</h2><p>This ends the run and shows your final score. You cannot undo it.</p><div class="btns"><button class="btn red" id="rok">Retire</button><button class="btn" id="rno">Keep playing</button></div>`);$('rok').onclick=()=>{$('modal').hidden=true;S.over=true;checkEnd()};$('rno').onclick=close};
-const BUILD='v233';
+const BUILD='v234';const FIX='';
 const DISCORD_INVITE='https://discord.gg/bVsvWzbGW';const OG_UNTIL=Infinity;
 
 
@@ -7161,7 +7161,7 @@ function mainMenu(canContinue){
   modal(`<div class="swrap" style="text-align:center;display:flex;flex-direction:column;gap:10px">
     <div class="stitle"><h2 style="font-size:54px;color:var(--accent);line-height:1">THE HUSTLE</h2><div style="font-family:var(--label);font-weight:700;letter-spacing:.24em;color:#fff;margin-top:6px">NO DAYS OFF</div></div>
     <p style="color:#ddd;text-shadow:0 1px 6px #000;margin:0">Columbia, SC. Six blocks. Four crews. One way to the top.</p>
-    <div style="color:#bbb;font-size:12px;letter-spacing:.08em">Build ${BUILD}</div>
+    ${window.l303btn?l303btn():`<div class="bld303">${BUILD}</div>`}
     ${canContinue?'<button class="btn go" id="mc" style="padding:12px">Continue</button>':''}
     <div class="m93g"><button class="btn ${canContinue?'':'go'}" id="ms">New story</button><button class="btn" id="mb">New sandbox</button><button class="btn" id="mlife">New life</button></div>
     <div class="m93g2"><button class="btn" id="mdaily">Daily challenge</button><button class="btn" id="ml">Load game</button>${hallGet().length?'<button class="btn" id="mhall">Hall of the block</button>':''}<button class="btn" id="mh">How to play</button>${canContinue&&typeof S!=='undefined'&&S&&S.char&&!S.over&&!S.ph?'<button class="btn" id="tu73r">Replay tutorial</button>':''}</div>
@@ -18132,5 +18132,24 @@ try{const _m=modal;modal=function(){const r=_m.apply(this,arguments);queueMicrot
 document.addEventListener('click',e=>{const i=e.target.closest&&e.target.closest('.row.d302>.info');if(!i||e.target.closest('button,a,input'))return;const L=i.querySelectorAll(':scope>.s.cl302');L.forEach(x=>x.classList.toggle('op302'))},true);
 document.addEventListener('click',()=>setTimeout(()=>f(()=>{pass();if(!$('modal').hidden)deco($('mcard'));const m=$('moreSheet');if(m)m.querySelectorAll('.mbox button').forEach(b=>b.style.setProperty('--h',hue(b.textContent.trim())))}),40),true);
 window.L302={deco,pass,bag,MAP,TILE};
+})();
+</script><script id="skin303js">
+/* skin303: What's new on the main menu. Edit N every bump. FIX (next to BUILD) is the silent update letter, change it every silent deploy. */
+(function(){if(window._sk303)return;window._sk303=1;
+const N={h:'GET AWAY',l:[['lw3_garage','The garage','Merge two stolos into one clean car and drive it. Even at 14.'],['g_tail','6 ways to get away','Lose them, dump it, chop it, or let the case go cold.'],['dice','Real dice','Hold to shake, let go to throw.'],['art/ic_duffel.webp','A real bag','Everything you carry has its own slot.'],['g_exo','New look','Pictures, new buttons and way less popups.'],['g_run','Sneaking out','Grounded? You can try the window.','curb']],
+w:['🚁 The helicopter. A hot chase can bring it out.','📡 Trackers. Some stolos got one hiding in them.','🚨 Crackdown weeks. Way more stops when the city is hot.','🚪 The owner. He might come outside while you strike his car.','🏠 Your people. Get caught at the window and you are in longer.']};
+const f=(a,d)=>{try{return a()}catch(e){return d}},V=BUILD+(typeof FIX!=='undefined'?FIX:''),src=k=>k.includes('/')?k:f(()=>ARTX(k),'')||'';
+const st=document.createElement('style');st.textContent=`.n303{all:unset;box-sizing:border-box;cursor:pointer;align-self:center;display:inline-flex;align-items:center;gap:8px;background:rgba(10,8,14,.88);border:1px solid var(--accent);color:#fff;border-radius:999px;padding:9px 15px;font:700 13px/1 var(--body,sans-serif);min-height:38px}.n303 i{font-style:normal;color:var(--accent)}.n303.nw::after{content:"";width:9px;height:9px;border-radius:50%;background:#ff4a3d}.n303:focus-visible{outline:3px solid #fff}
+#w303{position:fixed;inset:0;z-index:9000;background:rgba(5,4,8,.88);display:grid;place-items:center;padding:14px}#w303 .bx{width:min(620px,100%);max-height:calc(100dvh - 28px);overflow:auto;background:#14121a;border:1px solid var(--accent);border-radius:18px;padding:16px;box-sizing:border-box;position:relative;text-align:left}
+#w303 h2{font:400 38px/1 var(--display);color:var(--accent);margin:2px 0 12px}#w303 .v{font-size:12px;color:#b1aabf}#w303 .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:9px}#w303 .it{display:flex;gap:11px;align-items:center;background:#1e1b27;border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:9px}#w303 .it img{width:62px;height:62px;border-radius:11px;object-fit:cover;flex:none;filter:brightness(1.2)}#w303 .it b{display:block;color:#fff;font-size:15px}#w303 .it span{font-size:12.5px;line-height:1.35;color:#b1aabf}
+#w303 h3{font:700 13px/1 var(--label,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:#ff6b62;margin:16px 0 8px}#w303 .wt{font-size:13.5px;line-height:1.4;color:#e6e0ef;padding:7px 0;border-top:1px solid rgba(255,255,255,.07)}#w303 .btn{width:100%;margin-top:14px}`;document.head.appendChild(st);
+const seen=()=>f(()=>localStorage.getItem('tl-new'),0)===BUILD;
+function open(){close303();const d=document.createElement('div');d.id='w303';d.setAttribute('role','dialog');d.setAttribute('aria-label',"What's new");d.innerHTML=`<div class="bx"><div class="v">What's new · ${V}</div><h2>${N.h}</h2><div class="gr">${N.l.map(i=>`<div class="it">${src(i[0])||i[3]?`<img src="${src(i[0])||src(i[3])}" alt="">`:''}<div><b>${i[1]}</b><span>${i[2]}</span></div></div>`).join('')}</div><h3>Look out for</h3>${N.w.map(x=>`<div class="wt">${x}</div>`).join('')}<button type="button" class="btn go" data-x303="1">Got it</button></div>`;document.body.appendChild(d);d.querySelector('.btn').focus({preventScroll:true});f(()=>localStorage.setItem('tl-new',BUILD));document.querySelectorAll('.n303').forEach(b=>b.classList.remove('nw'))}
+function close303(){const d=document.getElementById('w303');if(d){d.remove();return 1}}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(t.closest('.n303')){e.preventDefault();e.stopPropagation();return open()}if(t.id==='w303'||t.closest('[data-x303]')){e.preventDefault();e.stopPropagation();close303()}},true);
+document.addEventListener('keydown',e=>{if(document.getElementById('w303')){if(/^(Escape|x|Enter| )$/i.test(e.key)){e.preventDefault();close303()}e.stopImmediatePropagation()}},true);
+window.l303btn=()=>`<button type="button" class="n303 ${seen()?'':'nw'}">What's new <i>${V}</i></button>`;window.L303={open,N,V};
+document.querySelectorAll('.bld303').forEach(e=>{e.outerHTML=l303btn()});
+try{const _d=devPanel;devPanel=function(){const r=_d.apply(this,arguments);f(()=>{const c=document.getElementById('mcard');if(c.querySelector('.n303'))return;const d=document.createElement('div');d.innerHTML=l303btn();c.appendChild(d)});return r}}catch(e){}
 })();
 </script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
