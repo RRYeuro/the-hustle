@@ -153,7 +153,7 @@ h1{font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.02e
     <button role="tab" data-t="rob" aria-selected="false" id="htab" hidden>🥷 Heists</button>
     <button role="tab" data-t="sp" aria-selected="false" id="sptab" hidden>🏆 Sports</button>
     <button role="tab" data-t="block" aria-selected="true">📍 Block</button>
-    <button role="tab" data-t="move" aria-selected="false">🚗 Move</button>
+    <button role="tab" data-t="move" aria-selected="false">🗺️ Map</button>
     <button role="tab" data-t="beef" aria-selected="false">👥 Your Circle</button>
     <button role="tab" data-t="crew" aria-selected="false">🧍 Me</button>
     <button role="tab" data-t="phone" aria-selected="false" id="phtab">📱 Phone</button>
@@ -10874,7 +10874,7 @@ const LOOP=()=>[
  {el:()=>vis('#cash')&&vis('#cash').parentElement,txt:'💵 Your money. <b>Dirty</b> = street cash. <b>Clean</b> = money you can spend at stores and banks. Keep an eye on both.',next:1},
  {el:()=>vis('#heat')&&vis('#heat').parentElement,txt:'🚨 <b>Heat</b> = how hard the cops are watching. Selling and licks raise it. Laying low cools it off.',next:1},
  {el:()=>vis('#en')&&vis('#en').parentElement,txt:'⏱️ <b>Time</b>. Everything takes time and going far takes longer. Stay out late and you get tired. Sleep resets it.',next:1},
- {el:()=>vis('.tabs button[data-t="move"]'),txt:'Tap <b>Move</b>. That\'s the city and your plugs.',done:()=>tab==='move'},
+ {el:()=>vis('.tabs button[data-t="move"]'),txt:'Tap <b>Map</b>. That\'s the city and your plugs.',done:()=>tab==='move'},
  {el:()=>vis('#pane [data-a31="tx"]')||vis('#pane [data-a31="ps"]'),txt:()=>vis('#pane [data-a31="tx"]')?'Text your plug to set up a meet.':'Tap <b>Show</b> to see your plug spots.',done:()=>!!vis('#pane [data-a31="go"]')||!!S.meet},
  {el:()=>vis('#pane [data-a31="go"]'),txt:'Tap <b>Meet</b>. Pulling up to a plug takes the trip there.',done:()=>!!S.meet},
  {el:()=>vis('#mt31 [data-a="buy"]'),txt:'Tap <b>Buy</b> on something cheap to start.',done:()=>inv()||modalOpen()},
