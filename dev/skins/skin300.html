@@ -1,0 +1,37 @@
+<script id="skin300js">
+/* skin300: how people get away with cars. Cases go cold, chases get called off, dumping it quick, chopping it, proving it was you, and busy weeks.
+   S.wk300 = {until} busy week, S.pf300 = {v:day live video, w:day owner saw your face}. Car fields: pk = day it was parked, cold = nobody is looking */
+(function(){if(window._sk300)return;window._sk300=1;
+const $=i=>document.getElementById(i),f=(a,b)=>{try{const v=a();return v===undefined?b:v}catch(e){return b}},cl=(v,a,b)=>Math.max(a,Math.min(b,v)),pk=a=>a[Math.floor(Math.random()*a.length)],sk=k=>(S.sk&&S.sk[k])||3;
+const WK=()=>S.cal?2:7,crack=()=>f(()=>{const B=b5();return !!(B.crack&&S.day<=B.crack)},false),busy=()=>!crack()&&!!(S.wk300&&S.wk300.until>=S.day);
+const mult=()=>crack()?1.7:busy()?.5:1,city=()=>crack()?'🚨 Crackdown on. Every plate gets checked.':busy()?'📻 Cops are spread thin this week.':'';
+/* 1. parked about a week = the case goes cold */
+function cool(){const g=L298.X();if(crack())return;g.st.forEach(c=>{if(c.pk==null)c.pk=S.day;if(!c.cold&&S.day-c.pk>=Math.max(1,Math.ceil(WK()*(busy()?.5:1)))){c.cold=1;if(!window.FF)say(`Nobody is looking for the ${c.c} ${L298.nmc(c.k)} anymore. The case went cold.`)}})}
+const out=c=>{if(c&&c.cold){c.cold=0;c.t=S.day}if(c)c.pk=null};
+const left=c=>c.cold?0:Math.max(1,Math.max(1,Math.ceil(WK()*(busy()?.5:1)))-(S.day-(c.pk==null?S.day:c.pk)));
+/* 2. they call the chase off, never if somebody got hurt */
+const hurt=()=>f(()=>{const e=L258.L().ev;return ['murder','attm','rob'].some(k=>e[k]&&e[k].p>=20)},false);
+const offP=()=>hurt()||S.heat>=70?0:crack()?.04:cl(.2+(busy()?.16:0)-(f(()=>L261.lv(),1)>=4?.1:0)-S.heat/700,.03,.4);
+function off(){if(Math.random()>=offP()&&!window.__off300)return false;window.__off300=0;S.heat=Math.min(100,S.heat+5);f(()=>L258.crime('evade',5));L259.box('They backed off',`<p>${pk(['The sergeant got on the radio and shut it down. "It is a car. Let it go before somebody gets killed."','Two blocks in, the lights went off behind you and they turned around. No chasing over property, that is the rule now.','You heard the siren get smaller. Then nothing.'])}</p><p class="s">Heat +5. They still have the plate, so do not keep it long.</p>`,[{l:'Breathe',c:'go',f:()=>{$('modal').hidden=true;say('They called off the chase over a car. Heat +5.');f(()=>save());render()}}],'On the radio');return true}
+/* 3. the faster you leave it, the more it helps */
+const cut=(id,n)=>f(()=>{const e=L258.L().ev;if(e[id]){e[id].p-=n;if(e[id].p<=3)delete e[id]}});
+const dump=()=>{const d=L298.days(S.rd298||{});return d<1?[9,14,'Same day. Heat −9 and most of the case goes with it']:d<3?[5,6,'Heat −5']:[2,0,'You kept it too long. Heat −2']};
+function ditch(){const x=dump();S.heat=Math.max(0,S.heat-x[0]);cut('gta',x[1]);return x[1]>=14?'You left it across town before anybody even reported it. Heat −9.':x[1]?'You left it across town. Heat −5.':'You left it across town, but half the city already saw you in it. Heat −2.'}
+/* 4. chop it */
+const parts=c=>Math.round(cl(((CARS[c.k]||{}).cost||12000)*.035,260,1700)/10)*10;
+function chop(c,done){stripGame(n=>{const p=Math.max(40,Math.round(parts(c)*(.35+n*.13)/10)*10);S.cash+=p;f(()=>cleanCash());cut('gta',18);S.heat=Math.min(100,S.heat+2);l82add(120);addXP(3);say(`Chopped the ${c.c} ${L298.nmc(c.k)} into ${money(p)} of parts. ${n>=4?'Clean work.':n>=2?'Some of it got wrecked.':'You wrecked most of it.'} Nothing left to trace.`);toast(S.log[0].t,true);f(()=>save());done()})}
+/* 5. they have to prove it was you who took it */
+const PF=()=>S.pf300=S.pf300||{},proof=()=>{const p=PF(),k=S.cal?16:40;return p.v!=null&&S.day-p.v<=k?'Your own live, with your face in it':p.w!=null&&S.day-p.w<=k?'The owner picked you out of a lineup':''};
+const seen=k=>{if(k==='w'&&((S.rob&&S.rob.mask)||(S.char==='shade'&&Math.random()<.5)))return;PF()[k]=S.day};
+f(()=>{const _c=L258.charge;L258.charge=function(R){const r=_c.apply(this,arguments);f(()=>{const C=R.charges||[],g=C.find(c=>c.id==='gta');if(!g)return;const w=proof();if(w){g.ev=cl(g.ev+15,0,97);g.src=(g.src||[]).concat(w).slice(-3)}else{const s=C.find(c=>c.id==='rsp');if(s){R.charges=C.filter(c=>c!==g);s.src=(s.src||[]).concat('Nobody can prove you are the one who took it').slice(-3)}else{g.id='rsp';g.src=['Nobody can prove you are the one who took it']}say('They cannot prove you took it, so it is only possession of a stolen car.')}PF().v=PF().w=null;R.charges.sort((a,b)=>L258.CH[b.id].w-L258.CH[a.id].w);L258.sync(R)});return r}});
+/* 6. weeks when the cops have bigger problems */
+const NEWS=['Three shootings in one weekend. Detectives are pulled off everything else.','Half the precinct called out sick over the contract.','A big trial has every detective stuck in court all week.','The city cut overtime. Fewer cars on the road tonight.'];
+function week(){if(S.wk300&&S.wk300.until<S.day)S.wk300=null;if(S.wk300||crack()||S.day<4)return;if(Math.random()<(S.cal?.2:.07)){S.wk300={until:S.day+(S.cal?2:6),n:pk(NEWS)};if(!window.FF)say(`📻 ${S.wk300.n}`)}}
+f(()=>{const _w=w5bNews;w5bNews=function(){return busy()?S.wk300.n||NEWS[0]:_w.apply(this,arguments)}});
+try{const _n=nextDay;nextDay=function(){const r=_n.apply(this,arguments);f(()=>{if(!S||S.over||S.pr)return;week();L298.sync();cool()});return r}}catch(e){}
+window.L300={mult,city,crack,busy,cool,out,left,offP,off,hurt,dump,ditch,parts,chop,proof,seen,WK};
+f(()=>TUT.push(['Getting away with a car','Most car cases never get solved, and here is why. Park it about a week and the case goes cold, so it is like fresh when you take it out. Dump it the same day and most of the case goes with it. Chop it for parts and there is nothing left to trace, for less money. In a chase they sometimes call it off because it is only a car, but never if you hurt somebody, and hardly ever when you are running hot. If you do get caught, they have to prove you are the one who took it: no live and nobody who saw your face means a lighter charge. A mask helps with that. Some weeks the cops are busy with bigger things and barely look. During a crackdown they check everybody and nothing goes cold.']));
+try{const _d=devPanel;devPanel=function(){_d.apply(this,arguments);f(()=>{const c=$('mcard');if(c.querySelector('#d300'))return;const d=document.createElement('div');d.id='d300';d.innerHTML='<div class="sec">Getting away (new)</div><div class="btns"><button class="btn" data-d300="b">Busy week</button><button class="btn" data-d300="c">Crackdown</button><button class="btn" data-d300="o">Chase called off</button><button class="btn" data-d300="w">All parked cars go cold</button></div>';c.appendChild(d)})}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d300]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.d300;$('modal').hidden=true;if(k==='b'){f(()=>{b5().crack=0});S.wk300={until:S.day+2,n:NEWS[0]}}if(k==='c')b5().crack=S.day+4;if(k==='o'){window.__off300=1;return off()}if(k==='w')L298.X().st.forEach(c=>c.cold=1);say('Dev: done.');render()},true);
+})();
+</script>
