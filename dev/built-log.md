@@ -688,3 +688,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v234e (silent): CREW RESUMES (skin307). S.ap307 applicants every 4 days, m.rz={age,b,past,plus,flag,ref,see,main,lie}. Info by rep 15/45/100, Street Smarts 7 adds one. Hire button is Who wants to work. Crew in Circle is cards, tap = resume with every old button lifted from crewHTML.
 - v234f (silent): Rival people: rosters, files, tail game, intel (skin308, L308)
 - v234g (silent): Grab, question, payback (skin309, L309)
+- v234h (silent): City gangs and the SC takeover (skin310, L310); fixed crash when taking a load
