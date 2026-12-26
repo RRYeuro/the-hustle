@@ -22,10 +22,10 @@ body[data-t301="crew"] #pane .g301>details>summary{font-size:13px}
 .hm301{display:flex;align-items:center;gap:10px}`;document.head.appendChild(st);
 /* ---------- the news bar: one at a time, never blocks, leaves by itself ---------- */
 const Q=[];let cur=null,tm=0;
-const quiet=()=>!S||S.over||window.FF||!!$('emp289')||!!f(()=>l73on73(),0)||document.body.classList.contains('mg297')||(typeof mgOn!=='undefined'&&mgOn);
+const tut=()=>!!f(()=>l73on73(),0),quiet=()=>!S||S.over||window.FF||!!$('emp289')||document.body.classList.contains('mg297')||(typeof mgOn!=='undefined'&&mgOn);
 function bar(o){if(Q.some(q=>q.x===o.x)||cur&&cur.x===o.x)return;if(Q.length>3)Q.pop();if(o.b){if(cur&&!cur.b){Q.unshift(cur);drop()}Q.unshift(o)}else Q.push(o);next()}
 function drop(){clearTimeout(tm);const b=$('nb301');if(b)b.remove();document.querySelectorAll('.gl301').forEach(e=>e.classList.remove('gl301'));cur=null}
-function next(){if(cur||!Q.length)return;if(quiet()){clearTimeout(tm);tm=setTimeout(next,900);return}cur=Q.shift();const d=document.createElement('div');d.id='nb301';d.setAttribute('role','status');
+function next(){if(cur||!Q.length)return;if(quiet()||tut()){clearTimeout(tm);tm=setTimeout(next,900);return}cur=Q.shift();const d=document.createElement('div');d.id='nb301';d.setAttribute('role','status');
  d.innerHTML=`<div class="n"><b>${E(cur.t)}</b><span>${E(cur.x)}</span></div>${cur.b?`<button class="btn go" data-nb="go">${E(cur.b)}</button>`:''}<button class="x" data-nb="x" aria-label="Close">✕</button>`;document.body.appendChild(d);
  const e=cur.el&&f(cur.el);if(e)e.classList.add('gl301');clearTimeout(tm);tm=setTimeout(()=>{drop();next()},cur.ms||Math.min(12000,4500+cur.x.length*28))}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#nb301');if(!b)return;e.preventDefault();e.stopPropagation();const k=(e.target.closest('[data-nb]')||{dataset:{}}).dataset.nb,c=cur;if(k==='go'){drop();c&&f(c.fn);setTimeout(next,600)}else if(k==='x'){drop();setTimeout(next,250)}else b.classList.toggle('op')},true);
