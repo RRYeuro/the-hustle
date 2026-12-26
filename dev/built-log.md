@@ -687,3 +687,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v234d (silent): finding OGs (skin306, real() in skin288). One OG you have not met is out most days (S.r288.a), he posts on Social or somebody texts where he is, Pull up goes there. Social app shows all 14. About 14 to 17 days to meet all if you go every time. No Are you an OG button, Chris said anyone could press it. 3D printer row no longer lands in story popups.
 - v234e (silent): CREW RESUMES (skin307). S.ap307 applicants every 4 days, m.rz={age,b,past,plus,flag,ref,see,main,lie}. Info by rep 15/45/100, Street Smarts 7 adds one. Hire button is Who wants to work. Crew in Circle is cards, tap = resume with every old button lifted from crewHTML.
 - v234f (silent): Rival people: rosters, files, tail game, intel (skin308, L308)
+- v234g (silent): Grab, question, payback (skin309, L309)
