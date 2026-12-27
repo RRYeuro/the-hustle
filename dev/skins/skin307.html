@@ -19,7 +19,7 @@ function apps(){const A=S.ap307;if(A&&S.day-A.d<4&&A.L)return A.L;const used=new
 const see=m=>Math.max(m.rz.see||0,lvl());
 /* what the resume says he can do. a liar adds two to his best */
 const said=(m,k)=>cl((m.sk[k]||0)+(m.rz.lie&&!m.rz.cau&&k===m.rz.main?2:0),0,10);
-const pic=(m,w)=>{const u=m.img||f(()=>faceOf(m.name,'c'),'')||'';return u?`<img src="${E(u)}" alt="" style="width:${w}px;height:${w}px">`:`<span class="np307" style="width:${w}px;height:${w}px">${E(m.name[0])}</span>`};
+const pic=(m,w)=>{const u=(m.img||'').replace(/rv_([a-z]+)([012])\.webp/,(a,g,i)=>`gb_${g}${2-i}.webp`)||f(()=>faceOf(m.name,'c'),'')||'';return u?`<img src="${E(u)}" alt="" style="width:${w}px;height:${w}px">`:`<span class="np307" style="width:${w}px;height:${w}px">${E(m.name[0])}</span>`};
 const bars=(m,n,h)=>`<div class="bs307">${best(m).slice(0,n).map(k=>{const v=h?said(m,k):m.sk[k]||0;return `<div><span>${SN[k][1]} ${SN[k][0]}</span><i><b style="width:${v*10}%;background:${v>=7?'#5fd68a':v>=5?'var(--accent)':'#8d8699'}"></b></i><em>${v}</em></div>`}).join('')}</div>`;
 const lock=(t,r)=>`<div class="lk307">🔒 ${t} <small>${r} rep</small></div>`;
 const st=document.createElement('style');st.textContent=`
