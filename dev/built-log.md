@@ -692,3 +692,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v234i (silent): 30 Gemini faces for every gang's boss, underboss and enforcer; ages match the pictures
 - v234j (silent): 56 foot soldier faces, informant and walk-off faces
 - v234k (silent): Last 4 rival faces, all 88 done
+- v235 TAKEOVER (bump, ping): resumes, rivals, grab, city gangs, 88 faces, Streets, hoops. What's new in skin303 updated.
