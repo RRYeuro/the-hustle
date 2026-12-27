@@ -1,0 +1,25 @@
+<script id="skin313js">
+/* skin313: houses to hit. Tips come way more often, there is never a long dry spell, and you can walk a block and find one yourself. Cars are not on the map every single day. */
+(function(){if(window._sk313)return;window._sk313=1;
+const f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){return d}},R=Math.random,E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),sk=k=>(S.sk&&S.sk[k])||3;
+const up=()=>!!(S.lt&&S.lt.house>=S.day),homeB=()=>f(()=>homeBlock(),-1),ok=()=>gAge()==null||gAge()>=14;
+const spot=()=>{const L=BLOCKS.map((b,i)=>i).filter(i=>i!==homeB()&&i!==S.home);return L[Math.floor(R()*L.length)]};
+function put(bi){S.lt=S.lt||{};S.lk59=S.lk59||{};S.lt.house=S.day+3;S.lk59.house={d:S.lt.house,bi};S.hs313=S.day}
+/* somebody puts you on */
+function tip(){if(S.over||S.pr||S.inJail||!ok()||up())return;if(S.hs313==null)S.hs313=S.day-3;const dry=S.day-S.hs313-3;if(dry<1)return;const p=dry>=7?1:.1+Math.min(.12,(S.rep||0)/500)+Math.min(.1,((S.custos||[]).length)*.012)+(sk('smarts')-3)*.012;if(R()>p)return;const bi=spot();put(bi);const c=S.custos||[],who=c.length&&R()<.6?c[Math.floor(R()*c.length)].name:f(()=>S.friends[Math.floor(R()*S.friends.length)].name,'')||'Somebody from the block';f(()=>phoneMsg(who,`Yo, there is a house on ${BLOCKS[bi]} with something in it. I would watch it first though.`));f(()=>L301.bar({t:'🏠 Somebody told you about a house',x:`It is on ${BLOCKS[bi]}. Good for 3 days.`,b:'Show me',fn:()=>{tab='move';render()}}))}
+try{const _n=nextDay;nextDay=function(){const r=_n.apply(this,arguments);f(()=>{if(up()&&!(S.hs313>=S.day-3))S.hs313=S.day;tip()});return r}}catch(e){}
+/* find one yourself */
+const why=()=>!ok()?'14 and up':up()?'':S.lh313===S.day?'You looked today':S.at===homeB()?'Not where you live':'';
+function look(){if(why()||up())return;if(f(()=>stuckHome(),false))return;if(f(()=>spendEn(8),true)===false)return;f(()=>l82add(60));S.lh313=S.day;const cr=f(()=>Math.max(0,...crewOk().map(m=>m.sk.look||0)),0),p=Math.min(.92,.34+sk('smarts')*.055+cr*.02+(is('shade')?.12:0)+(f(()=>hasT('nosey'),0)?.12:0));if(R()<p){put(S.at);f(()=>addXP(2));say(`You walked ${BLOCKS[S.at]} and found a house that looks empty.`);f(()=>toast('Found one. It is on your map.',true))}else{const seen=R()<.18;if(seen)S.heat=Math.min(100,S.heat+3);say(seen?`Somebody on ${BLOCKS[S.at]} watched you looking at houses. Heat +3.`:`You walked ${BLOCKS[S.at]}. Somebody was home at every one.`);f(()=>toast(S.log[0].t,false))}render()}
+const row=()=>{if(!ok()||up()||S.pr||S.inJail)return '';const w=why();return `<div class="row" data-h313r="1"><div class="info"><div class="t">🏠 Look for a house to hit</div><div class="s">Walk ${E(BLOCKS[S.at])} and see who is not home. 1 hour. Street Smarts helps.</div></div><button class="btn" data-h313="look" ${w?'disabled':''}>${w||'Look around'}</button></div>`};
+try{const _m=paneMove;paneMove=function(){const h=_m.apply(this,arguments);const r=f(row,'');if(!r)return h;const i=h.indexOf('<div class="row');return i<0?h+r:h.slice(0,i)+r+h.slice(i)}}catch(e){}
+try{const _p=paneRob;paneRob=function(){const h=_p.apply(this,arguments);return f(row,'')+h}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-h313]');if(!b||b.disabled)return;e.preventDefault();e.stopPropagation();look()},true);
+/* a car is not sitting there every day. always one till you took your first */
+try{const _s=l59spots,x=d=>{let h=(d*2654435761)>>>0;h^=h>>>13;return (h>>>0)%100};window.l59spots=function(){const L=_s.apply(this,arguments);return (S.cs297||0)>0&&x(S.day)<38?L.filter((p,i,a)=>p.k!=='car'||(gAge()>=16&&a.findIndex(q=>q.k==='car')===i)):L}}catch(e){}
+f(()=>TUT.push(['Finding houses','People tip you off about houses, more when you have rep, customers and Street Smarts. You can also find one yourself: open the Map and tap Look around. It takes an hour and you can do it once a day, but not on your own block. The house stays on your map for 3 days. Watch it first, because it might not be empty.']));
+try{const _d=devPanel;devPanel=function(){const r=_d.apply(this,arguments);f(()=>{const c=document.getElementById('mcard');if(c.querySelector('#d313'))return;const d=document.createElement('div');d.id='d313';d.innerHTML='<div class="sec">Houses</div><div class="btns"><button class="btn" data-d313="1">Put a house on the map</button></div>';c.appendChild(d)});return r}}catch(e){}
+document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('[data-d313]')))return;e.stopPropagation();document.getElementById('modal').hidden=true;put(spot());tab='move';render()},true);
+window.L313={put,look,tip,up};
+})();
+</script>

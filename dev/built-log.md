@@ -696,3 +696,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v235b (silent): New Me page: you up top, skill tiles, story and record (skin311, L311)
 - v235c (silent): Garage bottom buttons were cut off (Merge, Take it out, Sell, Chop)
 - v235d (silent): Know your customers: likes card and offers in chat, one honest phone number (skin312, L312)
+- v235e (silent): Houses to hit: more tips, find one yourself on the Map, cars not every day (skin313, L313)
