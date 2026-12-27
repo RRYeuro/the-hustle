@@ -689,3 +689,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v234f (silent): Rival people: rosters, files, tail game, intel (skin308, L308)
 - v234g (silent): Grab, question, payback (skin309, L309)
 - v234h (silent): City gangs and the SC takeover (skin310, L310); fixed crash when taking a load
+- v234i (silent): 30 Gemini faces for every gang's boss, underboss and enforcer; ages match the pictures
