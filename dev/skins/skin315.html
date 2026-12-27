@@ -1,0 +1,44 @@
+<script id="skin315js">
+/* skin315: story texts read like texts from that person, and you answer them right in the chat. Same choices and results as the Block tab. */
+(function(){if(window._sk315)return;window._sk315=1;const L=window.l241;if(!L||!L.EV)return;
+const f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){return d}},E=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const two=()=>f(()=>crewList().filter(m=>!m.snitch)[1].name,'him');
+/* id: [their text, [what you send, what they say back] for each choice] */
+const T={
+gfmoney:['Be real with me. Where is all this money coming from? I am not mad, I just want the truth.',['I am in the streets. That is the truth.','Okay. Let me think about it.'],['It is from a job. Do not worry.','Mhm. Okay.']],
+gffound:['I saw something and it does not match what you told me about the money. We need to talk.',['You right. I lied. I am sorry.','That hurt, but thank you for saying it.'],['You are tripping. I told you already.','Wow. Okay.']],
+gfbday:['You know what tomorrow is, right?',['I got you. Tomorrow is all about you.','Stop, you are going to make me cry.'],['It is just another day, right?','It is fine.']],
+gftrip:['I want one weekend away from everything. Just me and you. Can we?',['Pack a bag. We are leaving Friday.','For real? I love you.'],['Not right now. Soon.','Okay.']],
+crewhelp:['Hate to ask, but I am short on rent. You think you could spot me $400?',['I got you. Come get it.','I will not forget this. On everything.'],['I can not do it right now.','Fine.']],
+crewrepay:['I got your $400. I put a little extra in there too, for looking out.',['Appreciate you. I will take it.','That is how it is supposed to go.'],['Just the $400. Keep the extra.','Man. I am riding with you till the end.']],
+crewcut:['I been putting in work. I think it is time we talk about a bigger cut.',['You earned it. Here is $200.','That is all I wanted to hear.'],['Earn it first.','Say less.']],
+partalk:['Where are you? It is late and I am sitting up worried.',['I am good. I will be home soon. Love you.','Okay. Text me when you are close.'],['Stop blowing up my phone.','...']],
+plugfav:['Need a favor. Somebody is watching my spot tonight. Can you hold a small bag for me till the morning?',['Bring it. I got you.','I owe you one.'],['I can not hold that.','I hear you.']],
+plugpaid:['I owe you for holding that bag. You want cash, or a better price from me?',['I will take the cash.','Say less. It is in your hand tonight.'],['Give me the better price.','Smart. I got you from now on.']],
+plugdown:['I got hurt, I can not work right now. I need $500 for the doctor. Keep this between us.',['I got you. Do not worry about it.','I will remember this.'],['I can not do it right now.','I will figure it out.']],
+plugback:['I am back on my feet. I got your $500 and a little extra for you.',['Bet. Pull up.','Good people pay their debts.'],['Just give me my $500.','You are different. Respect.']],
+rajtip:['It is Raj from the store. Two detectives came in asking about you. I told them nothing.',['Thank you Raj. I got something for you.','You are good. Be careful out there.'],['I am not worried about them.','Okay. It is your problem.']],
+coleret:['Your retainer is due, $250. Pay it and I keep your file clean and your name quiet.',['Sent.','Received. Sleep good.'],['Not this month.','Call me when it gets bad. It always does.']],
+marisol:['This is Marisol\'s son. She would never ask, but they are about to cut our lights off.',['Tell her it is handled.','She is crying. She made you a plate.'],['I can not help right now.','Okay. Sorry to bother you.']],
+marisolback:['It is Marisol. A car has been sitting out front of your spot all week. I thought you should know.',['Thank you. I owe you.','I always watch the block.'],['It is probably nothing.','If you say so.']],
+momrent:['Do not worry about dinner, I will figure it out. Money is just a little tight this month.',['I left something on the table for you.','You did not have to do that. Thank you.'],['Okay.','Love you.']],
+oldhomie:['Yo it is NAME from school. I am broke for real. Put me on. I am hungry.',['You in. Keep your mouth shut.','I swear I will. You will not regret it.'],['Take this $50. I can not put you on.','Aight. Thanks I guess.']],
+crewfight:['Me and OTHER about to fight over this block. You need to say who gets it.',['Whoever earns more gets it.','One of us is not going to like that.'],['Split it. Both of you eat.','Fine. We can live with that.']],
+crewquit:['I am tired of this life. I want out, and I wanted you to hear it from me.',['Go live your life. No hard feelings.','I will never forget that.'],['You are not going anywhere.','...Okay.']],
+quittip:['It is me. I am clean now. But I heard they are planning something on your block.',['Tell me everything.','Be ready tonight. That is all I know.'],['I do not need your help.','Okay. Be safe.']]};
+/* the friend from school gets a name, and if you let him in he is really in */
+const OLD=['Jaylen','Tre','Quez','Nate','Tez'],on=()=>{const g=L.V().flag;if(!g.hn)g.hn=OLD.find(n=>!(S.crewM||[]).some(m=>m.name===n)&&!(S.friends||[]).some(m=>m.name===n)&&!(S.custos||[]).some(m=>m.name===n))||'Jaylen';return g.hn};
+f(()=>{const e=L.EV.find(e=>e.id==='oldhomie');e.who=()=>on();e.t=()=>`${on()} from school hit you up. He is broke, he is hungry and he wants in. You know he talks too much.`;e.ch[0].why='He joins your crew at 16 and up. He talks too much. Heat +3.';e.ch[0].fx=()=>{S.rep=(S.rep||0)+2;S.heat=Math.min(100,(S.heat||0)+3);if(gAge()!=null&&gAge()<16)return `${on()} runs with you now. He swore he would stay quiet.`;crewList();const m=mkMember(on());m.loy=Math.max(m.loy,60);m.last=S.day;m.rz={age:Math.max(16,gAge()||20),b:f(()=>homeBlock(),0),past:0,plus:'loyal',flag:'talk',ref:0,see:3,fl:1,main:Object.keys(m.sk).sort((a,b)=>m.sk[b]-m.sk[a])[0]};S.soldiers=(S.soldiers||0)+1;S.crewM.push(m);return `${on()} is on your crew now. He swore he would stay quiet. We will see.`}});
+window._sms315=c=>{const t=T[c.id];return t?t[0].replace('NAME',c.n).replace('OTHER',two()):c.t};
+/* a story text that already came in the old way gets fixed too */
+function mend(){const c=S.st241&&S.st241.cur;if(!c||c.m315)return;c.m315=1;const o=c.n;if(c.id==='oldhomie'&&c.n==='An old friend'){c.n=on();c.t=L.EV.find(e=>e.id==='oldhomie').t()}const i=(S.inbox||[]).find(m=>m&&m.f===o&&m.d>=c.d);if(i){i.f=c.n;i.t=_sms315(c)}else f(()=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:c.n,t:_sms315(c)})});(S.inbox||[]).forEach(m=>{if(m&&m.to===o)m.to=c.n});if(S.msSeen)delete S.msSeen[c.n]}
+const cur=n=>{const c=S&&S.st241&&S.st241.cur;return c&&c.n===n?c:null};window._need315=n=>!!cur(n);
+function kb(c){const e=L.EV.find(x=>x.id===c.id),t=T[c.id];if(!e||!t)return null;const d=4-(S.day-c.d);return `<div class="mth-kb" data-k312="1" data-k315="1" style="grid-template-columns:1fr!important"><div class="mth-kt">${d<=1?'Answer today':`Answer in ${d} days`}</div>${e.ch.map((o,i)=>{const no=o.dis&&o.dis();return `<button class="mth-opt ${i?'':'hot'}" data-r315="${i}" ${no?'disabled':''}>${E((t[i+1]||[o.t])[0])}<small>${no?'You can not afford it · ':''}${E(o.why)}</small></button>`}).join('')}</div>`}
+try{const _k=window.l91kb;window.l91kb=function(t){const c=t&&cur(t.n);return c&&kb(c)||(_k?_k.apply(this,arguments):null)}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-r315]');if(!b||b.disabled)return;e.preventDefault();e.stopPropagation();const c=S.st241&&S.st241.cur,i=+b.dataset.r315;if(!c)return;const n=c.n,t=T[c.id][i+1]||[];S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'You',to:n,t:t[0]});if(t[1])S.inbox.unshift({d:S.day,f:n,t:t[1]});L.choose(i);f(()=>toast(S.log[0].t,true));f(()=>render())},true);
+try{const _r=render;render=function(){f(mend);return _r.apply(this,arguments)}}catch(e){}
+/* everybody who texts you and has a face shows it */
+try{const _a=window._AVX;window._AVX=function(n,z){const r=_a?_a.apply(this,arguments):null;if(r&&r.pic)return r;const u=f(()=>faceOf(n,'c'),'');return u?Object.assign({},r||{},{pic:`<img src="${E(u)}" alt="" style="width:${z}px;height:${z}px;border-radius:50%;object-fit:cover;object-position:50% 12%">`}):r}}catch(e){}
+window.L315={T,kb,mend};
+})();
+</script>
