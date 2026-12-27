@@ -694,3 +694,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v234k (silent): Last 4 rival faces, all 88 done
 - v235 TAKEOVER (bump, ping): resumes, rivals, grab, city gangs, 88 faces, Streets, hoops. What's new in skin303 updated.
 - v235b (silent): New Me page: you up top, skill tiles, story and record (skin311, L311)
+- v235c (silent): Garage bottom buttons were cut off (Merge, Take it out, Sell, Chop)
