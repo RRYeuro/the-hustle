@@ -718,3 +718,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v235x (silent): Pop up phone: phone button in the corner, page stays usable behind it on laptop, key letters on buttons, new keys for messages, bag and I'm open
 - v235y (silent): Home you can fix up and use, Job Center on the map with real shifts, bosses and coworkers, every block remembers you, Music app, your case at the lawyer, 14 new pictures
 - v235z (silent): Music app: the play button works on every song
+- v235za (silent): All 6 characters have their own pictures for the service, the wall, jail visits, getting jumped, meet ups and break ins

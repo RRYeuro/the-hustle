@@ -276,5 +276,5 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - Menu > Controls: every action with its key. Tap one, press the new key. If it is taken they swap. Reset button. Saved on that device, not in the save file. The letters on the tabs change with it.
 - Actions: Block, Map, Business, Phone, More, Next day, Back, Help. Maybe Messages, Bag, I'm open. Mini games keep their own keys (arrows, space) for now. Enter, Escape and 1-9 stay locked.
 
-## Art still to match (Dec 28)
-- Service, wall and meet up pictures show Slick, so they only show for Slick and made up men. Tank, Shade, Casper, Val and Lucky keep the old look until they get their own.
+## Character scenes (Dec 28) - ART IN (v235za)
+- Service, wall, visit, jumped, meet up and break in for all 6 characters. Made up men use the older masked set, made up women keep the plain look.
