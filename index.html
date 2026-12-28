@@ -7144,7 +7144,7 @@ function ckReport(){try{ckState()}catch(e){}const done=CKL.filter(x=>{try{return
 $('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||b.onclick||!$('mcard').contains(b))return;sfx('tap');try{act(b.dataset.a,b)}catch(err){console.error(err)}});
 $('pane').onclick=e=>{sfx('tap');const pp=e.target.closest('.mapp');if(pp)return openPlace(pp.dataset.p);const m=e.target.closest('.mapb');if(m){if(m.dataset.a==='go')act('go',m);return}const b=e.target.closest('button[data-a]');if(b&&!b.disabled){let ak=null;try{ak=ACTART[b.dataset.a+(b.dataset.k?':'+b.dataset.k:'')]||ACTART[b.dataset.a]||null}catch(_){};const top=S&&S.log&&S.log[0];let pk=null;try{if(b.closest('#pane'))pk=artFor(b)}catch(_){}act(b.dataset.a,b);try{if(pk&&$('modal').hidden)setTimeout(()=>{try{if($('modal').hidden)artPop(pk)}catch(_){}},80)}catch(_){}const nw=S&&S.log&&S.log[0];if(nw&&nw!==top&&$('modal').hidden){if(ak&&ARTX(ak)&&!(ak===_apk&&Date.now()-_apt<2500)){_apk=ak;_apt=Date.now();modal(`${a2(ak,340)}<p>${esc(nw.t)}</p><div class="btns"><button class="btn go" id="apk">OK</button></div>`);$('apk').onclick=close}else toast(nw.t)}}};
 $('retire').onclick=()=>{modal(`${a2('retire',320)}<h2>Retire your career?</h2><p>This ends the run and shows your final score. You cannot undo it.</p><div class="btns"><button class="btn red" id="rok">Retire</button><button class="btn" id="rno">Keep playing</button></div>`);$('rok').onclick=()=>{$('modal').hidden=true;S.over=true;checkEnd()};$('rno').onclick=close};
-const BUILD='v235';const FIX='u';
+const BUILD='v235';const FIX='v';
 const DISCORD_INVITE='https://discord.gg/bVsvWzbGW';const OG_UNTIL=Infinity;
 
 
@@ -7568,11 +7568,11 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 (function(){
 const APPS=[['messages','Messages','💬','#3fd0c9'],['contacts','Contacts','👤','#3fd0c9'],['crew','Crew','🧍','#3fd0c9'],['family','Family','🏡','#3fd0c9'],
  ['trap','Trap house','🧺','#f5a524'],['burners','Burners','🔥','#f5a524'],['turf','Maps','🗺️','#f5a524'],['news','News','📰','#e8504a'],['licks','Licks','🎯','#f5a524'],['rides','Rides','🚕','#f5c43a'],
- ['modern','Wallet','💳','#5fd38a'],['social','Social','📸','#d46bd0'],['market','Market','🛒','#3d8bff'],['set','Settings','⚙️','#9aa3b5']];
+ ['modern','Wallet','💳','#5fd38a'],['social','Social','📸','#d46bd0'],['photos','Photos','🖼️','#ffb84d'],['cal','Calendar','📅','#ff6b5e'],['market','Market','🛒','#3d8bff'],['set','Settings','⚙️','#9aa3b5']];
 const DOCK=['messages','modern','turf','contacts'];
 const ap=id=>APPS.find(a=>a[0]===id);
 const clock=()=>{try{if(window.l82clock&&S&&S.char)return l82clock(true)}catch(e){}const d=new Date();let h=d.getHours()%12||12;return h+':'+String(d.getMinutes()).padStart(2,'0')};
-function badge(id){try{if(id==='messages'){return window._MS&&window._MS.need?window._MS.need():0}if(id==='crew')return (S.pts||0)>0?1:0;if(id==='modern')return (S.ls&&S.ls.owe&&S.ls.due-S.day<=2)?1:0;if(id==='news')return (S.news||[]).filter(n=>n.d===S.day).length}catch(e){}return 0}
+function badge(id){try{if(id==='messages'){return window._MS&&window._MS.need?window._MS.need():0}if(id==='crew')return (S.pts||0)>0?1:0;if(id==='modern')return (S.ls&&S.ls.owe&&S.ls.due-S.day<=2)?1:0;if(id==='photos')return (S.ph331||{}).nw||0;if(id==='market')return ((S.mk330||{}).by||[]).length;if(id==='news')return (S.news||[]).filter(n=>n.d===S.day).length}catch(e){}return 0}
 const btn=(id,dock)=>{const a=ap(id),n=badge(id);return `<button data-rph="${id}" style="--c:${a[3]}"><i>${a[2]}</i>${dock?'':a[1]}${n?`<span class="ph-bd">${n>9?'9+':n}</span>`:''}</button>`};
 const sb=()=>`<div class="ph-sb"><span>${clock()}</span><span class="isl"></span><span class="r">${window.l46sb?l46sb():'5G <span class="ph-bat"><i></i></span>'}</span></div>`;
 function lock(){const n=[];(S.inbox||[]).slice(0,2).forEach(m=>n.push(['💬',m.f,m.t]));const nw=(S.news||[])[0];if(nw)n.push(['📰','Street news',nw.t]);
@@ -9873,15 +9873,17 @@ window.addEventListener('resize',set);
 <script id="skin57js">
 (function(){if(window._sk57)return;window._sk57=1;
 const rk=()=>window.l48rk?l48rk():(S.rk||0);
-const NAME={crew:'Crew',trap:'Trap house',orders:'Orders',burners:'Burners',licks:'Licks',backer:'Backer',hustle:'Side hustles',market:'Market',social:'Social'};
+const NAME={crew:'Crew',trap:'Trap house',orders:'Orders',burners:'Burners',licks:'Licks',backer:'Backer',hustle:'Side hustles',market:'Market',photos:'Photos',cal:'Calendar',social:'Social'};
 const RULE={
  crew:()=>{try{return (typeof crewList==='function'&&crewList().length>0)||rk()>=1}catch(e){return rk()>=1}},
   orders:()=>rk()>=1,
   backer:()=>rk()>=2,
  hustle:()=>S.day>=2,
  market:()=>S.day>=3&&(S.age||18)>=13,
+ photos:()=>!!(S.ph331&&S.ph331.p.length),
+ cal:()=>S.day>=4,
  social:()=>S.day>=2};
-const HINT={crew:'when you build a crew or hit Petty Dealer',trap:'at Middle Man',orders:'at Petty Dealer',burners:'at Petty Dealer',licks:'on day 3',backer:'at Middle Man',hustle:'on day 2',market:'on day 3',social:'on day 2'};
+const HINT={crew:'when you build a crew or hit Petty Dealer',trap:'at Middle Man',orders:'at Petty Dealer',burners:'at Petty Dealer',licks:'on day 3',backer:'at Middle Man',hustle:'on day 2',market:'on day 3',photos:'when something big happens',cal:'on day 4',social:'on day 2'};
 /* fold: apps that moved out of the phone live here (burners+licks: mall/map, trap: in person, crew/family/orders: Your Circle/Contacts) */
 const GONE={burners:1,licks:1,trap:1,crew:1,family:1,orders:1};
 window.l57open=id=>!GONE[id]&&(!RULE[id]||RULE[id]());
@@ -19670,7 +19672,7 @@ const $=i=>document.getElementById(i),f=(a,d)=>{try{const v=a();return v===undef
 const pay=v=>{S.cash-=v;f(()=>cleanCash())},text=(n,t)=>f(()=>phoneMsg(n,t)),teen=()=>S.age>=15&&S.age<18&&!S.pr&&!S.over,K=()=>S.k330=S.k330||{w:null,l:null};
 /* ---------- your people at 15 ---------- */
 const TR={solid:['Been in your class since second grade.','You don\'t gotta worry about me.'],scared:['Keeps looking at the door.','My mom would end my life. But okay.'],greedy:['Asked about the money twice already.','How much though? Like exactly.'],loud:['Already told two people about this.','Bro this is crazy, wait till I tell... nobody. I\'ll tell nobody.']};
-const NM=['Dev','Malik','Trey','Juju','Cam','Rell','Tee','Omari','Kobe','Lil Phil','Nas','Dre Dre'];
+const NM=['Malik','Trey','Rell','Tay','Jojo','Nate','Mook','Ty','Ant','Zo','Benny','Sam'];
 const Pw=(x,sub)=>({n:x.n,img:f(()=>L().face(x.n),''),sub:sub||`Trust ${Math.round(x.tr)} of 100`}),up=(x,v)=>{x.tr=cl(x.tr+v,0,100);return `Trust ${v>=0?'+':'−'}${Math.abs(v)}`};
 function cands(){const k=K();if(!k.c||D()-k.cd>=3){const fr=(S.friends||[]).filter(x=>x.close>=30&&!(k.w&&k.w.n===x.name)&&!(k.l&&k.l.n===x.name)).slice(0,1).map(x=>({n:x.name,t:{loyal:'solid',wild:'loud',hustler:'greedy',snake:'greedy'}[x.trait]||'solid',tr:Math.round(x.close*.7),fr:1})),us=new Set([...(S.friends||[]).map(x=>x.name),k.w&&k.w.n,k.l&&k.l.n]),T=Object.keys(TR);while(fr.length<3){const n=pk(NM);if(us.has(n))continue;us.add(n);fr.push({n,t:pk(T),tr:ri(28,42)})}k.c=fr;k.cd=D()}return k.c}
 function find(r){const C=cands().filter(c=>!(K().w&&K().w.n===c.n)&&!(K().l&&K().l.n===c.n)),p={n:r==='w'?'Who you putting on?':'Who watching out?',ic:'',sub:'People you know from school'};L().show(p,'',C.map(c=>({t:c.n,s:TR[c.t][0]+(c.fr?' Already your homie.':''),go(){meet(c,r)}})).concat([L().bye('Not yet')]),{bg:''})}
@@ -19729,4 +19731,53 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const st=document.createElement('style');st.textContent=`.kd330{margin:0 0 10px}.i330{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 12px;margin-bottom:8px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.05);color:#f3efe6;font:inherit;cursor:pointer}.i330 i{font-style:normal;font-size:28px;width:40px;text-align:center;flex:none}.i330 span{flex:1;min-width:0}.i330 b{display:block;font-size:15.5px}.i330 small{display:block;font-size:13px;color:#a9a0bf}.i330 em{font-style:normal;font-weight:800;font-size:16px}.i330:disabled{opacity:.45}`;document.head.appendChild(st);
 f(()=>{TUT.push(['Being 15','On the Block tap Your people. You can put on one friend from school and get one lookout. Your friend sells after school, even when you are grounded. Pick somebody you trust: a greedy one comes up short, a loud one gets caught. If he gets caught, your house finds out. Your lookout texts you before you walk into police. Be good to them and they grow up with you.']);TUT.push(['Marketplace','On your phone from day 3. Buy something cheap, list it, and sell it for more. That money is clean. Things you took off a lick sell here too, but that money is dirty and hot stuff brings heat. If a deal sounds too good, or they want you to come alone, meet somewhere public.'])});
 window.L330={K,find,hire,give,manage,collect,care,day,caught,grow,menu,list,offer,buy,ask,deal,M,mkDay,later,rob};
+})();</script><script id="skin331js">(()=>{'use strict';
+/* 331: Photos keep your big moments, Calendar keeps your dates */
+const f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){return d}},E=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),cl=(x,a,b)=>Math.max(a,Math.min(b,x)),D=()=>S.day,L=()=>L327,A=window._AP13;
+const P=()=>S.ph331=S.ph331||{p:[],h:{},n:0};
+/* ---------- the moments. key, emoji, caption, art, when, flex, face */
+const MO=[
+ ['car','🚗','First car','carcrew',()=>S.car&&S.car!=='stolen',1],
+ ['k10','💵','First ten thousand','payday',()=>S.cash>=10000,1],['k100','💰','A hundred thousand. In cash.','payday',()=>S.cash>=100000,1],['m1','👑','A whole million','payday',()=>S.cash>=1000000,1],
+ ['bd18','🎂','Eighteen','bday',()=>S.age>=18&&S.ag331<18],['bd21','🥂','Twenty one','bday',()=>S.age>=21&&S.ag331<21],
+ ['blk','🗺️','Our block now','blockparty',()=>S.owner&&S.owner.some(o=>o==='me')],
+ ['crew','🤝','The whole crew came out','cookout',()=>f(()=>crewList().length,0)>=5],
+ ['biz','🏪','Opened something legal','bizup',()=>Object.keys(S.biz||{}).length>0],
+ ['jew','💎','First piece','jewelry',()=>S.jew&&Object.keys(S.jew).some(k=>S.jew[k]),1],
+ ['song','🎤','First song','artistsign',()=>S.rap&&(S.rap.songs||[]).length>0],
+ ['home','🔑','My own keys','realty',()=>S.home&&!['family','couch','street'].includes(S.home)],
+ ['trap','🏚️','First house','trapup',()=>Object.values(S.traps||{}).some(Boolean),1],
+ ['free','🌤️','First day home','bail',()=>S.wasin331&&!S.pr]];
+function snap(k,ic,t,art,o){const p=P();if(p.h[k])return;p.h[k]=1;p.p.unshift(Object.assign({id:++p.n,ic,t,art,d:D(),a:S.age},o||{}));p.p=p.p.slice(0,60);p.nw=(p.nw||0)+1;say(`🖼️ New photo saved: ${t}.`)}
+function look(){if(!S||!S.char||S.over)return;const p=P(),quiet=!p.on;if(quiet){p.on=1;S.ag331=S.age||0;MO.forEach(m=>{if(f(m[4],0)){p.h[m[0]]=1;p.p.push({id:++p.n,ic:m[1],t:m[2],art:m[3],d:D(),a:S.age,fx:m[5],old:1})}});return}
+ if(S.pr)S.wasin331=1;MO.forEach(m=>{if(!p.h[m[0]]&&f(m[4],0))snap(m[0],m[1],m[2],m[3],{fx:m[5]})});S.ag331=S.age||0;
+ (S.friends||[]).forEach(x=>{if(x.close>=75)snap('f:'+x.name,'🫂',`Me and ${x.name}`,'',{who:x.name});if(x.lf&&x.lf.ok&&x.lf.h)snap('g:'+x.name+x.lf.ok,'🎉',`${x.name} did it`,'',{who:x.name})});
+ if(S.gf&&S.age>=16&&S.gf.rel>=75)snap('gf:'+S.gf.name,'❤️',`${S.gf.name} and me`,'',{who:S.gf.name});if(S.par&&S.par.trust>=80)snap('par','🏠',`${S.par.name}, at the kitchen table`,'',{who:S.par.name});
+ (S.lost329||[]).forEach(z=>{const o=p.p.find(q=>q.who===z.n);if(o)o.gone=1;if(!p.h['l:'+z.n]){p.h['l:'+z.n]=1;if(!o)p.p.unshift({id:++p.n,ic:'🕯️',t:`The last one with ${z.n}`,d:z.d,a:S.age,who:z.n,gone:1})}})}
+const img=x=>{const a=x.who?f(()=>L().face(x.who),''):x.art?f(()=>ARTX(x.art),''):'';return typeof a==='string'?a:''};
+let V=null;
+A.photos=()=>{const p=P();p.nw=0;if(V){const x=p.p.find(q=>q.id===V);if(x){const i=img(x);return `<div class="v331 ${x.gone?'g':''}">${i?`<img src="${E(i)}" alt="">`:`<div class="e">${x.ic}</div>`}<b>${E(x.t)}</b><small>${E(f(()=>dayTxt(x.d),''))}${x.a?` · you was ${x.a}`:''}</small>${x.fx&&!x.po?'<small style="color:#ffb27a">Posting this gets likes, but it shows what you got.</small>':''}<div class="btns"><button class="btn go" data-p331="post:${x.id}" ${x.po?'disabled':''}>${x.po?'Posted':'Post it'}</button><button class="btn" data-p331="del:${x.id}">Delete</button><button class="btn" data-p331="back">Back</button></div></div>`}V=null}
+ return p.p.length?`<div class="g331">${p.p.map(x=>{const i=img(x);return `<button data-p331="see:${x.id}" class="${x.gone?'g':''}" aria-label="${E(x.t)}">${i?`<img src="${E(i)}" alt="">`:`<i>${x.ic}</i>`}<span>${E(x.t)}</span></button>`}).join('')}</div>`:'<div class="s" style="padding:14px 4px">Big moments get saved here.</div>'};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-p331]');if(!b){if(e.target.closest&&e.target.closest('[data-rph]'))V=null;return}if(b.disabled)return;e.preventDefault();e.stopPropagation();const [k,i]=b.dataset.p331.split(':'),p=P(),x=p.p.find(q=>q.id===+i);if(k==='see')V=+i;if(k==='back')V=null;if(k==='del'){p.p=p.p.filter(q=>q!==x);V=null}
+ if(k==='post'&&x){x.po=1;f(()=>{const s=socW(),n=Math.round((12+(s.fol+s.fake)*.02)*(x.fx?1.8:1));s.fol+=n;const G=L328.gen(),c=[],fr=(S.friends||[])[0];if(x.gone)c.push([fr?fr.name:'Everybody','🕊️🕊️🕊️']);else if(fr)c.push([fr.name,x.fx?'Talk your talk 🔥':'❤️']);G.p.unshift({id:D()+'.ph'+x.id,d:D(),k:'me',who:'You',t:x.t+(x.gone?' 🕊️':''),l:Math.max(5,Math.round(n*2.4)),r:1,c1:c.length?c:null});if(x.fx){S.chat=cl((S.chat||0)+5,0,100);const o=(S.crews||[]).filter(q=>q.alive&&(q.beef||0)>=30)[0];if(o)o.beef=cl(o.beef+3,0,100);S.rep+=1}else{const y=(S.friends||[]).find(q=>q.name===x.who);if(y)y.close=cl(y.close+3,0,100)}say(`Posted a photo. +${n} followers.${x.fx?' Police can see it too.':''}`)})}
+ render()},true);
+/* ---------- Calendar ---------- */
+const HD=[[0,1,'🎆',"New Year's"],[1,14,'❤️',"Valentine's Day"],[6,4,'🎇','July 4th'],[9,31,'🎃','Halloween'],[11,25,'🎄','Christmas']],MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function ev(){const o=[],a=(d,i,t,s)=>{if(d!=null&&d>=D()&&d-D()<=130)o.push({d,i,t,s})};
+ if(S.crt)a(S.crt.due,'⚖️','Court fine due',money(S.crt.amt));if(S.po)a(S.po.due,'🚔','See your parole officer','Miss it and you go back');if(S.grounded>D())a(S.grounded,'🔓','You are off punishment','');
+ (S.friends||[]).forEach(x=>{if(x.jl>D())a(x.jl,'🌤️',`${x.name} comes home`,'');if(x.aw>D())a(x.aw,'🧳',`${x.name} is back in town`,'');if(x.ow329)a(x.ow329.d,'🤝',`${x.name} owes you`,money(x.ow329.a))});(S.lost329||[]).forEach(z=>{if(!z.fn)a(z.d+3,'🕯️',`${z.n}'s service`,'')});
+ f(()=>Object.values((S.mk||{}).g||{}).forEach(c=>{if(c&&c.ready>D())a(c.ready,'🌿','Crop ready','')}));if(S.rb51)a(S.rb51.d,'🔫',`The setup with ${plugName(S.rb51.bi)}`,BLOCKS[S.rb51.bi]);if(S.bus>D())a(S.bus,'🚌','Bus pass runs out','');
+ if(S.cal){for(let n=0;n<=70;n++){const x=calDate(D()+n),y=calDate(D()+n+1);HD.forEach(h=>{const t=Date.UTC(x.getUTCFullYear()+(h[0]<x.getUTCMonth()?1:0),h[0],h[1]);if(t>=x.getTime()&&t<y.getTime()&&!o.some(q=>q.t===h[3]))o.push({d:D()+n,i:h[2],t:h[3],s:'',dt:t})})}}
+ const tm=x=>x.dt||(S.cal?calDate(x.d).getTime():x.d);return o.sort((p,q)=>tm(p)-tm(q))}
+const bills=()=>{const o=[];f(()=>{const h=HOMES[S.home];if(h&&h.rent&&S.home!=='family')o.push(S.rentDay)});(S.debt||[]).forEach(x=>o.push(x.due||x.d));if(S.ls&&S.ls.owe)o.push(S.ls.due);return o.filter(x=>x>=D())};
+A.cal=()=>{const H=ev(),wh=x=>x.d<=D()&&!x.dt?'Today':x.dt?MN[new Date(x.dt).getUTCMonth()].slice(0,3)+' '+new Date(x.dt).getUTCDate():f(()=>S.cal?dayTxt(x.d)==='next turn'?'Next':dayTxt(x.d):'Day '+x.d,'');let g='';
+ if(S.cal){const n=calDate(D()),y=n.getUTCFullYear(),m=n.getUTCMonth(),s=new Date(Date.UTC(y,m,1)).getUTCDay(),l=new Date(Date.UTC(y,m+1,0)).getUTCDate(),mk={},put=(t,i)=>{const q=new Date(t);if(q.getUTCMonth()===m&&q.getUTCFullYear()===y)(mk[q.getUTCDate()]=mk[q.getUTCDate()]||[]).push(i)};H.forEach(x=>put(x.dt||calDate(x.d).getTime(),x.i));bills().forEach(d=>put(calDate(d).getTime(),'💵'));
+  g=`<div class="c331"><b>${MN[m]} ${y}</b><div class="w">${['S','M','T','W','T','F','S'].map(x=>`<i>${x}</i>`).join('')}${'<u></u>'.repeat(s)}${Array.from({length:l},(_,i)=>i+1).map(d=>`<u class="${d===n.getUTCDate()?'on':d<n.getUTCDate()?'pa':''}">${d}<em>${[...new Set(mk[d]||[])].slice(0,2).join('')}</em></u>`).join('')}</div>${bills().length?'<small>💵 is a bill. The amounts are in Wallet.</small>':''}</div>`}
+ return g+`<div class="k328">Coming up</div>`+(H.slice(0,10).map(x=>`<div class="n328"><i>${x.i}</i><div><b>${E(x.t)}</b><small>${E(wh(x))}${x.s?' · '+E(x.s):''}</small></div></div>`).join('')||'<div class="s" style="padding:8px 2px">Nothing planned. Enjoy it.</div>')};
+f(()=>{const _r=render;render=function(){f(look);return _r.apply(this,arguments)}});
+const st=document.createElement('style');st.textContent=`.g331{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.g331 button{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:8px;overflow:hidden;background:linear-gradient(150deg,#4b3f6b,#1f1a2e);cursor:pointer;color:#fff;font:inherit}.g331 img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}.g331 i{font-style:normal;font-size:40px;line-height:1}.g331 span{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 5px;font-size:11.5px;line-height:1.2;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.8))}.g331 .g img,.v331.g img{filter:grayscale(1)}
+.v331{display:flex;flex-direction:column;gap:6px}.v331 img,.v331 .e{width:100%;max-height:300px;object-fit:cover;object-position:50% 20%;border-radius:14px}.v331 .e{height:200px;display:flex;align-items:center;justify-content:center;font-size:90px;background:linear-gradient(150deg,#4b3f6b,#1f1a2e)}.v331 b{font-size:19px;color:#f3efe6;margin-top:6px}.v331 small{color:#a9a0bf;font-size:13.5px}.v331 .btns{display:flex;gap:8px;margin-top:8px}.v331 .btn{flex:1}
+.c331{background:rgba(255,255,255,.05);border-radius:16px;padding:12px}.c331>b{font-size:17px;color:#f3efe6}.c331 .w{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:8px}.c331 .w i{font-style:normal;text-align:center;font-size:12px;color:#9d94b8}.c331 u{text-decoration:none;height:42px;border-radius:10px;text-align:center;font-size:14px;color:#e6dff2;padding-top:4px;box-sizing:border-box;line-height:1.1}.c331 u em{display:block;font-style:normal;font-size:12px;letter-spacing:-2px}.c331 .on{background:#f3efe6;color:#15121d;font-weight:800}.c331 .pa{opacity:.4}.c331 small{color:#9d94b8;font-size:12.5px}`;document.head.appendChild(st);
+f(()=>TUT.push(['Photos and Calendar','Photos saves your big moments by itself: first car, first ten thousand, your people, and people you lost. Post one for followers. Money, cars and jewelry get more likes, but police and opps can see it too. Calendar shows court, parole, who comes home, holidays and when you are off punishment.']));
+window.L331={P,snap,look,ev,MO};
 })();</script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
