@@ -249,3 +249,12 @@ Chris: "We need crew members we can track kidnap interrogate... they need to run
 5. Contacts: works. Add face for everybody, call or text, last talked, how you two are.
 6. Rides: works. Add a driver who talks, getaway ride after a lick, driver can remember you.
 7. Messages: covered by the Talking upgrade.
+
+## Messages clean up (Chris, Dec 28: "texting system is weird") - goes in the Talking upgrade
+- The pencil opens one card with 4 different jobs: group chat, Text everybody, Pass out your number, new message. The list runs under the search bar.
+- Pencil = new message only: pick a person, or pick more than one and it is a group. No separate "New group chat".
+- Text everybody becomes "I'm open": one pinned Customers thread. Pick what you got, who gets it (regulars, everybody). Replies come in through the day, not all at once.
+- Pass out your number moves to the Block / talking to people in person. Not a text.
+- Groups that make sense: homies, gang, family, customers. No aunt in a chat with your plug: if you do it, there are consequences.
+- Group chats do something: make plans, links, arguments, somebody screenshots.
+- Inbox sorted: Needs you on top, then everybody by last text.
