@@ -235,3 +235,8 @@ Chris: "We need crew members we can track kidnap interrogate... they need to run
 - Add: "You smoke?" read first, then ask. Yes = in your phone as a customer with a real name and face. No, not my thing, offended (standing drops), tells somebody, or undercover.
 - Clues before you ask: what they look like, how they act, what others say. Smarts shows more.
 - Same person can also become: worker, lookout, homie, somebody who knows a plug. Depends who they are. Referrals from happy customers. Grown people only, some never buy.
+
+## Phone apps (Chris, Dec 28) - waiting on his pick
+- Now: Messages, Wallet, Maps, Contacts, News, Rides (18+), Social. Same 7 at 15 and at 22.
+- Add: Calls (pick up or decline, call people, can be tapped), Photos (big moments saved, post them, police can find them), Marketplace (buy and sell used stuff, sketchy meetups), Calendar (court, debts, games, birthdays; check nothing else shows it first).
+- Music only if you rap. Apps show up when you need them. Existing: Maps on the phone only looks, Rides 18+.
