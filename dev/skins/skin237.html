@@ -22,7 +22,7 @@ function canBuy(it){return !!it&&!young()&&rel()>=it.r&&!it.have()&&!pend(it.k)&
 function reasonOff(it){return young()?'18+':rel()<it.r?'🔒 Relationship '+it.r:it.have()?'Owned':pend(it.k)?'On the way':S.cash<it.c?'Need '+money(it.c):''}
 /* damage from a vest: plate carrier takes 50% */
 /* phone thread */
-const say237=t=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'Raj',t:(window.l45cl?l45cl(t):t)});S.inbox=S.inbox.slice(0,150)};
+const say237=t=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'Raj',t:(window.l45cl?l45cl(t):t)});S.inbox=ibT(S.inbox)};
 function ropts(){const o=[],B=(t,k,says,dis,cls)=>o.push(`<button class="mth-opt ${cls||''}" data-r237="${k}" data-says="${E(says)}" ${dis?'disabled':''}>${t}</button>`);
  const q=Q();
  if(q.length)o.push(`<div class="s" style="padding:4px 2px;color:var(--dim)">On the way: ${q.map(x=>E((item(x.k)||{n:'order'}).n)).join(', ')}. Lands ${q[0].day<=S.day?'today':'tomorrow'}.</div>`);

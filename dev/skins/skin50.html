@@ -30,9 +30,9 @@ function fix(){try{
 try{const _r=render;render=function(){const r=_r.apply(this,arguments);try{fix()}catch(e){}return r}}catch(e){}
 document.addEventListener('click',e=>{
  const t=e.target.closest&&e.target.closest('[data-tx50]');if(t){e.preventDefault();e.stopPropagation();const n=decodeURIComponent(t.dataset.tx50);window._rph='messages';window._mth=n;window._mcomp=false;render();return}
- const w=e.target.closest&&e.target.closest('[data-w4r]');if(w&&!w.disabled){const n=window._mth,msg=W4B[w.dataset.w4r];if(msg)setTimeout(()=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:n,t:cl(msg)});S.inbox=S.inbox.slice(0,150);render()},900)}
+ const w=e.target.closest&&e.target.closest('[data-w4r]');if(w&&!w.disabled){const n=window._mth,msg=W4B[w.dataset.w4r];if(msg)setTimeout(()=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:n,t:cl(msg)});S.inbox=ibT(S.inbox);render()},900)}
  const b=e.target.closest&&e.target.closest('[data-fr50]');if(b&&!b.disabled){const n=window._mth,k=b.dataset.fr50,i=fIdx(n),f=S.friends[i];if(!f)return;
   setTimeout(()=>{try{if((k==='hang'&&f.hang!==S.day)||(k==='help'&&f.helped!==S.day))return render();const msg=reply(f,k);if(!msg)return render();const kb=document.querySelector('.phx[data-app="messages"] .mth-kb');if(kb){const d=document.createElement('div');d.className='ty46';d.innerHTML='<i></i><i></i><i></i>';kb.parentNode.insertBefore(d,kb)}
-   setTimeout(()=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:n,t:cl(msg)});S.inbox=S.inbox.slice(0,150);render()},800)}catch(er){}},60)}
+   setTimeout(()=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:n,t:cl(msg)});S.inbox=ibT(S.inbox);render()},800)}catch(er){}},60)}
 },true);
 })();</script>

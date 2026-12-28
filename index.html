@@ -4269,7 +4269,7 @@ const newConName=()=>{const own=conList().map(c=>c.name),gone=S.conGone||[];let 
   return pick(L.length?L:CONNECTS)};
 function conDrop(i){const C=conList()[i];if(!C)return;const t=ctier(C);
   modal(`<h2>Drop ${C.name}?</h2><p>You cut ${C.name} off. That opens a spot, and the next connect that finds you has a ${t<2?'good chance of being a higher tier than a '+['Low','Mid','High'][t]+' connect':'shot at another top-tier connect'}. No promises, though: you could end up with someone worse, and you lose ${C.name}'s trust and anything left on your weekly limit.</p><div class="btns"><button class="btn red" id="cd">Drop ${C.name}</button><button class="btn" id="cn">Keep ${C.name}</button></div>`);
-  $('cn').onclick=close;$('cd').onclick=()=>{S.cons=conList().filter(x=>x!==C);S.connect=S.cons[0]||null;S.conGone=(S.conGone||[]).concat(C.name);S.conWant=Math.min(2,t+1);S.ship=(S.ship||[]);say(`You dropped ${C.name}. A spot is open for a new connect.`);S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:C.name,t:`Cool. We're done then. Don't call me.`});S.inbox=S.inbox.slice(0,150);close()}}
+  $('cn').onclick=close;$('cd').onclick=()=>{S.cons=conList().filter(x=>x!==C);S.connect=S.cons[0]||null;S.conGone=(S.conGone||[]).concat(C.name);S.conWant=Math.min(2,t+1);S.ship=(S.ship||[]);say(`You dropped ${C.name}. A spot is open for a new connect.`);S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:C.name,t:`Cool. We're done then. Don't call me.`});S.inbox=ibT(S.inbox);close()}}
 function addConnect(o){const L=conList();if(L.some(c=>c.name===o.name))return false;S.cons=L;S.cons.push(o);S.connect=S.cons[0];S.conWant=null;S.conSrv=(S.srvU||0)+rnd(180,300)*S.cons.length;return true}
 function connectCand(){if(!canNewConnect())return;const ok=bi=>S.known.includes(bi)&&!S.burned[bi]&&!(S.conAsk||{})[bi];
   if(S.conTh==null)S.conTh=rnd(-8,6);const th=S.conTh;
@@ -4355,7 +4355,7 @@ function connectCustom(i,g){const C=conList()[i||0];if(!C)return;const m=cmode(C
   const q=$('cq'),nn=$('cn'),up=()=>{const n=+q.value;$('co2').textContent=amt(n,g);$('ct').textContent=money(Math.round(pr*n)+fly);const rk=shipRisk(C,g,n);$('cr').textContent=`Risk of getting caught: ${Math.round(rk*100)}%${rk>=.2?' ⚠':''}`;$('ci').innerHTML=pkg(g,n,46);if(document.activeElement!==nn)nn.value=n};
   q.oninput=up;nn.oninput=()=>{let v=Math.max(g.step,Math.min(mx,+nn.value||g.step));v=Math.round(v/g.step)*g.step;q.value=v;up()};up();
   $('cbk').onclick=()=>connectOrder(i);$('cok').onclick=()=>connectBuy(C,g,+q.value)}
-function phoneMsg(f,t){S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t});S.inbox=S.inbox.slice(0,8);say(`📱 ${f}: ${t}`)}
+function phoneMsg(f,t){S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t});S.inbox=ibT(S.inbox);say(`📱 ${f}: ${t}`)}
 function connectLand(pk){const g=G(pk.g),n=pk.n,realHave=S.inv[g.id]-S.fake[g.id];S.q[g.id]=Math.round((S.q[g.id]*realHave+pk.q*n)/(realHave+n));S.paid[g.id]=Math.round((S.paid[g.id]*S.inv[g.id]+pk.cost)/(S.inv[g.id]+n));S.inv[g.id]+=n;phoneMsg(pk.c,`"Your ${g.name} just dropped. ${amt(n,g)} is in your stash."`)}
 function shipDay(){if(!S.ship||!S.ship.length)return;const keep=[];S.ship.forEach(pk=>{if(pk.day>S.day){keep.push(pk);return}const g=G(pk.g);
     if(!shipRoom(g,pk.n)){pk.day=S.day+1;keep.push(pk);phoneMsg(pk.c,`"Your package is waiting but you got no room for it. Clear your stash."`);return}
@@ -4694,7 +4694,7 @@ function burnPlan(bi,base,why){const sec=(S.sec||{})[bi],vouch=vouchOf(bi);let d
   if(sec){d=why==='rob'?5:5;tr=why==='rob'?15:30}
   if(vouch){d=Math.max(3,d-2);tr+=10}
   S.nt=S.nt||{};S.nt[bi]=tr;return {d,sec,vouch}}
-function newPlug(bi){{const L=conList(),g=L.find(c=>c.from===bi);if(g){say(`${g.name} stopped answering. Your connect went with ${plugName(bi)}.`);S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:g.name,t:`Yo, my line is dead after what went down with ${plugName(bi)}. Don't hit this number again.`});S.inbox=S.inbox.slice(0,150);S.cons=L.filter(c=>c!==g);S.connect=S.cons[0]||null}}if(S.whole)delete S.whole[bi];if(S.conAsk)delete S.conAsk[bi];if(S.enemies)delete S.enemies[bi];if(S.gf&&S.gf.plug===bi)endGF();const why=(S.bwhy||{})[bi];if(S.bwhy)delete S.bwhy[bi];delete S.burned[bi];const sec=(S.sec||{})[bi],fem=sec?!!sec.fem:Math.random()<.5;const nm=sec?sec.name:pick(fem?NEWF:NEWM);S.pname[bi]=nm;S.pfem[bi]=fem?1:0;try{S.ppic=S.ppic||{};const pre=fem?'pp_f':'pp_m',used=Object.values(S.ppic),all=[];for(let i=1;i<=12;i++)if(ARTX(pre+i))all.push(pre+i);const free=all.filter(k=>used.indexOf(k)<0);const pk=free.length?free[Math.floor(Math.random()*free.length)]:all[Math.floor(Math.random()*all.length)];if(pk)S.ppic[bi]=pk;else delete S.ppic[bi]}catch(e){}
+function newPlug(bi){{const L=conList(),g=L.find(c=>c.from===bi);if(g){say(`${g.name} stopped answering. Your connect went with ${plugName(bi)}.`);S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:g.name,t:`Yo, my line is dead after what went down with ${plugName(bi)}. Don't hit this number again.`});S.inbox=ibT(S.inbox);S.cons=L.filter(c=>c!==g);S.connect=S.cons[0]||null}}if(S.whole)delete S.whole[bi];if(S.conAsk)delete S.conAsk[bi];if(S.enemies)delete S.enemies[bi];if(S.gf&&S.gf.plug===bi)endGF();const why=(S.bwhy||{})[bi];if(S.bwhy)delete S.bwhy[bi];delete S.burned[bi];const sec=(S.sec||{})[bi],fem=sec?!!sec.fem:Math.random()<.5;const nm=sec?sec.name:pick(fem?NEWF:NEWM);S.pname[bi]=nm;S.pfem[bi]=fem?1:0;try{S.ppic=S.ppic||{};const pre=fem?'pp_f':'pp_m',used=Object.values(S.ppic),all=[];for(let i=1;i<=12;i++)if(ARTX(pre+i))all.push(pre+i);const free=all.filter(k=>used.indexOf(k)<0);const pk=free.length?free[Math.floor(Math.random()*free.length)]:all[Math.floor(Math.random()*all.length)];if(pk)S.ppic[bi]=pk;else delete S.ppic[bi]}catch(e){}
   const nt=(S.nt||{})[bi]??20;if(S.sec)delete S.sec[bi];if(S.nt)delete S.nt[bi];
   S.pbio[bi]=sec?`Was ${fem?'her':'his'} boss's second on ${BLOCKS[bi]}. Stepped up when the last plug fell off. ${nt<=15?'Knows what you did. Walk careful.':'Heard good things about you.'}`:`New plug on ${BLOCKS[bi]}. Took over after the last one ${({rob:'got robbed',raid:'got raided',snitch:'got picked up',fate:'fell out with you'})[why]||'left'}. Don't know much about ${fem?'her':'him'} yet.`;S.trust[bi]=nt;S.deals[bi]=0;
   say(`${nm} ${sec?'stepped up as':'took over as'} the plug on ${BLOCKS[bi]}.`)}
@@ -5689,12 +5689,16 @@ function addCusto(name,gid,src){S.custos=S.custos||[];if(S.custos.length>=playCa
   S.custos.push({name,gid,size,loy:40,buys:0,last:S.day,uc:Math.random()<.07});say(`📱 ${name} saved your number. They want ${g.name}.`)}
 function custoPrice(c,gid){gid=gid||c.gid;const g=G(gid);return Math.round(street(g)*gmult(S.q[gid])*1.12*(1+c.loy/500)*(1+Math.max(0,(S.sk.hustle||3)-3)*.02))}
 function altSize(c,gid){const g=G(gid);return g.unit==='g'?(gid==='snow'||gid==='kicks'?3.5:7):g.unit==='pills'?10:1}
-function phoneDay(){workerPhoneDay();S.custos=S.custos||[];Object.keys(S.fell||{}).forEach(bi=>{if(S.day-S.fell[bi]>=7){S.fell[bi]=S.day;const v=rnd(1500,4000);S.cash+=v;say(`${plugName(+bi)} kicked up ${money(v)} for the week.`)}});S.texts=(S.texts||[]).filter(t=>{if(S.day-t.day>2){const c=S.custos[t.ci];if(c){c.loy=Math.max(0,c.loy-8)}return false}return true});
+function phoneDay(){workerPhoneDay();S.custos=S.custos||[];Object.keys(S.fell||{}).forEach(bi=>{if(S.day-S.fell[bi]>=7){S.fell[bi]=S.day;const v=rnd(1500,4000);S.cash+=v;say(`${plugName(+bi)} kicked up ${money(v)} for the week.`)}});S.texts=(S.texts||[]).filter(t=>{if(S.day-t.day>2){const c=S.custos[t.ci];if(c){c.loy=Math.max(0,c.loy-8);S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:c.name,t:pick(['Nevermind, I found somebody.','You took too long. I got it from somebody else.','Aight, I guess you busy. I went somewhere else.'])})}return false}return true});
   S.custos.forEach((c,i)=>{if(S.texts.length<6&&!S.texts.some(t=>t.ci===i)&&Math.random()<.12+c.loy/500+(c.hook||0)/500+(c.head?.2:0)){const alt=Math.random()<.22?pick(GOODS.filter(x=>x.id!==c.gid)).id:null;S.texts.push({ci:i,day:S.day,g:alt})}});
   S.custos.forEach(c=>{if((c.hook||0)>0&&S.day-(c.hl||0)>6)c.hook=Math.max(0,c.hook-2)});
-  {const od=S.custos.filter(c=>((c.hook||0)>=80&&['percs','bars','snow','kicks','phones'].includes(c.gid)||(c.hook||0)>=40&&c.fakeDay&&S.day-c.fakeDay<=3)&&Math.random()<.03);if(od.length){od.forEach(c=>{S.comm=Math.max(0,(S.comm==null?30:S.comm)-8);S.heat=Math.min(100,S.heat+6);S.rep=Math.max(0,S.rep-3);say(`${c.name} overdosed. The block heard about it and it came back on you. Community love −8, rep −3, heat +6.`)});S.custos=S.custos.filter(c=>!od.includes(c));S.texts=[]}}
-  const lost=S.custos.filter(c=>c.loy<=0);if(lost.length){lost.forEach(c=>say(`${c.name} found a new plug.`));S.custos=S.custos.filter(c=>c.loy>0);S.texts=[]}
+  {const od=S.custos.filter(c=>((c.hook||0)>=80&&['percs','bars','snow','kicks','phones'].includes(c.gid)||(c.hook||0)>=40&&c.fakeDay&&S.day-c.fakeDay<=3)&&Math.random()<.03);if(od.length){od.forEach(c=>{S.comm=Math.max(0,(S.comm==null?30:S.comm)-8);S.heat=Math.min(100,S.heat+6);S.rep=Math.max(0,S.rep-3);say(`${c.name} overdosed. The block heard about it and it came back on you. Community love −8, rep −3, heat +6.`)});txKeep(()=>{S.custos=S.custos.filter(c=>!od.includes(c))})}}
+  const lost=S.custos.filter(c=>c.loy<=0);if(lost.length){lost.forEach(c=>say(`${c.name} found a new plug.`));txKeep(()=>{S.custos=S.custos.filter(c=>c.loy>0)})}
   const n=(S.texts||[]).length;if(n)say(`📱 You got ${n} text${n===1?'':'s'} from your plays.`)}
+/* somebody leaves your phone: only their text goes, not everybody's */
+function txKeep(fn){const R=(S.texts||[]).map(t=>[t,S.custos[t.ci]]);fn();S.texts=R.filter(x=>x[1]&&S.custos.includes(x[1])).map(x=>{x[0].ci=S.custos.indexOf(x[1]);return x[0]})}
+/* keep the last 30 texts with each person, so one chatty person never pushes out the rest */
+function ibT(L){const n={};return (L||[]).filter(m=>{if(!m)return false;const k=m.f==='You'?(m.to||'*'):m.f;return (n[k]=(n[k]||0)+1)<=30}).slice(0,600)}
 function safeN(gid){return (S.vault&&S.vault.n&&S.vault.n[gid])||0}
 function stkG(gid){return S.inv[gid]+safeN(gid)}
 function qWhere(gid){const g=G(gid);if(S.inv[gid]>0)return `On you: ${gchip(S.q[gid],g)}`;if(safeN(gid)>0)return `In your safe: ${gchip(S.vault.q[gid],g)}`;return ''}
@@ -5702,7 +5706,7 @@ function serveCusto(ci,fromText,o){o=o||{};const c=S.custos[ci];if(!c)return;con
   {const want=Math.round(sz*(o.mult||1)*((c.hook||0)>=50?1.5:1)/g.step)*g.step||sz;if(S.inv[gid]<want&&safeN(gid)>0){const need=Math.min(want-S.inv[gid],safeN(gid));vTake(gid,need,1);say(`Told ${c.name} to go in the safe for ${amt(need,g)} of ${g.name}.`)}}
   const n=Math.min(Math.round(sz*(o.mult||1)*((c.hook||0)>=50?1.5:1)/g.step)*g.step||sz,S.inv[gid]);
   if(n<g.step){if(fromText){say(`You ain't got no ${g.name} for ${c.name}.`)}else say(`You don't have ${g.name} to bring ${c.name}.`);render();return}
-  if(c.uc&&c.buys<2&&Math.random()<.6){S.custos.splice(ci,1);S.texts=[];return lickBust('New number was the feds','That "new play" was undercover. Should have kept it to people you know.')}
+  if(c.uc&&c.buys<2&&Math.random()<.6){txKeep(()=>{S.custos.splice(ci,1)});return lickBust('New number was the feds','That "new play" was undercover. Should have kept it to people you know.')}
   const fk=Math.min(S.fake[gid],Math.round(n*S.fake[gid]/S.inv[gid]));S.fake[gid]-=fk;
   const each=Math.round(custoPrice(c,gid)*(o.price||1)),got=Math.round((n-fk)*each+fk*each*.1);S.inv[gid]-=n;if(S.inv[gid]<=0){S.inv[gid]=0;S.paid[gid]=0;S.q[gid]=50;S.fake[gid]=0}
   const profit=got-S.paid[gid]*n;S.cash+=got;plRec(profit);if(profit>0){S.st.profit+=profit;addXP(Math.floor(profit/500))}S.st.sold+=n*g.sp*5;S.heat=Math.min(100,S.heat+1);srvTick(n,g);
@@ -7140,7 +7144,7 @@ function ckReport(){try{ckState()}catch(e){}const done=CKL.filter(x=>{try{return
 $('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||b.onclick||!$('mcard').contains(b))return;sfx('tap');try{act(b.dataset.a,b)}catch(err){console.error(err)}});
 $('pane').onclick=e=>{sfx('tap');const pp=e.target.closest('.mapp');if(pp)return openPlace(pp.dataset.p);const m=e.target.closest('.mapb');if(m){if(m.dataset.a==='go')act('go',m);return}const b=e.target.closest('button[data-a]');if(b&&!b.disabled){let ak=null;try{ak=ACTART[b.dataset.a+(b.dataset.k?':'+b.dataset.k:'')]||ACTART[b.dataset.a]||null}catch(_){};const top=S&&S.log&&S.log[0];let pk=null;try{if(b.closest('#pane'))pk=artFor(b)}catch(_){}act(b.dataset.a,b);try{if(pk&&$('modal').hidden)setTimeout(()=>{try{if($('modal').hidden)artPop(pk)}catch(_){}},80)}catch(_){}const nw=S&&S.log&&S.log[0];if(nw&&nw!==top&&$('modal').hidden){if(ak&&ARTX(ak)&&!(ak===_apk&&Date.now()-_apt<2500)){_apk=ak;_apt=Date.now();modal(`${a2(ak,340)}<p>${esc(nw.t)}</p><div class="btns"><button class="btn go" id="apk">OK</button></div>`);$('apk').onclick=close}else toast(nw.t)}}};
 $('retire').onclick=()=>{modal(`${a2('retire',320)}<h2>Retire your career?</h2><p>This ends the run and shows your final score. You cannot undo it.</p><div class="btns"><button class="btn red" id="rok">Retire</button><button class="btn" id="rno">Keep playing</button></div>`);$('rok').onclick=()=>{$('modal').hidden=true;S.over=true;checkEnd()};$('rno').onclick=close};
-const BUILD='v235';const FIX='n';
+const BUILD='v235';const FIX='o';
 const DISCORD_INVITE='https://discord.gg/bVsvWzbGW';const OG_UNTIL=Infinity;
 
 
@@ -7596,10 +7600,11 @@ const E=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"
 const hue=n=>{let h=0;for(const ch of String(n))h=(h*31+ch.charCodeAt(0))%360;return h};
 const av0=(n,big)=>`<span class="mav${big?' big':''}" style="background:linear-gradient(160deg,hsl(${hue(n)} 30% 40%),hsl(${hue(n)} 32% 22%))">${n==='Everybody'?'&#9679;&#9679;':E(String(n).replace(/[^A-Za-z0-9]/g,'').charAt(0).toUpperCase()||'?')}</span>`;
  const av=(n,big)=>{try{if(window._AVX){const r=window._AVX(n,big?62:46);if(r)return `<span class="mavw${big?' big':''}">${r.pic||av0(n,big)}${r.ic?`<i class="mavb">${r.ic}</i>`:''}</span>`}}catch(e){}return av0(n,big)};
-const dayL=d=>d===S.day?'Today':S.day-d===1?'Yesterday':'Day '+d;
+const f324=()=>{try{return (b5().ord||[]).map(o=>o.tq)}catch(e){return []}};
+const dayL=d=>{if(d===S.day)return 'Today';if(S.day-d===1)return 'Yesterday';try{return dayTxt(d)}catch(e){return 'Day '+d}};
 function build(){const T={},get=(k,o)=>{k=(k==null||k==='')?'Unknown':String(k);return T[k]||(T[k]=Object.assign({k,n:k,m:[],ord:[],tx:[],last:-1,inc:0},o||{}))};
  get('__all',{n:'Everybody',grp:1});
- const L=(S.inbox||[]).slice().reverse(),you={};
+ const live=new Set((S.texts||[]).map(x=>x.tq).concat(f324()).filter(Boolean)),L=(S.inbox||[]).filter(m=>!(m&&m.tq&&live.has(m.tq))).reverse(),you={};
  L.forEach((m,i)=>{if(!m||!m.f)return;if(m.f==='You'&&m.to){const t=get(m.to);t.m.push(m);t.last=i;return}if(m.f==='You'){you[m.d]=m}if(m.f==='You'||m.f==='Blast'){const t=get('__all',{n:'Everybody',grp:1});t.m.push(m);t.last=i;return}const t=get(m.f);t.m.push(m);t.last=i;t.inc++;if(you[m.d]){const g=T.__all;g.m.push(m);g.last=i}});
  Object.values(T).forEach(t=>{if(t.grp)return;const ds=[...new Set(t.m.map(m=>m.d))];t.m=ds.flatMap(d=>[you[d]].filter(Boolean).concat(t.m.filter(m=>m.d===d)))});
  try{const B=b5(),dl=w5bDealers();(B.ord||[]).forEach((o,i)=>{const d=dl[o.d],t=get(d.n);t.ord.push([o,i,d]);t.inc++;t.last=1e6})}catch(e){}
@@ -7663,7 +7668,7 @@ function blast(){const C=S.custos||[];if(S.textAll===S.day||!C.length){try{textA
  let hot=3+came*2;try{S.lh=S.lh||{};S.lh[S.at]=Math.min(100,(S.lh[S.at]||0)+hot)}catch(e){}
  const sum=`${came} pulled up${came?`, +${money(S.cash-cash0)}`:''}${more>0?`. ${more} more left you on seen`:''}. Local heat +${hot}.`;
  const me='I\'m open. Pull up.',feed=document.getElementById('msxFeed');
- S.inbox=S.inbox||[];rows.forEach(r=>{S.inbox.unshift({d:S.day,f:'You',to:r.f,t:me});S.inbox.unshift({d:S.day,f:r.f,t:r.t})});S.inbox=S.inbox.slice(0,150);S.msSeen=S.msSeen||{};rows.forEach(r=>{if(!/\?$|need it|Please/.test(r.t))S.msSeen[r.f]=1e9});
+ S.inbox=S.inbox||[];rows.forEach(r=>{S.inbox.unshift({d:S.day,f:'You',to:r.f,t:me});S.inbox.unshift({d:S.day,f:r.f,t:r.t})});S.inbox=ibT(S.inbox);S.msSeen=S.msSeen||{};rows.forEach(r=>{if(!/\?$|need it|Please/.test(r.t))S.msSeen[r.f]=1e9});
  window._mth=null;window._mcomp=false;toast('Texted '+C.length+' people one by one. '+sum,true);say('📱 '+sum);try{render()}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.phx [data-a="ptext"]');if(!b||b.disabled)return;e.preventDefault();e.stopImmediatePropagation();blast()},true);
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.phx [data-mth],.phx [data-mcomp],.phx [data-rph],.phx [data-a="pcard"]');if(!t)return;
@@ -7881,7 +7886,7 @@ paneBlock=function(){let h=_pb.apply(this,arguments);
 if(typeof paneBiz!=='function'||typeof nextDay!=='function')return;
 const M=()=>{S.mk=S.mk||{};const m=S.mk;m.g=m.g||{};m.pk=m.pk||{edib:0,wax:0,rock:0};m.ship=m.ship||[];m.learn=m.learn||0;m.mex=m.mex||0;m.disp=m.disp||0;return m};
 const PR={edib:35,wax:80,rock:110},PN={edib:'Edibles',wax:'Wax',rock:'Rock'},PU={edib:' packs',wax:'g',rock:'g'};
-const inbox=(f,t)=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t});S.inbox=S.inbox.slice(0,150)};
+const inbox=(f,t)=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t});S.inbox=ibT(S.inbox)};
 const room=g=>Math.max(0,Math.floor((onCap()-onSp()-cartSp())/g.sp));
 const slots=()=>{const a=[];if(adult())a.push({k:'home',n:'Closet grow',cost:200,en:5,days:4,y:60,loc:'your closet'});(b5().re||[]).forEach(p=>a.push({k:'p'+p.id,n:p.n+' grow',cost:1500,en:10,days:6,y:400,loc:'your '+p.n.toLowerCase(),prop:1}));return a};
 const hasProp=()=>(b5().re||[]).length>0;
@@ -8062,9 +8067,9 @@ function boot(){if(!window._AP13)window._AP13={};window._AP13.contacts=contacts;
 boot();
 document.addEventListener('click',e=>{
  const f=e.target.closest&&e.target.closest('[data-flav]');
- if(f){e.preventDefault();e.stopPropagation();const n=window._mth,k=f.dataset.fk,i=+f.dataset.flav,K=window._KB;if(!n||!K)return;S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'You',to:n,t:K.FL[k][i]});S.inbox.unshift({d:S.day,f:n,t:pk(K.RP[k])});S.inbox=S.inbox.slice(0,150);render();return}
+ if(f){e.preventDefault();e.stopPropagation();const n=window._mth,k=f.dataset.fk,i=+f.dataset.flav,K=window._KB;if(!n||!K)return;S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'You',to:n,t:K.FL[k][i]});S.inbox.unshift({d:S.day,f:n,t:pk(K.RP[k])});S.inbox=ibT(S.inbox);render();return}
  const sy=e.target.closest&&e.target.closest('[data-says]');
- if(sy&&!sy.disabled&&window._mth){S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'You',to:window._mth,t:sy.dataset.says});S.inbox=S.inbox.slice(0,150)}
+ if(sy&&!sy.disabled&&window._mth){S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'You',to:window._mth,t:sy.dataset.says});S.inbox=ibT(S.inbox)}
  const nd=e.target.closest&&e.target.closest('[data-needs]');
  if(nd){e.preventDefault();e.stopPropagation();if(nd.dataset.needs==='crop'){tab='biz';window._rph=null;render()}}
 },true);
@@ -9546,9 +9551,9 @@ window.l46sb=function(){try{const off=window.l43PhoneOff&&l43PhoneOff(),b=S.bat=
 try{WD.push(()=>{try{const B=S.bb||{},power=!B.lights&&!S.pr&&!S.inJail&&S.home&&S.home!=='street';if(power)S.bat=100;else bat(-30)}catch(e){}})}catch(e){}
 document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('[data-a31="tx"],[data-a31="pu"]');if(p&&!(window.l43PhoneOff&&l43PhoneOff()))bat(-4)},true);
 /* missed calls + dodging */
-window.l46miss=function(bi){try{const n=plugName(bi);S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:n,t:'📞 Missed call'});S.inbox=S.inbox.slice(0,150);addTr(bi,-1)}catch(e){}};
+window.l46miss=function(bi){try{const n=plugName(bi);S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:n,t:'📞 Missed call'});S.inbox=ibT(S.inbox);addTr(bi,-1)}catch(e){}};
 window.l46ring=function(){try{setTimeout(()=>{try{sfx('tap');setTimeout(()=>sfx('tap'),180)}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}},50);bat(-3)}catch(e){}return ''};
-window.l46dodge=function(bi){try{addTr(bi,-2);const L=lvl(bi);S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:plugName(bi),t:cl(L==='Big'?'Noted.':'Oh you sending me to voicemail now? Aight.')});S.inbox=S.inbox.slice(0,150)}catch(e){}};
+window.l46dodge=function(bi){try{addTr(bi,-2);const L=lvl(bi);S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:plugName(bi),t:cl(L==='Big'?'Noted.':'Oh you sending me to voicemail now? Aight.')});S.inbox=ibT(S.inbox)}catch(e){}};
 /* text ping */
 let lp=0;function ping(){const n=Date.now();if(n-lp<1200||!S||!S.char)return;lp=n;try{sfx('tap')}catch(e){}try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}}
 const _pm=phoneMsg;phoneMsg=function(){const r=_pm.apply(this,arguments);try{ping()}catch(e){}return r};
@@ -9681,10 +9686,10 @@ function fix(){try{
 try{const _r=render;render=function(){const r=_r.apply(this,arguments);try{fix()}catch(e){}return r}}catch(e){}
 document.addEventListener('click',e=>{
  const t=e.target.closest&&e.target.closest('[data-tx50]');if(t){e.preventDefault();e.stopPropagation();const n=decodeURIComponent(t.dataset.tx50);window._rph='messages';window._mth=n;window._mcomp=false;render();return}
- const w=e.target.closest&&e.target.closest('[data-w4r]');if(w&&!w.disabled){const n=window._mth,msg=W4B[w.dataset.w4r];if(msg)setTimeout(()=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:n,t:cl(msg)});S.inbox=S.inbox.slice(0,150);render()},900)}
+ const w=e.target.closest&&e.target.closest('[data-w4r]');if(w&&!w.disabled){const n=window._mth,msg=W4B[w.dataset.w4r];if(msg)setTimeout(()=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:n,t:cl(msg)});S.inbox=ibT(S.inbox);render()},900)}
  const b=e.target.closest&&e.target.closest('[data-fr50]');if(b&&!b.disabled){const n=window._mth,k=b.dataset.fr50,i=fIdx(n),f=S.friends[i];if(!f)return;
   setTimeout(()=>{try{if((k==='hang'&&f.hang!==S.day)||(k==='help'&&f.helped!==S.day))return render();const msg=reply(f,k);if(!msg)return render();const kb=document.querySelector('.phx[data-app="messages"] .mth-kb');if(kb){const d=document.createElement('div');d.className='ty46';d.innerHTML='<i></i><i></i><i></i>';kb.parentNode.insertBefore(d,kb)}
-   setTimeout(()=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:n,t:cl(msg)});S.inbox=S.inbox.slice(0,150);render()},800)}catch(er){}},60)}
+   setTimeout(()=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:n,t:cl(msg)});S.inbox=ibT(S.inbox);render()},800)}catch(er){}},60)}
 },true);
 })();</script>
 <script id="skin51js">
@@ -9692,7 +9697,7 @@ document.addEventListener('click',e=>{
 const E=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),pk=a=>a[Math.floor(Math.random()*a.length)],cl=t=>window.l45cl?l45cl(t):t;
 const lvl=bi=>(PINFO[bi]||{}).lvl||'Low',tr=bi=>(S.trust&&S.trust[bi])||0,addTr=(bi,d)=>{S.trust[bi]=Math.max(0,Math.min(100,tr(bi)+d))};
 const bOf=n=>{try{return (S.known||[]).find(bi=>plugName(bi)===n)}catch(e){return undefined}};window.l51bOf=bOf;window.l51opts=bi=>threadOpts(bi);
-const inbox=(f,t)=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t:cl(t)});S.inbox=S.inbox.slice(0,150)};
+const inbox=(f,t)=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t:cl(t)});S.inbox=ibT(S.inbox)};
 const note=(f,t)=>inbox(f,'ℹ️ '+t);
 const later=(fn,ms)=>setTimeout(()=>{try{fn();render()}catch(e){console.error('sk51',e)}},ms||850);
 /* every plug you know is a contact */
@@ -9780,7 +9785,7 @@ try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try
 const E=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),pk=a=>a[Math.floor(Math.random()*a.length)],cl=t=>window.l45cl?l45cl(t):t;
 const once=(n,k)=>{S.t54=S.t54||{};return (S.t54[n+'|'+k]||-1)===S.day};
 const mark=(n,k)=>{S.t54=S.t54||{};S.t54[n+'|'+k]=S.day};
-const inbox=(f,t)=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t:cl(t)});S.inbox=S.inbox.slice(0,150)};
+const inbox=(f,t)=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t:cl(t)});S.inbox=ibT(S.inbox)};
 /* who is this thread with */
 function kind(n){try{const m=(typeof crewList==='function'?crewList():[]).find(x=>x.name===n);if(m)return{k:'crew',m}}catch(e){}
  try{const d=(b5().dl||[]).find(x=>x.n===n);if(d)return{k:'runner',d}}catch(e){}
@@ -9991,7 +9996,7 @@ try{const _pb2=paneBlock;paneBlock=function(){let h=_pb2.apply(this,arguments);t
 /* pins on the Map for traps you own */
 /* worker 'Bring me the money' button now comes from the phone builder (skin91) */
 /* workers text you what they made */
-try{WD.push(()=>{try{S.w61=S.w61||{};(S.workers||[]).forEach(w=>{const h=Math.round(w.held||0),last=S.w61[w.id]||0;if(h>last+50&&Object.values(S.traps||{}).some(t=>t&&t.w===w.id)){S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:w.name,t:(w.loyal<=3?['Holding ','Got '][S.day%2]:['Moved good today. Holding ','Block was jumping. Got '][S.day%2])+money(h)+' for you.'});S.inbox=S.inbox.slice(0,150)}S.w61[w.id]=h})}catch(e){}})}catch(e){}
+try{WD.push(()=>{try{S.w61=S.w61||{};(S.workers||[]).forEach(w=>{const h=Math.round(w.held||0),last=S.w61[w.id]||0;if(h>last+50&&Object.values(S.traps||{}).some(t=>t&&t.w===w.id)){S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:w.name,t:(w.loyal<=3?['Holding ','Got '][S.day%2]:['Moved good today. Holding ','Block was jumping. Got '][S.day%2])+money(h)+' for you.'});S.inbox=ibT(S.inbox)}S.w61[w.id]=h})}catch(e){}})}catch(e){}
 /* phone app gone */
 /* trap app removal now lives in skin57 GONE */
 try{TUT.push(['Trap house','Your trap houses are run in person: go to one of your blocks and tap Run it on the Block tab (or the 🧺 pin on the Map). That is where you open traps, hire workers, give them stock, upgrade and fire. Workers text you what they are holding, and you can text them to bring you the money.'])}catch(e){}
@@ -10731,7 +10736,7 @@ function collectAll(){let t=0;W().forEach(w=>{t+=w.held||0;w.held=0});if(t){S.ca
 window.l68collect=collectAll;window.l68restock=restockAll;window.l68topUp=topUp;
 /* ---------- The Gang group chat ---------- */
 const GC='The Gang';
-function post(who,t){S.inbox=S.inbox||[];S.gcSeq=(S.gcSeq||0)+1;const m={d:S.day,f:GC,t:(who?who+': ':'')+t,gc:'gang:'+S.gcSeq};S.inbox.unshift(m);S.inbox=S.inbox.slice(0,150);S.gl68=S.gl68||[];S.gl68.unshift(m);S.gl68=S.gl68.slice(0,40)}
+function post(who,t){S.inbox=S.inbox||[];S.gcSeq=(S.gcSeq||0)+1;const m={d:S.day,f:GC,t:(who?who+': ':'')+t,gc:'gang:'+S.gcSeq};S.inbox.unshift(m);S.inbox=ibT(S.inbox);S.gl68=S.gl68||[];S.gl68.unshift(m);S.gl68=S.gl68.slice(0,40)}
 window.l68post=post;
 /* ---------- operation screen ---------- */
 const stepOf=g=>g.unit==='g'?7:g.unit==='pills'?10:1;
@@ -10821,7 +10826,7 @@ try{TUT.push(['Run the operation','Block tab → 🧺 Run the operation shows ev
 <script id="skin69js">
 /* skin69: "you can order again" pings: plug drops reset, connects back from laying low, new runner orders */
 (function(){if(window._sk69)return;window._sk69=1;
-const txt=(f,t)=>{try{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t});S.inbox=S.inbox.slice(0,150)}catch(e){}};
+const txt=(f,t)=>{try{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t});S.inbox=ibT(S.inbox)}catch(e){}};
 const cons=()=>{try{return typeof conList==='function'?conList():[]}catch(e){return []}};
 try{const _nd=nextDay;nextDay=function(){
   let maxed=[],low=[],ord0=0;
@@ -10844,7 +10849,7 @@ try{TUT.push(['Order pings','When a plug you maxed out (4 deals a day) is open a
 /* skin70: worker texts work: "Bring me the money" collects from any worker (recruited plugs too, no trap needed);
    a plug you recruited shows worker options, not plug ones (no kick it / rob your own worker) */
 (function(){if(window._sk70)return;window._sk70=1;
-const txt=(f,t)=>{try{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t});S.inbox=S.inbox.slice(0,150)}catch(e){}};
+const txt=(f,t)=>{try{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t});S.inbox=ibT(S.inbox)}catch(e){}};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.phx [data-a="wcollect"]');if(!b)return;e.stopPropagation();e.preventDefault();if(b.disabled)return;
   try{const w=(S.workers||[])[+b.dataset.i];if(!w)return;const t=w.held||0;
     S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'You',to:w.name,t:'Bring me the money.'});
@@ -11000,7 +11005,7 @@ function active(k){const g=st()[k];return g.mem.map(byName).filter(m=>m&&!(m.jai
 function lead(k){const a=active(k);return a.sort((x,y)=>fitN(y,k)-fitN(x,k))[0]}
 function locked(k){const D=RINGS[k];if(RK()<D.rk)return 'Opens at '+RKN[D.rk];if(S.age&&S.age<D.age)return 'Opens at '+D.age;return ''}
 function pay(c){if(S.cash<c)return false;S.cash-=c;S.clean=Math.min(S.clean||0,S.cash);return true}
-function gc(who,t){S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'The Gang',t:(who?who+': ':'')+t});S.inbox=S.inbox.slice(0,150)}
+function gc(who,t){S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'The Gang',t:(who?who+': ':'')+t});S.inbox=ibT(S.inbox)}
 function addCash(v,cleanPart){v=Math.round(v);S.cash+=v;if(cleanPart)S.clean=(S.clean||0)+Math.round(v*cleanPart);return v}
 /* ---- the daily run ---- */
 function day(){const g=st();let tot=0,lines=[];
@@ -11937,7 +11942,7 @@ const G=()=>{S.gcs=S.gcs||[];return S.gcs},gOf=n=>G().find(g=>g.name===n);
 const MC=()=>{try{return window._MC?window._MC():[]}catch(e){return[]}};
 function kind(n){const f=(S.friends||[]).find(x=>x.name===n);if(f)return {k:'fr',t:f.trait||'loyal',close:f.close||0,f};const c=MC().find(x=>x.n===n),s=(c&&c.sub)||'';if(/^Family/i.test(s)||/^(Mama|Dad|Mom|Auntie|Grandma)/i.test(n))return {k:'fam'};if(/plug/i.test(s))return {k:'plug'};return {k:'any'}}
 function off(){try{if(window.l43PhoneOff&&l43PhoneOff())return S.bb&&S.bb.phoneCut?'Your phone is cut off. Pay your bills to get it back.':(S.bb&&(S.bb.poff||0)>S.day?(S.par?S.par.name:'Your guardian')+' has your phone right now.':'Your phone is dead. Charge it at home.');if((typeof prNoPhone==='function'&&prNoPhone())||S.inJail)return 'No phone in here.'}catch(e){}return ''}
-function post(g,who,t,you){S.inbox=S.inbox||[];S.gcSeq=(S.gcSeq||0)+1;const m=you?{d:S.day,f:'You',to:g.name,t,gc:g.id+':'+S.gcSeq}:{d:S.day,f:g.name,t:who+': '+t,gc:g.id+':'+S.gcSeq};S.inbox.unshift(m);S.inbox=S.inbox.slice(0,150);g.log=g.log||[];g.log.unshift(m);g.log=g.log.slice(0,40)}
+function post(g,who,t,you){S.inbox=S.inbox||[];S.gcSeq=(S.gcSeq||0)+1;const m=you?{d:S.day,f:'You',to:g.name,t,gc:g.id+':'+S.gcSeq}:{d:S.day,f:g.name,t:who+': '+t,gc:g.id+':'+S.gcSeq};S.inbox.unshift(m);S.inbox=ibT(S.inbox);g.log=g.log||[];g.log.unshift(m);g.log=g.log.slice(0,40)}
 function leavers(){try{G().slice().forEach(g=>{const gone=(g.mem||[]).filter(n=>(g.fr||[]).includes(n)&&!(S.friends||[]).some(f=>f.name===n));if(!gone.length)return;gone.forEach(n=>{g.mem=g.mem.filter(x=>x!==n);S.gcSeq=(S.gcSeq||0)+1;const m={d:S.day,f:g.name,t:n+' left the group.',gc:g.id+':'+S.gcSeq};S.inbox.unshift(m);g.log.unshift(m)});if(g.mem.length<1){S.gcs=G().filter(x=>x!==g);S.inbox=(S.inbox||[]).filter(m=>!(m&&(m.f===g.name||m.to===g.name)));if(window._mth===g.name)window._mth=null}})}catch(e){console.error('gc93 leave',e)}}
 /* group history survives other texts trimming the inbox */
 function fix(){leavers();try{const ids=new Set((S.inbox||[]).map(m=>m&&m.gc).filter(Boolean));G().forEach(g=>(g.log||[]).forEach(m=>{if(!ids.has(m.gc)){S.inbox.push(m);ids.add(m.gc)}}));(S.gl68||[]).forEach(m=>{if(!ids.has(m.gc)){S.inbox.push(m);ids.add(m.gc)}})}catch(e){}}
@@ -12805,7 +12810,7 @@ try{const _dp=devPanel;devPanel=function(){const r=_dp.apply(this,arguments);try
 const bakKey=n=>slotKey(n)+'-bak';
 let warned=false,bakDay=null,lastOK=0;
 function warn(msg){if(warned)return;warned=true;try{toast(msg,false)}catch(e){}try{say('⚠️ '+msg)}catch(e){}}
-function trim(){try{if(S.log&&S.log.length>150)S.log=S.log.slice(-150)}catch(e){}try{if(S.lg95&&S.lg95.e)S.lg95.e=S.lg95.e.slice(0,100)}catch(e){}try{if(S.inbox&&S.inbox.length>150)S.inbox=S.inbox.slice(0,150)}catch(e){}try{if(S.news&&S.news.length>40)S.news=S.news.slice(0,40)}catch(e){}}
+function trim(){try{if(S.log&&S.log.length>150)S.log=S.log.slice(-150)}catch(e){}try{if(S.lg95&&S.lg95.e)S.lg95.e=S.lg95.e.slice(0,100)}catch(e){}try{if(S.inbox)S.inbox=ibT(S.inbox)}catch(e){}try{if(S.news&&S.news.length>40)S.news=S.news.slice(0,40)}catch(e){}}
 function write(k,v){localStorage.setItem(k,v)}
 save=function(){if(!S||S.ph)return;if(S.over&&(S.iron||S.diff==='iron'))return;const n=S.slot||1;let j;
  try{j=JSON.stringify(S)}catch(e){console.error('save stringify',e);warn('Save failed (game data error). Tell Euro: '+(e.message||'stringify'));return}
@@ -13322,7 +13327,7 @@ function canBuy(it){return !!it&&!young()&&rel()>=it.r&&!it.have()&&!pend(it.k)&
 function reasonOff(it){return young()?'18+':rel()<it.r?'🔒 Relationship '+it.r:it.have()?'Owned':pend(it.k)?'On the way':S.cash<it.c?'Need '+money(it.c):''}
 /* damage from a vest: plate carrier takes 50% */
 /* phone thread */
-const say237=t=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'Raj',t:(window.l45cl?l45cl(t):t)});S.inbox=S.inbox.slice(0,150)};
+const say237=t=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'Raj',t:(window.l45cl?l45cl(t):t)});S.inbox=ibT(S.inbox)};
 function ropts(){const o=[],B=(t,k,says,dis,cls)=>o.push(`<button class="mth-opt ${cls||''}" data-r237="${k}" data-says="${E(says)}" ${dis?'disabled':''}>${t}</button>`);
  const q=Q();
  if(q.length)o.push(`<div class="s" style="padding:4px 2px;color:var(--dim)">On the way: ${q.map(x=>E((item(x.k)||{n:'order'}).n)).join(', ')}. Lands ${q[0].day<=S.day?'today':'tomorrow'}.</div>`);
@@ -13563,7 +13568,7 @@ const what=g=>g.k==='crew'?'crew member':g.k==='wk'?'worker':'regular';
 function create(force){const v=V();if(v.q.length&&!force)return null;const L=alive();if(!L.length)return null;const t=pickTarget();if(!t)return null;
  if(!force&&comp(t.bi)<50)return null;
  const r=L.slice().sort((a,b)=>(b.str||0)-(a.str||0))[0];const g=Object.assign({rid:r.id,d:S.day,r:rname(r)},t);v.q.push(g);v.last=S.day;
- S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'Street talk',t:`The ${g.r} are trying to take ${g.n}. Answer it from the Block tab within 3 days.`});S.inbox=S.inbox.slice(0,150);
+ S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'Street talk',t:`The ${g.r} are trying to take ${g.n}. Answer it from the Block tab within 3 days.`});S.inbox=ibT(S.inbox);
  return g}
 function penalty(g){const o=find(g);if(!o)return;
  if(g.k==='crew'){o.loy=Math.max(0,(o.loy||50)-20)}
@@ -18848,7 +18853,7 @@ const byName=n=>(S.custos||[]).findIndex(c=>c.name===n),tried=c=>c.of&&c.of.d===
 const wants=ci=>{const t=(S.texts||[]).find(t=>t.ci===ci);return t&&t.g?t.g:S.custos[ci].gid};
 const odds=(c,gid)=>cl(.28+c.loy/260+((S.sk.talk||3)-3)*.03+(gid===lk(c)?.42:0)+((c.hook||0)>=50?.12:0)+(is('slick')?.06:0)+(f(()=>hasT('tongue'),0)?.06:0)-(tried(c).length?.1:0),.08,.96);
 const word=p=>p>=.75?'They will like that':p>=.45?'Might take it':'Long shot';
-const inbox=(n,t,me)=>{S.inbox=S.inbox||[];S.inbox.unshift(me?{d:S.day,f:'You',to:n,t}:{d:S.day,f:n,t});S.inbox=S.inbox.slice(0,150)};
+const inbox=(n,t,me)=>{S.inbox=S.inbox||[];S.inbox.unshift(me?{d:S.day,f:'You',to:n,t}:{d:S.day,f:n,t});S.inbox=ibT(S.inbox)};
 function offer(ci,gid){const c=S.custos[ci];if(!c||stkG(gid)<G(gid).step||tried(c).includes(gid)||tried(c).length>=2)return;if(f(()=>spendEn('serve'),true)===false)return;f(()=>l82add(10));const had=wants(ci),p=odds(c,gid),fav=gid===lk(c);c.of={d:S.day,l:[...tried(c),gid]};
  inbox(c.name,stkG(had)<G(had).step?`Out of ${low(had)} right now. I got ${low(gid)} though.`:`I got ${low(gid)} too if you want to try it.`,1);
  if(Math.random()<p){if(fav)c.lkk=1;inbox(c.name,pk(fav?['Say less. I mess with that too.','You read my mind. Pull up.','Bet, that works for me.']:['Aight, I will try it.','That will do. Come through.','Better than nothing. Bring it.']));const c0=S.cash;serveCusto(ci,true,{gid,sw:Math.random()<(fav?.3:.15),loy:fav?4:2});if(S.cash>c0)f(()=>toast(`${c.name} took the ${low(gid)}. +${money(S.cash-c0)}`,true))}
@@ -19307,4 +19312,12 @@ const pull=w=>openPlace(w||'tire'),go=(l,w)=>`<button class="btn" data-p323="${w
 document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-p323]');if(!x)return;e.preventDefault();e.stopPropagation();pull(x.dataset.p323)},true);
 f(()=>TUT.push(['Where to buy it','Unc\'s tire shop: guns, ski mask, gloves, throwaway clothes, cleanup kit, privacy glasses, Pro Pad and fake plates. Mall: clothes, jewelry, bags and safes. Corner store: food, drinks and burner phones. Pawn shop: sell your stuff, police scanner, 3D printer and the Forger. Car lot: cars and the Mechanic. Pharmacy: Narcan.']));
 window.L323={unc,go,pull};
+})();</script><script id="skin324js">(()=>{'use strict';
+/* 324: what people text you stays in the chat. A customer's or dealer's question is saved the moment it comes in, not only while it is open */
+const f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){return d}};
+function sync(){if(!S||!S.char||S.over)return;const add=(o,n,t,d)=>{if(o.tq||!n)return;S.tqN=(S.tqN||0)+1;o.tq='q'+S.tqN;S.inbox=S.inbox||[];S.inbox.unshift({d,f:n,t,tq:o.tq});S.inbox=ibT(S.inbox)};
+ (S.texts||[]).forEach(x=>f(()=>{const c=(S.custos||[])[x.ci];if(!c)return;const g=G(x.g||c.gid);add(x,c.name,`You got ${amt(x.g?altSize(c,x.g):c.size,g)} of ${g.name}?`,x.day)}));
+ f(()=>{const D=w5bDealers();(b5().ord||[]).forEach(o=>f(()=>{const g=G(o.g);add(o,D[o.d].n,`I need ${o.n}${w5bUN(g)} of ${g.name.toLowerCase()}.`,S.day)}))})}
+try{const _r=render;render=function(){f(sync);return _r.apply(this,arguments)}}catch(e){}
+window.L324={sync};
 })();</script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>

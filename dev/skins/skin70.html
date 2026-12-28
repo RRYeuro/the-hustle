@@ -2,7 +2,7 @@
 /* skin70: worker texts work: "Bring me the money" collects from any worker (recruited plugs too, no trap needed);
    a plug you recruited shows worker options, not plug ones (no kick it / rob your own worker) */
 (function(){if(window._sk70)return;window._sk70=1;
-const txt=(f,t)=>{try{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t});S.inbox=S.inbox.slice(0,150)}catch(e){}};
+const txt=(f,t)=>{try{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t});S.inbox=ibT(S.inbox)}catch(e){}};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.phx [data-a="wcollect"]');if(!b)return;e.stopPropagation();e.preventDefault();if(b.disabled)return;
   try{const w=(S.workers||[])[+b.dataset.i];if(!w)return;const t=w.held||0;
     S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'You',to:w.name,t:'Bring me the money.'});

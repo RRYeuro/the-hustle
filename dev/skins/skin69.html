@@ -1,7 +1,7 @@
 <script id="skin69js">
 /* skin69: "you can order again" pings: plug drops reset, connects back from laying low, new runner orders */
 (function(){if(window._sk69)return;window._sk69=1;
-const txt=(f,t)=>{try{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t});S.inbox=S.inbox.slice(0,150)}catch(e){}};
+const txt=(f,t)=>{try{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t});S.inbox=ibT(S.inbox)}catch(e){}};
 const cons=()=>{try{return typeof conList==='function'?conList():[]}catch(e){return []}};
 try{const _nd=nextDay;nextDay=function(){
   let maxed=[],low=[],ord0=0;

@@ -1,0 +1,9 @@
+<script id="skin324js">(()=>{'use strict';
+/* 324: what people text you stays in the chat. A customer's or dealer's question is saved the moment it comes in, not only while it is open */
+const f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){return d}};
+function sync(){if(!S||!S.char||S.over)return;const add=(o,n,t,d)=>{if(o.tq||!n)return;S.tqN=(S.tqN||0)+1;o.tq='q'+S.tqN;S.inbox=S.inbox||[];S.inbox.unshift({d,f:n,t,tq:o.tq});S.inbox=ibT(S.inbox)};
+ (S.texts||[]).forEach(x=>f(()=>{const c=(S.custos||[])[x.ci];if(!c)return;const g=G(x.g||c.gid);add(x,c.name,`You got ${amt(x.g?altSize(c,x.g):c.size,g)} of ${g.name}?`,x.day)}));
+ f(()=>{const D=w5bDealers();(b5().ord||[]).forEach(o=>f(()=>{const g=G(o.g);add(o,D[o.d].n,`I need ${o.n}${w5bUN(g)} of ${g.name.toLowerCase()}.`,S.day)}))})}
+try{const _r=render;render=function(){f(sync);return _r.apply(this,arguments)}}catch(e){}
+window.L324={sync};
+})();</script>

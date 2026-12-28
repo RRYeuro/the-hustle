@@ -36,7 +36,7 @@ function active(k){const g=st()[k];return g.mem.map(byName).filter(m=>m&&!(m.jai
 function lead(k){const a=active(k);return a.sort((x,y)=>fitN(y,k)-fitN(x,k))[0]}
 function locked(k){const D=RINGS[k];if(RK()<D.rk)return 'Opens at '+RKN[D.rk];if(S.age&&S.age<D.age)return 'Opens at '+D.age;return ''}
 function pay(c){if(S.cash<c)return false;S.cash-=c;S.clean=Math.min(S.clean||0,S.cash);return true}
-function gc(who,t){S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'The Gang',t:(who?who+': ':'')+t});S.inbox=S.inbox.slice(0,150)}
+function gc(who,t){S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:'The Gang',t:(who?who+': ':'')+t});S.inbox=ibT(S.inbox)}
 function addCash(v,cleanPart){v=Math.round(v);S.cash+=v;if(cleanPart)S.clean=(S.clean||0)+Math.round(v*cleanPart);return v}
 /* ---- the daily run ---- */
 function day(){const g=st();let tot=0,lines=[];

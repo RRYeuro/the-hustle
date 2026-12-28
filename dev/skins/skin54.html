@@ -19,7 +19,7 @@
 const E=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),pk=a=>a[Math.floor(Math.random()*a.length)],cl=t=>window.l45cl?l45cl(t):t;
 const once=(n,k)=>{S.t54=S.t54||{};return (S.t54[n+'|'+k]||-1)===S.day};
 const mark=(n,k)=>{S.t54=S.t54||{};S.t54[n+'|'+k]=S.day};
-const inbox=(f,t)=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t:cl(t)});S.inbox=S.inbox.slice(0,150)};
+const inbox=(f,t)=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t:cl(t)});S.inbox=ibT(S.inbox)};
 /* who is this thread with */
 function kind(n){try{const m=(typeof crewList==='function'?crewList():[]).find(x=>x.name===n);if(m)return{k:'crew',m}}catch(e){}
  try{const d=(b5().dl||[]).find(x=>x.n===n);if(d)return{k:'runner',d}}catch(e){}

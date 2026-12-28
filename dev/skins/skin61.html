@@ -21,7 +21,7 @@ try{const _pb2=paneBlock;paneBlock=function(){let h=_pb2.apply(this,arguments);t
 /* pins on the Move map for traps you own */
 /* worker 'Bring me the money' button now comes from the phone builder (skin91) */
 /* workers text you what they made */
-try{WD.push(()=>{try{S.w61=S.w61||{};(S.workers||[]).forEach(w=>{const h=Math.round(w.held||0),last=S.w61[w.id]||0;if(h>last+50&&Object.values(S.traps||{}).some(t=>t&&t.w===w.id)){S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:w.name,t:(w.loyal<=3?['Holding ','Got '][S.day%2]:['Moved good today. Holding ','Block was jumping. Got '][S.day%2])+money(h)+' for you.'});S.inbox=S.inbox.slice(0,150)}S.w61[w.id]=h})}catch(e){}})}catch(e){}
+try{WD.push(()=>{try{S.w61=S.w61||{};(S.workers||[]).forEach(w=>{const h=Math.round(w.held||0),last=S.w61[w.id]||0;if(h>last+50&&Object.values(S.traps||{}).some(t=>t&&t.w===w.id)){S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:w.name,t:(w.loyal<=3?['Holding ','Got '][S.day%2]:['Moved good today. Holding ','Block was jumping. Got '][S.day%2])+money(h)+' for you.'});S.inbox=ibT(S.inbox)}S.w61[w.id]=h})}catch(e){}})}catch(e){}
 /* phone app gone */
 /* trap app removal now lives in skin57 GONE */
 try{TUT.push(['Trap house','Your trap houses are run in person: go to one of your blocks and tap Run it on the Block tab (or the 🧺 pin on the Move map). That is where you open traps, hire workers, give them stock, upgrade and fire. Workers text you what they are holding, and you can text them to bring you the money.'])}catch(e){}

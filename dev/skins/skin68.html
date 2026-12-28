@@ -45,7 +45,7 @@ function collectAll(){let t=0;W().forEach(w=>{t+=w.held||0;w.held=0});if(t){S.ca
 window.l68collect=collectAll;window.l68restock=restockAll;window.l68topUp=topUp;
 /* ---------- The Gang group chat ---------- */
 const GC='The Gang';
-function post(who,t){S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:GC,t:(who?who+': ':'')+t});S.inbox=S.inbox.slice(0,150)}
+function post(who,t){S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:GC,t:(who?who+': ':'')+t});S.inbox=ibT(S.inbox)}
 window.l68post=post;
 /* ---------- operation screen ---------- */
 const stepOf=g=>g.unit==='g'?7:g.unit==='pills'?10:1;

@@ -9,7 +9,7 @@ const byName=n=>(S.custos||[]).findIndex(c=>c.name===n),tried=c=>c.of&&c.of.d===
 const wants=ci=>{const t=(S.texts||[]).find(t=>t.ci===ci);return t&&t.g?t.g:S.custos[ci].gid};
 const odds=(c,gid)=>cl(.28+c.loy/260+((S.sk.talk||3)-3)*.03+(gid===lk(c)?.42:0)+((c.hook||0)>=50?.12:0)+(is('slick')?.06:0)+(f(()=>hasT('tongue'),0)?.06:0)-(tried(c).length?.1:0),.08,.96);
 const word=p=>p>=.75?'They will like that':p>=.45?'Might take it':'Long shot';
-const inbox=(n,t,me)=>{S.inbox=S.inbox||[];S.inbox.unshift(me?{d:S.day,f:'You',to:n,t}:{d:S.day,f:n,t});S.inbox=S.inbox.slice(0,150)};
+const inbox=(n,t,me)=>{S.inbox=S.inbox||[];S.inbox.unshift(me?{d:S.day,f:'You',to:n,t}:{d:S.day,f:n,t});S.inbox=ibT(S.inbox)};
 function offer(ci,gid){const c=S.custos[ci];if(!c||stkG(gid)<G(gid).step||tried(c).includes(gid)||tried(c).length>=2)return;if(f(()=>spendEn('serve'),true)===false)return;f(()=>l82add(10));const had=wants(ci),p=odds(c,gid),fav=gid===lk(c);c.of={d:S.day,l:[...tried(c),gid]};
  inbox(c.name,stkG(had)<G(had).step?`Out of ${low(had)} right now. I got ${low(gid)} though.`:`I got ${low(gid)} too if you want to try it.`,1);
  if(Math.random()<p){if(fav)c.lkk=1;inbox(c.name,pk(fav?['Say less. I mess with that too.','You read my mind. Pull up.','Bet, that works for me.']:['Aight, I will try it.','That will do. Come through.','Better than nothing. Bring it.']));const c0=S.cash;serveCusto(ci,true,{gid,sw:Math.random()<(fav?.3:.15),loy:fav?4:2});if(S.cash>c0)f(()=>toast(`${c.name} took the ${low(gid)}. +${money(S.cash-c0)}`,true))}

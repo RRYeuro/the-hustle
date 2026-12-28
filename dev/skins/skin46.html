@@ -75,9 +75,9 @@ window.l46sb=function(){try{const off=window.l43PhoneOff&&l43PhoneOff(),b=S.bat=
 try{WD.push(()=>{try{const B=S.bb||{},power=!B.lights&&!S.pr&&!S.inJail&&S.home&&S.home!=='street';if(power)S.bat=100;else bat(-30)}catch(e){}})}catch(e){}
 document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('[data-a31="tx"],[data-a31="pu"]');if(p&&!(window.l43PhoneOff&&l43PhoneOff()))bat(-4)},true);
 /* missed calls + dodging */
-window.l46miss=function(bi){try{const n=plugName(bi);S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:n,t:'📞 Missed call'});S.inbox=S.inbox.slice(0,150);addTr(bi,-1)}catch(e){}};
+window.l46miss=function(bi){try{const n=plugName(bi);S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:n,t:'📞 Missed call'});S.inbox=ibT(S.inbox);addTr(bi,-1)}catch(e){}};
 window.l46ring=function(){try{setTimeout(()=>{try{sfx('tap');setTimeout(()=>sfx('tap'),180)}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}},50);bat(-3)}catch(e){}return ''};
-window.l46dodge=function(bi){try{addTr(bi,-2);const L=lvl(bi);S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:plugName(bi),t:cl(L==='Big'?'Noted.':'Oh you sending me to voicemail now? Aight.')});S.inbox=S.inbox.slice(0,150)}catch(e){}};
+window.l46dodge=function(bi){try{addTr(bi,-2);const L=lvl(bi);S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f:plugName(bi),t:cl(L==='Big'?'Noted.':'Oh you sending me to voicemail now? Aight.')});S.inbox=ibT(S.inbox)}catch(e){}};
 /* text ping */
 let lp=0;function ping(){const n=Date.now();if(n-lp<1200||!S||!S.char)return;lp=n;try{sfx('tap')}catch(e){}try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}}
 const _pm=phoneMsg;phoneMsg=function(){const r=_pm.apply(this,arguments);try{ping()}catch(e){}return r};

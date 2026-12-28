@@ -6,7 +6,7 @@
 const E=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),pk=a=>a[Math.floor(Math.random()*a.length)],cl=t=>window.l45cl?l45cl(t):t;
 const lvl=bi=>(PINFO[bi]||{}).lvl||'Low',tr=bi=>(S.trust&&S.trust[bi])||0,addTr=(bi,d)=>{S.trust[bi]=Math.max(0,Math.min(100,tr(bi)+d))};
 const bOf=n=>{try{return (S.known||[]).find(bi=>plugName(bi)===n)}catch(e){return undefined}};window.l51bOf=bOf;window.l51opts=bi=>threadOpts(bi);
-const inbox=(f,t)=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t:cl(t)});S.inbox=S.inbox.slice(0,150)};
+const inbox=(f,t)=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t:cl(t)});S.inbox=ibT(S.inbox)};
 const note=(f,t)=>inbox(f,'ℹ️ '+t);
 const later=(fn,ms)=>setTimeout(()=>{try{fn();render()}catch(e){console.error('sk51',e)}},ms||850);
 /* every plug you know is a contact */
