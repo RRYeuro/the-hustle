@@ -214,3 +214,18 @@ Chris: "We need crew members we can track kidnap interrogate... they need to run
 
 - NEEDS ART (Dec 28): faces for parents/guardians (Aunt Rhonda and the rest) and the prison guards and inmates. They show letters right now.
 - Growing up feels stuck (Chris, Dec 28, playing Shade at 15): faster years or open small stuff at 15. Waiting on his pick.
+
+## Talking upgrade (Chris, Dec 28: "I like your added ideas") - waiting on "build"
+- Order: plugs + texting, then homies, home and Raj, then street people and your girl. Then the worker and lookout at 15 (uses the same talking).
+- Plugs: each one has their own voice (Auntie Pat, Smoke, Big Tone, Dre...). Price talk needs a true reason. Kick it = a real talk, not a tap. They bring up real stuff (debt, raid, gone 2 weeks, bought from somebody else). Fix "big dog" said to Auntie Pat.
+- Texts: short, in your character's voice, connects too.
+- Everybody: 2-3 turns, 3-4 short choices, they remember, you can ask for things. Talk skill and characters open extra lines.
+- Worker at 15: one worker, one lookout, meet him, give a pack, check, collect, look out for him, he texts you. Loyal = crew at 18, did him dirty = opp.
+- Same talk by phone AND in person, setting up a robbery too.
+
+## Depth upgrades (offered Dec 28, waiting on his pick)
+1. Home: visitors, people crashing with you, furniture that does things, neighbors, break-ins, family changes with how you live. Checked: homes are only rent, stash, stress and raid odds.
+2. Regular jobs: a boss, a coworker, busy or slow shifts, side hustle at work, promotion or fired. Checked: jobs are a name and a pay number.
+3. Homies with their own lives: their own problems, girl, goals and beef. Can blow up, get locked up, switch on you. Checked: Kick it = +8, Look out = $200 for +15.
+4. Loss that lasts: funerals, shirts, memorial on the block, their people, revenge or let it go. Checked: no funerals in the game.
+5. The block remembers: people move out, stores close or open, murals, kids look up to you or fear you.
