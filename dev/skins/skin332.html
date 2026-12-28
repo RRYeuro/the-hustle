@@ -7,12 +7,13 @@ const ov=document.createElement('div');ov.id='ph332';ov.hidden=true;ov.innerHTML
 let bg=null,pp=null,prev='block',back=0,held=0,sy=0,anim=0;/* bg: the page behind. pp: the phone's pane. back: open again when you are done over there */
 const on=()=>!!pp&&!held,PT=t=>t&&t!=='phone'&&t!=='prison';
 const cls=()=>{const o=!!pp;document.body.classList.toggle('po332',o);document.body.classList.toggle('pw332',o&&wide());if(o)document.body.classList.remove('ph56');if(o&&prev)document.body.dataset.t257=prev};
-function up(){if(pp){if(held){held=0;pp.id='pane'}return}bg=$('pane');if(!bg)return;sy=scrollY;pp=document.createElement('div');pp.className=bg.className.replace(/\b(c316|o318|m92)\b/g,'').trim()||'pane';pp.id='pane';sh.appendChild(pp);ov.hidden=false;ov.classList.remove('out');if(!back){anim=1;ov.classList.add('in');setTimeout(()=>ov.classList.remove('in'),260)}back=0}
+function up(){if(pp){if(held){held=0;pp.id='pane'}return}bg=$('pane');if(!bg)return;sy=scrollY;pp=document.createElement('div');pp.className=bg.className.replace(/\b(c316|o318|m92)\b/g,'').trim()||'pane';pp.id='pane';pp.onclick=bg.onclick;/* the game's own button handler lives on the page, the phone needs it too */sh.appendChild(pp);ov.hidden=false;ov.classList.remove('out');if(!back){anim=1;ov.classList.add('in');setTimeout(()=>ov.classList.remove('in'),260)}back=0}
 function down(quiet){if(!pp)return;const o=pp;pp=null;held=0;o.id='';o.removeAttribute('id');bg=null;const kill=()=>{o.remove();if(!pp){ov.hidden=true;ov.classList.remove('out')}};if(quiet||!anim){kill()}else{ov.classList.add('out');setTimeout(kill,200)}}
 /* touch the page behind it: that page is live again for this tap, then the phone comes back */
 function hold(){if(!pp||held)return;held=1;pp.removeAttribute('id');tab=prev;$('pane')&&cls()}
 let ST=0;function settle(){clearTimeout(ST);ST=setTimeout(function go(){if(!held)return;const busy=!$('modal').hidden||f(()=>mgOn,0)||window.mgOn||$('dl275')||$('moreSheet');if(busy){ST=setTimeout(go,220);return}if(!S||S.over||S.pr||S.ph||S.meet){down(1);cls();return}const nt=tab;if(nt==='phone')return;prev=nt;held=0;pp.id='pane';back=1;tab='phone';render()},60)}
 f(()=>{const _r=render;render=function(){
+ if(S&&S.char&&S.mm338!==S.day){S.mm338=S.day;const n=f(()=>S.par.name,'')||'Mom';if(n!=='Mama')(S.inbox||[]).forEach(x=>{if(x&&x.f==='Mama')x.f=n})}/* she had two chats */
  if(!S||!S.char||S.over||S.pr||S.ph){if(pp){down(1)}const r=_r.apply(this,arguments);cls();return r}
  if(tab==='phone'){if(!pp){if(!PT(prev))prev='block';if(!f(()=>$('pane').children.length,0)||f(()=>$('pane').querySelector('.phx'),0)){tab=prev;_r.apply(this,arguments);tab='phone'}up()}else if(held){held=0;pp.id='pane'}}
  else if(held){/* working on the page behind */}

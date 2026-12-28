@@ -721,3 +721,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v235za (silent): All 6 characters have their own pictures for the service, the wall, jail visits, getting jumped, meet ups and break ins
 - v236 REAL LIFE (bump, ping): everything from v235b to v235za. What's new in skin303 updated.
 - v236a (silent): Car licks rebuilt: walk the street, pick from three real cars, watch first, choose how you get in, pay goes by the car, Unc orders. Pharmacy picture fixed, tips no longer cover buttons
+- v236b (silent): Crew are people, crew hold the real guns in shootouts, handle a rat, phone buttons work again
