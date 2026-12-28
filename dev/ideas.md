@@ -269,3 +269,9 @@ NEEDS ART (dev/art-prompt-talking.txt): 8 faces (Mom, Granddad, Big sister, Dad 
 - Real phone: no floating phone (it would cover buttons). The Phone button stays in the bottom bar, but it opens the pop up instead of a page.
 - New text: small preview by the phone, tap to answer right there. Hidden during fights, mini games and popups.
 - Pop up phone v2 (shown Dec 28, he asked if it was in the way): NO peeking phone. Laptop: phone button at the end of the tab bar after More, page and tabs slide over when it is open. Text bubble shows about 4 seconds. Extra space at the bottom of pages so the bubble never covers a button. Waiting on "build".
+- Phone button goes in the bottom right corner on both (phone: swap with More), turns into a down arrow when open. Small gray key letter on each tab, laptop only (B M U P + one for More).
+
+## Custom keybinds (Chris, Dec 28) - with the pop up phone, waiting on "build"
+- Checked: keys are fixed in the code, no way to change them.
+- Menu > Controls: every action with its key. Tap one, press the new key. If it is taken they swap. Reset button. Saved on that device, not in the save file. The letters on the tabs change with it.
+- Actions: Block, Map, Business, Phone, More, Next day, Back, Help. Maybe Messages, Bag, I'm open. Mini games keep their own keys (arrows, space) for now. Enter, Escape and 1-9 stay locked.
