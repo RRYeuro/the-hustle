@@ -260,8 +260,8 @@ Chris: "We need crew members we can track kidnap interrogate... they need to run
 - Inbox sorted: Needs you on top, then everybody by last text.
 
 ## BUILT Dec 28 (v235q to v235v, live): talking upgrade (plugs, texts, in person, random people, calls), Messages clean up, phone app upgrades + Settings, homies with real lives and losing one, being 15 (worker, lookout, Marketplace), Photos, Calendar.
-Still waiting on his pick: home upgrade, regular jobs upgrade, the block remembers you, Music app.
-NEEDS ART (dev/art-prompt-talking.txt): 8 faces (Mom, Granddad, Big sister, Dad for made up characters, Nadia, homie's mom, ride driver, online seller) + 6 scenes.
+BUILT Dec 28 (v235y): home upgrade, jobs + Job Center on the map, the block remembers you, Music app, your case and court costs at the lawyer.
+ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up characters, Nadia, homie's mom, ride driver, online seller) + 6 scenes.
 
 ## Pop up phone (Chris, Dec 28) - BUILT Dec 28 (v235x)
 - Phone slides up over whatever you are doing, swipe or tap outside to put it away, you never lose your place.
@@ -275,3 +275,6 @@ NEEDS ART (dev/art-prompt-talking.txt): 8 faces (Mom, Granddad, Big sister, Dad 
 - Correction: a Your keys page already existed (More, Settings, Change keys, or H). Added T Messages, I bag, J I'm open, and letters on the buttons.
 - Menu > Controls: every action with its key. Tap one, press the new key. If it is taken they swap. Reset button. Saved on that device, not in the save file. The letters on the tabs change with it.
 - Actions: Block, Map, Business, Phone, More, Next day, Back, Help. Maybe Messages, Bag, I'm open. Mini games keep their own keys (arrows, space) for now. Enter, Escape and 1-9 stay locked.
+
+## Art still to match (Dec 28)
+- Service, wall and meet up pictures show Slick, so they only show for Slick and made up men. Tank, Shade, Casper, Val and Lucky keep the old look until they get their own.

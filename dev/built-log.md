@@ -716,3 +716,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v235v (silent): Photos app saves your big moments, Calendar app keeps your dates
 - v235w (silent): Your family and Raj show their real faces when you talk
 - v235x (silent): Pop up phone: phone button in the corner, page stays usable behind it on laptop, key letters on buttons, new keys for messages, bag and I'm open
+- v235y (silent): Home you can fix up and use, Job Center on the map with real shifts, bosses and coworkers, every block remembers you, Music app, your case at the lawyer, 14 new pictures
