@@ -240,3 +240,12 @@ Chris: "We need crew members we can track kidnap interrogate... they need to run
 - Now: Messages, Wallet, Maps, Contacts, News, Rides (18+), Social. Same 7 at 15 and at 22.
 - Add: Calls (pick up or decline, call people, can be tapped), Photos (big moments saved, post them, police can find them), Marketplace (buy and sell used stuff, sketchy meetups), Calendar (court, debts, games, birthdays; check nothing else shows it first).
 - Music only if you rap. Apps show up when you need them. Existing: Maps on the phone only looks, Rides 18+.
+
+## Upgrade the apps already on the phone (Chris, Dec 28, looked at all 7) - waiting on "build"
+1. Social: opens on the OG grid, no real feed. Make it a feed (homies, opps, girl, OGs), like, comment, DM, post. OGs move to their own small tab.
+2. News: one line in the test. Real stories with a picture about what you and the gangs did, and hints (raids coming, prices, who got booked).
+3. Wallet: money mixed with phone evidence, cameras, encrypted chat, crypto. Keep money only: balance, money in and out, bills due, send money. Move phone safety to Settings.
+4. Maps: throws you out of the phone to the Streets page. Stay in the phone, show homies, plugs that are open, heat.
+5. Contacts: works. Add face for everybody, call or text, last talked, how you two are.
+6. Rides: works. Add a driver who talks, getaway ride after a lick, driver can remember you.
+7. Messages: covered by the Talking upgrade.
