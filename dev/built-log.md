@@ -710,3 +710,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v235p (silent): Your people stay pinned in Messages no matter what block you are on. Tap the pin in a chat to pin or unpin anybody
 - v235q (silent): Real talk with plugs: every plug has their own voice, you talk in person, price talk needs a real reason. Messages cleaned up: I'm open, one pencil, groups that make sense
 - v235r (silent): Random people can become customers, workers or homies. Kicking it is a real talk, you can sit and talk at home and with Raj, and people call your phone
+- v235s (silent): Phone apps upgraded: Social is a real feed, News has stories and hints, Wallet is only money, new Settings, Maps stays in the phone, call your people, getaway ride
