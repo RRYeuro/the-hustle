@@ -135,7 +135,7 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 ## GTA RP pack (Chris, Dec 24: "build it as a surprise all 3") - BUILT Dec 24, keep quiet until the next patch notes
 - Pick how you talk, walk up on people, real players in the city.
 
-## Ball out: late game money (Reta3rd, Dec 24, "really aint much to spend your money on late game as far as balling out") - WAITING ON "build"
+## Ball out: late game money (Reta3rd, Dec 24, "really aint much to spend your money on late game as far as balling out") - LIVE (skin320, v235l): custom shop, jeweler, parties, trips, toys, your people
 - Checked: only 5 jewelry pieces, top one $12,000. Priciest car is $340,000, then nothing. No custom cars, trips, parties, yacht or jet.
 1. Custom shop: paint, rims, tint, sound, plate. The car shows it in driving scenes.
 2. Jeweler: custom pieces up to $500K, your name on the chain, seen on your character.
@@ -211,3 +211,6 @@ Chris: "We need crew members we can track kidnap interrogate... they need to run
 - New gangs for the 7 cities: cartel (Miami, Houston), rap label crew (Atlanta), old organized family (New York), small wild sets (Chicago), big sets (Los Angeles), clean money crew (Charlotte). Made up names only.
 - INVASION: once you run SC (all 6 blocks, or you are Kingpin), a city gang comes to Columbia and tries to take your blocks. How you moved decides who comes and how (loud and violent = cartel or sets, quiet money = the family or the clean crew, crossed somebody out there = them first). Proposed: one gang at a time, 8 total to learn (4 home + 4 invaders), never all 7 at once.
 - CREW RESUMES: recruits come with a resume card. Clean look: face, name, age, block, what he did before, best 2 skills as bars, 1 strength, 1 red flag, who vouches for him, price. How much you can see depends on rep: low rep = name, price and a guess, more rep = real skills, past, red flags, and better people apply. A lie on a resume can be caught (call the reference, Street Smarts). Who you recruit changes how gangs see you: shooters make you a target, quiet guys keep heat low, ex rival members bring info and beef.
+
+- NEEDS ART (Dec 28): faces for parents/guardians (Aunt Rhonda and the rest) and the prison guards and inmates. They show letters right now.
+- Growing up feels stuck (Chris, Dec 28, playing Shade at 15): faster years or open small stuff at 15. Waiting on his pick.
