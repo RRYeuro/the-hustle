@@ -288,3 +288,4 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - BUILT v236b: crew are people (skin338), crew hold the guns you gave them (YGfullydrizz), rats: cut off or kill (assistantcoachricky)
 - BUILT v236c: use a rat (heat, case, opps) and press their close friend (assistantcoachricky + Chris)
 - BUILT v236d: girl and kids deep (skin339)
+- BUILT v236e: 14 endings, the way out, where they are now (skin340). Waiting on his yes: RICO and murder harder with the best lawyer

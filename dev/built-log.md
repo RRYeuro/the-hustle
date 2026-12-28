@@ -724,3 +724,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v236b (silent): Crew are people, crew hold the real guns in shootouts, handle a rat, phone buttons work again
 - v236c (silent): Keep a rat close and use them, press their close friend
 - v236d (silent): Your girl and kids are deep: talks, dreams, promises, memory, pregnancy, kids by age
+- v236e (silent): 14 endings, the way out, where they are now
