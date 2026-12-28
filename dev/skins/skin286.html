@@ -17,14 +17,14 @@ function measure(ms,cb){let n=0,t0=0,bad=0,last=0;const go=t=>{if(document.hidde
 let low=0;function check(){if(mode!=='auto'||slow||document.hidden)return;measure(2500,(fps,bad)=>{if(fps==null)return;low=fps<38||bad>.2?low+1:0;if(low>=2){slow=1;put('slow',1);paint();f(()=>say('Smooth mode turned on so the game runs better on this device. Change it in ☰ More, Settings.'))}})}
 setTimeout(check,6000);setTimeout(check,12000);setInterval(check,45000);
 /* ---------- keys ---------- */
-const MENU=[['block','Block','b'],['map','Map','m'],['biz','Business','u'],['phone','Phone','p'],['more','More','o'],['next','Next day','n'],['skip','Skip time','k'],['help','Settings and keys','h']];
+const MENU=[['block','Block','b'],['map','Map','m'],['biz','Business','u'],['phone','Phone','p'],['more','More','o'],['next','Next day','n'],['skip','Skip time','k'],['msg','Messages','t'],['bag','Your bag','i'],['open',"I'm open",'j'],['help','Settings and keys','h']];
 const GAME=[['up','Up','ArrowUp'],['down','Down','ArrowDown'],['left','Left','ArrowLeft'],['right','Right','ArrowRight'],['act','Action','  '.slice(1)],['ok','Confirm','Enter'],['close','Close','Escape']];
 const ALL=MENU.concat(GAME),DEF=Object.fromEntries(ALL.map(a=>[a[0],a[2]]));let K=Object.assign({},DEF,get('keys',{}));
 const nk=k=>k&&k.length===1?k.toLowerCase():k,nm=k=>({' ':'Space',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Escape:'Esc'})[k]||(k.length===1?k.toUpperCase():k);
 const CODE={' ':'Space'};let grab=null,sent=new WeakSet();const heldK={};
 const typing=t=>t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable);
 function onKey(e){if(sent.has(e)||e.ctrlKey||e.metaKey||e.altKey)return;
- if(grab&&e.type==='keydown'){e.preventDefault();e.stopImmediatePropagation();const k=nk(e.key);if(/^(Shift|Tab|CapsLock|Meta|Control|Alt)$/.test(e.key))return;const id=grab;grab=null;if(k!=='Escape'||id==='close'){const g=(MENU.some(a=>a[0]===id)?MENU:GAME).find(a=>a[0]!==id&&K[a[0]]===k);if(g)K[g[0]]=K[id];K[id]=k;put('keys',K)}return settings('keys')}
+ if(grab&&e.type==='keydown'){e.preventDefault();e.stopImmediatePropagation();const k=nk(e.key);if(/^(Shift|Tab|CapsLock|Meta|Control|Alt)$/.test(e.key))return;const id=grab;grab=null;if(k!=='Escape'||id==='close'){const g=(MENU.some(a=>a[0]===id)?MENU:GAME).find(a=>a[0]!==id&&K[a[0]]===k);if(g)K[g[0]]=K[id];K[id]=k;put('keys',K);f(()=>L332.bar())}return settings('keys')}
  if(typing(e.target))return;const k=nk(e.key);
  if(e.type==='keyup'&&heldK[k]){const to=heldK[k];delete heldK[k];return send(e,to)}
  const m=$('modal'),open=(m&&!m.hidden)||window.mgOn||$('dl275'),set=open?GAME:MENU.concat(GAME);
@@ -45,11 +45,12 @@ function settings(pg){grab=null;const back=pg?'':'';
  ${touch()?'':'<div class="sec">Controls</div><button class="btn w286" data-s286="keys">⌨️ Change keys</button>'}
  ${window.l253?'<div class="sec">Now playing</div><div id="np286" class="np2"></div>':''}
  <div class="btns"><button class="btn go" data-s286="x">Done</button></div>`);f(()=>{const e=$('np286');l253.label();if(e&&!e.innerHTML)e.textContent='Music is off. Turn it on in the main menu.'})}
+window.KEY286=id=>nm(K[id]);
 window.l230help=()=>settings(touch()?'':'keys');
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-s286],[data-p286],[data-k286],[data-a286]');if(!t)return;e.preventDefault();e.stopPropagation();const d=t.dataset;
  if(d.k286){grab=d.k286;document.querySelectorAll('[data-k286]').forEach(b=>b.classList.remove('go'));t.classList.add('go');t.textContent='Press a key';t.blur();return}
  if(d.p286){mode=d.p286;put('perf',mode);if(mode==='auto'){slow=0;low=0;put('slow',0);setTimeout(check,1500);setTimeout(check,5000)}paint();return settings()}
- if(d.s286){const q=d.s286;if(q==='x'){$('modal').hidden=true;return}if(q==='main')return settings();if(q==='keys')return settings('keys');if(q==='reset'){K=Object.assign({},DEF);put('keys',{});return settings('keys')}if(q==='full'){full();if(canFS())setTimeout(()=>{const h=document.querySelector('#mcard h2');if(!$('modal').hidden&&h&&/Settings/.test(h.textContent))settings()},500);return}if(q==='nah'){put('fsx',1);const r=$('fs286');if(r)r.remove();return}}
+ if(d.s286){const q=d.s286;if(q==='x'){$('modal').hidden=true;return}if(q==='main')return settings();if(q==='keys')return settings('keys');if(q==='reset'){K=Object.assign({},DEF);put('keys',{});f(()=>L332.bar());return settings('keys')}if(q==='full'){full();if(canFS())setTimeout(()=>{const h=document.querySelector('#mcard h2');if(!$('modal').hidden&&h&&/Settings/.test(h.textContent))settings()},500);return}if(q==='nah'){put('fsx',1);const r=$('fs286');if(r)r.remove();return}}
  if(d.a286){const sh=$('moreSheet');if(sh)sh.remove();const q=d.a286;if(q==='set')return settings();if(q==='full')return full();if(q==='help'){if(window.tutorial)tutorial(0,()=>{$('modal').hidden=true});return}
   const b=find(q);if(b)b.click()}},true);
 /* ---------- More sheet: the things you do all day, from any tab ---------- */

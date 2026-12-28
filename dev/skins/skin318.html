@@ -83,7 +83,7 @@ function jail(p){const R=S.pr,root=p.querySelector('.th224');if(!root||root.clas
 /* phone apps: city news lives in News, one bus pass row, names that fit */
 function phone(p){if(window._rph==='news'&&!p.querySelector('.n318')){const h=[...p.querySelectorAll('.s')].find(e=>/^Nothing on the street yet/.test(e.textContent.trim())),fd=p.querySelector('.ph-feed'),t=f(()=>w5bNews(),'');if(t&&(h||fd)){const d=document.createElement('div');d.className='post n318';d.innerHTML=`<div class="av">C</div><div><div class="nm">City news<span>today</span></div><div class="tx">${E(t)}</div></div>`;if(fd)fd.prepend(d);else{const w=document.createElement('div');w.className='ph-feed';w.appendChild(d);h.replaceWith(w)}}}
  if(window._rph==='rides'){const e=[...p.querySelectorAll('div')].find(e=>!e.children.length||e.children.length<4?/^\W*Bus pass\s*You do not have one\s*$/.test(e.textContent.trim()):0);if(e)e.classList.add('x318')}}
-function build(){const p=$('pane');if(!p)return;{const w=S.pr?'pr':tab+'|'+(S.place||'');if(LT!==w){LT=w;V=null}}
+function build(){const p=$('pane');if(!p)return;{const w=S.pr?'pr':tab+'|'+(S.place||'');if(LT!==w&&(tab!=='phone'||S.pr)){LT=w;V=null}}
  p.querySelectorAll(':scope>.s,:scope>#fs286,:scope>p,.plc257>*,.plc257 p,.plc257 .s').forEach(e=>{if(e.id==='fs286'||/^📰|^Class happens on school days/.test(e.textContent.trim()))e.classList.add('x318')});
  if(S.pr)return jail(p);
  if(tab==='phone')return phone(p);

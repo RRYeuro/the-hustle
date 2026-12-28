@@ -263,7 +263,7 @@ Chris: "We need crew members we can track kidnap interrogate... they need to run
 Still waiting on his pick: home upgrade, regular jobs upgrade, the block remembers you, Music app.
 NEEDS ART (dev/art-prompt-talking.txt): 8 faces (Mom, Granddad, Big sister, Dad for made up characters, Nadia, homie's mom, ride driver, online seller) + 6 scenes.
 
-## Pop up phone (Chris, Dec 28) - show a picture first, then wait for "build"
+## Pop up phone (Chris, Dec 28) - BUILT Dec 28 (v235x)
 - Phone slides up over whatever you are doing, swipe or tap outside to put it away, you never lose your place.
 - Laptop: small phone peeking in the bottom right corner, lights up with a text. P opens and closes it. Phone tab goes away.
 - Real phone: no floating phone (it would cover buttons). The Phone button stays in the bottom bar, but it opens the pop up instead of a page.
@@ -271,7 +271,7 @@ NEEDS ART (dev/art-prompt-talking.txt): 8 faces (Mom, Granddad, Big sister, Dad 
 - Pop up phone v2 (shown Dec 28, he asked if it was in the way): NO peeking phone. Laptop: phone button at the end of the tab bar after More, page and tabs slide over when it is open. Text bubble shows about 4 seconds. Extra space at the bottom of pages so the bubble never covers a button. Waiting on "build".
 - Phone button goes in the bottom right corner on both (phone: swap with More), turns into a down arrow when open. Small gray key letter on each tab, laptop only (B M U P + one for More).
 
-## Custom keybinds (Chris, Dec 28) - with the pop up phone, waiting on "build"
-- Checked: keys are fixed in the code, no way to change them.
+## Custom keybinds (Chris, Dec 28) - BUILT Dec 28 (v235x)
+- Correction: a Your keys page already existed (More, Settings, Change keys, or H). Added T Messages, I bag, J I'm open, and letters on the buttons.
 - Menu > Controls: every action with its key. Tap one, press the new key. If it is taken they swap. Reset button. Saved on that device, not in the save file. The letters on the tabs change with it.
 - Actions: Block, Map, Business, Phone, More, Next day, Back, Help. Maybe Messages, Bag, I'm open. Mini games keep their own keys (arrows, space) for now. Enter, Escape and 1-9 stay locked.

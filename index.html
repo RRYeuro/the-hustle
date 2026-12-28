@@ -7144,7 +7144,7 @@ function ckReport(){try{ckState()}catch(e){}const done=CKL.filter(x=>{try{return
 $('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||b.onclick||!$('mcard').contains(b))return;sfx('tap');try{act(b.dataset.a,b)}catch(err){console.error(err)}});
 $('pane').onclick=e=>{sfx('tap');const pp=e.target.closest('.mapp');if(pp)return openPlace(pp.dataset.p);const m=e.target.closest('.mapb');if(m){if(m.dataset.a==='go')act('go',m);return}const b=e.target.closest('button[data-a]');if(b&&!b.disabled){let ak=null;try{ak=ACTART[b.dataset.a+(b.dataset.k?':'+b.dataset.k:'')]||ACTART[b.dataset.a]||null}catch(_){};const top=S&&S.log&&S.log[0];let pk=null;try{if(b.closest('#pane'))pk=artFor(b)}catch(_){}act(b.dataset.a,b);try{if(pk&&$('modal').hidden)setTimeout(()=>{try{if($('modal').hidden)artPop(pk)}catch(_){}},80)}catch(_){}const nw=S&&S.log&&S.log[0];if(nw&&nw!==top&&$('modal').hidden){if(ak&&ARTX(ak)&&!(ak===_apk&&Date.now()-_apt<2500)){_apk=ak;_apt=Date.now();modal(`${a2(ak,340)}<p>${esc(nw.t)}</p><div class="btns"><button class="btn go" id="apk">OK</button></div>`);$('apk').onclick=close}else toast(nw.t)}}};
 $('retire').onclick=()=>{modal(`${a2('retire',320)}<h2>Retire your career?</h2><p>This ends the run and shows your final score. You cannot undo it.</p><div class="btns"><button class="btn red" id="rok">Retire</button><button class="btn" id="rno">Keep playing</button></div>`);$('rok').onclick=()=>{$('modal').hidden=true;S.over=true;checkEnd()};$('rno').onclick=close};
-const BUILD='v235';const FIX='w';
+const BUILD='v235';const FIX='x';
 const DISCORD_INVITE='https://discord.gg/bVsvWzbGW';const OG_UNTIL=Infinity;
 
 
@@ -13165,7 +13165,7 @@ const TIPS=[
  {id:'t_energy',when:()=>S.en!=null&&S.en<=0,h:'You are getting tired',t:`You can keep going, but tired costs you: slower moves, lower prices, harder fights and more stress. Sleep fixes it. Stay out past 2 AM and you wake up late.`},
  {id:'t_stress',when:()=>(S.stress||0)>=70,h:'Stress is high',t:`High stress makes you slower and sloppier in mini games. Kick it with family, your partner, working out, or just a night off.`},
  {id:'t_rank',when:()=>rkv()>=1,h:'You ranked up',t:`New rank, new doors: Mid plugs open up, friends can be put on as runners (Phone, Dealer orders), and the Me tab shows the full ladder with what each rank unlocks.`},
- {id:'t_keys',when:()=>S.day>=4&&!!window.matchMedia&&matchMedia('(pointer:fine)').matches,h:'On a laptop?',t:`Press H any time to see the hotkeys: B Block, M Map, U Business, P Phone, N next day. In popups press the number to pick that button.`}
+ {id:'t_keys',when:()=>S.day>=4&&!!window.matchMedia&&matchMedia('(pointer:fine)').matches,h:'On a laptop?',t:`The keys are on the buttons. Press P for your phone, N for next day, and H to see them all or pick your own.`}
 ];
 /* ---------- season events (once a year each) ---------- */
 const mdIs=(m,d,a,b)=>{const x=m*100+d;return x>=a&&x<=b};
@@ -16751,14 +16751,14 @@ function measure(ms,cb){let n=0,t0=0,bad=0,last=0;const go=t=>{if(document.hidde
 let low=0;function check(){if(mode!=='auto'||slow||document.hidden)return;measure(2500,(fps,bad)=>{if(fps==null)return;low=fps<38||bad>.2?low+1:0;if(low>=2){slow=1;put('slow',1);paint();f(()=>say('Smooth mode turned on so the game runs better on this device. Change it in ☰ More, Settings.'))}})}
 setTimeout(check,6000);setTimeout(check,12000);setInterval(check,45000);
 /* ---------- keys ---------- */
-const MENU=[['block','Block','b'],['map','Map','m'],['biz','Business','u'],['phone','Phone','p'],['more','More','o'],['next','Next day','n'],['skip','Skip time','k'],['help','Settings and keys','h']];
+const MENU=[['block','Block','b'],['map','Map','m'],['biz','Business','u'],['phone','Phone','p'],['more','More','o'],['next','Next day','n'],['skip','Skip time','k'],['msg','Messages','t'],['bag','Your bag','i'],['open',"I'm open",'j'],['help','Settings and keys','h']];
 const GAME=[['up','Up','ArrowUp'],['down','Down','ArrowDown'],['left','Left','ArrowLeft'],['right','Right','ArrowRight'],['act','Action','  '.slice(1)],['ok','Confirm','Enter'],['close','Close','Escape']];
 const ALL=MENU.concat(GAME),DEF=Object.fromEntries(ALL.map(a=>[a[0],a[2]]));let K=Object.assign({},DEF,get('keys',{}));
 const nk=k=>k&&k.length===1?k.toLowerCase():k,nm=k=>({' ':'Space',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Escape:'Esc'})[k]||(k.length===1?k.toUpperCase():k);
 const CODE={' ':'Space'};let grab=null,sent=new WeakSet();const heldK={};
 const typing=t=>t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable);
 function onKey(e){if(sent.has(e)||e.ctrlKey||e.metaKey||e.altKey)return;
- if(grab&&e.type==='keydown'){e.preventDefault();e.stopImmediatePropagation();const k=nk(e.key);if(/^(Shift|Tab|CapsLock|Meta|Control|Alt)$/.test(e.key))return;const id=grab;grab=null;if(k!=='Escape'||id==='close'){const g=(MENU.some(a=>a[0]===id)?MENU:GAME).find(a=>a[0]!==id&&K[a[0]]===k);if(g)K[g[0]]=K[id];K[id]=k;put('keys',K)}return settings('keys')}
+ if(grab&&e.type==='keydown'){e.preventDefault();e.stopImmediatePropagation();const k=nk(e.key);if(/^(Shift|Tab|CapsLock|Meta|Control|Alt)$/.test(e.key))return;const id=grab;grab=null;if(k!=='Escape'||id==='close'){const g=(MENU.some(a=>a[0]===id)?MENU:GAME).find(a=>a[0]!==id&&K[a[0]]===k);if(g)K[g[0]]=K[id];K[id]=k;put('keys',K);f(()=>L332.bar())}return settings('keys')}
  if(typing(e.target))return;const k=nk(e.key);
  if(e.type==='keyup'&&heldK[k]){const to=heldK[k];delete heldK[k];return send(e,to)}
  const m=$('modal'),open=(m&&!m.hidden)||window.mgOn||$('dl275'),set=open?GAME:MENU.concat(GAME);
@@ -16779,11 +16779,12 @@ function settings(pg){grab=null;const back=pg?'':'';
  ${touch()?'':'<div class="sec">Controls</div><button class="btn w286" data-s286="keys">⌨️ Change keys</button>'}
  ${window.l253?'<div class="sec">Now playing</div><div id="np286" class="np2"></div>':''}
  <div class="btns"><button class="btn go" data-s286="x">Done</button></div>`);f(()=>{const e=$('np286');l253.label();if(e&&!e.innerHTML)e.textContent='Music is off. Turn it on in the main menu.'})}
+window.KEY286=id=>nm(K[id]);
 window.l230help=()=>settings(touch()?'':'keys');
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-s286],[data-p286],[data-k286],[data-a286]');if(!t)return;e.preventDefault();e.stopPropagation();const d=t.dataset;
  if(d.k286){grab=d.k286;document.querySelectorAll('[data-k286]').forEach(b=>b.classList.remove('go'));t.classList.add('go');t.textContent='Press a key';t.blur();return}
  if(d.p286){mode=d.p286;put('perf',mode);if(mode==='auto'){slow=0;low=0;put('slow',0);setTimeout(check,1500);setTimeout(check,5000)}paint();return settings()}
- if(d.s286){const q=d.s286;if(q==='x'){$('modal').hidden=true;return}if(q==='main')return settings();if(q==='keys')return settings('keys');if(q==='reset'){K=Object.assign({},DEF);put('keys',{});return settings('keys')}if(q==='full'){full();if(canFS())setTimeout(()=>{const h=document.querySelector('#mcard h2');if(!$('modal').hidden&&h&&/Settings/.test(h.textContent))settings()},500);return}if(q==='nah'){put('fsx',1);const r=$('fs286');if(r)r.remove();return}}
+ if(d.s286){const q=d.s286;if(q==='x'){$('modal').hidden=true;return}if(q==='main')return settings();if(q==='keys')return settings('keys');if(q==='reset'){K=Object.assign({},DEF);put('keys',{});f(()=>L332.bar());return settings('keys')}if(q==='full'){full();if(canFS())setTimeout(()=>{const h=document.querySelector('#mcard h2');if(!$('modal').hidden&&h&&/Settings/.test(h.textContent))settings()},500);return}if(q==='nah'){put('fsx',1);const r=$('fs286');if(r)r.remove();return}}
  if(d.a286){const sh=$('moreSheet');if(sh)sh.remove();const q=d.a286;if(q==='set')return settings();if(q==='full')return full();if(q==='help'){if(window.tutorial)tutorial(0,()=>{$('modal').hidden=true});return}
   const b=find(q);if(b)b.click()}},true);
 /* ---------- More sheet: the things you do all day, from any tab ---------- */
@@ -19135,7 +19136,7 @@ function jail(p){const R=S.pr,root=p.querySelector('.th224');if(!root||root.clas
 /* phone apps: city news lives in News, one bus pass row, names that fit */
 function phone(p){if(window._rph==='news'&&!p.querySelector('.n318')){const h=[...p.querySelectorAll('.s')].find(e=>/^Nothing on the street yet/.test(e.textContent.trim())),fd=p.querySelector('.ph-feed'),t=f(()=>w5bNews(),'');if(t&&(h||fd)){const d=document.createElement('div');d.className='post n318';d.innerHTML=`<div class="av">C</div><div><div class="nm">City news<span>today</span></div><div class="tx">${E(t)}</div></div>`;if(fd)fd.prepend(d);else{const w=document.createElement('div');w.className='ph-feed';w.appendChild(d);h.replaceWith(w)}}}
  if(window._rph==='rides'){const e=[...p.querySelectorAll('div')].find(e=>!e.children.length||e.children.length<4?/^\W*Bus pass\s*You do not have one\s*$/.test(e.textContent.trim()):0);if(e)e.classList.add('x318')}}
-function build(){const p=$('pane');if(!p)return;{const w=S.pr?'pr':tab+'|'+(S.place||'');if(LT!==w){LT=w;V=null}}
+function build(){const p=$('pane');if(!p)return;{const w=S.pr?'pr':tab+'|'+(S.place||'');if(LT!==w&&(tab!=='phone'||S.pr)){LT=w;V=null}}
  p.querySelectorAll(':scope>.s,:scope>#fs286,:scope>p,.plc257>*,.plc257 p,.plc257 .s').forEach(e=>{if(e.id==='fs286'||/^📰|^Class happens on school days/.test(e.textContent.trim()))e.classList.add('x318')});
  if(S.pr)return jail(p);
  if(tab==='phone')return phone(p);
@@ -19780,4 +19781,87 @@ const st=document.createElement('style');st.textContent=`.g331{display:grid;grid
 .c331{background:rgba(255,255,255,.05);border-radius:16px;padding:12px}.c331>b{font-size:17px;color:#f3efe6}.c331 .w{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:8px}.c331 .w i{font-style:normal;text-align:center;font-size:12px;color:#9d94b8}.c331 u{text-decoration:none;height:42px;border-radius:10px;text-align:center;font-size:14px;color:#e6dff2;padding-top:4px;box-sizing:border-box;line-height:1.1}.c331 u em{display:block;font-style:normal;font-size:12px;letter-spacing:-2px}.c331 .on{background:#f3efe6;color:#15121d;font-weight:800}.c331 .pa{opacity:.4}.c331 small{color:#9d94b8;font-size:12.5px}`;document.head.appendChild(st);
 f(()=>TUT.push(['Photos and Calendar','Photos saves your big moments by itself: first car, first ten thousand, your people, and people you lost. Post one for followers. Money, cars and jewelry get more likes, but police and opps can see it too. Calendar shows court, parole, who comes home, holidays and when you are off punishment.']));
 window.L331={P,snap,look,ev,MO};
+})();</script><script id="skin332js">(()=>{'use strict';
+/* 332: the phone is a real phone now. It slides up over the page you are on, and the page stays right there.
+   How: while tab is 'phone' a second #pane sits in #ph332 (first in the body, so every $('pane') finds it) and the real page keeps its own DOM and its own handlers behind it. */
+const $=i=>document.getElementById(i),f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){return d}},E=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),mq=q=>f(()=>matchMedia(q).matches,false);
+const wide=()=>mq('(min-width:1080px) and (min-height:501px)'),laptop=()=>mq('(min-width:900px) and (min-height:501px)'),keysOn=()=>laptop()&&mq('(hover:hover) and (pointer:fine)');
+const ov=document.createElement('div');ov.id='ph332';ov.hidden=true;ov.innerHTML='<div class="bd"></div><div class="sh" role="dialog" aria-label="Phone"><button class="gb" aria-label="Put the phone away"><i></i></button></div>';document.body.prepend(ov);const sh=ov.querySelector('.sh');
+let bg=null,pp=null,prev='block',back=0,held=0,sy=0,anim=0;/* bg: the page behind. pp: the phone's pane. back: open again when you are done over there */
+const on=()=>!!pp&&!held,PT=t=>t&&t!=='phone'&&t!=='prison';
+const cls=()=>{const o=!!pp;document.body.classList.toggle('po332',o);document.body.classList.toggle('pw332',o&&wide());if(o)document.body.classList.remove('ph56');if(o&&prev)document.body.dataset.t257=prev};
+function up(){if(pp){if(held){held=0;pp.id='pane'}return}bg=$('pane');if(!bg)return;sy=scrollY;pp=document.createElement('div');pp.className=bg.className.replace(/\b(c316|o318|m92)\b/g,'').trim()||'pane';pp.id='pane';sh.appendChild(pp);ov.hidden=false;ov.classList.remove('out');if(!back){anim=1;ov.classList.add('in');setTimeout(()=>ov.classList.remove('in'),260)}back=0}
+function down(quiet){if(!pp)return;const o=pp;pp=null;held=0;o.id='';o.removeAttribute('id');bg=null;const kill=()=>{o.remove();if(!pp){ov.hidden=true;ov.classList.remove('out')}};if(quiet||!anim){kill()}else{ov.classList.add('out');setTimeout(kill,200)}}
+/* touch the page behind it: that page is live again for this tap, then the phone comes back */
+function hold(){if(!pp||held)return;held=1;pp.removeAttribute('id');tab=prev;$('pane')&&cls()}
+let ST=0;function settle(){clearTimeout(ST);ST=setTimeout(function go(){if(!held)return;const busy=!$('modal').hidden||f(()=>mgOn,0)||window.mgOn||$('dl275')||$('moreSheet');if(busy){ST=setTimeout(go,220);return}if(!S||S.over||S.pr||S.ph||S.meet){down(1);cls();return}const nt=tab;if(nt==='phone')return;prev=nt;held=0;pp.id='pane';back=1;tab='phone';render()},60)}
+f(()=>{const _r=render;render=function(){
+ if(!S||!S.char||S.over||S.pr||S.ph){if(pp){down(1)}const r=_r.apply(this,arguments);cls();return r}
+ if(tab==='phone'){if(!pp){if(!PT(prev))prev='block';if(!f(()=>$('pane').children.length,0)||f(()=>$('pane').querySelector('.phx'),0)){tab=prev;_r.apply(this,arguments);tab='phone'}up()}else if(held){held=0;pp.id='pane'}}
+ else if(held){/* working on the page behind */}
+ else{if(pp)down();prev=PT(tab)?tab:prev}
+ const r=_r.apply(this,arguments);
+ if(pp&&!held&&tab!=='phone'){const t=tab;down();prev=PT(t)?t:prev;_r.apply(this,arguments)}
+ if(held&&PT(tab))prev=tab;
+ f(cls);f(bar);return r}});
+const close=()=>{if(!pp)return;tab=PT(prev)?prev:'block';held=0;pp.id='pane';back=0;anim=1;render()},open=()=>{if(!S||!S.char||S.over||S.pr||pp&&!held)return;tab='phone';render()};
+/* ---------- the button ---------- */
+window.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+ const b=t.closest('#phtab');if(b){e.preventDefault();e.stopImmediatePropagation();f(()=>sfx('tap'));if(S&&S.pr){tab='phone';return render()}return pp&&!held?close():open()}
+ if(!pp||held)return;
+ if(t.closest('#ph332 .bd,#ph332 .gb')){e.preventDefault();e.stopImmediatePropagation();return close()}
+ if(t.closest('#ph332')){if(t.closest('.ph-hb')&&t.closest('.ph-home')){e.preventDefault();e.stopImmediatePropagation();close()}return}
+ if(t.closest('#modal,#sms,#toast,[data-l301],#nb301'))return;
+ /* laptop: the page and the tabs keep working while the phone is out */
+ if(wide()&&t.closest('.app')){hold();settle()}},true);
+window.addEventListener('pointerdown',e=>{if(!pp||held||!wide()||!e.target.closest||!e.target.closest('.app')||e.target.closest('#phtab'))return;hold();const u=()=>{removeEventListener('pointerup',u,true);removeEventListener('pointercancel',u,true);settle()};addEventListener('pointerup',u,true);addEventListener('pointercancel',u,true)},true);
+/* swipe it down */
+let y0=null;sh.addEventListener('touchstart',e=>{const t=e.target;y0=t.closest('.gb,.ph-sb,.ph-hd,.mth-top,.ph-hb')||t.closest('.ph-home')?e.touches[0].clientY:null},{passive:true});
+sh.addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0;sh.style.transition='none';sh.style.transform=d>0?`translateY(${d}px)`:''},{passive:true});
+sh.addEventListener('touchend',e=>{if(y0==null)return;const d=e.changedTouches[0].clientY-y0;y0=null;sh.style.transition='';sh.style.transform='';if(d>90)close()},{passive:true});
+/* ---------- the bar: phone in the corner, key letters on a laptop ---------- */
+const KT={block:'block',move:'map',biz:'biz',phone:'phone'};
+function bar(){const T=document.querySelector('.tabs'),p=$('phtab');if(!T||!p)return;const m=T.querySelector('.moretab');if(m&&(m.compareDocumentPosition(p)&Node.DOCUMENT_POSITION_PRECEDING))T.appendChild(p);if(T.lastElementChild!==p)T.appendChild(p);
+ const o=!!pp,i=p.querySelector('i'),s=p.querySelector('span');if(i){const w=o?'▾':'📱';if(i.textContent!==w)i.textContent=w}if(s){const w=o?'Close':'Phone';if(s.textContent!==w)s.textContent=w}p.setAttribute('aria-expanded',o);p.classList.toggle('op332',o);
+ T.querySelectorAll('button[data-t]').forEach(b=>{if(o)b.setAttribute('aria-selected',b.dataset.t===prev)});
+ const k=keysOn()&&window.KEY286;[...T.querySelectorAll('button[data-t]'),m].forEach(b=>{if(!b)return;const id=b===m?'more':KT[b.dataset.t];let d=b.querySelector('kbd');if(!k||!id){if(d)d.remove();return}const v=KEY286(id);if(!d){d=document.createElement('kbd');b.appendChild(d)}if(d.textContent!==v)d.textContent=v})}
+/* ---------- keys: straight to Messages, your bag, I'm open. Esc backs out of the phone ---------- */
+window.addEventListener('keydown',e=>{if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.repeat||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;if(!S||!S.char||S.over||S.pr||S.ph||window.mgOn||f(()=>mgOn,0)||!$('modal').hidden||document.querySelector('[data-tu73]'))return;const k=(e.key||'').toLowerCase();
+ if(k==='escape'&&on()){e.preventDefault();e.stopImmediatePropagation();if(window._mth||window._mcomp){window._mth=null;window._mcomp=false;return render()}if(window._ct55){window._ct55=null;return render()}if(window._rph){window._rph=null;return render()}return close()}
+ if(k==='t'){e.preventDefault();window._rph='messages';window._mth=null;window._mcomp=false;tab='phone';return render()}
+ if(k==='j'){e.preventDefault();return f(()=>(S.custos||[]).length?S.textAll===S.day?say('You already told everybody today.'):L326.openM():say('No customers yet.'))}
+ if(k==='i'){e.preventDefault();if(pp)close();const b=document.querySelector('.tabs button[data-t="bag"]');if(b)b.click()}
+},true);
+/* ---------- a text comes in: small, by the phone, then gone ---------- */
+let last='',lt=0;function note(){const s=$('sms');if(!s||s.dataset.x332)return;s.dataset.x332=1;new MutationObserver(()=>{if(!s.classList.contains('on'))return;const p=$('phtab');if(p){p.classList.remove('bz332');void p.offsetWidth;p.classList.add('bz332')}clearTimeout(lt);const n=((s.querySelector('.t')||{}).textContent||'').length;lt=setTimeout(()=>s.classList.remove('on'),Math.min(6500,3600+n*28))}).observe(s,{attributes:true,attributeFilter:['class'],childList:true,subtree:true})}
+new MutationObserver(note).observe(document.body,{childList:true});
+addEventListener('resize',()=>f(()=>{cls();bar()}));
+const st=document.createElement('style');st.textContent=`
+#ph332{position:fixed;inset:0;z-index:19;pointer-events:none}#ph332[hidden]{display:none}#ph332 .bd{position:absolute;inset:0;background:rgba(5,4,10,.62);pointer-events:auto;transition:opacity .2s}
+#ph332 .sh{position:absolute;left:0;right:0;bottom:var(--dockh,84px);pointer-events:auto;transition:transform .2s ease-out;display:flex;flex-direction:column;align-items:center}
+#ph332 .gb{border:0;background:none;width:100%;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}#ph332 .gb i{width:46px;height:5px;border-radius:3px;background:rgba(255,255,255,.55)}
+#ph332 .pane{width:100%;margin:0!important;padding:0 8px!important;min-height:0!important;background:none!important;display:block!important;overflow:visible!important;max-height:none!important;box-sizing:border-box}
+#ph332 .phx,body.po332 #ph332 .phx{height:calc(100dvh - var(--dockh,84px) - 96px)!important;max-height:760px!important;min-height:0!important;width:390px!important;max-width:100%!important;margin:0 auto 6px!important;border-radius:34px!important;box-shadow:0 0 0 4px #14101c,0 -10px 50px rgba(0,0,0,.6)!important}
+#ph332 .pane>:not(.phx){display:none!important}
+#ph332.in .sh{animation:u332 .24s ease-out}#ph332.in .bd{animation:f332 .2s}#ph332.out .sh{transform:translateY(105%)}#ph332.out .bd{opacity:0}#ph332.out{pointer-events:none}#ph332.out *{pointer-events:none!important}@keyframes u332{from{transform:translateY(100%)}}@keyframes f332{from{opacity:0}}
+body.po332 .tabs{z-index:20!important}body.po332 .totop,body.po332 #rd76,body.po332 #nb301{display:none!important}
+@media(min-width:900px) and (min-height:501px){#ph332 .bd{background:rgba(5,4,10,.35)}#ph332 .sh{left:auto;right:18px;width:366px}#ph332 .pane{padding:0!important}#ph332 .phx,body.po332 #ph332 .phx{height:calc(100vh - var(--dockh,60px) - 60px)!important;width:366px!important;border-radius:40px!important}}
+@media(min-width:1080px) and (min-height:501px){#ph332 .bd{display:none}body.pw332 .app{margin-right:396px!important;margin-left:auto!important;max-width:calc(100vw - 420px)!important}}
+@media(max-height:500px) and (orientation:landscape){#ph332 .sh{left:calc(74px + env(safe-area-inset-left,0px));bottom:0}#ph332 .gb{height:16px}#ph332 .phx,body.po332 #ph332 .phx{height:calc(100dvh - 20px)!important;width:min(560px,100%)!important;border-radius:18px!important}}
+.tabs kbd{font:700 11px/16px ui-monospace,Menlo,Consolas,monospace;min-width:16px;padding:0 4px;height:16px;border-radius:4px;border:1px solid rgba(255,255,255,.22);border-bottom-width:2px;color:#b9b2c8;background:rgba(255,255,255,.06);margin-left:7px;text-align:center;box-sizing:content-box;letter-spacing:0;text-transform:none}.tabs button[aria-selected=true] kbd{color:#16283a;border-color:rgba(10,25,40,.35);background:rgba(255,255,255,.3)}
+.tabs #phtab{order:99;background:rgba(80,210,150,.12)!important;border:1px solid rgba(80,210,150,.45)!important;color:#d9ffe9!important;overflow:visible!important}.tabs #phtab.op332{background:#2b2738!important;border-color:rgba(255,255,255,.25)!important}.tabs .moretab{order:98}
+@media(min-width:900px) and (min-height:501px){.tabs #phtab{flex:0 0 170px!important}#phtab[data-n92]::after{right:-4px!important;top:-6px!important}.tabs{padding-top:9px!important}}
+#phtab[data-n92]::after{right:6px;top:2px}.bz332 i{animation:z332 .5s 2}@keyframes z332{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+#sms{top:auto!important;bottom:calc(var(--dockh,84px) + 10px)!important;transform:translate(-50%,40px)!important;opacity:0;transition:transform .22s,opacity .22s!important;visibility:hidden}#sms.on{transform:translate(-50%,0)!important;opacity:1;visibility:visible}
+@media(min-width:900px) and (min-height:501px){#sms{left:auto!important;right:14px;width:320px!important;transform:translateY(40px)!important}#sms.on{transform:none!important}}
+body.po332 #sms{display:none!important}body:has(#mt31):not(.po332) #sms.on{display:block!important;bottom:auto!important;top:74px!important}
+body{padding-bottom:calc(var(--dockh,84px) + 120px)!important}
+#mcard:has(.cl327){max-width:330px;border-radius:38px;border:3px solid #2a2438;background:linear-gradient(180deg,#15202a,#0b0912);box-shadow:0 0 0 6px #14101c,0 24px 60px rgba(0,0,0,.7)}#mcard:has(.cl327) .cl327{padding:26px 6px 18px}#mcard:has(.cl327) .btn{border-radius:26px!important}
+@media(prefers-reduced-motion:reduce){#ph332.in .sh,#ph332.in .bd,.bz332 i{animation:none}#ph332 .sh{transition:none}}
+body.lite286 #ph332.in .sh{animation:none}
+@media(min-width:1080px) and (min-height:501px){body.pw332 #mt31{right:396px!important}}
+@media(min-width:900px) and (min-height:501px){.tabs .moretab{flex-direction:row!important;align-items:center!important;gap:6px;line-height:1!important}.tabs .moretab br{display:none}.tabs .moretab *{margin-top:0;margin-bottom:0;line-height:1}.tabs kbd{flex:none;line-height:16px!important}}`;document.head.appendChild(st);
+f(()=>{TUT.forEach(t=>{if(t[0]==='Hotkeys')t[1]='On a laptop the letters are on the buttons: B Block, M Map, U Business, O More, P Phone. N is next day, K skip time, T Messages, I your bag, J tells customers you are open. In a popup press a number to pick, Enter or Space to confirm, Esc to close. Press H to see them all and change any of them. Mini games show their own keys on the start card.'});TUT.push(['Your phone pops up','The Phone button is in the bottom corner. Tap it (or press P) and the phone slides up over whatever you are doing. Tap it again, swipe down, or tap outside to put it away and you are right where you left off. On a laptop the page slides over, so you can text and hustle at the same time. When a text comes in, tap the little bubble to answer it.'])});
+bar();note();setTimeout(()=>f(bar),600);
+window.L332={open,close,on:()=>!!pp,held:()=>!!held,prev:()=>prev,bar};
 })();</script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
