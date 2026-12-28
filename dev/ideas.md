@@ -261,4 +261,4 @@ Chris: "We need crew members we can track kidnap interrogate... they need to run
 
 ## BUILT Dec 28 (v235q to v235v, live): talking upgrade (plugs, texts, in person, random people, calls), Messages clean up, phone app upgrades + Settings, homies with real lives and losing one, being 15 (worker, lookout, Marketplace), Photos, Calendar.
 Still waiting on his pick: home upgrade, regular jobs upgrade, the block remembers you, Music app.
-NEEDS ART: 12 faces (guardians x8, Raj, Nadia, homie's mom, ride driver) + 6 scenes.
+NEEDS ART (dev/art-prompt-talking.txt): 8 faces (Mom, Granddad, Big sister, Dad for made up characters, Nadia, homie's mom, ride driver, online seller) + 6 scenes.

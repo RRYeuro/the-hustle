@@ -714,3 +714,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v235t (silent): Homies have real lives: goals, trouble, jail, jealousy, beef with each other. You can lose one for good: the service, his mom, the wall on the block, and what you do about it
 - v235u (silent): Being 15 got more to do: put on one friend, get a lookout, and the Marketplace app to buy and flip stuff
 - v235v (silent): Photos app saves your big moments, Calendar app keeps your dates
+- v235w (silent): Your family and Raj show their real faces when you talk
