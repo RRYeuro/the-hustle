@@ -229,3 +229,9 @@ Chris: "We need crew members we can track kidnap interrogate... they need to run
 3. Homies with their own lives: their own problems, girl, goals and beef. Can blow up, get locked up, switch on you. Checked: Kick it = +8, Look out = $200 for +15.
 4. Loss that lasts: funerals, shirts, memorial on the block, their people, revenge or let it go. Checked: no funerals in the game.
 5. The block remembers: people move out, stores close or open, murals, kids look up to you or fear you.
+
+## Random people can become something (Chris, Dec 28) - part of the Talking upgrade
+- Checked skin288: about 30 people. You can talk (tone), ask what is going on, press, rob. Nothing turns them into a customer, worker, homie or connect.
+- Add: "You smoke?" read first, then ask. Yes = in your phone as a customer with a real name and face. No, not my thing, offended (standing drops), tells somebody, or undercover.
+- Clues before you ask: what they look like, how they act, what others say. Smarts shows more.
+- Same person can also become: worker, lookout, homie, somebody who knows a plug. Depends who they are. Referrals from happy customers. Grown people only, some never buy.
