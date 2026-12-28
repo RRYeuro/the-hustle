@@ -278,3 +278,10 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 
 ## Character scenes (Dec 28) - ART IN (v235za)
 - Service, wall, visit, jumped, meet up and break in for all 6 characters. Made up men use the older masked set, made up women keep the plain look.
+
+## Car licks rebuilt (Chris, Dec 28) - BUILT v236a
+- Walk the street, 3 real cars, watch them, pick how you get in, pay goes by the car, Unc orders, bring a homie.
+
+## The crew gets deep (Chris said okay, Dec 28) - NEXT
+- Everybody gets a voice, a reason they joined, somebody they do not like. Sit down face to face. Plan moves, argue over money, want your spot, split the crew if you play favorites.
+- After: your girl and kids, then endings (last, they use everything).
