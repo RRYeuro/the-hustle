@@ -729,3 +729,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v236g (silent): Faces for 132 people, the kids and 16 ending scenes
 - v236h (silent): Last 9 faces: 4 redone, 5 prison guards
 - v236i (silent): 96 new scenes, DMs are back, ask for a baby
+- v237 WAY OUT (bump, ping): everything from v236a to v236i. What's new in skin303 updated.

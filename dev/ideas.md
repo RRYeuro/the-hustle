@@ -295,3 +295,4 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - Waiting on dev/prompts/All-pictures-left-prompt.txt: 7 images. 1 = last 9 faces, 2 to 7 = 96 remakes of shadow people scenes (order /home/claude/art/scene-order.json). Then bump.
 - BUILT v236i: all 96 scenes in (skin342). DMs back (Social, Contacts, Circle > Family) and you talk your way in. Ask for a baby at 80 (YGfullydrizz, assistantcoachricky)
 - ROBLOX (Chris, Dec 28): asked how it would look. Second game, not a port. "Block Wars": crews, turf, car licks, jobs, no drugs, gambling or dating (Roblox rules). Start small after the bump, only if he says build.
+- ROBLOX money (Chris, Dec 28): sell food like people really do. Lemonade, cold water, hot plates, chips. Make it, set up on your block, serve people. This is the main hustle there, just food, never a code word for drugs.
