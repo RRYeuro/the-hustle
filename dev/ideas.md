@@ -291,3 +291,4 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - BUILT v236e: 14 endings, the way out, where they are now (skin340). Waiting on his yes: RICO and murder harder with the best lawyer
 - BIG PICTURE UPDATE (Chris, Dec 28): waiting on 10 Gemini sheets (dev/prompts/Big-picture-update-prompt.txt, order in /home/claude/art/npc-order.json). 143 people with no face + 16 endings. Round 2 after: remake the old blacked out silhouette event pictures in the current style.
 - BUILT v236f: skills, traits and characters feed girl, kids, crew and the way out (skin272 areas gf, kid, crw, out). RULE: every new feature gets a row there the same day
+- BUILT v236g: 132 people, 8 kid faces, 16 scenes (skin341). Waiting on dev/prompts/Last-9-faces-prompt.txt (Lil Ro, Lil Mo, Lil Man, Lil Jay + 5 guards)
