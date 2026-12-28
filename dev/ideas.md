@@ -286,3 +286,4 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - Everybody gets a voice, a reason they joined, somebody they do not like. Sit down face to face. Plan moves, argue over money, want your spot, split the crew if you play favorites.
 - After: your girl and kids, then endings (last, they use everything).
 - BUILT v236b: crew are people (skin338), crew hold the guns you gave them (YGfullydrizz), rats: cut off or kill (assistantcoachricky)
+- BUILT v236c: use a rat (heat, case, opps) and press their close friend (assistantcoachricky + Chris)
