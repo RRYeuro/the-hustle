@@ -262,3 +262,9 @@ Chris: "We need crew members we can track kidnap interrogate... they need to run
 ## BUILT Dec 28 (v235q to v235v, live): talking upgrade (plugs, texts, in person, random people, calls), Messages clean up, phone app upgrades + Settings, homies with real lives and losing one, being 15 (worker, lookout, Marketplace), Photos, Calendar.
 Still waiting on his pick: home upgrade, regular jobs upgrade, the block remembers you, Music app.
 NEEDS ART (dev/art-prompt-talking.txt): 8 faces (Mom, Granddad, Big sister, Dad for made up characters, Nadia, homie's mom, ride driver, online seller) + 6 scenes.
+
+## Pop up phone (Chris, Dec 28) - show a picture first, then wait for "build"
+- Phone slides up over whatever you are doing, swipe or tap outside to put it away, you never lose your place.
+- Laptop: small phone peeking in the bottom right corner, lights up with a text. P opens and closes it. Phone tab goes away.
+- Real phone: no floating phone (it would cover buttons). The Phone button stays in the bottom bar, but it opens the pop up instead of a page.
+- New text: small preview by the phone, tap to answer right there. Hidden during fights, mini games and popups.
