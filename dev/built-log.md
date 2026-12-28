@@ -712,3 +712,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v235r (silent): Random people can become customers, workers or homies. Kicking it is a real talk, you can sit and talk at home and with Raj, and people call your phone
 - v235s (silent): Phone apps upgraded: Social is a real feed, News has stories and hints, Wallet is only money, new Settings, Maps stays in the phone, call your people, getaway ride
 - v235t (silent): Homies have real lives: goals, trouble, jail, jealousy, beef with each other. You can lose one for good: the service, his mom, the wall on the block, and what you do about it
+- v235u (silent): Being 15 got more to do: put on one friend, get a lookout, and the Marketplace app to buy and flip stuff
