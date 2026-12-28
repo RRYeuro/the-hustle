@@ -46,7 +46,7 @@ const SC=[
  ['Parking garage. Lights are busted.',['Take the stairs three at a time','muscle',62,1],['Down the ramp',null,77,0],['Roll under a truck','smarts',47,9]],
  ['Laundromat, two old ladies inside.',['Out the side door','smarts',62,1],['Run past it',null,77,0],['Fold somebody\'s clothes','talk',46,9]]];
 const SKN={muscle:'Muscle',smarts:'Smarts',talk:'Talk'};
-function footMod(){return (f(()=>is('shade'))?5:0)+(f(()=>hasT('runner'))?6:0)-(f(()=>badKnee())?8:0)-(f(()=>stressed())?4:0)-(f(()=>S.cap>0&&used()/S.cap>.75)?6:0)-(f(()=>S.en!=null&&S.en<=0)?6:0)+(f(()=>crewOk().some(m=>(m.sk.look||0)>=1))?5:0)-(lv()-1)*2+Math.round((1-(typeof copSpd==='number'?copSpd:1))*30)}
+function footMod(){return (f(()=>is('shade'))?5:0)+(f(()=>hasT('runner'))?6:0)-(f(()=>badKnee())?8:0)-(f(()=>stressed())?4:0)-(f(()=>onSp()/onCap()>.75)?6:0)-(f(()=>S.en!=null&&S.en<=0)?6:0)+(f(()=>crewOk().some(m=>(m.sk.look||0)>=1))?5:0)-(lv()-1)*2+Math.round((1-(typeof copSpd==='number'?copSpd:1))*30)}
 function foot(done,o){o=o||{};mgOn=true;const who=window.chaseWho||null;window.chaseWho=null;window.__lkHead=0;window._m39roof=0;const mod=footMod(),N=4,Q=SC.slice().sort(()=>Math.random()-.5).slice(0,N);let i=0,lead=2,note='',over=0;
   const odds=a=>Math.round(cl(a[2]+mod+(a[1]?(((S.sk||{})[a[1]]||3)-3)*3:0),12,94));
   const off=()=>document.removeEventListener('keydown',key,true),key=e=>{if(!/^[1-3]$/.test(e.key)||over||!document.querySelector('[data-f265]'))return;e.preventDefault();e.stopPropagation();go(+e.key-1)};

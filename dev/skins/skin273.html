@@ -5,10 +5,10 @@ const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),f=(k,d)=>{try{return k()}catch(e){re
 /* ---------- what fits on you ---------- */
 const POCK=12,BOOK=112,DUF=560;
 const onYou=()=>Math.round(GOODS.reduce((a,g)=>a+(S.inv[g.id]||0)*g.sp,0)*10)/10,bagName=()=>S.car?'Car trunk':S.duf?'Duffel bag':S.bag?'Bookbag':'Pockets';
-function carryCap(){if(S.car)return Math.max(S.cap,onYou());const b=(S.duf?DUF:S.bag?BOOK:0)*PK('bag',{x_cap:1}).x_cap;return Math.round(POCK+b)}
-const carryRoom=()=>Math.max(0,carryCap()-onYou()),room=()=>Math.max(0,Math.min(S.cap-used(),carryRoom()));
+function carryCap(){const b=(S.duf?DUF:S.bag?BOOK:0)*PK('bag',{x_cap:1}).x_cap;return Math.round(POCK+b+(S.car&&CARS[S.car]?(CARS[S.car].trunk||0)*4:0))}
+const carryRoom=()=>Math.max(0,carryCap()-onYou()),room=carryRoom;
 /* the words for why it does not fit */
-function bagWhy(g,n){const need=onYou()+n*g.sp;if(S.car||need<=carryCap()+.01)return '';const nx=!S.bag&&!S.duf&&need<=POCK+BOOK?'You need a bookbag. The mall has one for $150.':!S.duf?'You need a duffel bag ($600 at the mall) or a car.':'That much needs a car.';return `"Where you gonna put that, your ${S.duf||S.bag?'little bag':'pockets'}?" ${nx}${onYou()>POCK?' Or put what you have in the safe at home first.':''}`}
+function bagWhy(g,n){const need=onYou()+n*g.sp;if(need<=carryCap()+.01)return '';if(S.car)return 'That is more than your trunk and bag can hold. Drop some at home first.';const nx=!S.bag&&!S.duf&&need<=POCK+BOOK?'You need a bookbag. The mall has one for $150.':!S.duf?'You need a duffel bag ($600 at the mall) or a car.':'That much needs a car.';return `"Where you gonna put that, your ${S.duf||S.bag?'little bag':'pockets'}?" ${nx}${onYou()>POCK?' Or put what you have in the safe at home first.':''}`}
 const fits=g=>{const n=carryRoom()/g.sp;return amt(Math.max(0,g.step<1?Math.floor(n*2)/2:Math.floor(n)),g)};
 /* ---------- plugs and young people ---------- */
 const kidAge=()=>{const a=age();return a>0&&a<18},lvl=bi=>PINFO[bi].lvl,trust=bi=>S.trust[bi]||0,P=()=>PK('plg',{x_cap:1,x_rep:1,vouch:0}),moved=()=>Math.round((f(()=>S.st.sold,0)||0)*P().x_rep);
@@ -43,7 +43,7 @@ function stop(){const nm=S.duf?'duffel':'bookbag',od=cl(.32+(((S.sk&&S.sk.talk)|
  $('b273r').onclick=()=>{shut();S.heat=Math.min(100,S.heat+8);chase(ok=>{if(ok){f(()=>L258.crime('evade',10));shut();say('You lost him and you still got the bag.');render()}else bad()})}}
 const went=k=>{if(!S||S.over||S.pr||S.inJail||S.ph||!$('modal').hidden)return;if(Math.random()<stopOdds(k))setTimeout(()=>{if($('modal').hidden&&!S.pr)stop()},250)};
 /* ---------- the mall ---------- */
-const DUFC=600;function buyDuf(){if(S.duf||S.cash<DUFC)return;S.cash-=DUFC;f(()=>cleanCash());S.duf=1;S.cap+=75;say('Bought a duffel bag. +75 stash space, and it fits about 5 pounds.')}
+const DUFC=600;function buyDuf(){if(S.duf||S.cash<DUFC)return;S.cash-=DUFC;f(()=>cleanCash());S.duf=1;S.cap+=75;say('Bought a duffel bag. It fits about 5 pounds.')}
 /* ---------- two guns ---------- */
 const PAIR=['glizzy','switchy'],g1=()=>S.guns||{},GP=()=>PK('gun',{aim:.6,miss:.24,x_dmg:1,heat:0,off:0});
 function fix(){if(!S||!S.twin)return;const g=g1();if(!g[S.twin]&&!(S.vgun||{})[S.twin]&&!(S.armed||[]).includes(S.twin)){S.guns=g;g[S.twin]=1;S.twin=null}}

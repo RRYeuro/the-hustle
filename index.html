@@ -403,7 +403,7 @@ function render(){try{heatSync()}catch(e){}try{wTabBtns()}catch(e){}setTimeout(a
   S.stress=Math.round(S.stress||0);$('stress').textContent=S.stress+(S.stress>=70?' · stressed':'');$('stressb').style.width=S.stress+'%';
   const C=CHARS.find(c=>c.id===S.char);$('who').textContent=C.name;
   $('me').innerHTML=`${PORTRAITS[C.id]?`<img src="${PORTRAITS[C.id]}" alt="${C.name}" style="width:56px;height:56px;border-radius:6px;object-fit:cover;flex:none">`:`<div style="width:56px;height:56px;border-radius:6px;background:#2a2430;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:26px;color:var(--accent);flex:none">${C.name[0]}</div>`}<div class="info"><div class="t" style="font-family:var(--display);font-size:20px;font-weight:400">${C.name}</div><div class="s">${roleOf(C)}</div></div>`;$('rk').textContent=identity();{const ballOn=!!(S.age&&S.age<18&&is('tank')&&!(S.fate||{}).knee),inS=S.school==='in'||S.college==='in'||ballOn,todo=(S.school==='in'||S.college==='in')&&S.classDay!==S.day&&(S.cal?clsWeek():true);$('stab').hidden=!inS;$('stab').innerHTML='🏫 School'+(todo?' <span style="color:var(--blood)">●</span>':'');if(!inS&&tab==='sch')tab='block'}$('rtab').hidden=!S.rapOn;$('htab').hidden=!S.robOn;$('sptab').hidden=!(S.sp&&S.sp.kind);if((tab==='rap'&&!S.rapOn)||(tab==='rob'&&!S.robOn))tab='block';
-  $('stash').textContent=Math.round(used())+'/'+S.cap;safeFix();{const sp=$('stash').parentElement;if(!sp._inv){sp._inv=1;sp.style.cursor='pointer';sp.onclick=invModal;sp.querySelector('.k').textContent='Stash ›'}}
+  $('stash').textContent=Math.round(onSp())+'/'+onCap();safeFix();{const sp=$('stash').parentElement;if(!sp._inv){sp._inv=1;sp.style.cursor='pointer';sp.onclick=invModal;sp.querySelector('.k').textContent='On you ›'}}
   $('hp').textContent=S.hp<=35?S.hp+' · low':S.hp;$('hp').title=S.hp<=35?'Under 35: one bad night and you are in the hospital.':'';$('hp').style.color=S.hp<=35?'var(--blood)':'';$('hpb').style.width=S.hp+'%';$('hpb').style.background=S.hp<=35?'var(--blood)':'var(--money)';
   $('heat').textContent=S.heat;$('heatb').style.width=S.heat+'%';{const hw=$('heatwhy');if(hw)hw.textContent=heatWhyTxt()}
   $('rep').textContent=S.rep;{const M=enMax(),e=S.en==null?M:S.en;$('en').textContent=window.L283?L283.label():'';$('enb').style.width=Math.max(0,Math.min(100,e/M*100))+'%'}
@@ -665,8 +665,8 @@ function paneBiz(){let h=`<div class="s wspan" style="padding:0 2px">Everything 
   if(typeof sportsAgencyHTML==='function')h+=sfn('sportsAgencyHTML');if(typeof socialBizHTML==='function')h+=sfn('socialBizHTML');
   h+=sfn('mdBiz');h+=sfn('scHTML');h+=sfn('legitHTML');return h}
 function paneBag(){const G2=GOODS.filter(g=>S.inv[g.id]>0);let h=`<div class="sec">On you</div>`+(G2.length?G2.map(g=>`<div class="row">${drugPic(g.id,30)}<div class="info"><div class="t">${g.name}</div><div class="s">${amt(S.inv[g.id],g)} (${grade(S.q[g.id],g)})</div></div></div>`).join(''):`<div class="row"><div class="info"><div class="s">Nothing on you right now.</div></div></div>`);
-  h+=`<div class="row"><div class="info"><div class="t">Stash space</div><div class="s">${Math.round(used())} of ${S.cap} used</div></div><button class="btn" data-a="inv">Open inventory</button></div>`;
-  h+=`<div class="sec">Your ride</div><div class="row"><div class="info"><div class="t">${S.car?CARS[S.car].name:'No car'}</div><div class="s">${S.car?`+${CARS[S.car].trunk} stash space`:'Visit the car lot on the Map.'}</div></div></div>`;
+  h+=`<div class="row"><div class="info"><div class="t">Stash space</div><div class="s">${Math.round(onSp())} of ${onCap()} on you · ${Math.round(vUsed())} of ${vaultCap()} at home</div></div><button class="btn" data-a="inv">Open inventory</button></div>`;
+  h+=`<div class="sec">Your ride</div><div class="row"><div class="info"><div class="t">${S.car?CARS[S.car].name:'No car'}</div><div class="s">${S.car?`+${CARS[S.car].trunk*4} trunk space`:'Visit the car lot on the Map.'}</div></div></div>`;
   const fits=Object.keys(S.fits||{street:1}).filter(k=>(S.fits||{street:1})[k]&&FITS[k]);h+=`<div class="sec">Clothes and jewelry</div><div class="row"><div class="info"><div class="t">Wearing: ${(FITS[S.fit||'street']||{}).n||'Street'}</div><div class="s">${fits.length} fit${fits.length===1?'':'s'} owned. Change at the mall.</div></div></div>`;
   const jw=Object.keys(JEWEL).filter(k=>(S.jew||{})[k]);h+=`<div class="row"><div class="info"><div class="t">Jewelry</div><div class="s">${jw.length?jw.map(k=>JEWEL[k].n).join(', '):'None yet.'}</div></div></div>`;
   return h}
@@ -1407,13 +1407,13 @@ function openPlace(id){const P=PLACES.find(p=>p.id===id),bi=placeAt(id);
   if(id==='park')body=row('Hoop at the park','You against somebody from the block. Five spots. Once a day.',b('hoops',S.park===S.day?'Played today':'Play',S.park===S.day||S.cash<100))+row('Shoot dice','Street craps with whoever is out here.',b('dice','Play',S.cash<50))+row('Throw a block party','$2,000. Community +8, heat -6, rep +1. Once a week.',b('bparty',(S.bpDay&&S.bpDay>S.day-7)?'Wait':'$2,000',S.cash<2000||(S.bpDay&&S.bpDay>S.day-7)))+row('Meet people','Friends hang out here.',b('fmeet',S.fmeet===S.day?'Went out today':'Kick it',S.fmeet===S.day||(S.friends||[]).length>=5));
   if(id==='store')body=storeBody(row,b)+row('Rob the register','Quick cash. Clerk might have a bat. Takes 3 hours.',b('lstore',lkLeft('store')?`Lookout ${lkLeft('store')}d`:'Rob it',lkLeft('store')>0,'red'))+row('Grab snacks','Stress −5.',b('snack','$10',S.cash<10));
   if(id==='tire'){close();tab='block';render();setTimeout(()=>{const el=[...document.querySelectorAll('.sec')].find(x=>x.textContent.includes('Gun dealer'));if(el)el.scrollIntoView({behavior:'smooth'})},50);return}
-  if(id==='carlot')body=(S.car?row(`Your ride: ${CARS[S.car].name}`,S.car==='stolen'?'+30 stash space. It runs hot: more heat every day. Trade up to ditch it.':`+${CARS[S.car].trunk} stash space. Trade it in for 60% back.`,'<span class="chip mine">Yours</span>'):S.rob.car?row('Your getaway car','Cops drive slower in every chase. Buy a real car below for stash space.','<span class="chip mine">Owned</span>'):'')+Object.entries(CARS).filter(([ck,C])=>!C.hidden).map(([ck,C])=>{const old=S.car?CARS[S.car]:null,price=Math.max(0,C.cost-(old?Math.round(old.cost*.6):0)),young=gAge()&&gAge()<16;
-      return S.car===ck?'':row(`${carPic(ck,34)} ${C.name}`,`+${C.trunk} stash space${C.rep?`, rep +${C.rep}`:''}. ${C.sub} ${old?` Trade-in knocks off ${money(Math.round(old.cost*.6))}.`:''}${young?' You need to be 16 to buy a car.':''}`,b('buycar:'+ck,money(price),S.cash<price||young))}).join('')+row('Pro Pad','Program keys and steal cars.'+((S.age&&S.age<14)?' 14+.':''),S.pad?'<span class="chip mine">Owned</span>':b('pad','$1,500',S.cash<1500||(S.age&&S.age<14)))+row('Steal a car off the lot','Needs the Pro Pad. Takes 3 hours.'+((S.age&&S.age<14)?' 14+.':''),b('lcar','Do it',!S.pad||(S.age&&S.age<14),'red'));
+  if(id==='carlot')body=(S.car?row(`Your ride: ${CARS[S.car].name}`,S.car==='stolen'?'+120 trunk space. It runs hot: more heat every day. Trade up to ditch it.':`+${CARS[S.car].trunk*4} trunk space. Trade it in for 60% back.`,'<span class="chip mine">Yours</span>'):S.rob.car?row('Your getaway car','Cops drive slower in every chase. Buy a real car below for stash space.','<span class="chip mine">Owned</span>'):'')+Object.entries(CARS).filter(([ck,C])=>!C.hidden).map(([ck,C])=>{const old=S.car?CARS[S.car]:null,price=Math.max(0,C.cost-(old?Math.round(old.cost*.6):0)),young=gAge()&&gAge()<16;
+      return S.car===ck?'':row(`${carPic(ck,34)} ${C.name}`,`+${C.trunk*4} trunk space${C.rep?`, rep +${C.rep}`:''}. ${C.sub} ${old?` Trade-in knocks off ${money(Math.round(old.cost*.6))}.`:''}${young?' You need to be 16 to buy a car.':''}`,b('buycar:'+ck,money(price),S.cash<price||young))}).join('')+row('Pro Pad','Program keys and steal cars.'+((S.age&&S.age<14)?' 14+.':''),S.pad?'<span class="chip mine">Owned</span>':b('pad','$1,500',S.cash<1500||(S.age&&S.age<14)))+row('Steal a car off the lot','Needs the Pro Pad. Takes 3 hours.'+((S.age&&S.age<14)?' 14+.':''),b('lcar','Do it',!S.pad||(S.age&&S.age<14),'red'));
   if(id==='pawn'){const gs=Object.keys(S.guns||{}).filter(k=>!GUNS[k].myth);body=row('Sell a gun','Unc\'s prices, half back.',gs.length?b('pawngun',`Sell ${GUNS[gs[0]].name} for ${money(Math.round(GUNS[gs[0]].cost/2))}`):'<span class="s">No guns to sell</span>')+row('Hit a house nearby','Pawn shop buys whatever you bring back. Takes 3 hours.',b('lhouse','Do it',false,'red'))}
   if(id==='hosp'){const cost=Math.max(0,Math.round((100-S.hp)*25*docMult()));body=row('Get patched up',S.hp>=100?'You at full health.':`Back to 100 health. ${100-S.hp} to heal.`,b('heal',money(cost),S.hp>=100||S.cash<cost))+row('Detox',(S.habit||0)>0?'Get clean. Habit gone, stress −20. You stay the night.':'You clean.',b('detox','$1,000',!(S.habit>0)||S.cash<1000))}
   if(id==='pharm')body=row('Rob the pharmacy','Percs and Xans off the shelf. Big heat. Takes 3 hours.',b('lpharm',lkLeft('pharm')?`Lookout ${lkLeft('pharm')}d`:'Rob it',lkLeft('pharm')>0,'red'));
   if(id==='school')body=(S.cal&&S.school==='in')?row(schoolWeek()?'Go to school this week':'No school right now',`Grades ${S.grades}/100.${schoolWeek()?'':' '+(isWknd()?'It\'s the weekend.':schoolBreak())}`,b('class','Go to school',!schoolWeek())):(S.age&&S.age<18&&S.school==='in')?row('Go to class',`Grades ${S.grades}/100.`,b('class','Go to class')):S.college==='in'?row('Go to class',`Degree ${S.cprog}/100. 3 hours.`,b('class','Go to class')):row('College',S.college==='grad'?'You already graduated.':'Enroll for $3,000 from the Me tab.',b('gome','Open Me tab'));
-  if(id==='mall')body=row('Bookbag','Fits about a pound on you. +25 stash space.',S.bag?'<span class="chip mine">Owned</span>':b('bag','$150',S.cash<150))+row('Duffel bag','Fits about 5 pounds on you. +75 stash space. Cops look at it more.',S.duf?'<span class="chip mine">Owned</span>':b('duf','$600',S.cash<600))+row('Ski mask','Less heat from licks, better heists.',S.rob.mask?'<span class="chip mine">Owned</span>':b('mask','$50',S.cash<50))+Object.entries(FITS).map(([fk,F])=>{const own=(S.fits||{street:1})[fk]||fk==='street',on=(S.fit||'street')===fk,left=fk==='street'?0:Math.max(0,FITLIFE-(S.day-((S.fitB||{})[fk]||S.day)));return row(F.n,F.sub+(own&&fk!=='street'?` Wears out in ${left} day${left===1?'':'s'}.`:fk!=='street'?' Wears out after about 5 weeks.':''),on?'<span class="chip mine">Wearing</span>':own?b('fit:'+fk,'Wear',false,''):b('fit:'+fk,money(F.c),S.cash<F.c))}).join('')+`<div class="s" style="padding:8px 2px 0">${a2i('jewelry',300)}<b>Jewelry</b>: rep for as long as you keep it. Big pieces draw robbers when your heat is up.</div>`+Object.entries(JEWEL).map(([jk,J])=>{const own=(S.jew||{})[jk];return row(J.n,J.sub,own?`<button class="btn" data-pl="jwp:${jk}">Pawn ${money(Math.round(J.c*.6))}</button>`:b('jw:'+jk,money(J.c),S.cash<J.c))}).join('')+(SAFEUP[S.safeLv||0]?row(SAFEUP[S.safeLv||0].n,`${safePic(S.safeLv||0,120)}+${SAFEUP[S.safeLv||0].v} safe space. Stuff in your safe can't get jacked, raided or busted. Safe is at your place.`,b('safeup',money(SAFEUP[S.safeLv||0].c),S.cash<SAFEUP[S.safeLv||0].c)):row('Safe','You own the biggest safe they sell.','<span class="chip mine">Maxed</span>'));
+  if(id==='mall')body=row('Bookbag','Fits about a pound on you.',S.bag?'<span class="chip mine">Owned</span>':b('bag','$150',S.cash<150))+row('Duffel bag','Fits about 5 pounds on you. Cops look at it more.',S.duf?'<span class="chip mine">Owned</span>':b('duf','$600',S.cash<600))+row('Ski mask','Less heat from licks, better heists.',S.rob.mask?'<span class="chip mine">Owned</span>':b('mask','$50',S.cash<50))+Object.entries(FITS).map(([fk,F])=>{const own=(S.fits||{street:1})[fk]||fk==='street',on=(S.fit||'street')===fk,left=fk==='street'?0:Math.max(0,FITLIFE-(S.day-((S.fitB||{})[fk]||S.day)));return row(F.n,F.sub+(own&&fk!=='street'?` Wears out in ${left} day${left===1?'':'s'}.`:fk!=='street'?' Wears out after about 5 weeks.':''),on?'<span class="chip mine">Wearing</span>':own?b('fit:'+fk,'Wear',false,''):b('fit:'+fk,money(F.c),S.cash<F.c))}).join('')+`<div class="s" style="padding:8px 2px 0">${a2i('jewelry',300)}<b>Jewelry</b>: rep for as long as you keep it. Big pieces draw robbers when your heat is up.</div>`+Object.entries(JEWEL).map(([jk,J])=>{const own=(S.jew||{})[jk];return row(J.n,J.sub,own?`<button class="btn" data-pl="jwp:${jk}">Pawn ${money(Math.round(J.c*.6))}</button>`:b('jw:'+jk,money(J.c),S.cash<J.c))}).join('')+(SAFEUP[S.safeLv||0]?row(SAFEUP[S.safeLv||0].n,`${safePic(S.safeLv||0,120)}+${SAFEUP[S.safeLv||0].v} safe space. Stuff in your safe can't get jacked, raided or busted. Safe is at your place.`,b('safeup',money(SAFEUP[S.safeLv||0].c),S.cash<SAFEUP[S.safeLv||0].c)):row('Safe','You own the biggest safe they sell.','<span class="chip mine">Maxed</span>'));
   if(id==='school'&&S.school==='in'&&S.grades>=70)body+=row('Your teachers','They like you. If security checks your bag, they vouch for you: way better odds of walking.','<span class="chip mine">On your side</span>');
   if(id==='lawyer')body=lawBody(row,b);
   if(['gym','rec','stadium','barber'].includes(id))body=wavePlaceBody(id,row,b);
@@ -1441,7 +1441,7 @@ function conAct(k,back){const R=RL();R.cfd=R.cfd||{};R.cd=R.cd||{};
   if(k==='pwant'){const W=pawnWant();if(!(S.guns||{})[W.k])return back();delete S.guns[W.k];S.cash+=W.price;S.pawnW=null;say(`Filled Unc's order for ${money(W.price)}.`);return back()}
 }
 function placeAct(k,id){const back=()=>{render();openPlace(id)};try{if(wavePlaceAct(k,id,back))return}catch(e){console.error('wpa',e)}
-  if(k.startsWith('buycar:')){const ck=k.slice(7),C=CARS[ck],old=S.car?CARS[S.car]:null,price=Math.max(0,C.cost-(old?Math.round(old.cost*.6):0));if(S.cash<price)return;if(needClean(price,'The '+C.name))return;{const c0=cleanCash();S.cash-=price;if(price>=5000)S.clean=Math.max(0,c0-price)}S.cap+=C.trunk-(old?old.trunk:0);S.car=ck;S.rob.car=1;S.rep+=C.rep||0;say(`Bought a ${C.name}. +${C.trunk} stash space.${old?` Traded in the ${old.name}.`:''}`);return back()}
+  if(k.startsWith('buycar:')){const ck=k.slice(7),C=CARS[ck],old=S.car?CARS[S.car]:null,price=Math.max(0,C.cost-(old?Math.round(old.cost*.6):0));if(S.cash<price)return;if(needClean(price,'The '+C.name))return;{const c0=cleanCash();S.cash-=price;if(price>=5000)S.clean=Math.max(0,c0-price)}S.cap+=C.trunk-(old?old.trunk:0);S.car=ck;S.rob.car=1;S.rep+=C.rep||0;say(`Bought a ${C.name}. +${C.trunk*4} trunk space.${old?` Traded in the ${old.name}.`:''}`);return back()}
   if(k==='stor'){return;const c=capCost();if(S.cash<c)return;S.cash-=c;S.cap+=50;S.capBuys=(S.capBuys||0)+1;say(`Rented a storage unit for ${money(c)}. +50 stash space. The next one costs more.`);return back()}
   if(k==='safeup'){const U=SAFEUP[S.safeLv||0];if(!U||S.cash<U.c)return;S.cash-=U.c;S.safeLv=(S.safeLv||0)+1;say(`Bought a ${U.n.toLowerCase()}. +${U.v} safe space.`);return back()}
   if(k==='zsjoin')return spJoin();if(k==='zsbook')return spBook();
@@ -1460,7 +1460,7 @@ function placeAct(k,id){const back=()=>{render();openPlace(id)};try{if(wavePlace
   if(k==='class'){$('modal').hidden=true;return act('class',{dataset:{}})}
   if(k==='gome'){tab='crew';return close()}
   if(k==='duf'){L273.buyDuf();return back()}
-  if(k==='bag'){S.cash-=150;S.bag=1;S.cap+=25;say('Bought a bookbag. +25 stash.');return back()}
+  if(k==='bag'){S.cash-=150;S.bag=1;S.cap+=25;say('Bought a bookbag. It fits about a pound.');return back()}
   if(k==='mask'){S.cash-=50;S.rob.mask=1;say('Copped a ski mask.');return back()}
   if(k==='bparty'){if(S.cash<2000||(S.bpDay&&S.bpDay>S.day-7))return;S.cash-=2000;S.bpDay=S.day;S.comm=Math.min(100,(S.comm??30)+8);S.heat=Math.max(0,S.heat-6);S.rep+=1;addStress(-6);say('Threw a block party. The whole block showed up. Community +8, heat -6, rep +1.');if(ARTX('blockparty')){close();setTimeout(()=>{if($('modal').hidden){modal(`${a2('blockparty',340)}<h2>Block party</h2><p>Grills going, music up, kids running everywhere. The block remembers who did this.</p><div class="btns"><button class="btn go" id="ok">Love it</button></div>`);$('ok').onclick=close}},0);return render()}return back()}
   if(k.startsWith('jw:')){const J=JEWEL[k.slice(3)];if(!J)return;S.jew=S.jew||{};if(S.jew[k.slice(3)]||S.cash<J.c)return;if(needClean(J.c,'The '+J.n.toLowerCase()))return;{const c0=cleanCash();S.cash-=J.c;if(J.c>=5000)S.clean=Math.max(0,c0-J.c)}S.jew[k.slice(3)]=1;S.rep+=J.rep;addStress(-4);say(`Bought the ${J.n.toLowerCase()}. Rep +${J.rep}.`);return back()}
@@ -2612,7 +2612,7 @@ function prRepDay(){if(!(S.prRep>0)||S.pr)return;
     const unk=BLOCKS.map((b,i)=>i).filter(i=>!(S.known||[]).includes(i)&&!(S.burned&&S.burned[i]>S.day));
     if(unk.length&&Math.random()<.6){const i=pick(unk);S.known.push(i);S.trust=S.trust||{};S.trust[i]=Math.max(S.trust[i]||0,12);
       const m=`A man you met inside texted you. He passed your name to ${plugName(i)} on ${BLOCKS[i]}. They know who you are now.`;say(m);wCard('prcall','Word from inside',m,[{l:'Good looking out',f:()=>{}}]);return}
-    const g=pick(GOODS.filter(x=>x.step>=1)),room=Math.floor((S.cap-used())/g.sp),n=Math.min(3,room);
+    const g=pick(GOODS.filter(x=>x.step>=1)),room=Math.floor((onCap()-onSp())/g.sp),n=Math.min(3,room);
     if(n>=1){const each=Math.round(street(g)*.5),cost=each*n;
       wCard('prcall','Word from inside',`A man you met inside texted you. He has ${n} ${g.name} he will move cheap, half the street price: ${money(cost)}.`,[{l:`Take it (${money(cost)})`,dis:S.cash<cost,f:()=>{if(S.cash<cost)return;S.cash-=cost;const h=S.inv[g.id];S.q[g.id]=Math.round(((S.q[g.id]||50)*h+60*n)/(h+n));S.paid[g.id]=Math.round(((S.paid[g.id]||0)*h+each*n)/(h+n));S.inv[g.id]=h+n;say(`Picked up ${n} ${g.name} from your man from inside for ${money(cost)}.`)}},{l:'Pass',f:()=>{}}])}}}
 function paroleCrime(what){if(!S.po||S.pr||S.inJail||S.heat<50)return;poViol(`Cops noticed the ${what}. Parole does not allow that.`)}
@@ -2782,7 +2782,7 @@ function scHTML(){if(!adult()||(S.rep||0)<20)return '';const X=scX();
 function scAct(a,el){const X=scX(),id=el.dataset.g,g=G(id);if(!g)return render();const q=SCQ(g),r=X.raw[id]||0,c=X.cut[id]||0,bag=g.unit==='g'?1:g.unit==='pills'?.1:2;
   if(a==='sc_buy'){const cost=Math.round(g.lo*q*.8);if(S.cash<cost||(X.buyD[id]||-9)>S.day-3)return render();S.cash-=cost;cleanCash();X.raw[id]=r+q;X.buyD[id]=S.day;S.heat=Math.min(100,S.heat+Math.round(2*(GHEAT[id]||1)));say(`Bought a raw batch of ${g.name.toLowerCase()}: ${q} ${g.unit} for ${money(cost)}.`);return render()}
   if(a==='sc_cut'){if(r<=0)return render();if(spendEn(6)===false)return;const n=Math.round(r*1.35);X.cut[id]=c+n;X.raw[id]=0;if(Math.random()<.25)X.bad[id]=1;say(`Cut ${r} ${g.unit} up to ${n}.`);return render()}
-  if(a==='sc_pack'){const tot=r+c;if(tot<=0)return render();const load=GOODS.reduce((t,x)=>t+(S.inv[x.id]||0)*scW(x),0),space=Math.floor((S.cap-load)/scW(g)),n=Math.min(tot,space);if(n<=0){say('No room in your stash. Sell something first.');return render()}
+  if(a==='sc_pack'){const tot=r+c;if(tot<=0)return render();const load=GOODS.reduce((t,x)=>t+(S.inv[x.id]||0)*scW(x),0),space=Math.floor((onCap()-load)/scW(g)),n=Math.min(tot,space);if(n<=0){say('No room in your stash. Sell something first.');return render()}
     const cost=Math.round(n*bag);if(S.cash<cost){say(`You need ${money(cost)} for bags.`);return render()}
     if(spendEn(4)===false)return;S.cash-=cost;cleanCash();const fc=Math.min(c,n),fr=n-fc;X.cut[id]=c-fc;X.raw[id]=r-fr;S.inv[id]=(S.inv[id]||0)+n;
     let m=`Packed ${n} ${g.unit} of ${g.name.toLowerCase()} into your stash.`;if(fc>0&&X.bad[id]){X.bad[id]=0;S.rep=Math.max(0,S.rep-4);S.heat=Math.min(100,S.heat+4);m+=' The cut was too heavy. Customers complained.'}say(m);return render()}
@@ -3085,7 +3085,7 @@ function paneCrew(){
    ${sf(paneSafe)}
    ${sf(shHTML)}
    <div class="sec">Turf and space</div>
-   <div class="row"><div class="info"><div class="t">More stash space</div><div class="s">On foot you carry 250 max. More room comes from cars, safes and a stash house.</div></div></div>
+   <div class="row"><div class="info"><div class="t">More stash space</div><div class="s">A bookbag, a duffel or a car lets you carry more. A bigger place or safe holds more at home.</div></div></div>
    <div class="row"><div class="info"><div class="t">Your turf: ${turf} block${turf===1?'':'s'}</div><div class="s">Each block pays $${300} a day and sells 12% higher</div></div></div>
    ${sf(paneLife)}
    ${sf(paneFakes)}
@@ -3347,7 +3347,7 @@ function wStashModal(i){const w=S.workers[i];if(!w)return;w.stash=w.stash||{};co
   <div class="btns" style="flex-direction:column;align-items:stretch">${GOODS.filter(g=>S.inv[g.id]>0||(w.stash[g.id]||0)>0).map(g=>{const can=Math.min(S.inv[g.id],Math.floor(free/g.sp*(g.step<1?2:1))/(g.step<1?2:1));return `<div class="row" style="padding:6px 10px"><div class="info"><div class="t">${g.name}</div><div class="s">You ${amt(S.inv[g.id],g)} · ${wHer(w)?'her':'him'} ${amt(w.stash[g.id]||0,g)}</div></div><button class="btn go" data-a="wgive" data-i="${i}" data-g="${g.id}" data-m="half" ${can>0?'':'disabled'}>Give half</button><button class="btn go" data-a="wgive" data-i="${i}" data-g="${g.id}" data-m="all" ${can>0?'':'disabled'}>Give all</button><button class="btn" data-a="wtake" data-i="${i}" data-g="${g.id}" ${(w.stash[g.id]||0)>0?'':'disabled'}>Take back</button></div>`}).join('')||'<p class="s">You have nothing to front.</p>'}<button class="btn" id="no">Done</button></div>`);$('no').onclick=()=>{close();render()};$('mcard').querySelectorAll('[data-a]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();act(b.dataset.a,b)})}
 function wGive(i,gid,m){const w=S.workers[i];if(!w)return;const g=G(gid);w.stash=w.stash||{};w.sq=w.sq||{};const free=Math.max(0,wCap(w)-wStashUsed(w));let n=m==='half'?S.inv[gid]/2:S.inv[gid];n=Math.min(n,free/g.sp);n=g.step<1?Math.floor(n*2)/2:Math.floor(n);if(n<=0){say(`${w.name} can't hold any more.`);return wStashModal(i)}
   const old=w.stash[gid]||0;w.sq[gid]=old?Math.round((w.sq[gid]*old+S.q[gid]*n)/(old+n)):S.q[gid];w.stash[gid]=old+n;S.inv[gid]-=n;if(S.inv[gid]<=0){S.inv[gid]=0;S.paid[gid]=0;S.fake[gid]=0}wStashModal(i)}
-function wTake(i,gid){const w=S.workers[i];if(!w||!w.stash||!w.stash[gid])return;const g=G(gid),n=w.stash[gid];if(used()+n*g.sp>S.cap+.01){say("You don't have room to carry that back.");return wStashModal(i)}
+function wTake(i,gid){const w=S.workers[i];if(!w||!w.stash||!w.stash[gid])return;const g=G(gid),n=w.stash[gid];if(onSp()+n*g.sp>onCap()+.01){say("You don't have room to carry that back.");return wStashModal(i)}
   S.inv[gid]+=n;w.stash[gid]=0;wStashModal(i)}
 const wLv=w=>1+((w.sales||0)>=6?1:0)+((w.sales||0)>=18?1:0);
 function trapGoods(t){const w=S.workers.find(x=>x.id===t.w);if(!w)return [];const Hm=(t.mgr&&t.mgr===t.w)?shSt():null;return GOODS.filter(g=>((w.stash&&w.stash[g.id])||0)>0||(Hm&&Hm.own&&(Hm.inv[g.id]||0)>0)||(S.inv[g.id]||0)>0).map(g=>g.id)}
@@ -3453,7 +3453,7 @@ function paneCut(){
 }
 function cutProduct(g,pct,ql){ql=ql==null?1:ql;const real=S.inv[g.id]-S.fake[g.id];let add=real*pct/100;add=g.step<1?Math.floor(add*2)/2:Math.floor(add);
   if(add<=0)return say('Not enough to cut.');
-  if(used()+add*g.sp>S.cap)return say('Not enough stash space to cut that much.');
+  if(onSp()+add*g.sp>onCap())return say('Not enough stash space to cut that much.');
   const cost=Math.round(add*(g.unit==='g'?2:1));if(S.cash<cost)return say(`Need ${money(cost)} for cut.`);
   S.cash-=cost;S.inv[g.id]+=add;S.paid[g.id]=Math.round(S.paid[g.id]*S.inv[g.id]/(S.inv[g.id])*(real/(real+add))+0);
   S.q[g.id]=Math.max(5,Math.round(S.q[g.id]-pct*.6*ql));
@@ -3980,7 +3980,7 @@ const HOMES={
  granny:{name:'Grandma\'s house',rent:150,stash:60,stress:-1,raid:.04,lvl:99,sub:'She left you the house. It\'s quiet now. You pay the light bill and the taxes.'},
  gfplace:{name:'Your partner\'s place',rent:300,stash:60,stress:-3,raid:.03,lvl:99,sub:'Y\'all living together. You split the bills, and coming home to somebody hits different.'},
 };
-function paneSafe(){return `<div class="sec">Stash and safe</div><div class="row" style="flex-wrap:wrap"><div class="info"><div class="t">Inventory</div><div class="s">Stash ${Math.round(used())}/${S.cap} · cash in safe ${money(S.safe||0)} (${money(Math.min(S.safeClean||0,S.safe||0))} clean · ${money(Math.max(0,(S.safe||0)-(S.safeClean||0)))} dirty) · safe is at your place on ${BLOCKS[homeBlock()]}. Use your own product, test it, and lock things up in there.</div></div><div class="btns"><button class="btn go" data-a="inv">Open</button>${(S.age||18)>=16&&(S.safe||0)-(S.safeClean||0)>=1000?'<button class="btn" data-a="safewash">Launder from safe</button>':''}</div></div>`}
+function paneSafe(){return `<div class="sec">Stash and safe</div><div class="row" style="flex-wrap:wrap"><div class="info"><div class="t">Inventory</div><div class="s">On you ${Math.round(onSp())}/${onCap()} · at home ${Math.round(vUsed())}/${vaultCap()} · cash in safe ${money(S.safe||0)} (${money(Math.min(S.safeClean||0,S.safe||0))} clean · ${money(Math.max(0,(S.safe||0)-(S.safeClean||0)))} dirty) · safe is at your place on ${BLOCKS[homeBlock()]}. Use your own product, test it, and lock things up in there.</div></div><div class="btns"><button class="btn go" data-a="inv">Open</button>${(S.age||18)>=16&&(S.safe||0)-(S.safeClean||0)>=1000?'<button class="btn" data-a="safewash">Launder from safe</button>':''}</div></div>`}
 /* ---------- inventory + safe ---------- */
 const vstep=(g,n)=>g.step<1?Math.floor(n*2)/2:Math.floor(n);
 function vt(){return S.vault||(S.vault={n:{},q:{},paid:{}})}
@@ -3988,7 +3988,11 @@ function vUsed(){const n=(S&&S.vault&&S.vault.n)||{};return Math.round(GOODS.red
 const SAFEPICS={2:'art/5c38ae974172.jpg',1:'art/dee775b393d7.jpg',0:'art/4f040efa824e.jpg'};
 const safePic=(i,w)=>SAFEPICS[i]?`<img src="${SAFEPICS[i]}" alt="" style="width:${w}px;height:${w}px;border-radius:6px;object-fit:cover;display:block;margin:6px 0">`:'';
 const SAFEUP=[{n:'Small safe',c:800,v:30},{n:'Floor safe',c:4000,v:80},{n:'Vault room',c:15000,v:200}];
-function vaultCap(){return 60+(HOMES[S.home]||HOMES.couch).stash+SAFEUP.slice(0,S.safeLv||0).reduce((a,u)=>a+u.v,0)}
+function onSp(){return window.L273?L273.onYou():used()}
+function onCap(){return window.L273?L273.carryCap():S.cap}
+/* stash spots, the hidden spot and level rewards hold product at home, not on you */
+function capPlus(){const H=HOMES[S.home]||HOMES.couch;return Math.max(0,(S.cap||0)-100-(H.stash||0)-(S.bag?25:0)-(S.duf?75:0)-(S.car&&CARS[S.car]?CARS[S.car].trunk||0:0))}
+function vaultCap(){return 60+capPlus()+(HOMES[S.home]||HOMES.couch).stash+SAFEUP.slice(0,S.safeLv||0).reduce((a,u)=>a+u.v,0)}
 const VGUNS=3;
 function vPut(id,m){const g=G(id),v=vt(),real=S.inv[id]-S.fake[id];let n=vstep(g,Math.min(m==='half'?real/2:typeof m==='number'?m:real,(vaultCap()-vUsed())/g.sp));
   if(n<=0)return say(vaultCap()-vUsed()<g.sp?'The safe is full.':`Not enough ${g.name} to put up.`);
@@ -4043,11 +4047,11 @@ function invModal(){
   R+=mine.map(k=>`<div class="row" data-t="active" style="padding:6px 12px">${gunPic(k,40)}<div class="info"><div class="t">${gName(k)}</div><div class="s">On you · +${gStr(k)} strength</div></div>${B('gput',k,'','Put in safe',lock||vg.length>=VGUNS)}</div>`).join('')
     +vg.map(k=>`<div class="row" data-t="storage" style="padding:6px 12px">${gunPic(k,40)}<div class="info"><div class="t">${gName(k)}</div><div class="s">In the safe · not counting in fights</div></div>${B('gtake',k,'','Take out',lock)}</div>`).join('')
     +A.map(k=>`<div class="row" data-t="active" style="padding:6px 12px">${gunPic(k,40)}<div class="info"><div class="t">${gName(k)}</div><div class="s">One of your soldiers is holding it</div></div></div>`).join('');
-  const gear=[S.car?`${CARS[S.car].name} (+${CARS[S.car].trunk} space)`:'',S.safeLv?`${SAFEUP[S.safeLv-1].n} (+${SAFEUP.slice(0,S.safeLv).reduce((a,u)=>a+u.v,0)} safe space)`:'',S.bag?'Bookbag (+25 space)':'',S.duf?'Duffel bag (+75 space)':'',S.rob&&S.rob.mask?'Ski mask':'',S.rob&&S.rob.car?'Getaway car':'',S.fx&&S.fx.lawyer?'Lawyer on call':'',S.soldiers?`${S.soldiers} soldier${S.soldiers>1?'s':''}`:'',S.hand&&S.hand.length?`${S.hand.length} card${S.hand.length>1?'s':''} in hand`:''].filter(Boolean);
+  const gear=[S.car?`${CARS[S.car].name} (+${CARS[S.car].trunk*4} space)`:'',S.safeLv?`${SAFEUP[S.safeLv-1].n} (+${SAFEUP.slice(0,S.safeLv).reduce((a,u)=>a+u.v,0)} safe space)`:'',S.bag?'Bookbag (+25 space)':'',S.duf?'Duffel bag (+75 space)':'',S.rob&&S.rob.mask?'Ski mask':'',S.rob&&S.rob.car?'Getaway car':'',S.fx&&S.fx.lawyer?'Lawyer on call':'',S.soldiers?`${S.soldiers} soldier${S.soldiers>1?'s':''}`:'',S.hand&&S.hand.length?`${S.hand.length} card${S.hand.length>1?'s':''} in hand`:''].filter(Boolean);
   R+=`<div class="sec">Gear</div><div class="row"><div class="info"><div class="s">${gear.length?gear.join(' · '):'Nothing yet. The mall has a bookbag and a ski mask.'}</div></div></div>`;
   const note=home?`You're home on ${hb}. The safe is open.`:`<b style="color:var(--blood)">The safe is at your place on ${hb}.</b> You're on ${BLOCKS[S.at]}. Go home to put things in or take them out.`;
   const cb=(lab,u,c)=>{const pc=c>0?Math.min(100,Math.round(u/c*100)):0,col=pc<60?'var(--money)':pc<85?'var(--heat)':'var(--blood)';return `<div class="s" style="display:flex;justify-content:space-between"><span>${lab}</span><span>${Math.round(u)}/${c} (${pc}%)</span></div><div class="bar" style="height:8px;margin-bottom:6px"><i style="width:${pc}%;background:${col}"></i></div>`};
-  modal(`<h2>Inventory</h2><p class="s" style="color:var(--dim)">${HOMES[S.home].name}<br>${note}</p>${cb(`On you · ${L273.bagName()}`,L273.onYou(),L273.carryCap())}${cb('At home · safe',vUsed(),vaultCap())}${cb('Total stash space',used(),S.cap)}${S.car?'':`<p class="s" style="color:var(--dim);margin:2px 0 8px">Your ${L273.bagName().toLowerCase()} ${S.bag||S.duf?'fits':'fit'} ${L273.fits(G('loud'))} more of Weed or ${L273.fits(G('bars'))}.${S.duf?'':S.bag?' A duffel bag fits about 5 pounds.':' A bookbag fits about a pound.'}</p>`}
+  modal(`<h2>Inventory</h2><p class="s" style="color:var(--dim)">${HOMES[S.home].name}<br>${note}</p>${cb(`On you · ${L273.bagName()}`,L273.onYou(),L273.carryCap())}${cb('At home · safe',vUsed(),vaultCap())}${S.car?'':`<p class="s" style="color:var(--dim);margin:2px 0 8px">Your ${L273.bagName().toLowerCase()} ${S.bag||S.duf?'fits':'fit'} ${L273.fits(G('loud'))} more of Weed or ${L273.fits(G('bars'))}.${S.duf?'':S.bag?' A duffel bag fits about 5 pounds.':' A bookbag fits about a pound.'}</p>`}
     <div class="i93tabs">${[['active','Active'],['storage','Storage'],['ship','On the way']].map(([k,l])=>`<button class="btn ${(window.__invT||'active')===k?'go':''}" data-it="${k}">${l}</button>`).join('')}</div><div class="i93sb"><span>Smart Buy: buys never spend your last 15% of cash</span><button class="btn ${S.smartBuy?'go':''}" data-it="sb">${S.smartBuy?'ON':'OFF'}</button></div>
     <div id="invship" style="display:none">${(S.ship||[]).length?(S.ship||[]).map(x=>`<div class="row"><div class="info"><div class="t">${amt(x.n,G(x.g))} ${G(x.g).name}</div><div class="s">From ${x.c} · lands ${x.day<=S.day?'today':dayTxt(x.day)}</div></div></div>`).join(''):'<div class="row"><div class="info"><div class="s">Nothing on the way.</div></div></div>'}${(S.log||[]).filter(l=>/shipment|package|landed|just dropped/i.test(l.t)).slice(0,6).map(l=>`<div class="row"><div class="info"><div class="s">${esc(l.t)}</div></div></div>`).join('')}</div>${S.habit>=6&&ad?'<p class="s" style="color:var(--blood)">You are hooked. Stress climbs every day you do not use. The hospital on Northline can detox you.</p>':''}
     ${window.l92bag?l92bag():''}<div class="invg"><div class="invc">${L}</div><div class="invc">${R}</div></div>
@@ -4128,7 +4132,7 @@ function checkKick(){if(!S.par||S.home!=='family')return;
     say(`${P.name} put your bags on the porch. "Grounding you ain't working. Figure it out." You're staying with your cousin now.`);}}
 function moveIn(k){const wasFam=S.home==='family';S.grounded=0;S.gSeen=0;if(S.home==='couch')S.cousinDeal=0;S.comm=(k==='family'&&S.parOut)?60:30;const X=HOMES[k],old=HOMES[S.home];S.cash-=X.rent;S.cap+=X.stash-old.stash;S.home=k;S.rentDay=S.day+7;
   say(`Moved into the ${X.name.toLowerCase()}.${X.rent?` Paid the first week, ${money(X.rent)}.`:''}`);
-  if(used()>S.cap)say('Your stash is over the limit. Sell some before you can buy more.');
+  if(onSp()>onCap())say('Your stash is over the limit. Sell some before you can buy more.');
   if(wasFam&&k!=='family'&&$('modal').hidden&&!window.FF){modal(`${a2(Math.random()<.5?'moveout':'apt',360)}<h2>On your own</h2><p>You packed up and left. Rules are your own now.</p><div class="btns"><button class="btn go" id="ok">Keep moving</button></div>`);$('ok').onclick=close}}
 function homeDay(){const H=HOMES[S.home];addStress(H.stress);
   if(S.home==='couch'&&S.cousinDeal){if(weekTick()){pullSafeCash(250,'You');if(S.cash>=250){S.cash-=250;say('Paid your cousin $250 for the week.')}else{S.cousinDeal=0;say("Couldn't pay your cousin this week. The deal is off, and the plays stopped coming to you.")}}
@@ -4297,7 +4301,7 @@ function shipRisk(C,g,n){const m=cmode(C);let r=({drop:.01,fly:.04,mail:.06,mule
 function cartItems(){return S.fc&&S.fc.items?S.fc.items:[]}
 function cartSp(){return cartItems().reduce((a,p)=>a+p.n*G(p.g).sp,0)}
 function flyExtra(){return cartItems().length?0:250}
-function shipRoom(g,n){return used()+cartSp()+n*g.sp<=S.cap}
+function shipRoom(g,n){return onSp()+cartSp()+n*g.sp<=onCap()}
 function flyNow(C){const it=cartItems();if(!it.length)return;const rk=Math.max(...it.map(p=>p.risk));it.forEach(p=>connectLand(p));S.fc=null;close();S.fly=1;$('modal').hidden=true;say(`Flew out to meet ${C.name} and came back with it.`);if(Math.random()<rk){say('Airport security pulled you aside.');L285.t(180);return busted()}L285.t(360);checkEnd();render()}
 function flyCancel(C){const it=cartItems();let back=0;it.forEach(p=>{back+=p.cost;if(C.ord&&C.ord[p.g])C.ord[p.g][1]=Math.max(0,C.ord[p.g][1]-p.n);if(C.ordN)C.ordN--});S.cash+=back+(it.length?250:0);S.fc=null;say(`Called off the trip. Refunded ${money(back+(it.length?250:0))}.`);connectOrder(conList().indexOf(C))}
 function connReopen(C){close();const i=conList().indexOf(C);if(i>=0&&C.ordD===S.day&&C.ordN<3)connectOrder(i)}
@@ -4337,7 +4341,7 @@ function connectBuy(C,g,n){const m=cmode(C),pr=connectPrice(g,C),c=Math.round(pr
     if(m==='drop'){connectLand(pk);close();connReopen(C);return}
     S.ship=S.ship||[];pk.day=S.day+2;pk.sent=S.day;S.ship.push(pk);say(`${C.name}: ${amt(n,g)} of ${GRADES[gx][0].toLowerCase()} ${g.name} on the way. ${m==='mail'?'Money sent.':'Mule is moving.'} Lands in 2 days.`);connReopen(C)}
 function connectCustom(i,g){const C=conList()[i||0];if(!C)return;const m=cmode(C),pr=connectPrice(g,C),fly=m==='fly'?flyExtra():0,left=cleft(g,C);
-  const mx=Math.max(0,Math.min(vstep(g,left),vstep(g,Math.floor((conCash(C)-fly)/pr)),vstep(g,(S.cap-used())/g.sp)));
+  const mx=Math.max(0,Math.min(vstep(g,left),vstep(g,Math.floor((conCash(C)-fly)/pr)),vstep(g,(onCap()-onSp())/g.sp)));
   if(!(mx>=g.step)){say('Cannot order any: check cash, stash room and what is left this week.');return connectOrder(i)}
   modal(`<h2>${C.name}: ${g.name}</h2><p class="s" style="color:var(--dim)">${money(pr)} each. Slide it or type the amount.</p>
    <div class="qty"><span id="ci">${pkg(g,mx,46)}</span><input type="range" id="cq" min="${g.step}" max="${mx}" step="${g.step}" value="${mx}"><output id="co2" style="min-width:90px"></output></div>
@@ -4616,7 +4620,7 @@ function frontQty(bi,o){const g=o.g,nm=plugName(bi),rate=o.fm.rate,days=o.fm.day
    <div class="btns"><button class="btn go" id="fok">Take the front</button><button class="btn" id="fbk">Back</button></div>`);
   const q=$('fq'),nn=$('fn'),up=()=>{const n=+q.value,v=Math.round(o.u*n);$('fo').textContent=amt(n,g);$('fv').textContent=money(v);$('fw').textContent=money(Math.round(v*(1+rate)));$('fi').innerHTML=pkg(g,n,46);if(document.activeElement!==nn)nn.value=n};
   q.oninput=up;nn.oninput=()=>{let v=Math.max(g.step,Math.min(mx,+nn.value||g.step));v=Math.round(v/g.step)*g.step;q.value=v;up()};up();$('fbk').onclick=()=>frontAsk(bi);
-  $('fok').onclick=()=>{const n=+q.value,v=Math.round(o.u*n),of=S.offer[bi][g.id],qq=of.fake?of.q:of.real,have=S.inv[g.id];if(n<=0||used()+n*g.sp>S.cap)return;
+  $('fok').onclick=()=>{const n=+q.value,v=Math.round(o.u*n),of=S.offer[bi][g.id],qq=of.fake?of.q:of.real,have=S.inv[g.id];if(n<=0||onSp()+n*g.sp>onCap())return;
     S.q[g.id]=Math.round((S.q[g.id]*(have-S.fake[g.id])+qq*n)/((have-S.fake[g.id])+n));S.paid[g.id]=Math.round((S.paid[g.id]*have+v*(1+rate))/(have+n));S.inv[g.id]+=n;if(of.fake)S.fake[g.id]+=n;
     S.debt=S.debt||[];S.debt.push({bi,princ:v,owe:Math.round(v*(1+rate)),due:S.day+days,ran:0,late:0,g:g.id,n});S.pk[bi]=S.pk[bi]||{};S.pk[bi].fronts=(S.pk[bi].fronts||0)+1;
     say(`${nm} fronted you ${amt(n,g)} of ${g.name}. You owe ${money(Math.round(v*(1+rate)))} in ${days} days.`);close();render()}}
@@ -5046,9 +5050,9 @@ function lick(k){if(proStop())return;if(stuckHome())return;if(L285.full('lick',2
     if(ok){const pay=rnd(1500,4000);S.heat=Math.min(100,S.heat+15);addXP(4);addStress(5);
       const sell=()=>{if(!w4().chop&&window.l77unc)return l77unc(pay);S.cash+=pay;lickDone('Got the whip',`Key programmed, car gone. The chop shop paid ${money(pay)}.`,true)};
       
-      if(S.car){const old=(CARS[S.car]&&CARS[S.car].name)||'your car';modal(`<h2 style="color:var(--money)">Got the whip</h2><p>${window.L298?L298.got():'Key programmed and it started right up.'} You already got ${esc(old)}. Sell this one to the chop shop for <b>${money(pay)}</b>, or ditch ${esc(old)} and keep this one.</p><p class="s" style="color:var(--dim);font-size:13px">A stolen car gives +30 stash space but stays hot. More heat every day you ride it, and the cops take it if you get locked up.</p><div class="btns"><button class="btn go" id="ks">${w4().chop?'Sell it '+money(pay):"Take it to Unc's"}</button><button class="btn green" id="kc">${w4().chop?'Park it at your chop shop':"Park it at Unc's garage"}</button><button class="btn" id="kw">Swap: keep the stolen one</button></div>`);
+      if(S.car){const old=(CARS[S.car]&&CARS[S.car].name)||'your car';modal(`<h2 style="color:var(--money)">Got the whip</h2><p>${window.L298?L298.got():'Key programmed and it started right up.'} You already got ${esc(old)}. Sell this one to the chop shop for <b>${money(pay)}</b>, or ditch ${esc(old)} and keep this one.</p><p class="s" style="color:var(--dim);font-size:13px">A stolen car gives +120 trunk space but stays hot. More heat every day you ride it, and the cops take it if you get locked up.</p><div class="btns"><button class="btn go" id="ks">${w4().chop?'Sell it '+money(pay):"Take it to Unc's"}</button><button class="btn green" id="kc">${w4().chop?'Park it at your chop shop':"Park it at Unc's garage"}</button><button class="btn" id="kw">Swap: keep the stolen one</button></div>`);
         $('ks').onclick=sell;if($('kc'))$('kc').onclick=()=>{const X=w4();X.lot=(X.lot||0)+1;lickDone('Parked it',`You dropped it at ${X.chop?'your chop shop':"Unc's garage"}. ${X.lot} on the lot. Merge two of them into one clean car at the garage.`,true)};$('kw').onclick=()=>{try{S.cap-=((CARS[S.car]&&CARS[S.car].trunk)||0)}catch(e){}S.car='stolen';S.cap+=CARS.stolen.trunk;lickDone('Swapped whips',`You ditched ${old} and kept the stolen one. It runs hot: more heat every day you ride it.`,true)};return}
-      modal(`<h2 style="color:var(--money)">Got the whip</h2><p>${window.L298?L298.got():'Key programmed and it started right up.'} Sell it to the chop shop for <b>${money(pay)}</b>, or keep it.</p><p class="s" style="color:var(--dim);font-size:13px">A stolen car gives +30 stash space but stays hot. More heat every day you ride it, and the cops take it if you get locked up.</p><div class="btns"><button class="btn go" id="ks">${w4().chop?'Sell it '+money(pay):"Take it to Unc's"}</button><button class="btn green" id="kc">${w4().chop?'Park it at your chop shop':"Park it at Unc's garage"}</button><button class="btn" id="kk">Keep it</button></div>`);
+      modal(`<h2 style="color:var(--money)">Got the whip</h2><p>${window.L298?L298.got():'Key programmed and it started right up.'} Sell it to the chop shop for <b>${money(pay)}</b>, or keep it.</p><p class="s" style="color:var(--dim);font-size:13px">A stolen car gives +120 trunk space but stays hot. More heat every day you ride it, and the cops take it if you get locked up.</p><div class="btns"><button class="btn go" id="ks">${w4().chop?'Sell it '+money(pay):"Take it to Unc's"}</button><button class="btn green" id="kc">${w4().chop?'Park it at your chop shop':"Park it at Unc's garage"}</button><button class="btn" id="kk">Keep it</button></div>`);
       $('ks').onclick=sell;if($('kc'))$('kc').onclick=()=>{const X=w4();X.lot=(X.lot||0)+1;lickDone('Parked it',`You dropped it at ${X.chop?'your chop shop':"Unc's garage"}. ${X.lot} on the lot. Merge two of them into one clean car at the garage.`,true)};$('kk').onclick=()=>{S.car='stolen';S.cap+=CARS.stolen.trunk;lickDone('Keeping it','The car is yours now. It runs hot though: more heat every day you ride it.',true)};return}
     S.heat=Math.min(100,S.heat+10);
     modal(`<h2>Car alarm going off</h2><p>The pad didn't take. Somebody called it in.</p><div class="btns"><button class="btn red" id="r">Run</button></div>`);
@@ -6033,7 +6037,7 @@ function footRun(done){
   mgOn=true;const W=320,H=210,GY=170,RX=72,DUR=20000;
   const CHW=window.chaseWho||null;window.chaseWho=null;
   let lives=2,inv=0,gap=55,vy=0,y=0,slide=0,held=0,jh=0,obs=[],spawn=60,t0=performance.now(),last=t0,over=false,flash=0,cleared=0;
-  const heavy=(()=>{try{return S.cap>0&&used()/S.cap>.75}catch(e){return false}})();
+  const heavy=(()=>{try{return onSp()/onCap()>.75}catch(e){return false}})();
   const lowEn=(()=>{try{return S.en!=null&&S.en<=0}catch(e){return false}})();
   const lk=(()=>{try{return crewOk().some(m=>(m.sk.look||0)>=1)}catch(e){return false}})();
   const sp=Math.max(.75,Math.min(1.35,(is('shade')?.85:badKnee()?1.15:1)*(1-(S.sk.smarts-3)*.03)*(stressed()?1.1:1)*(hasT('runner')?.9:1)*copSpd*(heavy?1.12:1)*(lowEn?1.12:1)));
@@ -6224,8 +6228,8 @@ function qtyModal(kind,g,to,bl){if(proStop())return;if(to==='js'&&stuckHome(true
   if(kind==='sell'&&!js&&S.inv[g.id]>0&&pcl<p*g.step*4){modal(`<h2>${plugName(S.at)} is tapped out</h2><p>${plugFem(S.at)?'She':'He'} already spent ${plugFem(S.at)?'her':'his'} money on product today and cannot take any more. Come back tomorrow, or serve the Js.</p><div class="btns"><button class="btn red" id="jj">Serve the Js</button><button class="btn" id="no">Okay</button></div>`);$('jj').onclick=()=>qtyModal(kind,g,'js');$('no').onclick=close;return}
   const U=(kind==='buy'&&window.l34U)?l34U(S.at,g):g.step;const max=kind==='buy'?Math.floor(fl(Math.min((S.smartBuy?S.cash*.85:S.cash)/p,(window.L273?L273.room():S.cap-used())/g.sp,stk,teenCap))/U+1e-9)*U:js?Math.min(S.inv[g.id],fl(jl/p)):Math.min(S.inv[g.id],fl(pcl/p));
   if(js&&max<g.step&&S.inv[g.id]>0){modal(`<h2>The Js are tapped out</h2><p>Nobody on ${BLOCKS[S.at]} got money left today. ${checkDay()?'They already spent their checks.':`Checks hit on the first of the month, ${daysToCheck()} day${daysToCheck()===1?'':'s'} from now.`}</p><div class="btns"><button class="btn go" id="pl">Sell to the plug instead</button><button class="btn" id="no">Cancel</button></div>`);$('pl').onclick=()=>qtyModal(kind,g,'plug');$('no').onclick=close;return}
-  if(max<g.step&&kind==='buy'){const need=Math.round(p*U),spc=U*g.sp,bw=window.L273?L273.bagWhy(g,U):'',free=Math.max(0,S.cap-used()),cashOk=(S.smartBuy?S.cash*.85:S.cash)>=need,spOk=free>=spc,stOk=stk>=U;
-    const why=[];if(!cashOk)why.push(`<b>Money:</b> one ${l34N(U,g)} costs ${money(need)} and you have ${money(S.cash)}.`);if(!spOk)why.push(`<b>Space:</b> one ${l34N(U,g)} needs ${Math.ceil(spc)} stash space and you have ${Math.floor(free)} free. Drop, stash or sell something first.`);if(bw)why.push(`<b>Bag:</b> ${bw}`);if(!stOk)why.push(`<b>Stock:</b> ${plugName(S.at)} only has ${amt(stk,g)} left, not a full ${l34N(U,g)}.`);if(teenCap<U)why.push(`<b>Daily limit:</b> ${L273.why(S.at,g)}`);if(!why.length)why.push(`Can't afford it or hold it right now.`);
+  if(max<g.step&&kind==='buy'){const need=Math.round(p*U),spc=U*g.sp,bw=window.L273?L273.bagWhy(g,U):'',free=Math.max(0,onCap()-onSp()),cashOk=(S.smartBuy?S.cash*.85:S.cash)>=need,spOk=free>=spc,stOk=stk>=U;
+    const why=[];if(!cashOk)why.push(`<b>Money:</b> one ${l34N(U,g)} costs ${money(need)} and you have ${money(S.cash)}.`);if(!spOk)why.push(`<b>Space:</b> one ${l34N(U,g)} takes ${Math.ceil(spc)} space and you got room for ${Math.floor(free)} on you. Drop some at home or sell first.`);if(bw)why.push(`<b>Bag:</b> ${bw}`);if(!stOk)why.push(`<b>Stock:</b> ${plugName(S.at)} only has ${amt(stk,g)} left, not a full ${l34N(U,g)}.`);if(teenCap<U)why.push(`<b>Daily limit:</b> ${L273.why(S.at,g)}`);if(!why.length)why.push(`Can't afford it or hold it right now.`);
     modal(`<h2>Can't buy ${g.name} yet</h2><p>${plugName(S.at)} ${U>g.step?`only sells ${g.name} by the ${l34N(U,g)}`:`sells ${g.name}`}.</p><p class="s" style="line-height:1.5">${why.join('<br>')}</p><div class="btns"><button class="btn go" id="ok">Got it</button></div>`);$('ok').onclick=close;return}
   if(max<g.step){say(kind==='buy'?(U>g.step?`${plugName(S.at)} only sells ${g.name} by the ${l34N(U,g)}. You can't afford one, can't hold one, or ${plugFem(S.at)?'she':'he'} is out. A Low plug sells smaller.`:`Can't afford ${g.name} or your stash is full.`):'Nothing to sell.');$('modal').hidden=true;return render()}
   const talked=S.talked[S.at], known=S.known.includes(S.at), of=S.offer[S.at][g.id], tkey=S.at+g.id;
@@ -6243,7 +6247,7 @@ function qtyModal(kind,g,to,bl){if(proStop())return;if(to==='js'&&stuckHome(true
   const qf=window._qf;window._qf=null;modal(`${qf?`<div style="padding:10px 12px;border-radius:6px;font-weight:700;background:${qf.good?'rgba(80,200,120,.15)':'rgba(220,70,70,.15)'};color:${qf.good?'var(--money)':'var(--blood)'}">${qf.t}</div>`:''}${drugPic(g.id,72).replace('flex:none','align-self:center')}<h2>${kind==='buy'?'Buy':'Sell'} ${g.name}${kind==='buy'&&of.v?`: ${of.v}`:kind==='sell'&&S.vn&&S.vn[g.id]?`: ${S.vn[g.id]}`:''}</h2><p>${js?'The Js pay':`${plugName(S.at)}'s price:`} <b>${money(p)}</b> each${U>g.step?` · sold by the ${l34N(U,g)}: <b>${money(Math.round(p*U*bulk(U,g)))}</b>`:''}${card?` <span class="chip here">${kind==='buy'?'Plug Love −30%':'Hype Day +40%'}</span>`:''}</p>${S.deal&&S.deal.bi===S.at&&S.deal.g===g.id&&S.deal.kind===kind&&!js?`<p style="margin:0;font-weight:700;color:${S.deal.ok?'var(--money)':'var(--blood)'}">${plugName(S.at)}: ${S.deal.line||''} <span style="font-weight:400">${S.deal.ok?'Deal locked in at':'Mad price:'} ${money(S.deal.p)} each for the rest of today.</span></p>`:''}${card?`<p class="s" style="margin:0;color:var(--dim)">${kind==='buy'?'Plug Love':'Hype Day'} only works on this one ${kind}. After that the price goes back to normal.</p>`:''}${gl}
     <div class="qty"><span id="qi">${pkg(g,max,46)}</span><input type="range" id="q" min="${U}" max="${max}" step="${U}" value="${max}"><output id="qo">${amt(max,g)}</output></div><div class="qty"><span class="s" style="color:var(--dim)">Or type it:</span><input type="number" id="qn" min="${U}" max="${max}" step="${U}" value="${max}" inputmode="decimal" style="width:130px;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit"></div>
     <div class="btns">${g.sizes.filter(z=>(z[0]<=max||kind==='buy')&&z[0]>=U&&!(g.id==='phones'&&z[0]>32&&(()=>{try{return PINFO[S.at].lvl!=='Big'}catch(e){return false}})())&&Math.abs(z[0]/U-Math.round(z[0]/U))<1e-6).map(z=>`<button class="btn" data-z="${z[0]}" ${z[0]>max?'disabled':''}>${pkg(g,z[0],24)} ${z[1]}</button>`).join('')}<button class="btn" data-z="${max}">Max</button></div>
-    ${kind==='buy'&&g.sizes.some(z=>z[0]>max)?`<p class="s" style="color:var(--dim);font-size:13px">Can't go bigger right now: ${[[teenCap,window.L273?L273.why(S.at,g).replace(/\.$/,''):''],[fl(S.cash/p),'not enough cash'],[fl((S.cap-used())/g.sp),'stash is full (get a bigger stash in the Me tab)'],[Math.floor(fl(L273.carryRoom()/g.sp)/U+1e-9)*U,`your ${L273.bagName().toLowerCase()} only ${S.bag||S.duf||S.car?'fits':'fit'} ${L273.fits(g)} more (${S.duf?'a car holds more':S.bag?'a duffel at the mall holds more':'the mall sells bags'})`],[stk,`${plugName(S.at)} only got ${amt(stk,g)} on hand`]].filter(x=>x[0]<=max+g.step/2).map(x=>x[1])[0]||'limit reached'}.</p>`:''}
+    ${kind==='buy'&&g.sizes.some(z=>z[0]>max)?`<p class="s" style="color:var(--dim);font-size:13px">Can't go bigger right now: ${[[teenCap,window.L273?L273.why(S.at,g).replace(/\.$/,''):''],[fl(S.cash/p),'not enough cash'],[fl((onCap()-onSp())/g.sp),'you got no room on you (get a bag or a car, or drop some at home)'],[Math.floor(fl(L273.carryRoom()/g.sp)/U+1e-9)*U,`your ${L273.bagName().toLowerCase()} only ${S.bag||S.duf||S.car?'fits':'fit'} ${L273.fits(g)} more (${S.duf?'a car holds more':S.bag?'a duffel at the mall holds more':'the mall sells bags'})`],[stk,`${plugName(S.at)} only got ${amt(stk,g)} on hand`]].filter(x=>x[0]<=max+g.step/2).map(x=>x[1])[0]||'limit reached'}.</p>`:''}
     <p>Total: <b id="qt">${money(kind==='buy'?Math.round(p*max*bulk(max,g)):p*max)}</b> <span id="qb" class="chip mine" ${kind==='buy'&&bulk(max,g)<1?'':'hidden'}>Bulk −${Math.round((1-bulk(max,g))*100)}%</span></p>${kind==='buy'?`<p class="s" style="color:var(--dim);font-size:13px">The more you cop, the cheaper it gets. Zip and up gets a bulk discount.</p>`:''}
     <div class="btns"><button class="btn go" id="ok">${kind==='buy'?'Buy':'Sell'}</button>
     <button class="btn" id="tk" style="${talked||!known||js||S.sk.talk<4?'opacity:.55':''}">${!known?`${plugFem(S.at)?'She':'He'} don't know you yet`:js?'Talk price (plugs only)':S.sk.talk<4?'Talk price (needs Talk 4)':talked?'Already talked today':'Talk price'}</button>
@@ -6392,7 +6396,7 @@ function event(){
   if(S.day>=2&&!S.rapOn&&!S.rapNo&&Math.random()<.07)return lifeOffer('rap',false);
   if(S.day>=2&&!S.robOn&&!S.robNo&&Math.random()<.07)return lifeOffer('rob',false);
   const r=Math.random();
-  if(r<.08){const g=pick(GOODS);const n=pick(g.sizes.slice(0,2))[0];if(used()+n*g.sp<=S.cap){S.inv[g.id]+=n;say(`Found ${amt(n,g)} of ${g.name} somebody left behind.`)}}
+  if(r<.08){const g=pick(GOODS);const n=pick(g.sizes.slice(0,2))[0];if(onSp()+n*g.sp<=onCap()){S.inv[g.id]+=n;say(`Found ${amt(n,g)} of ${g.name} somebody left behind.`)}}
   else if(r<.13){const g=pick(GOODS);S.prices[S.at][g.id]=Math.round(g.hi*rnd(12,15)/10);say(`Nobody got ${g.name} on ${BLOCKS[S.at]}. Prices went up.`)}
 }
 function ambush(c,sc){
@@ -6995,7 +6999,7 @@ function gangCall(){const c=crew(S.gang),d=cdef(c.id),opps=oppOf(c.id),type=opps
     $('n').onclick=()=>no(5,'Respect −5.');
     $('y').onclick=()=>{const cut=rnd(300,700);S.cash+=cut;S.heat=Math.min(100,S.heat+8);c.respect=Math.min(100,c.respect+5);addXP(3);say(`Posted on the block for the ${d.name}. Made ${money(cut)}.`);lickDone('Held it down',`You posted 5 hours for the set. Made ${money(cut)}, respect +5, heat +8.`,true,true)};return}
   const g=pick(GOODS),n=g.unit==='g'?112:g.unit==='pills'?300:8,owe=Math.round(street(g)*n*.6);
-  modal(`<h2 style="color:${d.color}">📱 The ${d.name}</h2><p>"We fronting you a pack: ${amt(n,g)} of ${g.name}. Bring back ${money(owe)} in ${turnsTxt(5)}. Don't come back short."</p><div class="btns"><button class="btn go" id="y" ${used()+n*g.sp<=S.cap?'':'disabled'}>${used()+n*g.sp<=S.cap?'Take the pack':'No room in your stash'}</button><button class="btn" id="n">Nah</button></div>`);
+  modal(`<h2 style="color:${d.color}">📱 The ${d.name}</h2><p>"We fronting you a pack: ${amt(n,g)} of ${g.name}. Bring back ${money(owe)} in ${turnsTxt(5)}. Don't come back short."</p><div class="btns"><button class="btn go" id="y" ${onSp()+n*g.sp<=onCap()?'':'disabled'}>${onSp()+n*g.sp<=onCap()?'Take the pack':'No room in your stash'}</button><button class="btn" id="n">Nah</button></div>`);
   $('n').onclick=()=>no(5,'Respect −5.');
   $('y').onclick=()=>{const realHave=S.inv[g.id]-S.fake[g.id];S.q[g.id]=Math.round((S.q[g.id]*realHave+65*n)/(realHave+n));S.paid[g.id]=Math.round(S.paid[g.id]*S.inv[g.id]/(S.inv[g.id]+n));S.inv[g.id]+=n;S.gHold={c:c.id,owe,due:S.day+5};say(`The ${d.name} fronted you ${amt(n,g)} of ${g.name}. Owe ${money(owe)} by ${dayTxt(S.day+5)}.`);close()}}
 function memberEvent(){const nm=S.myGang.name,r=Math.random();
@@ -7131,7 +7135,7 @@ function ckReport(){try{ckState()}catch(e){}const done=CKL.filter(x=>{try{return
 $('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||b.onclick||!$('mcard').contains(b))return;sfx('tap');try{act(b.dataset.a,b)}catch(err){console.error(err)}});
 $('pane').onclick=e=>{sfx('tap');const pp=e.target.closest('.mapp');if(pp)return openPlace(pp.dataset.p);const m=e.target.closest('.mapb');if(m){if(m.dataset.a==='go')act('go',m);return}const b=e.target.closest('button[data-a]');if(b&&!b.disabled){let ak=null;try{ak=ACTART[b.dataset.a+(b.dataset.k?':'+b.dataset.k:'')]||ACTART[b.dataset.a]||null}catch(_){};const top=S&&S.log&&S.log[0];let pk=null;try{if(b.closest('#pane'))pk=artFor(b)}catch(_){}act(b.dataset.a,b);try{if(pk&&$('modal').hidden)setTimeout(()=>{try{if($('modal').hidden)artPop(pk)}catch(_){}},80)}catch(_){}const nw=S&&S.log&&S.log[0];if(nw&&nw!==top&&$('modal').hidden){if(ak&&ARTX(ak)&&!(ak===_apk&&Date.now()-_apt<2500)){_apk=ak;_apt=Date.now();modal(`${a2(ak,340)}<p>${esc(nw.t)}</p><div class="btns"><button class="btn go" id="apk">OK</button></div>`);$('apk').onclick=close}else toast(nw.t)}}};
 $('retire').onclick=()=>{modal(`${a2('retire',320)}<h2>Retire your career?</h2><p>This ends the run and shows your final score. You cannot undo it.</p><div class="btns"><button class="btn red" id="rok">Retire</button><button class="btn" id="rno">Keep playing</button></div>`);$('rok').onclick=()=>{$('modal').hidden=true;S.over=true;checkEnd()};$('rno').onclick=close};
-const BUILD='v235';const FIX='g';
+const BUILD='v235';const FIX='h';
 const DISCORD_INVITE='https://discord.gg/bVsvWzbGW';const OG_UNTIL=Infinity;
 
 
@@ -7379,13 +7383,13 @@ document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest
  h+=`<div class="f93h">${face?`<img src="${face}" alt="">`:''}<div><b>${esc(nm)}</b><small>${esc(($('rk')||{}).textContent||'')} · Level ${S.lvl||1} · Rep ${S.rep||0}</small></div></div><div class="f93g">`;
  try{const F=FITS[S.fit||'street']||{},fo=Object.keys(S.fits||{street:1}).filter(k=>(S.fits||{street:1})[k]&&FITS[k]).length;h+=T('Fit',esc(F.n||'Street fit'),`${fo} owned · change at the mall`)}catch(er){}
  try{const jw=Object.keys(JEWEL).filter(k=>(S.jew||{})[k]);h+=T('Jewelry',jw.length?esc(jw.map(k=>JEWEL[k].n).join(', ')):'None yet','Chains at the mall build drip')}catch(er){}
- try{h+=T('Ride',S.car?esc(CARS[S.car].name):'No car',S.car?`+${CARS[S.car].trunk} stash space`:'You walk. Car lot is in Move.')}catch(er){}
+ try{h+=T('Ride',S.car?esc(CARS[S.car].name):'No car',S.car?`+${CARS[S.car].trunk*4} trunk space`:'You walk. Car lot is in Move.')}catch(er){}
  try{const gk=Object.keys(S.guns||{}).sort((a,b)=>gStr(b)-gStr(a));h+=T('Gun',gk.length?esc((window.L273&&L273.dual()?[L273.name(L273.dual())].concat(gk.filter(k=>!['glizzy','switchy'].includes(k)).map(k=>GUNS[k].name)):gk.map(k=>GUNS[k].name)).join(', ')):'None',gk.length?'On you':(S.age&&S.age<18?'You are too young for one':'Unc at the tire shop sells them'))}catch(er){}
  try{let hs='';const H0=HOMES[S.home]||{},hn=S.home==='family'?"Family's house":(H0.name||'Home');hs+=`🏠 ${esc(hn)} · ${BLOCKS[homeBlock()]}`;
   (b5().re||[]).forEach(q=>{hs+=`<br>🏘️ ${esc(q.n)} · rent ${money(q.rent)}/wk${q.vac>S.day?' · empty':''}`});try{if(shSt().own)hs+=`<br>🔒 Stash house · ${BLOCKS[homeBlock()]}`}catch(er){}
   h+=`<div class="f93w"><small>Home</small><span style="color:var(--fg)">${hs}</span></div>`}catch(er){}
  try{if(window.l38HTML){const d=l38HTML().replace(/<div class="sec">[^<]*<\/div>/,'').replace(/<div class="row"[^>]*>/,'').replace(/<\/div>$/,'');h+=`<div class="f93w"><small>Drip</small>${d}</div>`}}catch(er){}
- try{h+=`<div class="f93w" style="flex-direction:row;align-items:center"><div style="flex:1"><small style="display:block">On you · ${L273.bagName()}</small><b>${Math.round(L273.onYou())} of ${L273.carryCap()}</b><small style="display:block">Total stash ${Math.round(used())} of ${S.cap}</small></div><button class="btn" data-a="inv">Stash</button></div>`}catch(er){}
+ try{h+=`<div class="f93w" style="flex-direction:row;align-items:center"><div style="flex:1"><small style="display:block">On you · ${L273.bagName()}</small><b>${Math.round(L273.onYou())} of ${L273.carryCap()}</b><small style="display:block">At home ${Math.round(vUsed())} of ${vaultCap()}</small></div><button class="btn" data-a="inv">Stash</button></div>`}catch(er){}
  h+=(window.l110html?l110html():'');h+=`</div><div class="btns" style="margin-top:10px">${window.FM108&&FM108.people().length?'<button class="btn" data-fm108o="1">Your people</button>':''}<button class="btn" data-mclose="1">Close</button></div>`;modal(h)},true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mclose]');if(b){e.preventDefault();e.stopPropagation();close()}},true);
 })();
@@ -7873,7 +7877,7 @@ if(typeof paneBiz!=='function'||typeof nextDay!=='function')return;
 const M=()=>{S.mk=S.mk||{};const m=S.mk;m.g=m.g||{};m.pk=m.pk||{edib:0,wax:0,rock:0};m.ship=m.ship||[];m.learn=m.learn||0;m.mex=m.mex||0;m.disp=m.disp||0;return m};
 const PR={edib:35,wax:80,rock:110},PN={edib:'Edibles',wax:'Wax',rock:'Rock'},PU={edib:' packs',wax:'g',rock:'g'};
 const inbox=(f,t)=>{S.inbox=S.inbox||[];S.inbox.unshift({d:S.day,f,t});S.inbox=S.inbox.slice(0,150)};
-const room=g=>Math.max(0,Math.floor((S.cap-used()-cartSp())/g.sp));
+const room=g=>Math.max(0,Math.floor((onCap()-onSp()-cartSp())/g.sp));
 const slots=()=>{const a=[];if(adult())a.push({k:'home',n:'Closet grow',cost:200,en:5,days:4,y:60,loc:'your closet'});(b5().re||[]).forEach(p=>a.push({k:'p'+p.id,n:p.n+' grow',cost:1500,en:10,days:6,y:400,loc:'your '+p.n.toLowerCase(),prop:1}));return a};
 const hasProp=()=>(b5().re||[]).length>0;
 const canCook=()=>hasProp()||(!!S.home&&!['family','couch','gfplace'].includes(S.home)&&!!HOMES[S.home]);window._canCook=canCook;
@@ -10066,7 +10070,7 @@ window.l67cart=function(bi,goods,priceOf,maxOf,here){
   const sizes=g=>{const m=mxs[g.id];const L=[...new Set(g.sizes.map(z=>z[0]).filter(v=>v<=m))];if(m>=g.step&&!L.includes(m))L.push(m);return L.sort((a,b)=>a-b)};
   const step=(g,d)=>{const L=sizes(g),c=cart[g.id];if(d==='max')cart[g.id]=mxs[g.id];else if(d>0){const nx=L.find(v=>v>c);if(nx!=null)cart[g.id]=nx}else{const pv=[...L].reverse().find(v=>v<c);cart[g.id]=pv!=null?pv:0}draw()};
   const draw=()=>{let T=0,sp=0,bad='';goods.forEach(g=>{const n=cart[g.id],e=$q('q67_'+g.id);if(e){e.textContent=n?amt(n,g):'0';e.classList.toggle('on',n>0)}T+=tot(g);sp+=n*g.sp;if(n>mxs[g.id])bad=bad||`Too much ${g.name}.`});
-    const room=(window.L273?L273.room():S.cap-used());if(T>S.cash)bad=`Need ${money(T)}, you got ${money(S.cash)}.`;else if(sp>room+1e-9)bad=S.cap-used()>room+1?`That does not fit in your ${L273.bagName().toLowerCase()}. Bookbags and duffels are at the mall.`:`Not enough stash space (${Math.floor(room)} left).`;
+    const room=(window.L273?L273.room():S.cap-used());if(T>S.cash)bad=`Need ${money(T)}, you got ${money(S.cash)}.`;else if(sp>room+1e-9)bad=S.car?'That is more than your trunk and bag can hold. Drop some at home first.':`That does not fit in your ${L273.bagName().toLowerCase()}. Bookbags and duffels are at the mall.`;
     const any=goods.some(g=>cart[g.id]>0),f=$q('q67f');
     if(f)f.innerHTML=any?`Total <b>${money(T)}</b> · cash after ${money(Math.max(0,S.cash-T))}${bad?`<div class="bad">${bad}</div>`:''}`:'Pick amounts, then Buy all.';
     const b=$q('q67buy');if(b)b.disabled=!any||!!bad};
@@ -12513,7 +12517,7 @@ function skim(w,amt){const p=pers(w);if(p!=='ambitious'||(w.loyal||0)>=5||Math.r
 function doLT(w,out){const m=mul(w);let col=0;(S.workers||[]).forEach(x=>{if(x.held>0){col+=x.held;x.held=0}});
  if(col>0){const sk=skim(w,col);S.cash+=col-sk;LP('sales',col-sk,'Lieutenant collected',false);const cut=payCut(w,col*.05*m.cut,'Lieutenant cut');out.push(`${w.name} collected ${money(col-sk)} from the workers (cut ${money(cut)})`+(sk&&Math.random()<.5?'. The count looked short.':''))}
  const R=M(),g=R.g&&G(R.g);if(g&&(S.inv[g.id]||0)<R.min){let best=null;(S.known||[]).forEach(bi=>{const o=S.offer&&S.offer[bi]&&S.offer[bi][g.id];if(!o||!o.stock||((S.trust||{})[bi]||0)<30)return;const a0=S.at;S.at=bi;let pr=0;try{pr=plugPrice('buy',g)}catch(e){}S.at=a0;if(pr&&(!best||pr<best.pr))best={bi,pr,o}});
-  if(best){let want=Math.round((R.min*2-(S.inv[g.id]||0))*m.vol);want=Math.max(g.step||1,Math.min(want,best.o.stock));try{const room=S.cap-used();if(g.unit==='g')want=Math.min(want,Math.floor(room/(g.sp||1)))}catch(e){}
+  if(best){let want=Math.round((R.min*2-(S.inv[g.id]||0))*m.vol);want=Math.max(g.step||1,Math.min(want,best.o.stock));try{const room=onCap()-onSp();if(g.unit==='g')want=Math.min(want,Math.floor(room/(g.sp||1)))}catch(e){}
    let pr=best.pr*(m.j==='smooth'?.95:1)*1.08;const cost=Math.round(want*pr);if(want>0&&S.cash>=cost){const c0=cleanCash(),d=Math.max(0,S.cash-c0),fd=Math.min(cost,d),fc=cost-fd;S.cash-=cost;if(fc>0)S.clean=Math.max(0,c0-fc);LP('supply',-fd,'Lieutenant re-up',false);LP('supply',-fc,'Lieutenant re-up',true);
     const have=S.inv[g.id]||0;S.paid[g.id]=Math.round(((S.paid[g.id]||0)*have+pr*want)/(have+want));S.inv[g.id]=have+want;best.o.stock-=want;if(m.j==='hustler')S.heat=Math.min(100,S.heat+1);if(m.p==='wild'&&Math.random()<.1){S.heat=Math.min(100,S.heat+3);out.push(`${w.name} re-upped ${amt(want,g)} of ${g.name} from ${plugName(best.bi)} but got sloppy on the way back (heat +3)`)}else out.push(`${w.name} re-upped ${amt(want,g)} of ${g.name} from ${plugName(best.bi)} for ${money(cost)}`)}}}
 }
@@ -13927,7 +13931,7 @@ function card(k,title,text,opts){window._o250=opts;modal(`${pic(k)}<h2>${title}<
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-o250]');if(!b)return;e.preventDefault();e.stopPropagation();const o=window._o250&&window._o250[+b.dataset.o250];$('modal').hidden=true;try{if(o&&o[1])o[1]()}catch(er){console.error('sk250',er)}try{checkEnd()}catch(er){}render()},true);
 function loseCarried(){GOODS.forEach(g=>{S.inv[g.id]=0;S.paid[g.id]=0;S.fake[g.id]=0;S.q[g.id]=50})}
 function addGood(id,n,q,cost){const g=G(id),h=S.inv[id]||0;S.q[id]=Math.round(((S.q[id]||50)*h+q*n)/(h+n));S.paid[id]=Math.round(((S.paid[id]||0)*h+cost)/(h+n));S.inv[id]=h+n}
-const roomFor=(id,n)=>safe(()=>used()+n*G(id).sp<=S.cap+.01,true);
+const roomFor=(id,n)=>safe(()=>onSp()+n*G(id).sp<=onCap()+.01,true);
 
 /* ---------- 1. tier on the heat bar ---------- */
 const _rn=render;render=function(){const r=_rn.apply(this,arguments);try{if(S&&S.heat!=null){const e=$('heat');if(e){const t=tier();e.innerHTML=`${S.heat} <span style="font-size:.72em;font-weight:700;color:${COLS[t]}">${NAMES[t]}</span>`}moveCheck()}}catch(er){}return r};
@@ -14768,7 +14772,7 @@ function garage(){const R=S.rb261,h=have();
 function pickBody(){const n=Math.min(MODEL.length,2+lv());box('What comes out?','<p>Bigger names sell for more, and get looked at more.</p>',MODEL.slice(0,n).map(k=>({l:E(CARS[k].name),s:`Clean ones sell around ${money(Math.round(CARS[k].cost*.6))}`,f:()=>pickShop(k)})).concat([{l:'Back',f:garage}]),'Two into one')}
 function pickShop(k){box('Who does the work?',`<p>${E(CARS[k].name)}. You will not know how good it is until somebody checks it.</p>`,SHOP().map(p=>{const c=Math.max(800,Math.round(p.c*CARS[k].cost/100)*100);return{l:`${p.im?pf(p.im,40):''}<span>${E(p.n)}</span>`,s:`${money(c)} · ${when(wk(p.d))}. ${p.s}`,dis:S.cash<c,f:()=>{S.cash-=c;cc();let n=2;const t=Math.min(n,lot());w4().lot=lot()-t;n-=t;if(n)loseCar();S.rb261={k,q:p.q[0]+Math.random()*(p.q[1]-p.q[0]),d:S.day+wk(p.d),by:p.n};Q.crime('title',4);say(`${p.n} is turning two cars into one ${CARS[k].name}. Ready in ${when(wk(p.d))}.`);shut()}}}).concat([{l:'Back',f:pickBody}]),'Two into one')}
 const hint=q=>q>=.85?'You cannot tell. Nobody could.':q>=.65?'It looks right. One door closes a little heavy.':'The paint is two shades if you know where to look.';
-function ready(){const R=S.rb261,p=Math.round(CARS[R.k].cost*(.3+R.q*.5)/100)*100;box(`Your ${E(CARS[R.k].name)} is ready`,`<p>${hint(R.q)}</p>`,[{l:'Sell it',s:`${money(p)} clean. The buyer runs the title`,c:'go',f:()=>sell(p)},{l:S.car?`Drive it and leave the ${E((CARS[S.car]||{}).name||'old one')}`:'Drive it',s:`+${CARS[R.k].trunk} space. Checked now and then once the car theft unit is on you`,f:()=>{const r=S.rb261;if(S.car)loseCar();S.car=r.k;S.cap+=CARS[r.k].trunk;S.rb261=r;r.on=1;say(`You are riding a ${CARS[r.k].name} with a rebuilt title.`);shut()}},{l:'Leave it on the lot for now',f:shut}],'Two into one')}
+function ready(){const R=S.rb261,p=Math.round(CARS[R.k].cost*(.3+R.q*.5)/100)*100;box(`Your ${E(CARS[R.k].name)} is ready`,`<p>${hint(R.q)}</p>`,[{l:'Sell it',s:`${money(p)} clean. The buyer runs the title`,c:'go',f:()=>sell(p)},{l:S.car?`Drive it and leave the ${E((CARS[S.car]||{}).name||'old one')}`:'Drive it',s:`+${CARS[R.k].trunk*4} space. Checked now and then once the car theft unit is on you`,f:()=>{const r=S.rb261;if(S.car)loseCar();S.car=r.k;S.cap+=CARS[r.k].trunk;S.rb261=r;r.on=1;say(`You are riding a ${CARS[r.k].name} with a rebuilt title.`);shut()}},{l:'Leave it on the lot for now',f:shut}],'Two into one')}
 function sell(p){const R=S.rb261,bad=cl((1-R.q)*(.25+lv()*.12),.01,.7);S.rb261=null;if(ch(bad)){Q.crime('title',40,{why:'A buyer whose title check came back wrong'});hot(10);const g=Math.round(p*.35);S.cash+=g;S.clean=(S.clean||0)+0;say(`The title check came back wrong. You took ${money(g)} from somebody who does not ask, but the buyer called it in.`)}else{S.cash+=p;S.clean=(S.clean||0)+p;try{legit&&0}catch(e){}addXP(8);say(`Sold it for ${money(p)}, clean money and a signed title.`)}cc();shut()}
 /* ---------- your stolo ---------- */
 function stolo(){const t=T(),kid=age()<16,done=t.joy===S.day;box('Your stolo',`<p>${kid?'You can barely see over the wheel, but it is yours tonight.':'Free car. Hot car. Use it before somebody notices.'}</p>`,[
@@ -15170,7 +15174,7 @@ const SC=[
  ['Parking garage. Lights are busted.',['Take the stairs three at a time','muscle',62,1],['Down the ramp',null,77,0],['Roll under a truck','smarts',47,9]],
  ['Laundromat, two old ladies inside.',['Out the side door','smarts',62,1],['Run past it',null,77,0],['Fold somebody\'s clothes','talk',46,9]]];
 const SKN={muscle:'Muscle',smarts:'Smarts',talk:'Talk'};
-function footMod(){return (f(()=>is('shade'))?5:0)+(f(()=>hasT('runner'))?6:0)-(f(()=>badKnee())?8:0)-(f(()=>stressed())?4:0)-(f(()=>S.cap>0&&used()/S.cap>.75)?6:0)-(f(()=>S.en!=null&&S.en<=0)?6:0)+(f(()=>crewOk().some(m=>(m.sk.look||0)>=1))?5:0)-(lv()-1)*2+Math.round((1-(typeof copSpd==='number'?copSpd:1))*30)}
+function footMod(){return (f(()=>is('shade'))?5:0)+(f(()=>hasT('runner'))?6:0)-(f(()=>badKnee())?8:0)-(f(()=>stressed())?4:0)-(f(()=>onSp()/onCap()>.75)?6:0)-(f(()=>S.en!=null&&S.en<=0)?6:0)+(f(()=>crewOk().some(m=>(m.sk.look||0)>=1))?5:0)-(lv()-1)*2+Math.round((1-(typeof copSpd==='number'?copSpd:1))*30)}
 function foot(done,o){o=o||{};mgOn=true;const who=window.chaseWho||null;window.chaseWho=null;window.__lkHead=0;window._m39roof=0;const mod=footMod(),N=4,Q=SC.slice().sort(()=>Math.random()-.5).slice(0,N);let i=0,lead=2,note='',over=0;
   const odds=a=>Math.round(cl(a[2]+mod+(a[1]?(((S.sk||{})[a[1]]||3)-3)*3:0),12,94));
   const off=()=>document.removeEventListener('keydown',key,true),key=e=>{if(!/^[1-3]$/.test(e.key)||over||!document.querySelector('[data-f265]'))return;e.preventDefault();e.stopPropagation();go(+e.key-1)};
@@ -15224,7 +15228,7 @@ const GOAL=[{k:'bus',i:'🚌',n:'Make the last bus',s:t=>`It pulls off in ${t} s
 const TW=[{k:'cut',n:'They got somebody at the spot first. New spot.'},{k:'more',n:'Two more just jumped out of a car up ahead.'},{k:'out',n:'The street lights just went out. They see half as far.'},{k:'none'}];
 let lastG='',lastT='';
 function play(done,o){o=o||{};mgOn=true;const who=o.who,C=city(),h=o.th,goal=o.goal,IMG=paint(C,h),lv=o.lv,sk=k=>(S.sk&&S.sk[k])||3,tw=pk(TW.filter(t=>!(t.k==='cut'&&goal.k==='ride')));
-  const slow=1-(f(()=>S.cap>0&&used()/S.cap>.75)*.07)-(f(()=>badKnee())*.05)-(f(()=>stressed())*.03),VM=136*slow*(f(()=>hasT('runner'))?1.06:1)*(f(()=>is('shade'))?1.03:1),HOP=.44+(sk('muscle')-3)*.045-(f(()=>badKnee())*.1),CV=[0,122,126,131,136,141][lv]*Math.sqrt(o.cs||1)*(who?.97:1)*(S.diff==='hard'?1.04:S.diff==='easy'?.95:1),look=f(()=>crewOk().some(m=>(m.sk.look||0)>=1));
+  const slow=1-(f(()=>onSp()/onCap()>.75)*.07)-(f(()=>badKnee())*.05)-(f(()=>stressed())*.03),VM=136*slow*(f(()=>hasT('runner'))?1.06:1)*(f(()=>is('shade'))?1.03:1),HOP=.44+(sk('muscle')-3)*.045-(f(()=>badKnee())*.1),CV=[0,122,126,131,136,141][lv]*Math.sqrt(o.cs||1)*(who?.97:1)*(S.diff==='hard'?1.04:S.diff==='easy'?.95:1),look=f(()=>crewOk().some(m=>(m.sk.look||0)>=1));
   let W=360,H=430;modal(`<h2>${E(goal.n)}</h2><div class="hud266"><span id="g266"></span><span id="l266"></span></div><div style="position:relative"><canvas id="cv" style="width:100%;border-radius:10px;touch-action:none;display:block"></canvas><button class="btn go" id="bst266" data-o265="b" style="position:absolute;right:10px;bottom:10px;min-width:84px;min-height:54px;opacity:.82;touch-action:none"></button></div><p id="cs" style="text-align:center;margin:6px 0 0;min-height:22px"></p>`);
   const cv=$('cv'),x=cv.getContext('2d');{const w=cv.clientWidth||340;W=cl(w,280,620);H=cl(Math.min(innerHeight-(innerHeight<=500?104:215),W*1.25),innerHeight<=500?170:260,460);cv.style.height=H+'px';cv.width=W*2;cv.height=H*2}
   const cor=[[1,1],[G-2,1],[1,G-2],[G-2,G-2]],s0=ri(0,3),me={x:cor[s0][0]*T,y:cor[s0][1]*T,a:0,st:0,hop:0},Z={C,me,cops:[],t:0,over:0,grab:2+(sk('muscle')>=6?1:0),burst:3+(f(()=>hasT('runner')))-(f(()=>S.en!=null&&S.en<=0)),bt:0,inv:0,seen:1,lost:0,note:null,goal,lv,in:{x:0,y:0},lk:null,dark:0,theme:h.k,tw:tw.k,dogs:C.dogs.map(d=>({...d,hx:d.x,hy:d.y,a:0,st:0,b:0})),cans:C.cans.map(c=>({...c,d:0,a:0}))};window._z266=Z;
@@ -15743,10 +15747,10 @@ const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),f=(k,d)=>{try{return k()}catch(e){re
 /* ---------- what fits on you ---------- */
 const POCK=12,BOOK=112,DUF=560;
 const onYou=()=>Math.round(GOODS.reduce((a,g)=>a+(S.inv[g.id]||0)*g.sp,0)*10)/10,bagName=()=>S.car?'Car trunk':S.duf?'Duffel bag':S.bag?'Bookbag':'Pockets';
-function carryCap(){if(S.car)return Math.max(S.cap,onYou());const b=(S.duf?DUF:S.bag?BOOK:0)*PK('bag',{x_cap:1}).x_cap;return Math.round(POCK+b)}
-const carryRoom=()=>Math.max(0,carryCap()-onYou()),room=()=>Math.max(0,Math.min(S.cap-used(),carryRoom()));
+function carryCap(){const b=(S.duf?DUF:S.bag?BOOK:0)*PK('bag',{x_cap:1}).x_cap;return Math.round(POCK+b+(S.car&&CARS[S.car]?(CARS[S.car].trunk||0)*4:0))}
+const carryRoom=()=>Math.max(0,carryCap()-onYou()),room=carryRoom;
 /* the words for why it does not fit */
-function bagWhy(g,n){const need=onYou()+n*g.sp;if(S.car||need<=carryCap()+.01)return '';const nx=!S.bag&&!S.duf&&need<=POCK+BOOK?'You need a bookbag. The mall has one for $150.':!S.duf?'You need a duffel bag ($600 at the mall) or a car.':'That much needs a car.';return `"Where you gonna put that, your ${S.duf||S.bag?'little bag':'pockets'}?" ${nx}${onYou()>POCK?' Or put what you have in the safe at home first.':''}`}
+function bagWhy(g,n){const need=onYou()+n*g.sp;if(need<=carryCap()+.01)return '';if(S.car)return 'That is more than your trunk and bag can hold. Drop some at home first.';const nx=!S.bag&&!S.duf&&need<=POCK+BOOK?'You need a bookbag. The mall has one for $150.':!S.duf?'You need a duffel bag ($600 at the mall) or a car.':'That much needs a car.';return `"Where you gonna put that, your ${S.duf||S.bag?'little bag':'pockets'}?" ${nx}${onYou()>POCK?' Or put what you have in the safe at home first.':''}`}
 const fits=g=>{const n=carryRoom()/g.sp;return amt(Math.max(0,g.step<1?Math.floor(n*2)/2:Math.floor(n)),g)};
 /* ---------- plugs and young people ---------- */
 const kidAge=()=>{const a=age();return a>0&&a<18},lvl=bi=>PINFO[bi].lvl,trust=bi=>S.trust[bi]||0,P=()=>PK('plg',{x_cap:1,x_rep:1,vouch:0}),moved=()=>Math.round((f(()=>S.st.sold,0)||0)*P().x_rep);
@@ -15781,7 +15785,7 @@ function stop(){const nm=S.duf?'duffel':'bookbag',od=cl(.32+(((S.sk&&S.sk.talk)|
  $('b273r').onclick=()=>{shut();S.heat=Math.min(100,S.heat+8);chase(ok=>{if(ok){f(()=>L258.crime('evade',10));shut();say('You lost him and you still got the bag.');render()}else bad()})}}
 const went=k=>{if(!S||S.over||S.pr||S.inJail||S.ph||!$('modal').hidden)return;if(Math.random()<stopOdds(k))setTimeout(()=>{if($('modal').hidden&&!S.pr)stop()},250)};
 /* ---------- the mall ---------- */
-const DUFC=600;function buyDuf(){if(S.duf||S.cash<DUFC)return;S.cash-=DUFC;f(()=>cleanCash());S.duf=1;S.cap+=75;say('Bought a duffel bag. +75 stash space, and it fits about 5 pounds.')}
+const DUFC=600;function buyDuf(){if(S.duf||S.cash<DUFC)return;S.cash-=DUFC;f(()=>cleanCash());S.duf=1;S.cap+=75;say('Bought a duffel bag. It fits about 5 pounds.')}
 /* ---------- two guns ---------- */
 const PAIR=['glizzy','switchy'],g1=()=>S.guns||{},GP=()=>PK('gun',{aim:.6,miss:.24,x_dmg:1,heat:0,off:0});
 function fix(){if(!S||!S.twin)return;const g=g1();if(!g[S.twin]&&!(S.vgun||{})[S.twin]&&!(S.armed||[]).includes(S.twin)){S.guns=g;g[S.twin]=1;S.twin=null}}
@@ -17771,13 +17775,13 @@ function draw(){const d=$('g298');if(!d)return;const g=X(),y=d.scrollTop,n=g.st.
  if(V.pg==='home'){h=hd('The garage',chop?'Your chop shop':"Behind Unc's tire shop",CK());
   const rc=S.car==='stolen'?S.rd298:M()?S.rb261:null;h+=`<h3>Riding now <small>${window.L300?L300.city():''}</small></h3>`;h+=rc?`<div class="rd">${pic(rc)}<div><b>${Cap(full(rc))}</b><small>${M()?`Merged, ${grd(rc.q).toLowerCase()} work. ${rideTxt(rc.q)}`:`Stolo. ${hotTxt(rc)}. Heat goes up every day and every trip, and the longer you ride it the easier it is to spot.`}</small></div><button class="btn" data-g298="park">Park it</button></div>`:`<div class="em">${S.car&&CARS[S.car]?`Your own ${nmc(S.car)}. Take something out and it stays home.`:'You are walking. Take something out.'}</div>`;
   if(g.bd){const b=g.bd,l=b.d-S.day;h+=`<h3>On the lift</h3><div class="rd">${pic({k:b.k,c:b.a||b.c},b.b)}<div><b>${Cap(b.c)} ${nmc(b.k)}</b><small>${l>0?`${b.by} has it. ${f(()=>turnsTxt(l),l+' days')} left.`:`${b.by} is done with it.`}</small></div><button class="btn go" data-g298="pick" ${l>0?'disabled':''}>${l>0?'Not yet':'Go see it'}</button></div>`}
-  h+=`<h3>Merged <small>${g.mg.length?'Tap one to take it out or sell it':'Clean title. Cops leave it alone.'}</small></h3>`+(g.mg.length?`<div class="gr">${g.mg.map((c,i)=>`<button type="button" class="cc ${V.sel[0]==='m'+i?'on':''}" data-n="✓" data-g298="m:${i}">${pic(c)}<b>${Cap(full(c))}</b><small>${grd(c.q)} work · +${CARS[c.k].trunk} space</small></button>`).join('')}</div>`:`<div class="em">Put two stolos together and you get one car with a clean title. You can drive it from 14, it does not build heat, and cops mostly look past it.</div>`);
+  h+=`<h3>Merged <small>${g.mg.length?'Tap one to take it out or sell it':'Clean title. Cops leave it alone.'}</small></h3>`+(g.mg.length?`<div class="gr">${g.mg.map((c,i)=>`<button type="button" class="cc ${V.sel[0]==='m'+i?'on':''}" data-n="✓" data-g298="m:${i}">${pic(c)}<b>${Cap(full(c))}</b><small>${grd(c.q)} work · +${CARS[c.k].trunk*4} space</small></button>`).join('')}</div>`:`<div class="em">Put two stolos together and you get one car with a clean title. You can drive it from 14, it does not build heat, and cops mostly look past it.</div>`);
   h+=`<h3>Stolos <small>${n?n>1?'Tap two to merge them':'One more and you can merge them':''}</small></h3>`+(n?`<div class="gr">${g.st.map((c,i)=>{const q=V.sel.indexOf('s'+i);return `<button type="button" class="cc ${q>=0?'on':''}" data-n="${q+1}" data-g298="s:${i}">${pic(c)}<b>${Cap(full(c))}</b><small>${hotTxt(c)}${!c.cold&&window.L300?L300.crack()?' · crackdown on':` · cold in ${S.cal?L300.left(c)>1?'about a week':'a few days':L300.left(c)+(L300.left(c)===1?' day':' days')}`:''}</small></button>`}).join('')}</div>`:`<div class="em">Nothing parked here. Look for a <b>Car lick</b> on the map, then tap <b>Park it</b> after you strike it.</div>`);
   const s=V.sel;if(s.length===2)bar=`<p>${Cap(full(g.st[+s[0].slice(1)]))} + ${full(g.st[+s[1].slice(1)])}</p><button class="btn go" data-g298="merge" ${g.bd?'disabled':''}>${g.bd?'The lift is taken':'Merge these two'}</button>`;
   else if(s.length&&s[0][0]==='s'){bar=`<button class="btn go" data-g298="out">Take it out</button>${chop?'':`<button class="btn" data-g298="unc">Sell it to Unc</button>`}${window.L300?`<button class="btn" data-g298="chop">Chop it, up to ${money(L300.parts(g.st[+s[0].slice(1)]))}</button>`:''}<p>or tap another one to merge</p>`}
   else if(s.length){const c=g.mg[+s[0].slice(1)];bar=`<button class="btn go" data-g298="out">Take it out</button><button class="btn" data-g298="sell">Sell it, ${money(worth(c))} clean</button>`}}
  else{const A=g.st[V.i[0]],B=g.st[V.i[1]],K=V.keep?B:A;if(!V.col)V.col=K.c;h=hd('Two into one',`${Cap(full(A))} and ${full(B)}`,`<button class="btn" data-g298="back">Back</button>`);
-  h+=`<div class="tw"><div>${pic(A)}</div><i>+</i><div>${pic(B)}</div></div><h3>Which body do you keep?</h3><div class="gr">${[A,B].map((c,i)=>`<button type="button" class="cc ${V.keep===i?'on':''}" data-n="✓" data-g298="keep:${i}"><b>${nmc(c.k)}</b><small>+${CARS[c.k].trunk} space · worth up to ${money(Math.round(CARS[c.k].cost*.7*(age()<16?.5:1)/100)*100)}</small></button>`).join('')}</div>
+  h+=`<div class="tw"><div>${pic(A)}</div><i>+</i><div>${pic(B)}</div></div><h3>Which body do you keep?</h3><div class="gr">${[A,B].map((c,i)=>`<button type="button" class="cc ${V.keep===i?'on':''}" data-n="✓" data-g298="keep:${i}"><b>${nmc(c.k)}</b><small>+${CARS[c.k].trunk*4} space · worth up to ${money(Math.round(CARS[c.k].cost*.7*(age()<16?.5:1)/100)*100)}</small></button>`).join('')}</div>
   <h3>Paint it <small>${Cap(V.col)}</small></h3><div class="sw">${CN.map(c=>`<button type="button" class="${V.col===c?'on':''}" style="background:${COL[c]}" data-g298="col:${c}" aria-label="${c}"></button>`).join('')}</div><div style="max-width:300px;margin:12px auto 0">${pic({k:K.k,c:V.col})}</div><h3>Who does the work?</h3>`;
   h+=SHOP(K.k).map(p=>`<div class="wk"><div><b>${p.n}</b><small>${p.s}</small></div><button class="btn ${p.k==='me'?'go':''}" data-g298="do:${p.k}" ${S.cash<p.c?'disabled':''}>${money(p.c)}</button></div>`).join('')}
  d.innerHTML=`<div class="in">${h}</div>${bar?`<div class="bar">${bar}</div>`:''}`;d.scrollTop=y;paint();const F=d.querySelectorAll('.in button');if(V.kb&&F[cur])F[cur].focus({preventScroll:false})}
@@ -18946,4 +18950,82 @@ try{Object.keys(NM).forEach(k=>Object.defineProperty(CROUTE,k,{value:{n:NM[k],sk
 /* a job nobody knows how to finish just ends */
 const _c=cmResolve;cmResolve=function(m){const k=m&&m.busy;try{return _c.apply(this,arguments)}catch(e){if(m&&k){m.busy=null;m.last=S.day;say(`${m.name} is back.`)}}};
 const st=document.createElement('style');st.textContent='@media(max-width:900px){.totop{display:none!important}.tabs #phtab{display:flex!important;flex-direction:column!important}}';document.head.appendChild(st);
+})();</script><script id="skin316js">(()=>{'use strict';
+/* 316: clean Block. One card for what is on you, small tiles for the rest, quiet sidebar, 5 tabs + More */
+const st=document.createElement('style');st.textContent=`
+#pane.c316{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+#pane.c316>*{grid-column:1/-1;margin:0!important}
+#pane.c316>.x316{display:none!important}
+#pane.c316>.w288>span{display:none}
+#pane.c316>.w288 button{background:none!important;border:0!important;box-shadow:none!important;padding:2px!important}
+#pane.c316>.w288 small{opacity:.75}
+#pane.c316>.sec{margin-top:4px!important}
+#pane.c316>.row{border:0!important;box-shadow:none!important;background:rgba(255,255,255,.05)!important;border-radius:14px!important}
+#pane.c316>.k316{grid-column:auto;position:relative;padding:10px!important;min-height:58px;gap:10px;display:flex;align-items:center;flex-wrap:nowrap}
+#pane.c316>.k316 .ic302{width:38px!important;height:38px!important;min-width:38px;border-radius:10px;margin:0!important}
+#pane.c316>.k316 .info{min-width:0;flex:1}
+#pane.c316>.k316 .t{font-size:14px;line-height:1.2}
+#pane.c316>.k316 .s,#pane.c316>.k316 .s.cl302{display:none!important}
+#pane.c316>.k316 .l316{font-size:12px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pane.c316>.k316>.btn{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0}
+#pane.c316>.k316:active{background:rgba(255,255,255,.12)!important}
+#pane.c316>.k316:has(.btn:focus-visible){outline:2px solid var(--accent)}
+#mission{display:none!important}
+/* the same calm look on every page */
+#pane .row{border-color:transparent!important;box-shadow:none!important;background:rgba(255,255,255,.05)!important;border-radius:14px!important}
+#moreSheet .mbox button{border-color:transparent!important;background:none!important;box-shadow:none!important}
+@media(min-width:901px){body #moreSheet .mbox{max-width:760px!important;margin:auto!important;border-radius:20px!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;max-height:92vh}body #moreSheet{align-items:center!important}}
+@media(max-width:900px){.stat:has(#home316){display:none}}
+@media(min-width:901px){
+#pane.c316{grid-template-columns:repeat(3,minmax(0,1fr))}
+#pane.c316>.k316:hover{background:rgba(255,255,255,.1)!important}
+.side #tkr,.side #heatwhy,.side .n97,.side .where .ai,.side #mission{display:none!important}
+.side{gap:0!important}.side>*{margin-bottom:12px!important}
+.side #me{border:0!important;border-radius:16px 16px 0 0!important;background:rgba(255,255,255,.05)!important;padding:14px 14px 10px!important;margin-bottom:0!important}
+.side #me::after,.side #me::before{display:none!important}
+.side .stats{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:12px 8px!important;background:rgba(255,255,255,.05);border-radius:0 0 16px 16px;padding:2px 14px 14px!important;margin-top:0!important}
+.side .stat{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;grid-column:1/-1;display:grid!important;grid-template-columns:56px 1fr 34px;align-items:center;gap:10px;min-height:0!important}
+.side .stat .k{font-size:13px!important;letter-spacing:0!important;text-transform:none!important;color:var(--dim)}
+.side .stat .v{order:3;font-size:14px!important;text-align:right;font-family:inherit!important;font-weight:700}
+.side .stat .v span{display:none}
+.side .stat .bar{order:2;margin:0!important;height:6px;border-radius:9px;overflow:hidden}
+.side .stat:has(#cash){grid-template-columns:auto 1fr;order:-1;border-bottom:1px solid rgba(255,255,255,.08)!important;padding-bottom:12px!important}
+.side .stat:has(#cash) .k{display:none}
+.side .stat:has(#cash) .v{order:0;font-size:28px!important;text-align:left;line-height:1}
+.side #cashsplit{order:1;margin:0!important;text-align:right;font-size:12px!important;font-weight:600!important}
+.side .stat:has(#hp){order:1}.side .stat:has(#enb){order:2}.side .stat:has(#heat){order:3}.side .stat:has(#stress){order:4}
+.side .stat:has(#stash),.side .stat:has(#home316),.side .stat:has(#rep){order:5;grid-column:auto;grid-template-columns:1fr;gap:2px;justify-items:center;background:rgba(255,255,255,.05)!important;border-radius:10px!important;padding:8px 10px!important}
+.side .stat:has(#rep){order:7}.side .stat:has(#home316){order:6}
+.side .stat:has(#enb) .k{font-size:0!important}.side .stat:has(#enb) .k::before{content:'Energy';font-size:13px}.side .stat:has(#enb) .k *{display:none}
+.side .stat:has(#enb){grid-template-columns:56px 1fr 34px}
+.side .stat:has(#enb)::after{content:attr(data-e316);order:3;font-size:14px;font-weight:700;text-align:right}
+.side .where{border:0!important;border-radius:16px!important}
+.side #me .t+.s~*{display:none}
+.tabs button[data-more]{display:none!important}
+.tabs button[data-more][aria-selected=true]{display:flex!important}
+.tabs button.moretab,.tabs[data-w] button.moretab{display:flex!important}
+.tabs{--tc:5!important;justify-content:center}
+.tabs button{border-color:transparent!important;box-shadow:none!important}
+.tabs button[aria-selected=false]{background:none!important}
+}`;document.head.appendChild(st);
+const SAY={'You got wheels parked':'Garage','Post up on the corner':'Post up','Open a trap here':'Open a trap','Done for today?':'Head home','Snatch something':'Snatch'},SUB={'You got wheels parked':'Your cars','Open a trap here':'Set up shop'};
+function energy(){const b=document.getElementById('enb');const sp=document.getElementById('stash');if(sp&&sp.parentElement){let h=document.getElementById('home316');if(!h){const d=document.createElement('div');d.className='stat';d.innerHTML='<div class="k">At home</div><div class="v" id="home316"></div>';d.style.cursor='pointer';d.onclick=()=>invModal();sp.parentElement.after(d);h=d.lastChild}try{h.textContent=Math.round(vUsed())+'/'+vaultCap()}catch(e){}}
+if(b)b.closest('.stat').setAttribute('data-e316',Math.round(parseFloat(b.style.width)||0))}
+function clean(){energy();const p=document.getElementById('pane');if(!p)return;const on=tab==='block'&&!S.place&&!S.pr&&!!p.querySelector(':scope>.one302');p.classList.toggle('c316',on);if(!on)return;
+ [...p.children].forEach(e=>{const t=e.querySelector('.t'),b=[...e.querySelectorAll('button')];
+  if(/^📰/.test(e.textContent.trim())||e.id==='fs286')return e.classList.add('x316');
+  if(!e.classList.contains('one302'))return;
+  if(!b.length)return e.classList.add('x316');
+  if(b.length>1||e.querySelector('input,select'))return;
+  if(e.classList.contains('k316'))return;
+  e.classList.add('k316');
+  const s=e.querySelector('.s'),n=t&&t.lastChild;const nm=t?t.textContent.replace(/^\P{L}+/u,'').trim():'';
+  const l=document.createElement('div');l.className='l316';let x=(s?s.textContent:'').split(/\. | · /)[0].replace(/\.$/,'');
+  if(SAY[nm]&&n)n.textContent=SAY[nm];
+  const hr=(s?s.textContent:'').match(/\d+(\.\d+)? (hr|min)/);if(e.classList.contains('hm301')&&hr)x=hr[0]+' away';else if(e.classList.contains('pu92')&&hr)x=hr[0];
+  x=SUB[nm]||x.replace(/ \(.*$/,'').replace(/ to you$/,'');l.textContent=x;e.querySelector('.info').appendChild(l);b[0].setAttribute('aria-label',nm);b[0].title=s?s.textContent:'';
+ })}
+const _r=render;render=function(){const r=_r.apply(this,arguments);try{clean()}catch(e){}return r};
+let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;try{clean()}catch(e){}})}).observe(document.getElementById('pane'),{childList:true});
+window.L316={clean};try{clean()}catch(e){}
 })();</script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>

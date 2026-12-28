@@ -699,3 +699,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v235e (silent): Houses to hit: more tips, find one yourself on the Map, cars not every day (skin313, L313)
 - v235f (silent): Story texts answered in chat (skin315), plug screen and map pin fixes (skin314)
 - v235g (silent): Crew list crash fixed when a member works a block; scroll arrow no longer covers buttons on phones
+- v235h (silent): Clean look for the Block, left side and More; on you and at home are real and separate

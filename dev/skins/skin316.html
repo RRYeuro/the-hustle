@@ -1,0 +1,79 @@
+<script id="skin316js">(()=>{'use strict';
+/* 316: clean Block. One card for what is on you, small tiles for the rest, quiet sidebar, 5 tabs + More */
+const st=document.createElement('style');st.textContent=`
+#pane.c316{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+#pane.c316>*{grid-column:1/-1;margin:0!important}
+#pane.c316>.x316{display:none!important}
+#pane.c316>.w288>span{display:none}
+#pane.c316>.w288 button{background:none!important;border:0!important;box-shadow:none!important;padding:2px!important}
+#pane.c316>.w288 small{opacity:.75}
+#pane.c316>.sec{margin-top:4px!important}
+#pane.c316>.row{border:0!important;box-shadow:none!important;background:rgba(255,255,255,.05)!important;border-radius:14px!important}
+#pane.c316>.k316{grid-column:auto;position:relative;padding:10px!important;min-height:58px;gap:10px;display:flex;align-items:center;flex-wrap:nowrap}
+#pane.c316>.k316 .ic302{width:38px!important;height:38px!important;min-width:38px;border-radius:10px;margin:0!important}
+#pane.c316>.k316 .info{min-width:0;flex:1}
+#pane.c316>.k316 .t{font-size:14px;line-height:1.2}
+#pane.c316>.k316 .s,#pane.c316>.k316 .s.cl302{display:none!important}
+#pane.c316>.k316 .l316{font-size:12px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pane.c316>.k316>.btn{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0}
+#pane.c316>.k316:active{background:rgba(255,255,255,.12)!important}
+#pane.c316>.k316:has(.btn:focus-visible){outline:2px solid var(--accent)}
+#mission{display:none!important}
+/* the same calm look on every page */
+#pane .row{border-color:transparent!important;box-shadow:none!important;background:rgba(255,255,255,.05)!important;border-radius:14px!important}
+#moreSheet .mbox button{border-color:transparent!important;background:none!important;box-shadow:none!important}
+@media(min-width:901px){body #moreSheet .mbox{max-width:760px!important;margin:auto!important;border-radius:20px!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;max-height:92vh}body #moreSheet{align-items:center!important}}
+@media(max-width:900px){.stat:has(#home316){display:none}}
+@media(min-width:901px){
+#pane.c316{grid-template-columns:repeat(3,minmax(0,1fr))}
+#pane.c316>.k316:hover{background:rgba(255,255,255,.1)!important}
+.side #tkr,.side #heatwhy,.side .n97,.side .where .ai,.side #mission{display:none!important}
+.side{gap:0!important}.side>*{margin-bottom:12px!important}
+.side #me{border:0!important;border-radius:16px 16px 0 0!important;background:rgba(255,255,255,.05)!important;padding:14px 14px 10px!important;margin-bottom:0!important}
+.side #me::after,.side #me::before{display:none!important}
+.side .stats{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:12px 8px!important;background:rgba(255,255,255,.05);border-radius:0 0 16px 16px;padding:2px 14px 14px!important;margin-top:0!important}
+.side .stat{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;grid-column:1/-1;display:grid!important;grid-template-columns:56px 1fr 34px;align-items:center;gap:10px;min-height:0!important}
+.side .stat .k{font-size:13px!important;letter-spacing:0!important;text-transform:none!important;color:var(--dim)}
+.side .stat .v{order:3;font-size:14px!important;text-align:right;font-family:inherit!important;font-weight:700}
+.side .stat .v span{display:none}
+.side .stat .bar{order:2;margin:0!important;height:6px;border-radius:9px;overflow:hidden}
+.side .stat:has(#cash){grid-template-columns:auto 1fr;order:-1;border-bottom:1px solid rgba(255,255,255,.08)!important;padding-bottom:12px!important}
+.side .stat:has(#cash) .k{display:none}
+.side .stat:has(#cash) .v{order:0;font-size:28px!important;text-align:left;line-height:1}
+.side #cashsplit{order:1;margin:0!important;text-align:right;font-size:12px!important;font-weight:600!important}
+.side .stat:has(#hp){order:1}.side .stat:has(#enb){order:2}.side .stat:has(#heat){order:3}.side .stat:has(#stress){order:4}
+.side .stat:has(#stash),.side .stat:has(#home316),.side .stat:has(#rep){order:5;grid-column:auto;grid-template-columns:1fr;gap:2px;justify-items:center;background:rgba(255,255,255,.05)!important;border-radius:10px!important;padding:8px 10px!important}
+.side .stat:has(#rep){order:7}.side .stat:has(#home316){order:6}
+.side .stat:has(#enb) .k{font-size:0!important}.side .stat:has(#enb) .k::before{content:'Energy';font-size:13px}.side .stat:has(#enb) .k *{display:none}
+.side .stat:has(#enb){grid-template-columns:56px 1fr 34px}
+.side .stat:has(#enb)::after{content:attr(data-e316);order:3;font-size:14px;font-weight:700;text-align:right}
+.side .where{border:0!important;border-radius:16px!important}
+.side #me .t+.s~*{display:none}
+.tabs button[data-more]{display:none!important}
+.tabs button[data-more][aria-selected=true]{display:flex!important}
+.tabs button.moretab,.tabs[data-w] button.moretab{display:flex!important}
+.tabs{--tc:5!important;justify-content:center}
+.tabs button{border-color:transparent!important;box-shadow:none!important}
+.tabs button[aria-selected=false]{background:none!important}
+}`;document.head.appendChild(st);
+const SAY={'You got wheels parked':'Garage','Post up on the corner':'Post up','Open a trap here':'Open a trap','Done for today?':'Head home','Snatch something':'Snatch'},SUB={'You got wheels parked':'Your cars','Open a trap here':'Set up shop'};
+function energy(){const b=document.getElementById('enb');const sp=document.getElementById('stash');if(sp&&sp.parentElement){let h=document.getElementById('home316');if(!h){const d=document.createElement('div');d.className='stat';d.innerHTML='<div class="k">At home</div><div class="v" id="home316"></div>';d.style.cursor='pointer';d.onclick=()=>invModal();sp.parentElement.after(d);h=d.lastChild}try{h.textContent=Math.round(vUsed())+'/'+vaultCap()}catch(e){}}
+if(b)b.closest('.stat').setAttribute('data-e316',Math.round(parseFloat(b.style.width)||0))}
+function clean(){energy();const p=document.getElementById('pane');if(!p)return;const on=tab==='block'&&!S.place&&!S.pr&&!!p.querySelector(':scope>.one302');p.classList.toggle('c316',on);if(!on)return;
+ [...p.children].forEach(e=>{const t=e.querySelector('.t'),b=[...e.querySelectorAll('button')];
+  if(/^📰/.test(e.textContent.trim())||e.id==='fs286')return e.classList.add('x316');
+  if(!e.classList.contains('one302'))return;
+  if(!b.length)return e.classList.add('x316');
+  if(b.length>1||e.querySelector('input,select'))return;
+  if(e.classList.contains('k316'))return;
+  e.classList.add('k316');
+  const s=e.querySelector('.s'),n=t&&t.lastChild;const nm=t?t.textContent.replace(/^\P{L}+/u,'').trim():'';
+  const l=document.createElement('div');l.className='l316';let x=(s?s.textContent:'').split(/\. | · /)[0].replace(/\.$/,'');
+  if(SAY[nm]&&n)n.textContent=SAY[nm];
+  const hr=(s?s.textContent:'').match(/\d+(\.\d+)? (hr|min)/);if(e.classList.contains('hm301')&&hr)x=hr[0]+' away';else if(e.classList.contains('pu92')&&hr)x=hr[0];
+  x=SUB[nm]||x.replace(/ \(.*$/,'').replace(/ to you$/,'');l.textContent=x;e.querySelector('.info').appendChild(l);b[0].setAttribute('aria-label',nm);b[0].title=s?s.textContent:'';
+ })}
+const _r=render;render=function(){const r=_r.apply(this,arguments);try{clean()}catch(e){}return r};
+let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;try{clean()}catch(e){}})}).observe(document.getElementById('pane'),{childList:true});
+window.L316={clean};try{clean()}catch(e){}
+})();</script>
