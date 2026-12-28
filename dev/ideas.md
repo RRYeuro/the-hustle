@@ -293,3 +293,5 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - BUILT v236f: skills, traits and characters feed girl, kids, crew and the way out (skin272 areas gf, kid, crw, out). RULE: every new feature gets a row there the same day
 - BUILT v236g: 132 people, 8 kid faces, 16 scenes (skin341). Waiting on dev/prompts/Last-9-faces-prompt.txt (Lil Ro, Lil Mo, Lil Man, Lil Jay + 5 guards)
 - Waiting on dev/prompts/All-pictures-left-prompt.txt: 7 images. 1 = last 9 faces, 2 to 7 = 96 remakes of shadow people scenes (order /home/claude/art/scene-order.json). Then bump.
+- BUILT v236i: all 96 scenes in (skin342). DMs back (Social, Contacts, Circle > Family) and you talk your way in. Ask for a baby at 80 (YGfullydrizz, assistantcoachricky)
+- ROBLOX (Chris, Dec 28): asked how it would look. Second game, not a port. "Block Wars": crews, turf, car licks, jobs, no drugs, gambling or dating (Roblox rules). Start small after the bump, only if he says build.
