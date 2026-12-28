@@ -1,0 +1,29 @@
+<script id="skin321js">(()=>{'use strict';
+/* 321: how you get away with it. What you wear decides what they can find: mask = face, gloves = prints, throwaway clothes = what you looked like, plates = your car, cleanup kit = what you left behind */
+const f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){return d}},R=Math.random,sk=k=>(S.sk&&S.sk[k])||3,pk=a=>a[Math.floor(R()*a.length)];
+const IT={gloves:{i:'🧤',n:'Gloves',c:30,u:8,s:'No fingerprints.',on:['rob','burg','larc','gta'],m:.75},fit:{i:'🧥',n:'Throwaway clothes',c:80,u:4,s:'Nobody can describe you. You toss them after.',on:['rob','burg','larc','attm','murder'],m:.8},plates:{i:'🔖',n:'Fake plates',c:150,u:5,s:'Writing down your plate gets them nowhere.',on:['gta','traf'],m:.7},kit:{i:'🧴',n:'Cleanup kit',c:60,u:4,s:'Bleach and bags. Casings, prints, all of it.',on:['burg','attm','murder'],m:.7}},K=Object.keys(IT);
+const G=()=>S.gr321=S.gr321||{},n=k=>G()[k]||0,mask=()=>!!(S.rob&&S.rob.mask),THEFT=['rob','burg','larc','gta'],VIOL=['attm','murder'];
+/* what each piece takes off the table */
+const HIT=[[()=>mask(),/face|store camera|street camera|neighbor who saw you|^A witness|picked you out/i],[k=>has('gloves',k),/fingerprint/i],[k=>has('fit',k),/describ|same shoes/i],[k=>has('plates',k),/plate|saw the van|followed the car/i],[k=>has('kit',k),/casing|fingerprint/i]];
+const has=(k,id)=>n(k)>0&&IT[k].on.includes(id);let last=0;
+function use(id,why,pool){if(!THEFT.includes(id)&&!VIOL.includes(id)&&id!=='traf')return null;const on=K.filter(k=>has(k,id)),ms=mask()&&(THEFT.includes(id)||VIOL.includes(id));let m=1;on.forEach(k=>m*=IT[k].m);
+ if(on.length&&Date.now()-last>3500){last=Date.now();on.forEach(k=>{if(S.char==='shade'&&R()<.5)return;G()[k]--;if(G()[k]<=0){delete G()[k];say(`You are out of ${IT[k].n.toLowerCase()}. The mall has more.`)}})}
+ const no=w=>HIT.some(h=>h[0](id)&&h[1].test(w));let w=why&&!no(why)?why:null;
+ if(!w){const L=(pool||[]).filter(x=>!(id==='rob'&&/casing/i.test(x))).filter(x=>!no(x)&&!/camera|witness/i.test(x)||!ms&&!no(x));w=L.length?pk(L):pk(['Somebody heard something','Your phone was close by','Somebody talked'])}
+ /* covered head to toe: a real chance they get nothing at all */
+ const cov=(ms?1:0)+on.length,clean=cov>=2&&R()<(cov-1)*.22+(sk('smarts')-3)*.03+(S.char==='shade'?.12:0);if(clean)say(pick321());return {m,w,clean}}
+const pick321=()=>pk(['You did not leave them a thing.','Nobody saw a face and nobody found a print.','They came, they looked, they left with nothing.']);
+const rows=(row,b)=>K.map(k=>{const x=IT[k],c=n(k);return row(x.n,`${x.s} Good for ${x.u} jobs.${c?` You got ${c} left.`:''}`,c>=x.u*2?'<span class="chip mine">Stocked</span>':b('gr:'+k,'$'+x.c,S.cash<x.c))}).join('');
+function buy(k){const x=IT[k];if(!x||S.cash<x.c||n(k)>=x.u*2)return;S.cash-=x.c;f(()=>cleanCash());G()[k]=n(k)+x.u;say(`Copped ${x.n.toLowerCase()}. Good for ${G()[k]} jobs.`)}
+/* case file: what would have stopped it */
+function tip(){const ev=f(()=>L258.L().ev,{}),ids=Object.keys(ev),T=ids.some(i=>THEFT.includes(i)||VIOL.includes(i));if(!T)return '';const L=[];if(!mask())L.push('🥷 Ski mask, $50: nobody sees your face');K.forEach(k=>{if(!n(k)&&IT[k].on.some(i=>ids.includes(i)))L.push(`${IT[k].i} ${IT[k].n}, $${IT[k].c}: ${IT[k].s.split('.')[0].toLowerCase()}`)});const h=[mask()?'🥷':'',...K.filter(k=>n(k)).map(k=>IT[k].i+n(k))].filter(Boolean);
+ return `<div class="sec">Get away with it next time</div><div class="cg258">${h.length?`<small>On you: ${h.join('  ')}</small>`:''}${L.length?`<small>${L.join('<br>')}</small><small>All at the mall, under Bags and gear.</small>`:'<small>You are covered head to toe. Sometimes they will get nothing at all.</small>'}</div>`}
+const bag=()=>K.map(k=>[n(k)>0,IT[k].i,IT[k].n,`${n(k)} left. ${IT[k].s.split('.')[0]}`]);
+/* saves from before: if you had the mask on, they never saw your face */
+const mend=()=>{if(!S||S.over||S.mk321||!S.char)return;S.mk321=1;if(!mask())return;const ev=f(()=>L258.L().ev,{});let hit=0;THEFT.forEach(k=>{const x=ev[k];if(!x)return;const b=(x.src||[]).length;x.src=(x.src||[]).filter(w=>!/face|camera|neighbor who saw|^A witness/i.test(w));const d=b-x.src.length;if(!d)return;hit+=d;x.p-=d*9;if(!x.src.length)x.src=['Somebody talked'];if(x.p<=3)delete ev[k]});if(hit){f(()=>{S.case.ev=Math.max(0,S.case.ev-hit*5)});say('You had the mask on. Whatever they thought they saw does not count.')}};
+try{const _r=render;render=function(){f(mend);return _r.apply(this,arguments)}}catch(e){}
+f(()=>TUT.push(['Getting away with it','What you wear decides what they can find. Ski mask: nobody saw your face, and cameras got nothing. Gloves: no fingerprints. Throwaway clothes: nobody can describe you. Fake plates: for car licks. Cleanup kit: for break-ins and shootouts. They are all at the mall under Bags and gear and they run out. The more you have on, the better the chance they get nothing at all. Shade makes his last longer.']));
+try{const _d=devPanel;devPanel=function(){const r=_d.apply(this,arguments);f(()=>{const c=document.getElementById('mcard');if(!c||c.querySelector('#d321'))return;const d=document.createElement('div');d.id='d321';d.innerHTML='<div class="sec">Getaway gear</div><div class="btns"><button class="btn" data-d321="1">Full set</button></div>';c.appendChild(d)});return r}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d321]');if(!b)return;e.preventDefault();e.stopPropagation();S.rob.mask=1;K.forEach(k=>G()[k]=IT[k].u);say('Dev: full set.');render()},true);
+window.L321={use,rows,buy,tip,bag,IT};
+})();</script>

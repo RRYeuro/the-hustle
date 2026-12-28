@@ -704,3 +704,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v235j (silent): Whole game cleanup: Bag, Money, Circle, Streets, Map, Studio, Heists, Mall, Car lot, Pawn and Unc's use picture tiles with a back button
 - v235k (silent): Prison page rebuilt, tutorial fixed on phones, calmer first two weeks, real odds on case file moves, legal aid for teens, phone app touch ups
 - v235l (silent): Ball out in Business, hacking your file from the case file, Shade's laptop from day one, wipe your record now drops the case
+- v235m (silent): Getaway gear: gloves, throwaway clothes, fake plates, cleanup kit. Mask really hides your face
