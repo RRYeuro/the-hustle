@@ -701,3 +701,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v235g (silent): Crew list crash fixed when a member works a block; scroll arrow no longer covers buttons on phones
 - v235h (silent): Clean look for the Block, left side and More; on you and at home are real and separate
 - v235i (silent): City gang fights balanced at every crew size, sending soldiers has real odds and losses, car lot pays the difference on trade-ins (skins 274 298 310)
+- v235j (silent): Whole game cleanup: Bag, Money, Circle, Streets, Map, Studio, Heists, Mall, Car lot, Pawn and Unc's use picture tiles with a back button

@@ -7137,7 +7137,7 @@ function ckReport(){try{ckState()}catch(e){}const done=CKL.filter(x=>{try{return
 $('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||b.onclick||!$('mcard').contains(b))return;sfx('tap');try{act(b.dataset.a,b)}catch(err){console.error(err)}});
 $('pane').onclick=e=>{sfx('tap');const pp=e.target.closest('.mapp');if(pp)return openPlace(pp.dataset.p);const m=e.target.closest('.mapb');if(m){if(m.dataset.a==='go')act('go',m);return}const b=e.target.closest('button[data-a]');if(b&&!b.disabled){let ak=null;try{ak=ACTART[b.dataset.a+(b.dataset.k?':'+b.dataset.k:'')]||ACTART[b.dataset.a]||null}catch(_){};const top=S&&S.log&&S.log[0];let pk=null;try{if(b.closest('#pane'))pk=artFor(b)}catch(_){}act(b.dataset.a,b);try{if(pk&&$('modal').hidden)setTimeout(()=>{try{if($('modal').hidden)artPop(pk)}catch(_){}},80)}catch(_){}const nw=S&&S.log&&S.log[0];if(nw&&nw!==top&&$('modal').hidden){if(ak&&ARTX(ak)&&!(ak===_apk&&Date.now()-_apt<2500)){_apk=ak;_apt=Date.now();modal(`${a2(ak,340)}<p>${esc(nw.t)}</p><div class="btns"><button class="btn go" id="apk">OK</button></div>`);$('apk').onclick=close}else toast(nw.t)}}};
 $('retire').onclick=()=>{modal(`${a2('retire',320)}<h2>Retire your career?</h2><p>This ends the run and shows your final score. You cannot undo it.</p><div class="btns"><button class="btn red" id="rok">Retire</button><button class="btn" id="rno">Keep playing</button></div>`);$('rok').onclick=()=>{$('modal').hidden=true;S.over=true;checkEnd()};$('rno').onclick=close};
-const BUILD='v235';const FIX='i';
+const BUILD='v235';const FIX='j';
 const DISCORD_INVITE='https://discord.gg/bVsvWzbGW';const OG_UNTIL=Infinity;
 
 
@@ -7823,7 +7823,7 @@ talkDown=function(diff,notes,need,cb){
 const held={};
 const btns=()=>[...document.querySelectorAll('#mcard button')].filter(b=>!b.disabled&&b.offsetParent&&!b.classList.contains('xbtn')&&b.textContent.trim()!=='✕');
 const ev=(b,n)=>b.dispatchEvent(new PointerEvent(n,{bubbles:true,cancelable:true,pointerId:7}));
-window.addEventListener('keydown',e=>{
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&window.L318&&L318.cur()&&document.getElementById('modal').hidden)return;
  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
  const m=document.getElementById('modal');if(!m||m.hidden)return;const k=e.key;
  if(!mgOn){if(k==='Enter'||k===' '){const b=document.querySelector('#mcard #gst,#mcard #sgok');if(b&&!b.disabled){e.preventDefault();b.click();return}const o=document.getElementById('ok');if(o&&o.isConnected&&/^continue$/i.test(o.textContent.trim())){e.preventDefault();o.click()}}return}
@@ -13039,7 +13039,7 @@ const closeBtn=()=>{const x=document.querySelector('#mcard .xbtn,#mcard [aria-la
 const byText=re=>[...document.querySelectorAll('button')].find(b=>!b.disabled&&b.offsetParent&&re.test(b.textContent.trim()));
 function help(){try{modal('<h2>Hotkeys</h2><div class="s" style="line-height:1.9;text-align:left">'+HK.map(h=>'<div><b style="display:inline-block;min-width:110px">'+h[0]+'</b>'+h[1]+'</div>').join('')+'</div><p class="s" style="color:var(--dim);margin-top:8px">Mini games show their own keys on the start card. Arrow keys move around the map.</p><div class="btns"><button class="btn go" id="hk230ok">Got it</button></div>');$('hk230ok').onclick=()=>{$('modal').hidden=true}}catch(e){}}
 window.l230help=help;
-window.addEventListener('keydown',e=>{
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&window.L318&&L318.cur()&&document.getElementById('modal').hidden)return;
  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.repeat||typing(e))return;
  if(!live()||mini())return;
  const m=$('modal'),open=!!m&&!m.hidden,k=e.key,kl=(k||'').toLowerCase();
@@ -19035,4 +19035,92 @@ function clean(){energy();const p=document.getElementById('pane');if(!p)return;c
 const _r=render;render=function(){const r=_r.apply(this,arguments);try{clean()}catch(e){}return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;try{clean()}catch(e){}})}).observe(document.getElementById('pane'),{childList:true});
 window.L316={clean};try{clean()}catch(e){}
+})();</script><script id="skin318js">(()=>{'use strict';
+/* 318: long pages become a few picture tiles. Tap one, it opens by itself, tap back */
+const $=i=>document.getElementById(i),f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){return d}},E=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st=document.createElement('style');st.textContent=`
+.t318{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:2px 0 10px}
+.t318>button{position:relative;height:96px;border:0;border-radius:14px;background:#24212b center 30%/cover;color:#fff;text-align:left;padding:0;overflow:hidden;cursor:pointer;font:inherit}
+.t318>button::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,18,.1) 20%,rgba(12,10,18,.88))}
+.t318>button span{position:absolute;left:12px;right:12px;bottom:10px;font-weight:700;font-size:15px;line-height:1.2}
+.t318>button small{display:block;font-weight:500;font-size:12px;opacity:.85;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t318>button.hot::after{content:'';position:absolute;top:10px;right:10px;width:11px;height:11px;border-radius:50%;background:#e8504a}
+.daw223>.row .s~.s{display:none}
+.t318>button:focus-visible{outline:3px solid var(--accent)}
+.h318{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
+.h318 button{border:0;border-radius:12px;background:rgba(255,255,255,.08);color:inherit;font:700 15px inherit;padding:11px 15px;cursor:pointer}
+.h318 b{font-family:var(--display);font-weight:400;font-size:24px}
+.g318{display:none}.g318.on{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.g318>*{margin:0!important}.g318 .fold257{margin:0!important}
+.g318 .fold257>.fh257{display:none!important}.g318 .fold257>.fb257{display:grid!important;gap:10px;padding:0!important}
+#pane.o318>*:not(.on):not(.h318),.o318:not(#pane)>*:not(.on):not(.h318){display:none!important}
+#pane:has(.plc257 .h318) .w288{display:none!important}
+#pane .w288>span{display:none}#pane .w288 button{background:none!important;border:0!important;box-shadow:none!important;padding:2px!important}
+.plc257 img[style*="height:84"],.plc257>img,.plc257>.pane>img{display:none!important}
+#pane .x318{display:none!important}
+@media(min-width:901px){.tabs button{justify-content:center!important;text-align:center!important}.t318{grid-template-columns:repeat(3,minmax(0,1fr))}.t318>button{height:112px}}
+`;document.head.appendChild(st);
+/* which headings live together. [heading, tile name, picture, small text] */
+const txt=(g,r)=>{const m=g.els.map(e=>e.textContent).join(' ').match(r);return m?m[1].trim():''};
+const M={
+bag:{inl:/^on you/i,g:[[/drip|clothes|jewel/i,'Fit and jewelry','fitworn'],[/ride/i,'Your ride','g_mech',()=>S.car&&CARS[S.car]?CARS[S.car].name:'No car'],[/more room|stash house/i,'Stash house','stash_in'],[/check your/i,'Test it','g_scale','Real or fake'],[/cut your/i,'Cut it','kitchen','Stretch what you got'],[/gun|strap/i,'Guns','shoot']]},
+exp:{flat:'.th224,.mo301',cls:'th224',g:[[/history/i,'Money history','count',g=>txt(g,/Net\s*([+\-−]?\$[\d,]+)/)&&'Net '+txt(g,/Net\s*([+\-−]?\$[\d,]+)/)+' this week'],[/^bills/i,'Bills','bills',g=>txt(g,/(About \$[\d,]+ a week)/i)],[/credit/i,'Credit','g_bank',g=>txt(g,/Credit score (\d+)/)&&'Score '+txt(g,/Credit score (\d+)/)],[/loan|backer|fast cash/i,'Borrow money','loanshark',g=>/you owe/i.test(g.els.map(e=>e.textContent).join(' '))?'You owe':'Loan shark, backer, app']]},
+beef:{g:[[/^your crew/i,'Your crew','meeting',()=>`${(S.crewM||[]).length} people · ${S.soldiers||0} soldiers`,()=>(S.crewM||[]).some(m=>m.need)],[/your people/i,'Your people','ev_friend'],[/^family/i,'Family','family',g=>txt(g,/Family:\s*(Okay|[A-Z][a-z]+)/)],[/runners/i,'Runners','g_route',g=>(g.t.match(/\((.*?)\)/)||[])[1]],[/plugs/i,'Plugs','package',g=>(g.t.match(/\((.*?)\)/)||[])[1]]]},
+str:{g:[[/out of town/i,'Out of town','travel','Six outfits'],[/rankings/i,'Rankings','g_ladder',g=>txt(g,/You are (#\d+ of \d+)/)]]}};
+M.rap={cls:'daw223',split:'.daw223',g:[[/make music/i,'Make music','label','Record, diss, video'],[/tour and merch/i,'Tour and merch','travel'],[/vault|promo/i,'Promo','g_news','Make the next one bigger'],[/book a show/i,'Book a show','spsign'],[/social business/i,'Merch store','merch'],[/songs|catalog|released/i,'Your songs','artreq'],[/label|artist/i,'Your label','artistsign']],all:1};
+M.rob={inl:/licks today/i,g:[[/^gear/i,'Gear','strapflash','Mask, car, pad'],[/^heists/i,'Heists','g_hplan','Jewelry, truck, bank']]};
+const AUTO=['sch','sp'],PIC=[[/class|grade|study|school/i,'lib'],[/team|sport|gym|train/i,'gym'],[/hustle|sell|locker/i,'package'],[/friend|people|meet/i,'ev_friend'],[/song|studio|record|track/i,'label'],[/show|tour|gig/i,'travel'],[/artist|label/i,'artistsign'],[/deal|contract|offer/i,'dealpick'],[/merch/i,'merch'],[/heist|score|plan/i,'g_hplan'],[/crew|job/i,'crewjobs'],[/car|ride/i,'g_hotwire'],[/house|lick/i,'emptyhouse'],[/fan|social|post/i,'social'],[/colleg|grad/i,'grad'],[/money|pay/i,'payday']];
+let V=null,LT='';
+const pic=k=>k&&f(()=>ARTX(k),'')||'';
+/* shops: rows sorted onto shelves */
+const nm=e=>{const t=e.querySelector('.t')||e;return t.textContent.replace(/^[^A-Za-z?]+/,'').trim()},cc=n=>{const c=Object.values(CARS).find(c=>n.startsWith(c.name));return c?c.cost:null};
+const SH={mall:(()=>{let j=0;return e=>{const n=nm(e);if(/^YOUR DRIP/i.test(n))return j=0,'Clothes';if(/^Jewelry:/.test(n))return 'x';return /bookbag|duffel|ski mask|safe|glasses/i.test(n)?'Bags and gear':/chain|grill|ring|watch|pendant/i.test(n)?'Jewelry':/fit|hoodie|casual|designer|drip/i.test(n)?'Clothes':'Bags and gear'}})(),
+carlot:e=>{const n=nm(e);if(/^Your ride/.test(n))return '';if(e.tagName==='IMG'||/Mechanic|Quiet work|Hidden comp/i.test(n))return 'The Mechanic';const c=cc(n);return c==null?'Steal a car':c<12000?'Everyday cars':c<50000?'Nice cars':'Luxury'},
+pawn:e=>{const n=nm(e);return /Forger|New papers/.test(n)?'The Forger':/scanner|ghost gun|printer/i.test(n)?'Gear':''},
+tire:e=>{const n=nm(e);if(!e.matches('.in24-r')||/^Unc|^No switches/.test(n))return '';return /\?\?\?|two at once|switch|FRT/i.test(n)?'Special':/pistol|smitty|glizzy|revolver/i.test(n)?'Handguns':'Big guns'}},
+SP={'Bags and gear':'fitworn',Clothes:'merch',Jewelry:'jewelry','Everyday cars':'g_ride','Nice cars':'carcrew',Luxury:'payday','Steal a car':'g_hotwire','The Mechanic':'g_mech',Handguns:'strapflash','Big guns':'shoot',Special:'g_markup','The Forger':'g_forg',Gear:'g_pawn'},
+SS={'Everyday cars':'Under $12,000','Nice cars':'$12,000 to $50,000',Luxury:'$50,000 and up'};
+function shop(p){const root=p.querySelector('.plc257>.pane')||p.querySelector('.plc257'),k=SH[S.place];if(!root||!k||root.querySelector(':scope>.t318'))return;root.classList.remove('o318');const T=[];
+ [...root.children].forEach(e=>{if(!e.textContent.trim()&&e.tagName!=='IMG')return;const n=k(e);if(!n)return;if(n==='x')return e.classList.add('x318');let t=T.find(x=>x.n===n);if(!t)T.push(t={n,els:[]});t.els.push(e)});if(T.length<2)return;
+ const gr=document.createElement('div');gr.className='t318';T.forEach(t=>{const w=document.createElement('div');w.className='g318';root.appendChild(w);t.els.forEach(e=>w.appendChild(e));t.w=w;const b=document.createElement('button');b.type='button';b.dataset.t318=t.n;const u=pic(SP[t.n]);if(u)b.style.backgroundImage=`url("${u}")`;const c=w.querySelectorAll('.row').length;b.innerHTML=`<span>${E(t.n)}<small>${E(SS[t.n]||c+(c===1?' thing':' things'))}</small></span>`;gr.appendChild(b)});root.appendChild(gr);
+ if(V){const t=T.find(x=>x.n===V);if(!t)V=null;else{t.w.classList.add('on');const h=document.createElement('div');h.className='h318';h.innerHTML=`<button type="button" data-b318="1">‹ Back</button><b>${E(t.n)}</b>`;root.prepend(h);root.classList.add('o318')}}}
+function build(){const p=$('pane');if(!p||S.pr)return;{const w=tab+'|'+(S.place||'');if(LT!==w){LT=w;V=null}}
+ p.querySelectorAll(':scope>.s,:scope>#fs286,:scope>p,.plc257>*,.plc257 p,.plc257 .s').forEach(e=>{if(e.id==='fs286'||/^📰|^Class happens on school days/.test(e.textContent.trim()))e.classList.add('x318')});
+ if(S.place)return shop(p);
+ if(tab==='move')return mapPage(p);
+ const C=M[tab],au=AUTO.includes(tab);if(!C&&!au||S.place||p.classList.contains('c316')||p.querySelector(':scope>.t318'))return p.classList.contains('c316')&&p.classList.remove('o318');
+ p.classList.remove('o318');
+ if(tab==='str'){const o=[...p.querySelectorAll('.w305 .ac305')].find(e=>/^out of town/i.test(e.textContent.trim())),k=o&&(o.nextElementSibling||p.querySelector('.co310'));if(o&&k&&k.matches('.co310')){const w=p.querySelector(':scope>.w305');w.after(o,k)}}
+ if(C&&C.split){const w=p.querySelector(':scope>'+C.split),k=w&&[...w.children].findIndex(e=>e.matches('.sec'));if(w&&k>0){const L=[...w.children].slice(k);w.after(...L)}}
+ if(C&&C.flat)p.querySelectorAll(C.flat).forEach(w=>{if(w.parentElement===p)w.replaceWith(...w.childNodes)});
+ const G=[];let cur=null;const push=(t,e)=>{cur={t,els:e?[e]:[]};G.push(cur)};
+ [...p.children].forEach(e=>{if(e.matches('.wgoal,.wq,.bn302,.mv-grid')){cur=null;return}
+  if(e.matches('.fold257')){push(e.querySelector('.fh257').textContent.replace('▾','').trim(),e);cur=null;return}
+  if(e.matches('.hbd')){push('Heists',e);cur=null;return}
+  if(tab==='rob'&&/Want to stop/.test(e.textContent)){cur=null;return}
+  if(e.matches('.stub')){push('Bills',e);cur=null;return}
+  if(e.matches('.sec,.ac305')&&e.textContent.trim())return push(e.textContent.trim(),e);if(cur)cur.els.push(e)});
+ const T=[];let first=1;G.forEach(g=>{if(C&&C.inl&&C.inl.test(g.t))return;if(tab==='str'&&g.els.some(e=>e.querySelector&&e.querySelector('.btn.red')))return;
+  if(au&&first){first=0;return}
+  const d=C&&C.g.find(x=>x[0].test(g.t)),n=d?d[1]:g.t.replace(/\s*[(·].*$/,'');if(C&&!d&&tab!=='bag'&&!C.all)return;
+  let t=T.find(x=>x.n===n);if(!t)T.push(t={n,a:d?d[2]:(PIC.find(x=>x[0].test(g.t))||[])[1],s:d&&d[3],h:d&&d[4],t:g.t,els:[]});t.els.push(...g.els)});
+ if(T.length<2||au&&p.scrollHeight<innerHeight*1.4&&!V)return;
+ const gr=document.createElement('div');gr.className='t318';
+ T.forEach((t,i)=>{const w=document.createElement('div');w.className='g318 '+(C&&C.cls||'');t.els[0].before(w);t.els.forEach(e=>w.appendChild(e));const h=w.querySelector(':scope>.sec,:scope>.ac305');if(h&&t.els.filter(e=>e.matches('.sec,.ac305')).length===1&&!h.querySelector('button,img'))h.classList.add('x318');
+  const s=typeof t.s==='function'?f(()=>t.s(t),''):t.s,b=document.createElement('button');b.type='button';b.dataset.t318=t.n;if(t.h&&f(t.h))b.className='hot';const u=pic(t.a);if(u)b.style.backgroundImage=`url("${u}")`;b.innerHTML=`<span>${E(t.n)}${s?`<small>${E(s)}</small>`:''}</span>`;gr.appendChild(b);t.w=w});
+ const g0=T[0].w;g0.before(gr);
+ if(C&&C.inl&&tab==='bag'){const L=G.find(g=>C.inl.test(g.t));if(L)L.els.forEach(e=>gr.before(e))}
+ if(tab==='beef'){const o=[...p.children].find(e=>e.matches('.row')&&/^\W*Crew Ops/.test(e.textContent)),b=o&&o.querySelector('button');if(b){o.classList.add('x318');const q=document.createElement('button');q.type='button';const u=pic('crewjobs');if(u)q.style.backgroundImage=`url("${u}")`;const n=(o.textContent.match(/(\d+ rings? running)/)||[])[1];q.innerHTML=`<span>Crew Ops<small>${n||'Put them to work'}</small></span>`;q.onclick=()=>b.click();gr.prepend(q)}}
+ if(tab==='exp'&&!V){const h=document.createElement('div');h.className='h318';h.innerHTML='<b>Money</b>';gr.before(h)}
+ if(V){const t=T.find(x=>x.n===V);if(!t)V=null;else{t.w.classList.add('on');const h=document.createElement('div');h.className='h318';h.innerHTML=`<button type="button" data-b318="1">‹ Back</button><b>${E(t.n)}</b>`;p.querySelectorAll(':scope>.h318').forEach(x=>x.remove());p.prepend(h);p.classList.add('o318')}}
+}
+/* the map: two more picture tiles instead of rows, no filler lines */
+function mapPage(p){p.classList.remove('o318');const g=p.querySelector(':scope>.mv-grid');p.querySelectorAll(':scope>.row').forEach(r=>{if(r.dataset.m318)return;const t=r.textContent;if(/Cops patrol a few blocks/.test(t)){r.dataset.m318=1;r.classList.add('x318');return}
+  const k=/Look for a house to hit/.test(t)?['Look for a house','emptyhouse','1 hour']:/Plug spots/.test(t)?['Plug spots','package',(t.match(/(\d+ open today)/)||[])[1]]:0,b=r.querySelector('button');if(!k||!b)return;r.dataset.m318=1;r.classList.add('x318');let w=p.querySelector(':scope>.t318');if(!w){w=document.createElement('div');w.className='t318';r.before(w)}const q=document.createElement('button');q.type='button';q.disabled=b.disabled;if(b.disabled)q.style.opacity=.5;const u=pic(k[1]);if(u)q.style.backgroundImage=`url("${u}")`;q.innerHTML=`<span>${k[0]}<small>${E(b.disabled&&/look/i.test(k[0])?b.textContent:k[2]||'')}</small></span>`;q.onclick=()=>b.click();w.appendChild(q)})}
+function open(n){V=n;render();f(build);scrollTo(0,0)}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-t318],[data-b318]');if(t){e.preventDefault();e.stopPropagation();return open(t.dataset.t318||null)}if(V&&e.target.closest&&e.target.closest('.tabs button[data-t],#moreSheet button'))V=null},true);
+window.addEventListener('keydown',e=>{if(!$('modal').hidden||/INPUT|TEXTAREA|SELECT/.test(document.activeElement&&document.activeElement.tagName))return;const p=$('pane');if(!p)return;const pt=p.querySelector('.plc257 .t318');if(pt&&/^(Enter|Arrow)/.test(e.key)){const on=p.querySelector('.in24-r.on');if(!on||!on.offsetParent){e.stopImmediatePropagation();return}}if(V&&(e.key==='Escape'||e.key==='Backspace')){e.preventDefault();e.stopImmediatePropagation();return open(null)}if(!V&&/^[1-9]$/.test(e.key)&&tab!=='move'){const b=p.querySelectorAll(':scope>.t318>button,.plc257 .t318>button')[+e.key-1];if(b){e.preventDefault();e.stopImmediatePropagation();b.click()}}},true);
+const _r=render;render=function(){const r=_r.apply(this,arguments);f(build);return r};
+let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;f(build)})}).observe($('pane'),{childList:true});
+window.L318={open,cur:()=>V,build};
 })();</script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
