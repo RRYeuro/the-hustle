@@ -2495,7 +2495,7 @@ function crewHTML(){const M=crewList();if(!M.length)return `<div class="row"><di
   h+=M.map((m,i)=>{const R=CRANK[m.rank],sp=crewBest(m),hurt=m.hurt>=S.day,on=m.busy;
     const col=m.rank==='rh'?'var(--accent)':m.rank==='enf'?'var(--blood)':m.rank!=='sol'?'var(--money)':'var(--line)';
     const needTxt=m.need?`<div class="s" style="color:var(--blood);width:100%"><b>${m.name} ${CNEED[m.need.t]}</b> Help ${mHe(m,'him')} by ${dayTxt(m.need.exp)}.</div><div class="btns" style="width:100%"><button class="btn go" data-a="cmback" data-i="${i}" ${m.need.c&&S.cash<m.need.c?'disabled':''}>${m.need.t==='fight'?'Show up and back '+mHe(m,'him')+' up':'Handle it '+money(m.need.c)}</button><button class="btn" data-a="cmleave" data-i="${i}">Let ${mHe(m,'him')} handle it</button></div>`:'';
-    const st=on?`Out on ${CROUTE[on.r].n.toLowerCase()} until ${dayTxt(on.until)}`:hurt?`Laid up until ${dayTxt(m.hurt)}`:'Ready';
+    const st=on?`Out ${CROUTE[on.r].n.startsWith("w")?"":"on "}${CROUTE[on.r].n.toLowerCase()}${on.until>S.day+900?'':' until '+dayTxt(on.until)}`:hurt?`Laid up until ${dayTxt(m.hurt)}`:'Ready';
     const can=!on&&!hurt;
     const pt=m.rank==='rh'?'rh':m.rank==='enf'?'enf':m.rank==='stash'?'stashlead':m.rank==='cap'?'blockcap':({trap:'trap',rob:'rob',shoot:'shoot',look:'look',scam:'fraud'})[sp]||'trap';
     return `<div class="row" style="flex-wrap:wrap;border-color:${col}">${(()=>{const u=faceOf(m.name,'c')||ART2[pt];return u?`<img src="${u}" alt="" style="width:72px;height:72px;border-radius:8px;object-fit:cover;flex:0 0 72px;border:3px solid ${col}">`:''})()}<div class="info" style="flex:1 1 220px;min-width:0"><div class="t">${esc(m.name)} <span class="chip ${m.rank==='sol'?'':'mine'}">${R.n}</span> <span class="chip">${CMSPEC[sp].n}</span>${m.snitch&&m.known?' <span class="chip" style="background:var(--blood);color:#fff">Snitch</span>':''}</div>
@@ -7131,7 +7131,7 @@ function ckReport(){try{ckState()}catch(e){}const done=CKL.filter(x=>{try{return
 $('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||b.onclick||!$('mcard').contains(b))return;sfx('tap');try{act(b.dataset.a,b)}catch(err){console.error(err)}});
 $('pane').onclick=e=>{sfx('tap');const pp=e.target.closest('.mapp');if(pp)return openPlace(pp.dataset.p);const m=e.target.closest('.mapb');if(m){if(m.dataset.a==='go')act('go',m);return}const b=e.target.closest('button[data-a]');if(b&&!b.disabled){let ak=null;try{ak=ACTART[b.dataset.a+(b.dataset.k?':'+b.dataset.k:'')]||ACTART[b.dataset.a]||null}catch(_){};const top=S&&S.log&&S.log[0];let pk=null;try{if(b.closest('#pane'))pk=artFor(b)}catch(_){}act(b.dataset.a,b);try{if(pk&&$('modal').hidden)setTimeout(()=>{try{if($('modal').hidden)artPop(pk)}catch(_){}},80)}catch(_){}const nw=S&&S.log&&S.log[0];if(nw&&nw!==top&&$('modal').hidden){if(ak&&ARTX(ak)&&!(ak===_apk&&Date.now()-_apt<2500)){_apk=ak;_apt=Date.now();modal(`${a2(ak,340)}<p>${esc(nw.t)}</p><div class="btns"><button class="btn go" id="apk">OK</button></div>`);$('apk').onclick=close}else toast(nw.t)}}};
 $('retire').onclick=()=>{modal(`${a2('retire',320)}<h2>Retire your career?</h2><p>This ends the run and shows your final score. You cannot undo it.</p><div class="btns"><button class="btn red" id="rok">Retire</button><button class="btn" id="rno">Keep playing</button></div>`);$('rok').onclick=()=>{$('modal').hidden=true;S.over=true;checkEnd()};$('rno').onclick=close};
-const BUILD='v235';const FIX='f';
+const BUILD='v235';const FIX='g';
 const DISCORD_INVITE='https://discord.gg/bVsvWzbGW';const OG_UNTIL=Infinity;
 
 
@@ -18938,4 +18938,12 @@ try{const _r=render;render=function(){f(mend);return _r.apply(this,arguments)}}c
 try{const _a=window._AVX;window._AVX=function(n,z){const r=_a?_a.apply(this,arguments):null;if(r&&r.pic)return r;const u=f(()=>faceOf(n,'c'),'');return u?Object.assign({},r||{},{pic:`<img src="${E(u)}" alt="" style="width:${z}px;height:${z}px;border-radius:50%;object-fit:cover;object-position:50% 12%">`}):r}}catch(e){}
 window.L315={T,kb,mend};
 })();
-</script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
+</script><script id="skin317js">(()=>{'use strict';
+/* 317: a crew member on any job never breaks the crew list */
+const NM={t239:'working the block'};
+try{Object.keys(NM).forEach(k=>Object.defineProperty(CROUTE,k,{value:{n:NM[k],sk:'trap',t:'worked the block'},enumerable:false,configurable:true}));
+ Object.setPrototypeOf(CROUTE,new Proxy(Object.prototype,{get:(t,k)=>k in t?t[k]:typeof k==='string'?{n:'a job',sk:'look',t:'did a job'}:undefined}))}catch(e){}
+/* a job nobody knows how to finish just ends */
+const _c=cmResolve;cmResolve=function(m){const k=m&&m.busy;try{return _c.apply(this,arguments)}catch(e){if(m&&k){m.busy=null;m.last=S.day;say(`${m.name} is back.`)}}};
+const st=document.createElement('style');st.textContent='@media(max-width:900px){.totop{display:none!important}.tabs #phtab{display:flex!important;flex-direction:column!important}}';document.head.appendChild(st);
+})();</script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>

@@ -1,0 +1,9 @@
+<script id="skin317js">(()=>{'use strict';
+/* 317: a crew member on any job never breaks the crew list */
+const NM={t239:'working the block'};
+try{Object.keys(NM).forEach(k=>Object.defineProperty(CROUTE,k,{value:{n:NM[k],sk:'trap',t:'worked the block'},enumerable:false,configurable:true}));
+ Object.setPrototypeOf(CROUTE,new Proxy(Object.prototype,{get:(t,k)=>k in t?t[k]:typeof k==='string'?{n:'a job',sk:'look',t:'did a job'}:undefined}))}catch(e){}
+/* a job nobody knows how to finish just ends */
+const _c=cmResolve;cmResolve=function(m){const k=m&&m.busy;try{return _c.apply(this,arguments)}catch(e){if(m&&k){m.busy=null;m.last=S.day;say(`${m.name} is back.`)}}};
+const st=document.createElement('style');st.textContent='@media(max-width:900px){.totop{display:none!important}.tabs #phtab{display:flex!important;flex-direction:column!important}}';document.head.appendChild(st);
+})();</script>
