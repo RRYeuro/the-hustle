@@ -705,3 +705,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v235k (silent): Prison page rebuilt, tutorial fixed on phones, calmer first two weeks, real odds on case file moves, legal aid for teens, phone app touch ups
 - v235l (silent): Ball out in Business, hacking your file from the case file, Shade's laptop from day one, wipe your record now drops the case
 - v235m (silent): Getaway gear: gloves, throwaway clothes, fake plates, cleanup kit. Mask really hides your face
+- v235n (silent): Plug houses on the map you can tap, no more plug list. Every store organized: getaway gear, Pro Pad, glasses and ghost gun kit at Unc's, mall is clothes, jewelry, bags and safes

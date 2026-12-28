@@ -1,0 +1,12 @@
+<script id="skin323js">(()=>{'use strict';
+/* 323: everything has one home. Unc sells what you need for dirt, the mall sells what anybody can buy */
+const f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){return d}};
+const b=(k,l,dis,c='go')=>`<button class="btn ${c}" data-pl="${k}" ${dis?'disabled':''}>${l}</button>`,own='<span class="chip mine">Owned</span>';
+const row=n=>(t,s,x)=>`<div class="row" data-t323="${n}" style="padding:8px 12px;flex-wrap:wrap"><div class="info" style="flex:1 1 180px"><div class="t">${t}</div><div class="s">${s}</div></div>${x}</div>`;
+function unc(){const g=row('Getaway gear'),c=row('Car stuff'),h=row('Handguns'),kid=S.age&&S.age<14;
+ return f(()=>rlBody('tire',h,b),'')+g('Ski mask','Nobody sees your face, cameras get nothing. Less heat from licks.',S.rob.mask?own:b('mask','$50',S.cash<50))+f(()=>L321.rows(g,b,['gloves','fit','kit']),'')+g('Privacy glasses','Plate readers and cameras spot you 40% less.',S.glasses?own:b('rl_glass','$180',S.cash<180))+c('Pro Pad','Program keys and steal cars.'+(kid?' 14+.':''),S.pad?own:b('pad','$1,500',S.cash<1500||kid))+f(()=>L321.rows(c,b,['plates']),'')}
+const pull=w=>openPlace(w||'tire'),go=(l,w)=>`<button class="btn" data-p323="${w||'tire'}">${l||"At Unc's"}</button>`;
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-p323]');if(!x)return;e.preventDefault();e.stopPropagation();pull(x.dataset.p323)},true);
+f(()=>TUT.push(['Where to buy it','Unc\'s tire shop: guns, ski mask, gloves, throwaway clothes, cleanup kit, privacy glasses, Pro Pad and fake plates. Mall: clothes, jewelry, bags and safes. Corner store: food, drinks and burner phones. Pawn shop: sell your stuff, police scanner, 3D printer and the Forger. Car lot: cars and the Mechanic. Pharmacy: Narcan.']));
+window.L323={unc,go,pull};
+})();</script>
