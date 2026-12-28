@@ -7144,7 +7144,7 @@ function ckReport(){try{ckState()}catch(e){}const done=CKL.filter(x=>{try{return
 $('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||b.onclick||!$('mcard').contains(b))return;sfx('tap');try{act(b.dataset.a,b)}catch(err){console.error(err)}});
 $('pane').onclick=e=>{sfx('tap');const pp=e.target.closest('.mapp');if(pp)return openPlace(pp.dataset.p);const m=e.target.closest('.mapb');if(m){if(m.dataset.a==='go')act('go',m);return}const b=e.target.closest('button[data-a]');if(b&&!b.disabled){let ak=null;try{ak=ACTART[b.dataset.a+(b.dataset.k?':'+b.dataset.k:'')]||ACTART[b.dataset.a]||null}catch(_){};const top=S&&S.log&&S.log[0];let pk=null;try{if(b.closest('#pane'))pk=artFor(b)}catch(_){}act(b.dataset.a,b);try{if(pk&&$('modal').hidden)setTimeout(()=>{try{if($('modal').hidden)artPop(pk)}catch(_){}},80)}catch(_){}const nw=S&&S.log&&S.log[0];if(nw&&nw!==top&&$('modal').hidden){if(ak&&ARTX(ak)&&!(ak===_apk&&Date.now()-_apt<2500)){_apk=ak;_apt=Date.now();modal(`${a2(ak,340)}<p>${esc(nw.t)}</p><div class="btns"><button class="btn go" id="apk">OK</button></div>`);$('apk').onclick=close}else toast(nw.t)}}};
 $('retire').onclick=()=>{modal(`${a2('retire',320)}<h2>Retire your career?</h2><p>This ends the run and shows your final score. You cannot undo it.</p><div class="btns"><button class="btn red" id="rok">Retire</button><button class="btn" id="rno">Keep playing</button></div>`);$('rok').onclick=()=>{$('modal').hidden=true;S.over=true;checkEnd()};$('rno').onclick=close};
-const BUILD='v235';const FIX='o';
+const BUILD='v235';const FIX='p';
 const DISCORD_INVITE='https://discord.gg/bVsvWzbGW';const OG_UNTIL=Infinity;
 
 
@@ -7613,7 +7613,7 @@ function build(){const T={},get=(k,o)=>{k=(k==null||k==='')?'Unknown':String(k);
  try{const nm=bi=>(S.pname&&S.pname[bi])||PLUGS[bi];addP(nm(S.at));conList().forEach((C,i)=>{addP(C.name);get(C.name).con=[C,i]});Object.keys(S.deals||{}).forEach(bi=>{if(S.deals[bi]>0)addP(nm(+bi))});w5bDealers().forEach(d=>addP(d.n))}catch(e){}
  try{if(S.mk&&(S.mk.javi||S.mk.learn))addP('Javi');if(S.mk&&S.mk.mateo)addP('Mateo')}catch(e){}
  try{(window._MC?window._MC():[]).forEach(c=>get(c.n))}catch(e){}
- pins.splice(8);
+ {const P=window.L325?L325.pins(T,pins):null;if(P){pins.length=0;P.forEach(n=>{get(n);pins.push(n)})}}pins.splice(8);
  S.msSeen=S.msSeen||{};Object.values(T).forEach(t=>{S.msSeen[t.k]=Math.min(S.msSeen[t.k]||0,t.inc);t.unread=t.inc>(S.msSeen[t.k]||0)});
  return {T,pins}}
 function ordB(o,i,d){const g=G(o.g),have=(S.inv[o.g]||0)>=o.n,price=Math.round(o.n*street(g)*(.85+d.loy/500)*(o.up||1)),left=o.by-S.day;
@@ -7644,7 +7644,7 @@ window._MS=function(chat){const {T,pins}=build(),C=S.custos||[],done=S.textAll==
    b+=t.tx.map(([x,i,c])=>`<div class="day">${dayL(x.day)}</div>${txB(x,i,c)}`).join('');
    if(t.con){try{b+=`<div class="day">The connect</div>${(window.l65Thread||paneConnect1)(t.con[0],t.con[1])}`}catch(e){}}
    try{if(window._MK&&(t.n==='Javi'||t.n==='Mateo'))b+=window._MK.card(t.n)}catch(e){}
-  return `<div class="mth-view mth-th"><div class="mth-top"><button class="bk" data-mth="">&#8249; Messages</button><div class="mth-id">${av(t.n)}<span>${E(t.n)}</span></div><span class="mth-sp"></span></div><div class="ph-chat">${b}<span id="msxFeed" class="ph-chat" style="padding:0"></span></div>${t.grp||t.con?'':kbHTML(t)}<div class="mth-bar" ${t.grp?'':'hidden'}><div class="mth-in">iMessage</div>${t.grp?`<button class="mth-send" data-a="ptext" ${done||!C.length?'disabled':''} aria-label="Send">&#8593;</button>`:''}</div></div>`}
+  return `<div class="mth-view mth-th"><div class="mth-top"><button class="bk" data-mth="">&#8249; Messages</button><div class="mth-id">${av(t.n)}<span>${E(t.n)}</span></div>${t.grp?`<span class="mth-sp"></span>`:`<button class="mth-sp pin325${pins.includes(t.k)?' on':''}" data-pin325="${E(encodeURIComponent(t.k))}" aria-label="${pins.includes(t.k)?'Unpin':'Pin'} ${E(t.n)}">📌</button>`}</div><div class="ph-chat">${b}<span id="msxFeed" class="ph-chat" style="padding:0"></span></div>${t.grp||t.con?'':kbHTML(t)}<div class="mth-bar" ${t.grp?'':'hidden'}><div class="mth-in">iMessage</div>${t.grp?`<button class="mth-send" data-a="ptext" ${done||!C.length?'disabled':''} aria-label="Send">&#8593;</button>`:''}</div></div>`}
  const rows=Object.values(T).filter(t=>t.m.length||t.ord.length||t.tx.length).sort((a,b)=>b.last-a.last);
  const pinH=pins.length?`<div class="mth-pins">${pins.map(p=>{const t=T[p];return `<button class="mth-pin" data-mth="${E(encodeURIComponent(p))}">${av(t.n,1)}${t.unread?'<i class="mth-dot"></i>':''}<span>${E(t.n)}</span></button>`}).join('')}</div>`:'';
  const unreadN=rows.filter(t=>!t.grp&&(t.unread||t.tx.length||t.ord.length||window._need315&&_need315(t.n))).length;
@@ -19320,4 +19320,16 @@ function sync(){if(!S||!S.char||S.over)return;const add=(o,n,t,d)=>{if(o.tq||!n)
  f(()=>{const D=w5bDealers();(b5().ord||[]).forEach(o=>f(()=>{const g=G(o.g);add(o,D[o.d].n,`I need ${o.n}${w5bUN(g)} of ${g.name.toLowerCase()}.`,S.day)}))})}
 try{const _r=render;render=function(){f(sync);return _r.apply(this,arguments)}}catch(e){}
 window.L324={sync};
+})();</script><script id="skin325js">(()=>{'use strict';
+/* 325: your people stay pinned. Girl, home, homies, plugs you trust, in that order. It does not change with the block you stand on. Tap the pin in a chat to pin or unpin anybody */
+const f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){return d}};
+const st=document.createElement('style');st.textContent='.pin325{background:none!important;border:0!important;min-width:44px;min-height:44px;font-size:17px;cursor:pointer;opacity:.4;filter:grayscale(1);padding:0}.pin325.on{opacity:1;filter:none}';document.head.appendChild(st);
+const P=()=>S.pn325=S.pn325||{on:[],off:[]};
+function auto(){const o=[],a=n=>n&&!o.includes(n)&&o.push(n);f(()=>S.gf&&a(S.gf.name));f(()=>S.par&&a(S.par.name));
+ f(()=>(S.friends||[]).filter(x=>x.close>=30).sort((x,y)=>y.close-x.close).slice(0,3).forEach(x=>a(x.name)));
+ f(()=>(S.known||[]).filter(b=>!(S.burned&&S.burned[b])).sort((x,y)=>((S.trust||{})[y]||0)-((S.trust||{})[x]||0)).slice(0,3).forEach(b=>a(plugName(b))));f(()=>conList().forEach(c=>a(c.name)));return o}
+function pins(T,old){const p=P(),has=n=>T[n]||p.on.includes(n),o=p.on.filter(n=>T[n]);auto().concat((old||[]).filter(n=>/^(Javi|Mateo)$/.test(n))).forEach(n=>{if(!p.off.includes(n)&&!o.includes(n)&&o.length<8)o.push(n)});return o}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pin325]');if(!b)return;e.preventDefault();e.stopPropagation();const n=decodeURIComponent(b.dataset.pin325),p=P(),on=b.classList.contains('on');p.on=p.on.filter(x=>x!==n);p.off=p.off.filter(x=>x!==n);if(on)p.off.push(n);else p.on.unshift(n);render()},true);
+f(()=>TUT.push(['Pinned people','Your girl, home, closest homies and the plugs you trust most stay pinned on top of Messages. Tap the pin in a chat to pin or unpin anybody. You can have 8.']));
+window.L325={pins,auto};
 })();</script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>

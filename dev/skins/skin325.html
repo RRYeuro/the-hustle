@@ -1,0 +1,13 @@
+<script id="skin325js">(()=>{'use strict';
+/* 325: your people stay pinned. Girl, home, homies, plugs you trust, in that order. It does not change with the block you stand on. Tap the pin in a chat to pin or unpin anybody */
+const f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){return d}};
+const st=document.createElement('style');st.textContent='.pin325{background:none!important;border:0!important;min-width:44px;min-height:44px;font-size:17px;cursor:pointer;opacity:.4;filter:grayscale(1);padding:0}.pin325.on{opacity:1;filter:none}';document.head.appendChild(st);
+const P=()=>S.pn325=S.pn325||{on:[],off:[]};
+function auto(){const o=[],a=n=>n&&!o.includes(n)&&o.push(n);f(()=>S.gf&&a(S.gf.name));f(()=>S.par&&a(S.par.name));
+ f(()=>(S.friends||[]).filter(x=>x.close>=30).sort((x,y)=>y.close-x.close).slice(0,3).forEach(x=>a(x.name)));
+ f(()=>(S.known||[]).filter(b=>!(S.burned&&S.burned[b])).sort((x,y)=>((S.trust||{})[y]||0)-((S.trust||{})[x]||0)).slice(0,3).forEach(b=>a(plugName(b))));f(()=>conList().forEach(c=>a(c.name)));return o}
+function pins(T,old){const p=P(),has=n=>T[n]||p.on.includes(n),o=p.on.filter(n=>T[n]);auto().concat((old||[]).filter(n=>/^(Javi|Mateo)$/.test(n))).forEach(n=>{if(!p.off.includes(n)&&!o.includes(n)&&o.length<8)o.push(n)});return o}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pin325]');if(!b)return;e.preventDefault();e.stopPropagation();const n=decodeURIComponent(b.dataset.pin325),p=P(),on=b.classList.contains('on');p.on=p.on.filter(x=>x!==n);p.off=p.off.filter(x=>x!==n);if(on)p.off.push(n);else p.on.unshift(n);render()},true);
+f(()=>TUT.push(['Pinned people','Your girl, home, closest homies and the plugs you trust most stay pinned on top of Messages. Tap the pin in a chat to pin or unpin anybody. You can have 8.']));
+window.L325={pins,auto};
+})();</script>

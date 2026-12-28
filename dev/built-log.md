@@ -707,3 +707,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v235m (silent): Getaway gear: gloves, throwaway clothes, fake plates, cleanup kit. Mask really hides your face
 - v235n (silent): Plug houses on the map you can tap, no more plug list. Every store organized: getaway gear, Pro Pad, glasses and ghost gun kit at Unc's, mall is clothes, jewelry, bags and safes
 - v235o (silent): Texts no longer disappear. Customer questions stay in the chat, one person quitting does not wipe everybody else, last 30 texts kept per person
+- v235p (silent): Your people stay pinned in Messages no matter what block you are on. Tap the pin in a chat to pin or unpin anybody
