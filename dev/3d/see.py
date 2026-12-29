@@ -24,7 +24,7 @@ if __name__=='__main__':
         for i in range(6):S.append(({**o,'cand':'idle','ip':i/12},1))
         S.append(({'yaw':0,'pit':.05,'dist':3.3,'head':0,'pos':[-1.5,0,-1.6],'view':'body','keys':{'s':1}},35))
         for i in range(5):S.append(({'yaw':0},11))
-        run(S,360,640);sys.exit()
+        run(S,300,640);sys.exit()
     if a=='cand':
         k=sys.argv[2];S=[];o={'yaw':.55,'pit':.06,'dist':2.9,'head':.1,'pos':[1.2,0,.9],'view':'body','keys':{}}
         for i in range(8):S.append(({**o,'cand':k,'ip':i/8},1))

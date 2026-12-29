@@ -38,6 +38,18 @@ def feet(loc):
     for S in'LR':
         f,t=bi['foot.'+S],bi['toe1-1.'+S];o[S]=np.stack([P[f]+G[f].apply([0,-H[f][1],-.075]),P[t]+G[t].apply([0,-H[t][1],0]),P[t]+G[t].apply([0,-H[t][1]+.008,.075])],1)
     return o
+def straight(loc,out=.06):
+    # knees bend forward over the feet, never out to the side
+    G,P=fk(loc);nn_=lambda v:v/np.linalg.norm(v,axis=-1,keepdims=True)
+    fr=lambda d,x:(lambda y,z:np.stack([np.cross(y,z),y,z],-1))(nn_(d),nn_(np.cross(x,d)))
+    for S,s_ in(('L',1),('R',-1)):
+        a,b,c=(bi[q+S] for q in('upperleg01.','lowerleg01.','foot.'));l1=np.linalg.norm(H[b]-H[a]);l2=np.linalg.norm(H[c]-H[b]);d=P[c]-P[a];D_=np.linalg.norm(d,axis=1,keepdims=True);D_=np.minimum(D_,(l1+l2)*.9995);u=nn_(d)
+        rt=G[0].apply([1.,0,0]);pole=np.cross(rt,np.array([0,1.,0]))+rt*s_*out;pole=nn_(pole-(pole*u).sum(1,keepdims=True)*u);x=(l1*l1-l2*l2+D_**2)/(2*D_);h=np.sqrt(np.maximum(l1*l1-x*x,0));K=P[a]+u*x+pole*h;A=P[a]+u*D_
+        side=np.cross(pole,-u);side=nn_(side);X0=np.array([1.,0,0])
+        side=np.where((side@X0)[:,None]<0,-side,side)
+        def rot(p,q,r0):return R.from_matrix(fr(q-p,side)@np.transpose(fr(np.tile(r0,(len(p),1)),np.tile(X0,(len(p),1))),(0,2,1)))
+        g1=rot(P[a],K,H[b]-H[a]);g2=rot(K,A,H[c]-H[b]);loc['upperleg01.'+S]=G[0].inv()*g1;loc['lowerleg01.'+S]=g1.inv()*g2;loc['foot.'+S]=g2.inv()*G[c]
+    return loc
 def clip(f,lo,hi,arm=0,lean=0,fly=80,hip=1.,wide=0):
     J,ix,G,P=bvh(f);n=len(P[0]);lg=np.linalg.norm(P[ix['LeftUpLeg']]-P[ix['LeftLeg']],axis=1).mean()+np.linalg.norm(P[ix['LeftFoot']]-P[ix['LeftLeg']],axis=1).mean()
     k=(np.linalg.norm(H[bi['upperleg01.L']]-H[bi['lowerleg01.L']])+np.linalg.norm(H[bi['foot.L']]-H[bi['lowerleg01.L']]))/lg
@@ -69,6 +81,7 @@ def clip(f,lo,hi,arm=0,lean=0,fly=80,hip=1.,wide=0):
         c=loc['clavicle.'+S].as_rotvec();loc['clavicle.'+S]=R.from_rotvec((c-c.mean(0))*.8);loc['upperarm01.'+S]=R.from_euler('z',s*arm,degrees=True)*loc['upperarm01.'+S];loc['wrist.'+S]=R.from_rotvec(loc['wrist.'+S].as_rotvec()*.5)
     for b,r in loc.items():# close the loop
         er=(r[-1].inv()*r[0]).as_rotvec();loc[b]=(r*R.from_rotvec(np.outer(np.linspace(-.5,.5,N+1),er)))[:N]
+    loc=straight(loc)
     y=np.interp(t,np.arange(n),P[0][:,1])*k;y-=np.linspace(-.5,.5,N+1)*(y[-1]-y[0]);y=y[:N]
     fz=feet(loc);s=int(np.argmax(fz['L'][:,0,2]));loc={b:R.from_quat(np.roll(r.as_quat(),-s,0)) for b,r in loc.items()};y=np.roll(y,-s);fz=feet(loc)
     low=np.minimum(fz['L'][...,1].min(1),fz['R'][...,1].min(1));g_=-low;h=y-y.mean();c=np.percentile(g_-h,fly);yy=np.maximum(g_,h+c);w=np.array([.25,.5,.25]);yy=np.maximum(g_,sum(np.roll(yy,q)*a_ for q,a_ in zip((-1,0,1),w)))
@@ -110,12 +123,12 @@ def loop(f,start,dur,n,arm=0,keep=.55,slack=2.,calm=1.,hip=1.,wide=0,pong=False)
     k=max(3,n//8)
     for q,r in loc.items():# spread the seam over the whole loop
         er=(r[-1].inv()*r[0]).as_rotvec();w=np.linspace(0,1,n+1);w=np.where(w<.5,-.5*(1-np.minimum(w*n/k,1))**2,.5*(1-np.minimum((1-w)*n/k,1))**2);loc[q]=(r*R.from_rotvec(np.outer(w,er)))[:n]
-    fz=feet(loc);ce=(fz['L'][:,1]+fz['R'][:,1]+fz['L'][:,0]+fz['R'][:,0])[:,[0,2]]/4;ce=-(ce-ce.mean(0));y=-np.minimum(fz['L'][...,1].min(1),fz['R'][...,1].min(1));print(f,'seam %.1f'%e,'%.1fs'%((b-a)/120),'feet drift',np.round([np.ptp(fz[S][:,1,[0,2]],0) for S in'LR'],3).tolist())
+    loc=straight(loc);fz=feet(loc);ce=(fz['L'][:,1]+fz['R'][:,1]+fz['L'][:,0]+fz['R'][:,0])[:,[0,2]]/4;ce=-(ce-ce.mean(0));y=-np.minimum(fz['L'][...,1].min(1),fz['R'][...,1].min(1));print(f,'seam %.1f'%e,'%.1fs'%((b-a)/120),'feet drift',np.round([np.ptp(fz[S][:,1,[0,2]],0) for S in'LR'],3).tolist())
     return dict(T=(b-a)/120*(2.6 if pong else 1),x=np.round(ce[:,0],4).tolist(),z=np.round(ce[:,1],4).tolist(),y=np.round(y,4).tolist(),q={q:np.round(r.as_quat(),4).ravel().tolist() for q,r in loc.items()})
 if __name__=='__main__':
     c=len(sys.argv)>1
-    o={'run':clip('mocap/09_01.bvh',62,105,arm=7,lean=9)[0],'walk':clip('mocap/91_23.bvh',105,175,arm=6,lean=1,fly=35,hip=.25,wide=6)[0]}
-    o['idle']=loop('mocap/137_41.bvh',2,5.2,150,arm=1,hip=.35,wide=2.5,pong=True);o['talk']=loop('mocap/18_08.bvh',3,13,150,arm=0,calm=.6)
+    o={'run':clip('mocap/09_01.bvh',62,105,arm=7,lean=9)[0],'walk':clip('mocap/91_23.bvh',105,175,arm=6,lean=1,fly=35,hip=.25,wide=4)[0]}
+    o['idle']=loop('mocap/137_41.bvh',2,5.2,150,arm=1,hip=.35,wide=.5,pong=True);o['talk']=loop('mocap/18_08.bvh',3,13,150,arm=0,calm=.6)
     if c:
         o['i2']=loop('mocap/137_41.bvh',14,14,140,arm=5);o['i3']=loop('mocap/111_28.bvh',1,13,140,arm=5)
         o['w2']=clip('mocap/91_23.bvh',105,175,arm=5,lean=0,fly=35)[0];o['w3']=clip('mocap/137_42.bvh',105,185,arm=5,lean=0,fly=35)[0]
