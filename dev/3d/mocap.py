@@ -48,7 +48,12 @@ def straight(loc,out=.06):
         side=np.cross(pole,-u);side=nn_(side);X0=np.array([1.,0,0])
         side=np.where((side@X0)[:,None]<0,-side,side)
         def rot(p,q,r0):return R.from_matrix(fr(q-p,side)@np.transpose(fr(np.tile(r0,(len(p),1)),np.tile(X0,(len(p),1))),(0,2,1)))
-        g1=rot(P[a],K,H[b]-H[a]);g2=rot(K,A,H[c]-H[b]);loc['upperleg01.'+S]=G[0].inv()*g1;loc['lowerleg01.'+S]=g1.inv()*g2;loc['foot.'+S]=g2.inv()*G[c]
+        g1=rot(P[a],K,H[b]-H[a]);g2=rot(K,A,H[c]-H[b]);loc['upperleg01.'+S]=G[0].inv()*g1;loc['lowerleg01.'+S]=g1.inv()*g2;
+        # feet: toes a touch out, never rolled on their side, flat while they carry weight
+        yaw0=np.unwrap(G[0].as_euler('YXZ')[:,0]);e=G[c].as_euler('YXZ');t_=bi['toe1-1.'+S];hy=P[c][:,1]+G[c].apply([0,-H[c][1],-.075])[:,1];by=P[t_][:,1]+G[t_].apply([0,-H[t_][1],0])[:,1]
+        yy=(e[:,0]-yaw0+np.pi)%(2*np.pi)-np.pi;pt=e[:,1];st=np.abs(hy-by)<.03;ln=np.maximum(hy,by)<np.percentile(np.maximum(hy,by),45);fl=pt[ln];pt=pt-(np.median(fl) if len(fl) else 0)
+        rz=H[t_]-H[c];z_=yaw0*.35-np.arctan2(rz[0],rz[2])+s_*np.radians(6)+(yy-yy.mean())*.2;fg=R.from_euler('YXZ',np.c_[z_,np.clip(pt,-.75,1.25),e[:,2]*0]);tg=(G[c].inv()*G[t_]).as_euler('XYZ')[:,0];tg=np.clip(tg-np.median(tg),-.6,.1)
+        loc['foot.'+S]=g2.inv()*fg;loc['toe1-1.'+S]=R.from_euler('x',tg[:,None])
     return loc
 def clip(f,lo,hi,arm=0,lean=0,fly=80,hip=1.,wide=0):
     J,ix,G,P=bvh(f);n=len(P[0]);lg=np.linalg.norm(P[ix['LeftUpLeg']]-P[ix['LeftLeg']],axis=1).mean()+np.linalg.norm(P[ix['LeftFoot']]-P[ix['LeftLeg']],axis=1).mean()

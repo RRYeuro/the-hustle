@@ -8,7 +8,7 @@ def run(shots,w=560,h=800,out='s.png'):
         for i,(o,n) in enumerate(shots):
             g.evaluate('([o,n])=>{TK.set(o);if(o.cand){if(o.cand=="talk")TK.setTalk(9);else TK.AN.idle=TK.AN[o.cand];for(let i=0;i<40;i++)TK.step(1/60);TK.setP(o.ip,o.ip)}if(o.wk)TK.AN.walk=TK.AN[o.wk];const FF=o.f;for(let i=0;i<n;i++)TK.step(1/60);if(o.shot)TK.shot(...o.shot);if(FF)for(const s of TK.FACE)TK.HD.morphs.forEach((n,i)=>{if(n in FF)s.morphTargetInfluences[i]=FF[n]});TK.render()}',[o,n]);u=g.evaluate("()=>document.querySelector('canvas').toDataURL('image/jpeg',.93)");import base64,io;I.append(Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGB'))
         print(g.evaluate('TK.get()'),[e for e in er if 'GPU stall' not in e][:4]);b.close()
-    sv.kill();W=min(2000,sum(i.width for i in I));k=W/sum(i.width for i in I);J=[i.resize((round(i.width*k),round(i.height*k)),3) for i in I];o=Image.new('RGB',(sum(i.width for i in J),J[0].height));x=0
+    sv.kill();W=min(9600,sum(i.width for i in I)) if out=='f.png' else min(2000,sum(i.width for i in I));k=W/sum(i.width for i in I);J=[i.resize((round(i.width*k),round(i.height*k)),3) for i in I];o=Image.new('RGB',(sum(i.width for i in J),J[0].height));x=0
     for i in J:o.paste(i,(x,0));x+=i.width
     o.save(out)
 if __name__=='__main__':
@@ -19,6 +19,13 @@ if __name__=='__main__':
     if a=='hands':
         i={'head':0,'yaw':.5,'pos':[1,0,1]};u={'head':0,'pos':[1,0,1],'keys':{'shift':1,'s':1}}
         run([({**i,'shot':['wrist.L',[.55,.05,.35]]},30),({**i,'shot':['wrist.L',[-.1,.05,.6]]},1),({**u,'shot':['wrist.L',[.45,.1,.35]]},40),({**u,'shot':['wrist.L',[-.25,.05,.6]]},9),({'f':{**N,'open':.6},'keys':{'shift':0,'s':0},'shot':['head',[0,-.02,.6]]},60),({'f':{**N,'open':.25,'smile':.5},'shot':['head',[0,-.02,.6]]},1)],600,600);sys.exit()
+    if a=='feet':
+        S=[]
+        for k in(0,1):
+            for v in([1.5,-.05,0],[.25,.1,1.5]) :
+                S.append(({'yaw':0,'pit':.05,'dist':3,'head':0,'pos':[-1,0,-1.8],'view':'body','keys':{'s':1,'shift':k},'shot':['root',[v[0],-.75+v[1],v[2]],26]},40))
+                for i in range(7):S.append(({'shot':['root',[v[0],-.75+v[1],v[2]],26]},(8 if k==0 else 5)))
+        run(S,300,300,'f.png');im=Image.open('f.png');w=im.width//4;o=Image.new('RGB',(w,im.height*4));[o.paste(im.crop((i*w,0,i*w+w,im.height)),(0,i*im.height)) for i in range(4)];o.resize((1800,int(o.height*1800/w)),3).save('s.png');sys.exit()
     if a=='front':
         S=[];o={'yaw':.1,'pit':.05,'dist':3.1,'head':0,'pos':[-1,0,.9],'view':'body','keys':{}}
         for i in range(6):S.append(({**o,'cand':'idle','ip':i/12},1))
