@@ -302,3 +302,12 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - BUILT v237a: RICO and murder harder (skin259). Best lawyer, half a case: 3 to 4 of 10
 - BUILT v237b: final score redone (skin343). Money, family, skills and how you got out all count, with a reason on each line
 - 3D OPEN WORLD (Chris, Dec 29): wants it in the browser, not Roblox or Unreal. Real looking people, not blocky. Tank test made (dev/3d: MakeHuman CC0 body, Blender cloth, three.js comic shading). Free assets only: Kenney, Quaternius, Poly Haven, ambientCG. One shader, one light set, one palette. No real brands. Next if he likes Tank: one block with people, a store and a car.
+- 3D RULE (Chris, Dec 29): one step at a time. Finish one thing all the way before starting the next. That's where The Hustle went wrong. Order: 1 Tank finished and approved by Chris, 2 one block, 3 people outside, 4 the store, 5 serve somebody, 6 a car. Never start the next one until he says the last one is done.
+- 3D NOTES FOR LATER (Chris, Dec 29), each waits its turn after Tank is approved:
+  - Car: body separate from wheels, lean back on gas, nose dips on brakes, leans in turns, wheels spin and steer, skid marks, smoke, camera widens 50 to 62 with speed.
+  - Mini games in 3D: chase cam over the shoulder with shake when close, talk cam two shot over the shoulder, pad/lock camera glides to the door with the 2D one thumb game on top.
+  - City life: people reuse the walk at .85x to 1.15x with random starts, simple sidewalk paths, sign and lamp flicker, wind sway, cars passing in the far lane with lights.
+  - Hit feel: 40 to 60 ms freeze on hits, tiny camera shake, quick white/gold flash, speed lines, siren pulse.
+  - More Tank moves when needed: punch, hit react, get in/out car, crouch. Use CMU mocap (free, ok in a public repo), not Mixamo files.
+- Gemini is the assistant (Chris, Dec 29): when 3D needs flat art (faces, posters, signs, shop pictures) send Chris one prompt for Gemini instead of doing it here.
+- 3D TAG TEAM (Chris, Dec 29): Gemini drafts the next step (step 2, the block, as buildBlock(THREE, scene)) while Claude finishes the current one. Claude checks and fixes everything Gemini makes before it goes in.

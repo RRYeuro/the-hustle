@@ -16,11 +16,12 @@ def smooth(P,f,it,w=None,k=.5):
         S=np.zeros_like(P);np.add.at(S,e[:,0],P[e[:,1]]);np.add.at(S,e[:,1],P[e[:,0]]);P=P+(S/d-P)*k*w
     return P
 # ---- bones used in the game
-BN=['root','spine05','spine04','spine03','spine02','spine01','neck01','head','clavicle.L','upperarm01.L','lowerarm01.L','wrist.L','clavicle.R','upperarm01.R','lowerarm01.R','wrist.R','upperleg01.L','lowerleg01.L','foot.L','toe1-1.L','upperleg01.R','lowerleg01.R','foot.R','toe1-1.R']
+BN=['root','spine05','spine04','spine03','spine02','spine01','neck01','head','clavicle.L','upperarm01.L','lowerarm01.L','wrist.L','clavicle.R','upperarm01.R','lowerarm01.R','wrist.R','upperleg01.L','lowerleg01.L','foot.L','toe1-1.L','upperleg01.R','lowerleg01.R','foot.R','toe1-1.R']+[f'finger{f}-{k}.{S}' for S in 'LR' for f in range(1,6) for k in (1,2)]+['sw_hem','sw_strL','sw_strR','sw_chain']
 bi={n:i for i,n in enumerate(BN)}
 def m2(n):
     if n in bi:return bi[n]
     S='.'+n[-1] if n[-2:] in('.L','.R') else ''
+    if n.startswith('finger'):return bi[n[:8]+'2'+S]
     for a,b in(('breast','spine02'),('shoulder','clavicle'+S),('upperarm02','upperarm01'+S),('lowerarm02','lowerarm01'+S),('finger','wrist'+S),('metacarpal','wrist'+S),('pelvis','root'),('upperleg02','upperleg01'+S),('lowerleg02','lowerleg01'+S),('toe','toe1-1'+S),('neck','neck01')):
         if n.startswith(a):return bi[b]
     return bi['head']
@@ -29,6 +30,14 @@ for i,n in enumerate(N):W2[:,m2(n)]+=W[:,i]
 PAR=[-1]+[None]*(len(BN)-1);Pn={'spine05':'root','spine04':'spine05','spine03':'spine04','spine02':'spine03','spine01':'spine02','neck01':'spine01','head':'neck01'}
 for S in'LR':
     for a,b in(('clavicle','spine01'),('upperarm01','clavicle.'+S),('lowerarm01','upperarm01.'+S),('wrist','lowerarm01.'+S),('upperleg01','root'),('lowerleg01','upperleg01.'+S),('foot','lowerleg01.'+S),('toe1-1','foot.'+S)):Pn[a+'.'+S]=b
+for S in'LR':
+    for f_ in range(1,6):Pn[f'finger{f_}-1.{S}']='wrist.'+S;Pn[f'finger{f_}-2.{S}']=f'finger{f_}-1.{S}'
+Pn.update({'sw_hem':'root','sw_strL':'spine02','sw_strR':'spine02','sw_chain':'spine01'})
+H['sw_hem']=np.array([0,float(c['hem'])+.2,0.])
+for k_ in('strL','strR'):q_=Pz[k_+'_p'];H['sw_'+k_]=q_[np.argsort(-q_[:,1])[:12]].mean(0)
+q_=Pz['chain_p'];H['sw_chain']=np.array([0,q_[q_[:,2].argmin(),1],q_[:,2].min()])
+def swing(w,k,n):
+    w=w*(1-k[:,None]);w[:,bi[n]]+=k;return w
 PAR=[-1 if n=='root' else bi[Pn[n]] for n in BN]
 ub=np.unique(Fb);bt=BVHTree.FromPolygons(V.tolist(),tri(Fb).tolist());TB=tri(Fb)
 def wt(P,sm=0,f=None):
@@ -60,19 +69,19 @@ hv=[]
 for j in range(rows):
     t=j/(rows-1)
     for i in range(n):
-        a=2*math.pi*i/n;R=rad[i]+.004+.006*math.sin(math.pi*t)-(.012 if j==0 else 0)+(.0012 if i%2 else -.0012);hv.append([math.sin(a)*R,hem-.034+.062*t,ce[2]+math.cos(a)*R])
-bf=np.array([[j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i] for j in range(rows-1) for i in range(n)]);add('hem',hv,bf,wt(np.array(hv)),'hood',(.8,.8,.8))
+        a=2*math.pi*i/n;R=rad[i]+.011+.006*math.sin(math.pi*t)-(.012 if j==0 else 0)+(.0012 if i%2 else -.0012);hv.append([math.sin(a)*R,hem-.034+.062*t,ce[2]+math.cos(a)*R])
+bf=np.array([[j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i] for j in range(rows-1) for i in range(n)]);add('hem',hv,bf,wt(np.array(hv),14,bf),'hood',(.8,.8,.8))
 # tuck the hoodie edge into the band
 k=np.clip((hem+.03-hp[:,1])/.03,0,1)*(np.abs(hp[:,0])<.25);hp=hp-np.c_[hp[:,0],0*k,hp[:,2]-ce[2]]*(k*.07)[:,None];hp[:,1]=np.maximum(hp[:,1],np.where(np.abs(hp[:,0])<.25,hem-.01,-9))
 for s,S in((1,'L'),(-1,'R')):
     t=tw(hp);q=hp[(t>.9)&(hp[:,0]*s>.2)];ctr=q.mean(0);ax=H['wrist.'+S]-H['lowerarm01.'+S];ax/=np.linalg.norm(ax);u=np.cross(ax,[0,0,1.]);u/=np.linalg.norm(u);v=np.cross(ax,u);wc=H['wrist.'+S]-ax*.012;vs=[]
     for j in range(6):
         for i in range(28):
-            a=2*math.pi*i/28;R=.0395+.0035*math.sin(math.pi*j/5)-(.006 if j==5 else 0)+(.0009 if i%2 else -.0009);vs.append(wc+ax*(-.05+.058*j/5)+(u*math.cos(a)*R*.93+v*math.sin(a)*R*1.1))
+            a=2*math.pi*i/28;R=.0415+.0035*math.sin(math.pi*j/5)-(.006 if j==5 else 0)+(.0009 if i%2 else -.0009);vs.append(wc+ax*(-.05+.058*j/5)+(u*math.cos(a)*R*.93+v*math.sin(a)*R*1.1))
     cf=np.array([[j*28+i,j*28+(i+1)%28,(j+1)*28+(i+1)%28,(j+1)*28+i] for j in range(5) for i in range(28)]);add('cuff'+S,vs,cf,wt(np.array(vs)),'hood',(.8,.8,.8))
 t=tw(hp);kk=np.clip((t-.86)/.1,0,1)*(np.abs(hp[:,0])>.25)
 for s,S in((1,'L'),(-1,'R')):
-    g=(hp[:,0]*s>0);ax=H['wrist.'+S]-H['lowerarm01.'+S];ax/=np.linalg.norm(ax);o=H['lowerarm01.'+S]+((hp-H['lowerarm01.'+S])@ax)[:,None]*ax;d=hp-o;l=np.linalg.norm(d,axis=1,keepdims=True);hp=np.where((g&(kk>0))[:,None],o+d/l*(l*(1-kk[:,None])+.036*kk[:,None]),hp)
+    g=(hp[:,0]*s>0);ax=H['wrist.'+S]-H['lowerarm01.'+S];ax/=np.linalg.norm(ax);o=H['lowerarm01.'+S]+((hp-H['lowerarm01.'+S])@ax)[:,None]*ax;d=hp-o;l=np.linalg.norm(d,axis=1,keepdims=True);hp=np.where((g&(kk>0))[:,None],o+d/l*(l*(1-kk[:,None])+.033*kk[:,None]),hp)
 jb=BVHTree.FromPolygons(c['jp'].tolist(),tri(c['jf']).tolist())
 for _ in range(3):
     for i in np.where((hp[:,1]<hem+.14)&(np.abs(hp[:,0])<.25))[0]:
@@ -81,7 +90,7 @@ for _ in range(3):
             d=q-np.array([0,q[1],ce[2]]);d/=np.linalg.norm(d)+1e-9;g=(np.array(h_[0])-q)@d+.011
             if g>0:hp[i]=q+d*g
     lwm=np.clip((hem+.2-hp[:,1])/.08,0,1)*(np.abs(hp[:,0])<.25);hp=smooth(hp,hf,2,lwm,.5)
-hw=wt(hp,6,hf);add('hoodie',hp,hf,hw,'hood')
+hw=wt(hp,6,hf);hw=smooth(hw,hf,14,np.clip((hem+.16-hp[:,1])/.1,0,1)*(np.abs(hp[:,0])<.25));add('hoodie',hp,hf,hw,'hood')
 hb=BVHTree.FromPolygons(hp.tolist(),tri(hf).tolist())
 for k in('collar','bag'):p,f=Pz[k+'_p'],Pz[k+'_f'];f=f[:,::-1] if k=='bag' else f;w=wt(p,8,f);w[:,bi['head']]=0;w/=np.maximum(w.sum(1,keepdims=True),1e-6);add(k,p,f,w,'hood')
 def patch(x0,x1,y0,y1,nx,ny,off,shape=None):
@@ -101,7 +110,7 @@ for k in('strL','strR'):p,f=Pz[k+'_p'],Pz[k+'_f'];add(k,p,f,wt(p),'cream',(.93,.
 p,f=Pz['chain_p'],Pz['chain_f'];add('chain',p,f,wt(p),'gold',(1,.76,.25))
 # ---- jeans
 jp,jf=c['jp'],c['jf'];ank=H['foot.L'][1];lw=np.clip((ank+.12-jp[:,1])/.06,0,1);jp=smooth(jp,jf,10,lw,.6);jp=smooth(jp,jf,1,k=.4);low=jp[:,1].min();q=np.clip((ank+.06-jp[:,1])/.05,0,1);jp[:,1]-=q*.022
-jw=wt(jp,8,jf);jw[:,[bi['toe1-1.L'],bi['toe1-1.R']]]=0;ft_=jw[:,[bi['foot.L'],bi['foot.R']]].copy();jw[:,[bi['lowerleg01.L'],bi['lowerleg01.R']]]+=ft_*.85;jw[:,[bi['foot.L'],bi['foot.R']]]*=.15;add('jeans',jp,jf,jw/jw.sum(1,keepdims=True),'jean')
+jw=wt(jp,8,jf);jw[:,[bi['toe1-1.L'],bi['toe1-1.R']]]=0;ft_=jw[:,[bi['foot.L'],bi['foot.R']]].copy();jw[:,[bi['lowerleg01.L'],bi['lowerleg01.R']]]+=ft_*.85;jw[:,[bi['foot.L'],bi['foot.R']]]*=.15;jf=jf[jp[jf][:,:,1].min(1)<hem-.004];add('jeans',jp,jf,jw/jw.sum(1,keepdims=True),'jean')
 for S in'LR':
     p,f=Pz['shoe'+S+'_p'],Pz['shoe'+S+'_f'];w=wt(p,10,f);w2=np.zeros_like(w);tq=np.clip((p[:,2]-(H['toe1-1.'+S][2]-.015))/.04,0,1);w2[:,bi['foot.'+S]]=1-tq;w2[:,bi['toe1-1.'+S]]=tq
     hz=p[:,2];hl,to=hz.min(),hz.max();tt=(hz-hl)/(to-hl);col=np.ones((len(p),3))*.92;swoosh=(p[:,1]>.045)&(p[:,1]<.085)&(np.abs(tt-.38-(p[:,1]-.065)*3)<.05);col[swoosh]=(.07,.3,.16);col[(tt<.1)&(p[:,1]>.05)]=(.07,.3,.16);add('shoe'+S,p,f,w2,'shoe',col)
@@ -116,8 +125,8 @@ for S in'LR':
         o=k*18;lf+=[[o+i*2,o+i*2+1,o+i*2+3,o+i*2+2] for i in range(8)]
     add('lace'+S,lv,np.array(lf),np.eye(len(BN))[[bi['foot.'+S]]*len(lv)],'shoe',(.99,.99,.99))
 # ---- head and hands
-headw=W2[:,bi['head']]+W2[:,bi['neck01']];handw=W2[:,bi['wrist.L']]+W2[:,bi['wrist.R']]
-keep=((headw[Fb].min(1)>.25)&(V[Fb][:,:,1].min(1)>nk[1]-.03))|(tw(V[Fb].mean(1))>.93)&(np.abs(V[Fb].mean(1)[:,0])>.25)
+headw=W2[:,bi['head']]+W2[:,bi['neck01']];handw=W2[:,[i for i,n in enumerate(BN) if n.startswith(('wrist','finger'))]].sum(1)
+keep=((headw[Fb].min(1)>.25)&(V[Fb][:,:,1].min(1)>nk[1]-.03))|((tw(V[Fb].mean(1))>.93)&(np.abs(V[Fb].mean(1)[:,0])>.25))|(handw[Fb].min(1)>.9)
 sk_=[]
 eyeC={s:V[np.unique(F[G==f'helper-{s}-eye'])] for s in'lr'};EC={s:(e.min(0)+e.max(0))/2 for s,e in eyeC.items()};ER=np.linalg.norm(eyeC['l']-EC['l'],axis=1).max();print('eye',EC['l'],ER)
 def tm(p):
@@ -181,13 +190,26 @@ side=(1-sm(.0015,.0075,np.abs(ax-.0285-.12*np.clip(my-Y,0,.02))))*(1-sm(my+.002,
 earz=ez-.085;hl=ey+.066;front=sm(hl-.0012,hl+.0012,Y+.06*np.clip(ax-.035,0,1)*0);sidez=earz+.046
 temple=np.where(Zz>sidez,front*(ax<.064)+(ax>=.064)*sm(-.0012,.0012,Y-(hl-.0))*1,1.)
 hair=np.where(Zz>sidez,temple,sm(-.0012,.0012,sidez-Zz)*0+1)
-bot=np.where(Zz>earz+.018,ey-.028,np.where(Zz>earz-.03,ey+.03,ey-.075));dens=sm(0,1,(Y-(ey-.03))/.066)**.8;dens=np.where(Zz>sidez,1,dens);hair=hair*(Y>bot)*(hd<.1);skull=(Zz<sidez)|(Y>hl-.01)
+bot=np.where(Zz>earz+.018,ey-.024,ey-.075+.092*sm(earz-.034,earz-.012,Zz));dens=sm(0,1,(Y-(ey-.03))/.066)**.8;dens=np.where(Zz>sidez,1,dens);hair=hair*sm(bot-.001,bot+np.where(Zz>earz+.018,.02,.007),Y)*(hd<.1);skull=(Zz<sidez)|(Y>hl-.01)
 ink(hair*skull*np.clip(dens*1.05,.0,1)*(.86+.14*noise(1300)))
 C=np.clip(C,0,1)
 im=(np.where(C<=.0031308,C*12.92,1.055*C**(1/2.4)-.055)*255).astype(np.uint8).reshape(SZ,SZ,3)
 from scipy import ndimage as nd
 ix_=nd.distance_transform_edt(~msk,return_distances=False,return_indices=True);im=im[ix_[0],ix_[1]];Image.fromarray(im).save('skin.png')
 uk,inv=np.unique(np.c_[kf.ravel(),kt.ravel()],axis=0,return_inverse=True);inv=inv.reshape(-1,4);add('skin',V[uk[:,0]],inv,W2[uk[:,0]],'skin',uv=TX[uk[:,1]],nrm=Nm[uk[:,0]])
+def dl(l):
+    o=np.zeros((len(V),3))
+    for n_,w_ in l:
+        i_,d_=tgt('expression/units/african/'+n_);o[i_]+=d_*w_/10
+    return o
+MO=[('blink',dl([('eye-left-closure',1),('eye-right-closure',1)])),('smile',dl([('mouth-corner-puller',1),('mouth-retraction',.25)])),('open',dl([('mouth-open',1)])),('oo',dl([('mouth-pursing',.8),('mouth-protusion',.4)])),('up',dl([('eyebrows-left-up',1),('eyebrows-right-up',1)])),('down',dl([('eyebrows-left-down',1),('eyebrows-right-down',1)]))]
+M[-1]['x']=[d_[uk[:,0]] for _,d_ in MO]
+tu=V[np.unique(F[G=='helper-upper-teeth'])];zf=tu[:,2].max()+.0045;tv=[];tc=[];nx_=25
+for j,y_ in enumerate((mouth[1]-.0065,mouth[1]-.001,mouth[1]+.006)):
+    for i_ in range(nx_):
+        x_=-.0225+.045*i_/(nx_-1);tv.append([x_,y_+(.0012*abs(x_)/.0225 if j==0 else 0),zf-.0015*(j==0)-30*x_*x_]);tc.append(np.array((.93,.9,.84))*(.72 if i_%3==0 else 1)*(1-.45*(abs(x_)/.0225)**3))
+tf=np.array([[j*nx_+i_,j*nx_+i_+1,(j+1)*nx_+i_+1,(j+1)*nx_+i_] for j in range(2) for i_ in range(nx_-1)])
+add('teeth',tv,tf,np.eye(len(BN))[[bi['head']]*len(tv)],'teeth',np.array(tc),nrm=np.tile([0,0,1.],(len(tv),1)));M[-1]['x']=[np.zeros((len(tv),3)) for _ in MO]
 # hair cap
 def sub4(P,f,ats):
     f=np.asarray(f);e=np.sort(np.r_[f[:,[0,1]],f[:,[1,2]],f[:,[2,3]],f[:,[3,0]]],1);ue,iv=np.unique(e,axis=0,return_inverse=True);iv=iv.ravel();n=len(P);m=len(f);E_=n+iv.reshape(4,m);c_=n+len(ue)+np.arange(m)
@@ -223,6 +245,12 @@ for q in rows:
     if len(q)==1:EP.append(V[int(q[0])]);continue
     i=[int(x) for x in q[:3]];w=[float(x) for x in q[3:6]];d=[float(x) for x in q[6:9]] if len(q)>=9 else [0,0,0];EP.append(sum(V[a]*b_ for a,b_ in zip(i,w))+np.array(d)*sc)
 EP=np.array(EP);ts=np.array(ts);ef=np.array(ef);et=np.array(et);uvm=ts[et].mean(1);gd=~((uvm[:,0]>.86)&(uvm[:,1]<.14));print('eye faces',gd.sum(),len(gd));ef=ef[gd];et=et[gd];uk,inv=np.unique(np.c_[ef.ravel(),et.ravel()],axis=0,return_inverse=True);inv=inv.reshape(-1,4);add('eyes',EP[uk[:,0]],inv,np.eye(len(BN))[[bi['head']]*len(uk)],'eye',uv=ts[uk[:,1]],nrm=norms(EP,ef)[uk[:,0]])
+# ---- loose parts get their own swing bones
+for m in M:
+    P_=m['P']
+    if m['n'] in('strL','strR'):t_=np.clip((P_[:,1].max()-.02-P_[:,1])/(np.ptp(P_[:,1])-.02),0,1);m['W']=swing(m['W'],t_**.7,'sw_'+m['n'])
+    if m['n']=='chain':t_=(P_[:,2]-P_[:,2].min())/np.ptp(P_[:,2]);m['W']=swing(m['W'],np.clip((t_-.15)/.7,0,1)*.85,'sw_chain')
+    if m['n'] in('hoodie','hem','pocket'):m['W']=swing(m['W'],np.clip((hem+.2-P_[:,1])/.2,0,1)*.5*(np.abs(P_[:,0])<.26),'sw_hem')
 # ---- shade in the creases
 aP=[];aT=[];o=0
 for m in M:
@@ -241,13 +269,14 @@ for m in M:
             wg=cc*(.65+.35*d[1]);tot+=wg;h=bv.ray_cast(Vector(p_+q*.004),Vector(d),.22)
             if h[0]:hit+=wg*(1-h[3]/.22)**.7
         ao[i]=1-hit/max(tot,1e-6)
+    if m['m']=='teeth':ao[:]=1
     if m['m'] in('hood','jean'):ao=smooth(ao[:,None],f4,1)[:,0]
     m['c']=np.c_[m['c'],ao];nt+=len(m['T'])
 print('tris',nt)
 # merge by material, pack
 mats={};
 for m in M:mats.setdefault(m['m'],[]).append(m)
-buf=bytearray();hdr={'bones':[{'n':n,'p':PAR[i],'h':H[n].tolist()} for i,n in enumerate(BN)],'meshes':[]}
+buf=bytearray();hdr={'morphs':[n_ for n_,_ in MO],'ax':{S:((H[f'finger5-1.{S}']-H[f'finger2-1.{S}'])*(1 if S=='L' else -1)).tolist() for S in 'LR'},'bones':[{'n':n,'p':PAR[i],'h':H[n].tolist()} for i,n in enumerate(BN)],'meshes':[]}
 def put(a):
     while len(buf)%4:buf.append(0)
     o=len(buf);buf.extend(a.tobytes());return[o,a.size]
@@ -255,6 +284,6 @@ for k,l in mats.items():
     o=0;I=[]
     for m in l:I.append(m['T']+o);o+=len(m['P'])
     P=np.concatenate([m['P'] for m in l]);Nn=np.concatenate([m['N'] for m in l]);Cc=np.concatenate([m['c'] for m in l]);Ww=np.concatenate([m['W'] for m in l]);UV=np.concatenate([m['uv'] if m['uv'] is not None else np.zeros((len(m['P']),2)) for m in l]);T_=np.concatenate(I);sg=np.argsort(-Ww,1)[:,:4];sw=np.take_along_axis(Ww,sg,1);sw/=sw.sum(1,keepdims=True)
-    hdr['meshes'].append({'m':k,'p':put(P.astype('f4')),'n':put((Nn*32767).clip(-32767,32767).astype('i2')),'c':put((Cc*255).clip(0,255).astype('u1')),'u':put(UV.astype('f4')),'j':put(sg.astype('u1')),'w':put((sw*65535).astype('u2')),'i':put(T_.astype('u4').ravel())});print(k,len(P),len(T_))
+    hdr['meshes'].append({'m':k,'p':put(P.astype('f4')),'n':put((Nn*32767).clip(-32767,32767).astype('i2')),'c':put((Cc*255).clip(0,255).astype('u1')),'u':put(UV.astype('f4')),'j':put(sg.astype('u1')),'w':put((sw*65535).astype('u2')),'i':put(T_.astype('u4').ravel()),**({'x':[put((np.concatenate([m['x'][q_] for m in l])/.03*32767).clip(-32767,32767).astype('i2')) for q_ in range(len(MO))]} if 'x' in l[0] else {})});print(k,len(P),len(T_))
 open('tank.bin','wb').write(buf);json.dump(hdr,open('tank.json','w'));Image.open('skin.png').save('skin.webp',quality=86)
 Image.open(D+'eyes/materials/brown_eye.png').convert('RGB').resize((512,512)).save('eye.webp',quality=88);print(len(buf))
