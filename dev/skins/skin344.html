@@ -1,0 +1,41 @@
+<script id="skin344js">
+/* skin344: every life starts at 18, the summer after high school. What happened back then is your past, not something you play. */
+(function(){if(window._sk344)return;window._sk344=1;
+const $=i=>document.getElementById(i),f=(k,d)=>{try{const v=k();return v===undefined?d:v}catch(e){return d}},pk=a=>a[Math.floor(Math.random()*a.length)],cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* ---------- the start ---------- */
+const PASTS={
+ ath:{ic:'🏈',n:'The athlete',s:'Coach still calls your phone.',p:'+1 Muscle, +1 Stamina, +5 rep',go(){S.sk.muscle++;S.sk.stamina=(S.sk.stamina||3)+1;S.rep=(S.rep||0)+5},fr:['loyal','an old teammate'],tr:5},
+ hus:{ic:'🎒',n:'The hustler',s:'You sold something out of that locker every single day.',p:'+1 Hustle, $300. Your people do not fully trust you.',go(){S.sk.hustle++;S.cash+=300},fr:['hustler','from the lunch table'],tr:-15},
+ sma:{ic:'📚',n:'The smart one',s:'Teachers still ask your people about you.',p:'+2 Street Smarts, college is half off. Your people are proud.',go(){S.sk.smarts+=2},fr:['loyal','from study hall'],tr:15},
+ cln:{ic:'🤡',n:'The class clown',s:'Everybody laughed. Everybody remembers you.',p:'+1 Talk, +1 Charm, and two friends instead of one',go(){S.sk.talk++;S.sk.charm=(S.sk.charm||3)+1},fr:['wild','who got detention with you'],fr2:1,tr:0}};
+const FN=['Kash','Bean','Lil Mo','Trey','Nae','Dre Dre','Peanut','Quan'];
+function friend(t,w){S.friends=S.friends||[];const used=f(()=>takenNames(),[])||[],has=n=>S.friends.some(x=>x.name===n)||(used.has?used.has(n):used.includes&&used.includes(n)),n=FN.filter(x=>!has(x)&&!(PLUGS||[]).includes(x));if(!n.length)return null;const nm=pk(n);S.friends.push({name:nm,trait:t,role:'none',close:45,met:S.day,sch:1});return `${nm}, ${w}`}
+function setPast(k){const P=PASTS[k];if(!P||S.past)return;S.past=k;P.go();Object.keys(S.sk).forEach(x=>{S.sk[x]=Math.min(10,S.sk[x])});if(S.par)S.par.trust=cl((S.par.trust||60)+P.tr,0,100);const a=[friend(P.fr[0],P.fr[1])];if(P.fr2)a.push(friend('loyal','who always had your back'));S.clean=Math.min(S.cash,(S.clean||0));say(`High school: ${P.n.toLowerCase()}. Still cool with ${a.filter(Boolean).join(' and ')}.`)}
+function ask(then){modal(`<h2>Who were you in high school?</h2><div class="p344">${Object.keys(PASTS).map((k,i)=>`<button class="btn" data-p344="${k}"><b><i>${PASTS[k].ic}</i> ${PASTS[k].n}</b><span>${PASTS[k].s}</span><em>${PASTS[k].p}</em></button>`).join('')}</div>`);
+ const c=$('mcard');c.scrollTop=0;c.querySelectorAll('.mx').forEach(x=>x.hidden=true);const done=k=>{document.removeEventListener('keydown',key,true);setPast(k);f(()=>save());$('modal').hidden=true;then()};
+ const key=e=>{if($('modal').hidden||!document.querySelector('[data-p344]')){document.removeEventListener('keydown',key,true);return}const i='1234'.indexOf(e.key);if(i>=0&&e.key){e.preventDefault();e.stopPropagation();done(Object.keys(PASTS)[i])}};document.addEventListener('keydown',key,true);
+ c.querySelectorAll('[data-p344]').forEach(b=>b.onclick=()=>done(b.dataset.p344))}
+try{const _t=teenStart;teenStart=function(ch,age){const r=_t.call(this,ch,Math.max(18,+age||18));f(()=>{const F=S.fate=S.fate||{};S.s18=S.day||1;S.age=18;S.school='grad';S.diploma=1;S.grade=12;S.yrs=0;S.ball=0;S.turned16=1;F.eighteenShown=1;
+  if(S.home!=='family'){const old=HOMES[S.home]||{stash:0};S.home='family';S.cap+=HOMES.family.stash-old.stash;S.at=homeBlock()}
+  if(ch==='tank')F.knee=1;if(ch==='country')F.mom=1;
+  if(ch==='shade'){F.upload=1;S.rapOn=1;S.rap.fans+=150;S.rap.songs.push({title:'Notebook',q:70,day:S.day})}
+  if(ch==='slick'){F.jail=1;S.rapOn=1;S.rap.fans+=200;S.sk.talk=Math.min(10,S.sk.talk+1);const x=PINFO.map((p,i)=>i).filter(i=>PINFO[i].lvl!=='Big'&&!S.known.includes(i));if(x.length)S.known.push(pk(x))}});return r}}catch(e){console.error('344 start',e)}
+try{const _l=l73start;window.l73start=l73start=function(){const a=arguments,t=this;if(S&&S.s18&&!S.past&&!S.custom&&S.day<=1&&S.mode!=='sandbox')return ask(()=>_l.apply(t,a));return _l.apply(t,a)}}catch(e){console.error('344 ask',e)}
+/* ---------- grown and still at home: put something on the bills ---------- */
+const K=()=>f(()=>L272.m('hom'),{x_bill:1,late:0}),BASE={tank:60,slick:60,shade:60,val:0,country:90,lucky:0};
+const bill=()=>{if(!S||!S.s18||S.home!=='family'||!S.par)return 0;const b=BASE[S.char]===undefined?(S.par.strict>=60?75:55):BASE[S.char];if(!b||S.parOut)return 0;const h=(S.h344||{}).ch>=2?.5:1;return Math.max(10,Math.round(b*K().x_bill*h/5)*5)};
+function week(){const H=S.h344=S.h344||{ch:0,miss:0},P=S.par,b=bill();if(!b)return;if(S.pr||S.inJail){H.ch=0;return}
+ const ch=H.ch;H.ch=0;f(()=>pullSafeCash(b,P.name));if(S.cash>=b){S.cash-=b;f(()=>cleanCash());H.miss=0;P.trust=Math.min(100,P.trust+2);say(`Put ${money(b)} on the bills for ${P.name}.${ch>=2?' Half off, you did your chores.':''} Trust +2.`);return}
+ H.miss++;const lim=3+K().late;P.trust=Math.max(0,P.trust-8);if(H.miss>=lim){H.miss=0;S.kicked=S.day;moveIn('couch');phoneMsg(P.name,'I love you, but you grown and I can\'t carry you. Go stay with your cousin and get it together.');return}
+ phoneMsg(P.name,H.miss===lim-1?`You short again. Next week you got ${money(b)} or you got to go.`:`You ain't put nothing on the bills this week. It's ${money(b)}. Or help out around here.`)}
+f(()=>{const _n=nextDay;nextDay=function(){const d=S&&S.day,cd=S&&S.choreDay,r=_n.apply(this,arguments);f(()=>{if(!S||S.over||!S.s18||S.day===d)return;const H=S.h344=S.h344||{ch:0,miss:0};if(cd===d&&S.home==='family')H.ch++;
+  if(!H.told&&S.day>=5&&!window.FF){H.told=1;const b=bill();if(b)phoneMsg(S.par.name,`You done with school, so you helping with the bills now. ${money(b)} a week, starting next week. Two chores in a week and it's half.`)}
+  if(S.day>=(H.due||14)){H.due=S.day+7;week()}});return r}});
+/* nobody grounds a grown man or woman */
+f(()=>{const _r=render;render=function(){if(S&&S.age>=18&&S.grounded&&!S.pr){S.grounded=0;S.djjG=0;S.gSeen=0}return _r.apply(this,arguments)}});
+const st=document.createElement('style');st.textContent='.p344{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px}.p344 .btn{display:block;text-align:left;text-transform:none;letter-spacing:0;white-space:normal;padding:12px;font-family:var(--body);line-height:1.35}.p344 b{display:block;font-size:18px}.p344 i{font-style:normal}.p344 span{display:block;font-size:14px;font-weight:400;color:var(--dim)}.p344 em{display:block;font-style:normal;font-weight:400;font-size:14px;margin-top:4px;color:var(--money)}';document.head.appendChild(st);
+/* dev */
+f(()=>{const _d=devPanel;devPanel=function(){const r=_d.apply(this,arguments);f(()=>{const c=$('mcard');if(!c||c.querySelector('[data-v344]'))return;const d=document.createElement('div');d.innerHTML='<div class="sec">Start at 18</div><div class="btns"><button class="btn" data-v344="ask">Who were you</button><button class="btn" data-v344="bill">Bill day</button><button class="btn" data-v344="broke">Broke on bill day</button><button class="btn" data-v344="fate">Next story moment</button></div>';c.appendChild(d);
+  d.querySelectorAll('[data-v344]').forEach(b=>b.onclick=()=>{const k=b.dataset.v344;S.s18=S.s18||1;if(k==='ask'){S.past=null;return ask(()=>render())}if(k==='fate'){S.day=Math.max(S.day,31);$('modal').hidden=true;if(!fate())render();return}if(S.home!=='family')S.home='family';S.day=Math.max(S.day,14);if(k==='broke'){S.cash=0;S.safe=0}week();$('modal').hidden=true;render()})});return r}});
+window.L344={PASTS,bill,week,setPast,ask};
+})();</script>

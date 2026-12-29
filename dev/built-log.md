@@ -732,3 +732,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237 WAY OUT (bump, ping): everything from v236a to v236i. What's new in skin303 updated.
 - v237a (silent): RICO and murder are harder to beat
 - v237b (silent): Final score: money, family and your ending count
+- v237c (silent): Every new life starts at 18: high school start removed, who were you in high school, bills at home

@@ -323,3 +323,4 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
   7 talk_win: See? That's all you had to say.
   8 talk_fail: Nah. We done here.
 - 3D STYLE (Chris, Dec 29, he picked it): comic, like the game's own art. Ink lines, flat colors, hard shadows, calm palette. Everything 3D has to match art/s337_*. Never the smooth shiny look.
+- DONE (v237c, Dec 29) START AT 18: high school start removed. Past pick, bills at home, chapter 1 is now the summer after school, Tank/Slick/Shade/Casper backstories set, Val/Lucky/Tank moments spread over the first month. Old lives untouched.
