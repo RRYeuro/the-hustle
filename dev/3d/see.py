@@ -19,6 +19,12 @@ if __name__=='__main__':
     if a=='hands':
         i={'head':0,'yaw':.5,'pos':[1,0,1]};u={'head':0,'pos':[1,0,1],'keys':{'shift':1,'s':1}}
         run([({**i,'shot':['wrist.L',[.55,.05,.35]]},30),({**i,'shot':['wrist.L',[-.1,.05,.6]]},1),({**u,'shot':['wrist.L',[.45,.1,.35]]},40),({**u,'shot':['wrist.L',[-.25,.05,.6]]},9),({'f':{**N,'open':.6},'keys':{'shift':0,'s':0},'shot':['head',[0,-.02,.6]]},60),({'f':{**N,'open':.25,'smile':.5},'shot':['head',[0,-.02,.6]]},1)],600,600);sys.exit()
+    if a=='front':
+        S=[];o={'yaw':.1,'pit':.05,'dist':3.1,'head':0,'pos':[-1,0,.9],'view':'body','keys':{}}
+        for i in range(6):S.append(({**o,'cand':'idle','ip':i/12},1))
+        S.append(({'yaw':0,'pit':.05,'dist':3.3,'head':0,'pos':[-1.5,0,-1.6],'view':'body','keys':{'s':1}},35))
+        for i in range(5):S.append(({'yaw':0},11))
+        run(S,360,640);sys.exit()
     if a=='cand':
         k=sys.argv[2];S=[];o={'yaw':.55,'pit':.06,'dist':2.9,'head':.1,'pos':[1.2,0,.9],'view':'body','keys':{}}
         for i in range(8):S.append(({**o,'cand':k,'ip':i/8},1))
