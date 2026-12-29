@@ -28,8 +28,8 @@ nk=H['neck01'];cx=np.array([0,nk[1]+.012,nk[2]+.012]);m=56;P=[];R=[];U=[]
 for i in range(m):
     a=2*math.pi*i/m;s,co=math.sin(a),math.cos(a) # co=1 front
     back=max(0,-co);fr=max(0,co)
-    rx,rz=.098,.088+.03*fr;p=cx+np.array([s*rx,0,co*rz]);p[1]+=.012*back-.075*fr**2.2+.022*abs(s)**2;p[2]-=.05*back**1.5
-    P.append(p);R.append((.03+.034*back**1.3,.021+.026*back));U.append([s*.35,1,co*.35-.75*back])
+    rx,rz=.100+.010*abs(s),.086+.020*fr;p=cx+np.array([s*rx,0,co*rz]);p[1]+=.014*back-.118*fr**2.6+.024*abs(s)**2;p[2]-=.055*back**1.5
+    P.append(p);R.append((.017+.012*abs(s)+.046*back**1.2,.013+.006*abs(s)+.030*back));U.append([s*.35,1,co*.35-.75*back])
 v,f=tube(P,R,14,True,up=np.array(U,float));OUT['collar']=(v,f)
 # the bag of the hood down the back
 vs=[];nu,nv=22,14
@@ -45,9 +45,9 @@ fs=[[j*nu+i,(j+1)*nu+i,(j+1)*nu+i+1,j*nu+i+1] for j in range(nv-1) for i in rang
 OUT['bag']=(np.array(vs),np.array(fs)[:,::-1] if 0 else np.array(fs))
 # strings
 for s in(1,-1):
-    pts=[];y=nk[1]-.055
+    pts=[];y=nk[1]-.092
     for k in range(15):
-        x=s*(.03+.004*math.sin(k*.5+(0 if s>0 else 1)));yy=y-k*.0082*(1 if s>0 else .92);h=hb.ray_cast(Vector((x,yy,1)),Vector((0,0,-1)))[0];pts.append([x,yy,(h.z if h else .1)+.007+(.012 if k==0 else 0)])
+        x=s*(.03+.004*math.sin(k*.5+(0 if s>0 else 1)));yy=y-k*.0082*(1 if s>0 else .92);h=hb.ray_cast(Vector((x,yy,1)),Vector((0,0,-1)))[0];pts.append([x,yy,(h.z if h else .1)+.007])
     OUT['str'+('L' if s>0 else 'R')]=tube(pts,[.0034]*12+[.0045]*3,7)
 # chain hanging over the hoodie, medallion on the end
 yb,yt=1.432,nk[1]-.012;pts=[]

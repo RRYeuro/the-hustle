@@ -103,7 +103,7 @@ def patch(x0,x1,y0,y1,nx,ny,off,shape=None):
     vs=np.array(vs);z_=vs[:,2].reshape(ny,nx);z_=np.where(np.isnan(z_),np.nanmedian(z_),z_)
     for _ in range(2):zz=np.pad(z_,1,'edge');z_=np.maximum(z_,(zz[2:,1:-1]+zz[:-2,1:-1]+zz[1:-1,2:]+zz[1:-1,:-2])/4)
     vs[:,2]=z_.ravel()+off;return vs,np.array([[j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i] for j in range(ny-1) for i in range(nx-1)]),np.array(uv)
-v,f,uv=patch(-.108,.108,1.172,1.371,30,30,.0022);add('print',v,f,wt(v),'print',uv=uv)
+v,f,uv=patch(-.128,.128,1.160,1.392,34,34,.0024);add('print',v,f,wt(v),'print',uv=uv)
 # front pocket with thickness
 v,f,uv=patch(-.15,.15,hem+.03,hem+.2,26,14,.0,lambda u,v,x:x*(1-.42*max(0,(v-.18)/.82)));e=np.minimum(np.minimum(uv[:,0],1-uv[:,0])/.05,np.minimum(uv[:,1],1-uv[:,1])/.1);v[:,2]+=.0085*np.clip(e,0,1)-.002;pc=np.where((e<.55)[:,None],.72,1.);add('pocket',v,f,wt(v),'hood',pc)
 for k in('strL','strR'):p,f=Pz[k+'_p'],Pz[k+'_f'];add(k,p,f,wt(p),'cream',(.93,.88,.74))
@@ -215,30 +215,31 @@ def noise(sc,o=0):
         for b_ in(0,1):
             for c_ in(0,1):v=v+h(i[:,0]+a,i[:,1]+b_,i[:,2]+c_)*(fr[:,0] if a else 1-fr[:,0])*(fr[:,1] if b_ else 1-fr[:,1])*(fr[:,2] if c_ else 1-fr[:,2])
     return v
-base=np.array([.250,.126,.072]);C=np.ones((len(p),3))*base;C*=(.93+.12*noise(60)+.05*(noise(420)-.5))[:,None]
+base=np.array([.270,.112,.058]);C=np.ones((len(p),3))*base
 mouth=V[np.argsort(-(lipU+lipL))[:40]].mean(0);print('mouth',mouth);my=mouth[1]
-warm=np.exp(-(((ax-.043)/.02)**2+((Y-(ey-.035))/.018)**2))*(Zz>ez-.02);C*=1+warm[:,None]*np.array([.14,-.01,-.03])
-nose=np.exp(-((ax/.02)**2+((Y-(ey-.038))/.018)**2))*(Zz>ez);C*=1+nose[:,None]*np.array([.1,-.02,-.04])
-lp=np.clip(np.maximum(sm(.28,.6,lu),sm(.28,.6,ll)),0,1);lc=np.where((ll>lu)[:,None],np.array([.30,.115,.09]),np.array([.17,.07,.055]));C=C*(1-lp[:,None])+lc*lp[:,None]
+warm=np.exp(-(((ax-.043)/.02)**2+((Y-(ey-.035))/.018)**2))*(Zz>ez-.02);pass
+nose=np.exp(-((ax/.02)**2+((Y-(ey-.038))/.018)**2))*(Zz>ez);pass
+lp=np.clip(np.maximum(sm(.28,.6,lu),sm(.28,.6,ll)),0,1);lc=np.where((ll>lu)[:,None],np.array([.235,.088,.058]),np.array([.150,.055,.040]));C=C*(1-lp[:,None])+lc*lp[:,None]
 C*=(1-.6*(1-sm(ER*.985,ER*1.07,ed))*(hd<.1))[:,None]
 C*=(1-.2*np.exp(-(((ax-ex)/.022)**2+((Y-(ey-.012))/.007)**2))*(Zz>ez-.01))[:,None]
 face=(Zz>ez-.03)&(hd<.1);dk=np.array([.010,.006,.005])
 def ink(a):
     global C;a=np.clip(a,0,1)[:,None];C=C*(1-a)+dk*a
 # brows
-u=(ax-.014)/(.060-.014);bc_=ey+.0235+.0055*np.sin(np.clip(u,0,1)*2.3)-.0075*np.clip(u-.62,0,1)*1.6;th=.0056*(1-.62*sm(.45,1,u))*sm(-.05,.12,u);st=.5+.5*np.sin((X*np.sign(X)*900+Y*1500));ink(face*(u>-.05)*(u<1.02)*(1-sm(th*.55,th*1.15,np.abs(Y-bc_)))*(.8+.2*st)*1.0)
+u=(ax-.0125)/(.060-.0125);bc_=ey+.0165+.0120*np.clip(u,0,1)**.75-.0085*np.clip(u-.66,0,1)*1.8;th=.0078*(1-.72*sm(.42,1,u))*sm(-.06,.10,u);st=.5+.5*np.sin((X*np.sign(X)*900+Y*1500));ink(face*(u>-.05)*(u<1.02)*(1-sm(th*.82,th*1.02,np.abs(Y-bc_))))
+ink(face*sm(ER*1.0,ER*1.02,ed)*(1-sm(ER*1.10,ER*1.17,ed))*sm(ey+.001,ey+.005,Y)*.9*(np.abs(ax-ex)<.0185))
 # goatee and mustache
-chin=V[ub][(np.abs(V[ub][:,0])<.004)&(V[ub][:,2]>ez-.01)&(V[ub][:,1]>my-.075)][:,1].min();gr=.55+.45*noise(900);w=.021+.012*np.clip((my-Y)/.04,0,1);g=sm(my-.010,my-.0165,Y)*0
-under=my-.0135;ch=(1-sm(w*.6,w*1.25,ax))*(1-sm(under-.006,under+.001,Y))*sm(-.012,.014,Zz-(ez-.03));ink(ch*(hd<.1)*.84*gr**.5*sm(my-.078,my-.062,Y))
+chin=V[ub][(np.abs(V[ub][:,0])<.004)&(V[ub][:,2]>ez-.01)&(V[ub][:,1]>my-.075)][:,1].min();gr=.55+.45*noise(900);w=.0165+.012*np.clip((my-Y)/.04,0,1);g=sm(my-.010,my-.0165,Y)*0
+under=my-.0135;ch=(1-sm(w*.94,w*1.04,ax))*(1-sm(under-.006,under+.001,Y))*sm(-.012,.014,Zz-(ez-.03));ink(ch*(hd<.1)*.97*sm(my-.078,my-.070,Y))
 soul=(1-sm(.006,.010,ax))*(1-sm(.0,.004,np.abs(Y-(my-.0125))-.004));ink(soul*face*.8)
-mu=my+.0125;mt=(1-sm(.0028,.0062,np.abs(Y-(mu+.0035-.25*np.clip(ax-.012,0,1)))))*sm(.0015,.006,ax)*(1-sm(.026,.032,ax));ink(mt*face*(1-lp)*.85*gr**.4)
-side=(1-sm(.0015,.0075,np.abs(ax-.0285-.12*np.clip(my-Y,0,.02))))*(1-sm(my+.002,my+.013,Y))*sm(my-.034,my-.016,Y);ink(side*face*(1-lp)*.6*gr**.6)
+mu=my+.0125;mt=(1-sm(.0021,.0031,np.abs(Y-(mu+.0035-.25*np.clip(ax-.012,0,1)))))*sm(.0010,.0022,ax)*(1-sm(.0285,.0300,ax));ink(mt*face*(1-lp)*.95)
+side=(1-sm(.0015,.0024,np.abs(ax-.0272-.12*np.clip(my-Y,0,.02))))*(1-sm(my+.011,my+.014,Y))*sm(my-.034,my-.016,Y);ink(side*face*(1-lp)*.92)
 # hair: sharp line up in front, faded sides
 earz=ez-.085;hl=ey+.066;front=sm(hl-.0012,hl+.0012,Y+.06*np.clip(ax-.035,0,1)*0);sidez=earz+.046
 temple=np.where(Zz>sidez,front*(ax<.064)+(ax>=.064)*sm(-.0012,.0012,Y-(hl-.0))*1,1.)
 hair=np.where(Zz>sidez,temple,sm(-.0012,.0012,sidez-Zz)*0+1)
 bot=np.where(Zz>earz+.018,ey-.024,ey-.075+.092*sm(earz-.034,earz-.012,Zz));dens=sm(0,1,(Y-(ey-.03))/.066)**.8;dens=np.where(Zz>sidez,1,dens);hair=hair*sm(bot-.001,bot+np.where(Zz>earz+.018,.02,.007),Y)*(hd<.1);skull=(Zz<sidez)|(Y>hl-.01)
-ink(hair*skull*np.clip(dens*1.05,.0,1)*(.86+.14*noise(1300)))
+ink(hair*skull*np.clip(dens*1.05,.0,1)*1.)
 C=np.clip(C,0,1)
 im=(np.where(C<=.0031308,C*12.92,1.055*C**(1/2.4)-.055)*255).astype(np.uint8).reshape(SZ,SZ,3)
 from scipy import ndimage as nd

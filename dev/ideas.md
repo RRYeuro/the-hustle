@@ -322,3 +322,4 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
   6 talk_open: You need something? Or you just standin' here?
   7 talk_win: See? That's all you had to say.
   8 talk_fail: Nah. We done here.
+- 3D STYLE (Chris, Dec 29, he picked it): comic, like the game's own art. Ink lines, flat colors, hard shadows, calm palette. Everything 3D has to match art/s337_*. Never the smooth shiny look.
