@@ -746,7 +746,7 @@ function w6EndUI(){const mc=$('mcard');if(!mc||$('modal').hidden||!$('again')||m
   if(p&&!S.endP&&(k==='king'||k==='legit'||k==='walk'))p.textContent=E[1];
   const im=E[2]?a2(E[2],340):'';if(im)mc.insertAdjacentHTML('afterbegin',im);
   const sc=w6Score(),L=lbGet(),r=L.findIndex(x=>x.t===w6().sub);
-  const st=endStory(),card=(st.length?`<div class="sec">Your story</div><p class="s">${st.map(esc).join(' ')}</p>`:'')+`<div class="sec">Final score</div>${sc.rows.map(x=>`<div class="s" style="display:flex;justify-content:space-between"><span>${x[0]}</span><b>${x[1].toLocaleString()}</b></div>`).join('')}<div class="s" style="display:flex;justify-content:space-between"><span>Difficulty x${sc.m}</span><b style="color:var(--accent)">${sc.total.toLocaleString()}</b></div>${r>=0?`<div class="s" style="text-align:center;margin-top:4px">#${r+1} best run on this device</div>`:''}`;
+  const st=endStory(),card=(st.length?`<div class="sec">Your story</div><p class="s">${st.map(esc).join(' ')}</p>`:'')+`<div class="sec">Final score</div>${L343.html(sc)}${r>=0?`<div class="s" style="text-align:center;margin-top:4px">#${r+1} best run on this device</div>`:''}`;
   const b=mc.querySelector('.btns');if(b)b.insertAdjacentHTML('beforebegin',card)}
 const _ceW6=checkEnd;checkEnd=function(){_ceW6.apply(this,arguments);try{if(!S||!S.over)return;const X=w6();S.endPath=w6Path();if(!X.done){X.done=1;const i=lbSubmit();hallAdd();const L=lbGet();X.sub=L[i]?L[i].t:0}
   setTimeout(()=>{try{w6EndUI();dcEndUI()}catch(e){console.error('w6end',e)}},30);if(w6Iron()){try{localStorage.removeItem(slotKey(S.slot||1))}catch(e){}}}catch(e){console.error('w6ce',e)}};
@@ -7144,7 +7144,7 @@ function ckReport(){try{ckState()}catch(e){}const done=CKL.filter(x=>{try{return
 $('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||b.onclick||!$('mcard').contains(b))return;sfx('tap');try{act(b.dataset.a,b)}catch(err){console.error(err)}});
 $('pane').onclick=e=>{sfx('tap');const pp=e.target.closest('.mapp');if(pp)return openPlace(pp.dataset.p);const m=e.target.closest('.mapb');if(m){if(m.dataset.a==='go')act('go',m);return}const b=e.target.closest('button[data-a]');if(b&&!b.disabled){let ak=null;try{ak=ACTART[b.dataset.a+(b.dataset.k?':'+b.dataset.k:'')]||ACTART[b.dataset.a]||null}catch(_){};const top=S&&S.log&&S.log[0];let pk=null;try{if(b.closest('#pane'))pk=artFor(b)}catch(_){}act(b.dataset.a,b);try{if(pk&&$('modal').hidden)setTimeout(()=>{try{if($('modal').hidden)artPop(pk)}catch(_){}},80)}catch(_){}const nw=S&&S.log&&S.log[0];if(nw&&nw!==top&&$('modal').hidden){if(ak&&ARTX(ak)&&!(ak===_apk&&Date.now()-_apt<2500)){_apk=ak;_apt=Date.now();modal(`${a2(ak,340)}<p>${esc(nw.t)}</p><div class="btns"><button class="btn go" id="apk">OK</button></div>`);$('apk').onclick=close}else toast(nw.t)}}};
 $('retire').onclick=()=>{modal(`${a2('retire',320)}<h2>Retire your career?</h2><p>This ends the run and shows your final score. You cannot undo it.</p><div class="btns"><button class="btn red" id="rok">Retire</button><button class="btn" id="rno">Keep playing</button></div>`);$('rok').onclick=()=>{$('modal').hidden=true;S.over=true;checkEnd()};$('rno').onclick=close};
-const BUILD='v237';const FIX='a';
+const BUILD='v237';const FIX='b';
 const DISCORD_INVITE='https://discord.gg/bVsvWzbGW';const OG_UNTIL=Infinity;
 
 
@@ -20636,4 +20636,32 @@ f(()=>{const _d=devPanel;devPanel=function(){const r=_d.apply(this,arguments);f(
 document.addEventListener('click',e=>{const q=e.target.closest&&e.target.closest('[data-d342]');if(!q)return;e.preventDefault();e.stopPropagation();const k=q.dataset.d342;$('modal').hidden=true;if((S.age||0)<21)S.age=21;if(k==='dm'||k==='fk'){S.gf=null;S.dm=0;S.dm342=null;if(k==='fk')gen().l.forEach(x=>x.fk=1);return open()}if(!S.gf)S.gf={name:'Nia',rel:85};S.gf.rel=85;S.heat=0;S.chill=D();const v=L339.V();if(k==='pg'){v.tb=D()-9;S.pg339=null;return L339.news()}L339.menu()},true);
 const st=document.createElement('style');st.textContent='.l342{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}.l342 .k339:disabled{opacity:.5}.k339 small.w342{color:#ffb35c}';document.head.appendChild(st);
 window.L342={can,open,go,gen,G};
+})();</script><script id="skin343js">(()=>{'use strict';
+/* 343: the final score. Money counts, how you got out counts, your family counts, and every line says why */
+const f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){return d}},esc0=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),n$=v=>'$'+Math.round(v).toLocaleString();
+/* $10k is 137, $500k is 966, $3.3M is 2,500, $10M is 4,320. Past that it climbs slow */
+const M=n=>{n=Math.max(0,+n||0);return Math.round(1.366*Math.sqrt(Math.min(n,1e7))+(n>1e7?2000*Math.log10(n/1e7):0))},M0=n=>Math.round(100*Math.log10(Math.max(1,+n||0)));
+const OUT={home:1500,legit:1200,king:1200,fame:1200,road:1000,oldhead:900,solo:600,legend:600,loved:300,broke:200,alone:0,last:0,told:0,life:0};
+const fam=()=>{let v=0;const K=(S.kids||[]).slice(0,4),w=[];K.forEach(k=>{f(()=>L339.K(k));v+=100+3*Math.max(0,Math.min(100,k.bond||0))});if(K.length)w.push(K.length===1?`${K[0].name}`:`${K.length} kids`);const g=S.gf;if(g&&g.rel>=50){v+=Math.round(g.rel*2);w.push(g.name)}return{v,w:w.length?w.join(' and ')+(K.length?'. Closer is worth more':''):'Nobody at home'}};
+f(()=>{const _s=w6Score;w6Score=function(){const o=_s.apply(this,arguments),net=f(()=>w6Net(),0),get=k=>o.rows.find(r=>r[0]===k),why={};
+ const set=(k,v)=>{const r=get(k);if(r)r[1]=v};set('Money',M(net));why.Money=`Worth ${n$(net)}`;
+ const cs=Math.max(0,S.cash||0);why['Clean money']=cs>0?`${Math.round(100*Math.min(1,f(()=>cleanCash(),0)/cs))}% of your cash was clean`:'No cash left';
+ const st=S.strikesTot||0;why.Strikes=st?`Locked up ${st} time${st===1?'':'s'}`:'Never locked up';why.Reputation=`${S.rep||0} rep`;why['Days survived']='1 a day';
+ const b=get('Badges'),t=get('Turf');if(b)why.Badges=`${b[1]/100} badge${b[1]===100?'':'s'}`;if(t)why.Turf=`${t[1]/150} block${t[1]===150?'':'s'}`;why.Level=`Level ${S.lvl||1}`;
+ const sk=Object.values(S.sk||{}).reduce((a,x)=>a+(+x||0),0);o.rows.push(['Skills',Math.round(sk*10)]);why.Skills='Everything you learned';
+ const F=fam();o.rows.push(['Family',F.v]);why.Family=F.w;
+ if(S.over){const k=f(()=>L340.kind(),''),v=OUT[k]||0;o.rows.push(['How you got out',v]);why['How you got out']=f(()=>S.endT||L340.EN[k][0],'The end')}
+ o.rows.forEach(r=>{r[1]=r[1]||0;r[2]=why[r[0]]||''});o.sub=Math.max(0,o.rows.reduce((a,r)=>a+r[1],0));o.total=Math.round(o.sub*o.m);return o}});
+/* runs saved before this: move the money part to the new way once, so an old best is not stuck low or high */
+f(()=>{const L=JSON.parse(localStorage.getItem('hustle-lb')||'[]'),H=JSON.parse(localStorage.getItem('hustle-hall')||'[]'),up=(e,m)=>{e.s0=e.score;e.score=Math.max(0,Math.round((e.score||0)+(M(e.net)-M0(e.net))*m));e.r343=1};let ch=0;
+ H.forEach(h=>{if(h.r343)return;const q=L.find(e=>!e.r343&&e.v===2&&e.score===h.score&&e.day===h.day);up(h,q&&q.iron?2:1);ch=1});L.forEach(e=>{if(e.r343||e.v!==2)return;up(e,e.iron?2:1);ch=1});
+ if(ch){L.sort((a,b)=>((b.v===2)-(a.v===2))||b.score-a.score);localStorage.setItem('hustle-lb',JSON.stringify(L));localStorage.setItem('hustle-hall',JSON.stringify(H))}});
+f(()=>{const a=lbSubmit;lbSubmit=function(){const i=a.apply(this,arguments);f(()=>{const L=lbGet();if(L[i]){L[i].r343=1;localStorage.setItem('hustle-lb',JSON.stringify(L))}});return i}});
+f(()=>{const a=hallAdd;hallAdd=function(){const r=a.apply(this,arguments);f(()=>{const L=hallGet();if(L[0]){L[0].r343=1;const k=L340.kind();L[0].end=S.endT||L340.EN[k][0];localStorage.setItem('hustle-hall',JSON.stringify(L))}});return r}});
+f(()=>TUT.push(['Your final score','Money, clean money, rep, turf, badges, level, skills and days all count. So does your family: every kid is worth points, more if you are close. How you leave is worth points too. Staying home with your kid is worth the most. Getting took out by yourself is worth nothing. Hard is x1.5 and Ironman is x2.']));
+f(()=>{const _d=devPanel;devPanel=function(){const r=_d.apply(this,arguments);f(()=>{const c=document.getElementById('mcard');if(c.querySelector('#d343'))return;const d=document.createElement('div');d.id='d343';d.innerHTML='<div class="sec">Final score (new)</div><div class="btns"><button class="btn" data-d343="1">See my score right now</button></div>';c.insertBefore(d,c.querySelector('.btns:last-child'))});return r}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-d343]');if(!b)return;e.preventDefault();e.stopPropagation();const s=w6Score();modal(`<h2>Final score</h2>${L343.html(s)}<div class="btns"><button class="btn go" id="ok">Close</button></div>`);document.getElementById('ok').onclick=()=>{document.getElementById('modal').hidden=true}},true);
+const html=s=>`<div class="sc343">${s.rows.map(x=>`<div><span>${esc0(x[0])}<small>${esc0(x[2]||'')}</small></span><b${x[1]<0?' class="n"':''}>${x[1].toLocaleString()}</b></div>`).join('')}<div class="t"><span>Total${s.m===1?'':`<small>Difficulty x${s.m}</small>`}</span><b>${s.total.toLocaleString()}</b></div></div>`;
+const st=document.createElement('style');st.textContent='.sc343>div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)}.sc343 span{font-size:16px;min-width:0}.sc343 small{display:block;font-size:13px;color:var(--dim)}.sc343 b{font-size:17px;flex:none}.sc343 b.n{color:var(--blood)}.sc343 .t{border:0;padding-top:12px}.sc343 .t span,.sc343 .t b{font-size:21px;font-weight:800}.sc343 .t b{color:var(--accent)}';document.head.appendChild(st);
+window.L343={html,M,M0,fam,OUT};
 })();</script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
