@@ -6,7 +6,7 @@ def run(shots,w=560,h=800,out='s.png'):
     with sync_playwright() as p:
         b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']);g=b.new_page(viewport={'width':w,'height':h});g.on('console',lambda m:er.append(m.text[:400]) if m.type in('error','warning') else None);g.on('pageerror',lambda e:er.append(str(e)[:300]));g.goto('http://127.0.0.1:8797/index.html?t=1');g.wait_for_function('window.ready',timeout=60000);g.wait_for_timeout(900)
         for i,(o,n) in enumerate(shots):
-            g.evaluate('([o,n])=>{TK.set(o);const FF=o.f;for(let i=0;i<n;i++)TK.step(1/60);if(o.shot)TK.shot(...o.shot);if(FF)for(const s of TK.FACE)TK.HD.morphs.forEach((n,i)=>{if(n in FF)s.morphTargetInfluences[i]=FF[n]});TK.render()}',[o,n]);u=g.evaluate("()=>document.querySelector('canvas').toDataURL('image/jpeg',.93)");import base64,io;I.append(Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGB'))
+            g.evaluate('([o,n])=>{TK.set(o);if(o.cand){if(o.cand=="talk")TK.setTalk(9);else TK.AN.idle=TK.AN[o.cand];for(let i=0;i<40;i++)TK.step(1/60);TK.setP(o.ip,o.ip)}if(o.wk)TK.AN.walk=TK.AN[o.wk];const FF=o.f;for(let i=0;i<n;i++)TK.step(1/60);if(o.shot)TK.shot(...o.shot);if(FF)for(const s of TK.FACE)TK.HD.morphs.forEach((n,i)=>{if(n in FF)s.morphTargetInfluences[i]=FF[n]});TK.render()}',[o,n]);u=g.evaluate("()=>document.querySelector('canvas').toDataURL('image/jpeg',.93)");import base64,io;I.append(Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGB'))
         print(g.evaluate('TK.get()'),[e for e in er if 'GPU stall' not in e][:4]);b.close()
     sv.kill();W=min(2000,sum(i.width for i in I));k=W/sum(i.width for i in I);J=[i.resize((round(i.width*k),round(i.height*k)),3) for i in I];o=Image.new('RGB',(sum(i.width for i in J),J[0].height));x=0
     for i in J:o.paste(i,(x,0));x+=i.width
@@ -19,6 +19,14 @@ if __name__=='__main__':
     if a=='hands':
         i={'head':0,'yaw':.5,'pos':[1,0,1]};u={'head':0,'pos':[1,0,1],'keys':{'shift':1,'s':1}}
         run([({**i,'shot':['wrist.L',[.55,.05,.35]]},30),({**i,'shot':['wrist.L',[-.1,.05,.6]]},1),({**u,'shot':['wrist.L',[.45,.1,.35]]},40),({**u,'shot':['wrist.L',[-.25,.05,.6]]},9),({'f':{**N,'open':.6},'keys':{'shift':0,'s':0},'shot':['head',[0,-.02,.6]]},60),({'f':{**N,'open':.25,'smile':.5},'shot':['head',[0,-.02,.6]]},1)],600,600);sys.exit()
+    if a=='cand':
+        k=sys.argv[2];S=[];o={'yaw':.55,'pit':.06,'dist':2.9,'head':.1,'pos':[1.2,0,.9],'view':'body','keys':{}}
+        for i in range(8):S.append(({**o,'cand':k,'ip':i/8},1))
+        run(S,420,700);sys.exit()
+    if a=='wc':
+        S=[({'cand':'','wk':sys.argv[2],'yaw':.4,'pit':.06,'dist':3.1,'head':1.57,'pos':[-4,0,1.2],'keys':{'d':1},'view':'body'},50)]
+        for i in range(7):S.append(({'yaw':.4},9))
+        run(S,360,620);sys.exit()
     if a=='mix':
         o={'yaw':.9,'pit':.1,'dist':2.4,'head':.35,'view':'body'}
         run([(o,300),({**o,'dist':1.25,'yaw':1.3,'pit':-.05},2),({'yaw':0,'pit':.05,'dist':1.7,'head':0,'pos':[-1.5,0,0],'keys':{'s':1,'shift':1},'view':'body'},55),({'keys':{'s':0,'shift':0}},9),({},6),({},40)],560,700);sys.exit()

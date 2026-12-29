@@ -44,6 +44,7 @@ def clip(f,lo,hi,arm=0,lean=0,fly=80):
     rel=np.stack([P[ix[x]]-P[0] for x in('LeftFoot','RightFoot','LeftHand','RightHand','LeftLeg','RightLeg','Head')],1).reshape(n,-1);best=(9e9,)
     for T in range(lo,min(hi,n-6)):
         for a in range(2,n-T-3,2):
+            if np.hypot(*(P[0][a+T]-P[0][a])[[0,2]])<lg*1.05:continue
             e=((rel[a]-rel[a+T])**2).sum()+4*(((rel[a+3]-rel[a])-(rel[a+T+2]-rel[a+T-1]))**2).sum();best=min(best,(e,a,T))
     e,a,T=best;d=P[0][a+T]-P[0][a];yaw=np.arctan2(d[0],d[2]);Y=R.from_euler('y',-yaw);t=np.linspace(a,a+T,N+1)
     def smp(r):return Slerp(np.arange(n),r)(t)
@@ -78,6 +79,37 @@ def clip(f,lo,hi,arm=0,lean=0,fly=80):
     sp=np.array(sp);v0=np.hypot(d[0],d[2])*k/(T/120)
     print(f,'err %.1f'%e,'T %.2fs'%(T/120),'real speed %.2f'%v0,'foot speed %.2f sd %.2f'%(np.median(sp),sp.std()),'bob %.3f'%np.ptp(yy),'air %.0f%%'%(100*np.mean(yy>g_+.006)))
     return dict(T=T/120,v=float(np.median(sp)),y=np.round(yy,4).tolist(),q={b:np.round(r.as_quat(),4).ravel().tolist() for b,r in loc.items()}),v0
+def loop(f,start,dur,n,arm=0,keep=.55,slack=2.,calm=1.):
+    # a stretch of standing around, turned into a loop
+    J,ix,G,P=bvh(f);m=len(P[0]);rel=np.stack([P[ix[x]]-P[0] for x in('LeftFoot','RightFoot','LeftHand','RightHand','LeftLeg','RightLeg','Head')],1).reshape(m,-1)
+    a0=int(start*120);b0=min(m-2,a0+int(dur*120));sl=int(slack*120);best=(9e9,)
+    for a in range(a0,min(a0+sl,b0-120),6):
+        for b in range(max(a+240,b0-sl),b0,6):best=min(best,(((rel[a]-rel[b])**2).sum(),a,b))
+    e,a,b=best;t=np.linspace(a,b,n+1);smp=lambda r:Slerp(np.arange(m),r)(t);v=G[0][a:b].as_matrix()[:,:,0].mean(0);yaw=np.arctan2(-v[2],v[0]);Y=R.from_euler('y',-yaw);g={}
+    for q,s_ in MAP.items():g[q]=Y*smp(G[ix[s_]])
+    for q,(s_,c,tb) in SEG.items():
+        mm=R.identity()
+        if c:mm=mn(H[bi[tb]]-H[bi[q]],J[ix[c]]['o'])
+        elif q.startswith('wrist'):mm=mn(H[bi[q]]-H[bi['lowerarm01.'+q[-1]]],J[ix[s_]]['o'])
+        g[q]=Y*smp(G[ix[s_]])*mm
+    loc={q:((g[BN[PA[bi[q]]]].inv()*g[q]) if PA[bi[q]]>=0 else g[q]) for q in BN if q in g}
+    for q in('spine05','spine04','spine03','spine02','spine01','neck01','head'):
+        v=loc[q].as_rotvec();v[:,0]-=v[:,0].mean()*keep*(1.6 if q in('neck01','head') else 1);v[:,1:]-=v[:,1:].mean(0);loc[q]=R.from_rotvec(v)
+    for S,s_ in(('L',1),('R',-1)):
+        c=loc['clavicle.'+S].as_rotvec();loc['clavicle.'+S]=R.from_rotvec((c-c.mean(0))*.9);loc['upperarm01.'+S]=R.from_euler('z',s_*arm,degrees=True)*loc['upperarm01.'+S];loc['wrist.'+S]=R.from_rotvec(loc['wrist.'+S].as_rotvec()*.6)
+    if calm<1:
+        for S in'LR':
+            for q,c_ in(('upperarm01.',calm),('lowerarm01.',.5+calm/2)):loc[q+S]=R.from_rotvec(loc[q+S].as_rotvec()*c_)
+    k=max(3,n//8)
+    for q,r in loc.items():# spread the seam over the whole loop
+        er=(r[-1].inv()*r[0]).as_rotvec();w=np.linspace(0,1,n+1);w=np.where(w<.5,-.5*(1-np.minimum(w*n/k,1))**2,.5*(1-np.minimum((1-w)*n/k,1))**2);loc[q]=(r*R.from_rotvec(np.outer(w,er)))[:n]
+    fz=feet(loc);ce=(fz['L'][:,1]+fz['R'][:,1]+fz['L'][:,0]+fz['R'][:,0])[:,[0,2]]/4;ce=-(ce-ce.mean(0));y=-np.minimum(fz['L'][...,1].min(1),fz['R'][...,1].min(1));print(f,'seam %.1f'%e,'%.1fs'%((b-a)/120),'feet drift',np.round([np.ptp(fz[S][:,1,[0,2]],0) for S in'LR'],3).tolist())
+    return dict(T=(b-a)/120,x=np.round(ce[:,0],4).tolist(),z=np.round(ce[:,1],4).tolist(),y=np.round(y,4).tolist(),q={q:np.round(r.as_quat(),4).ravel().tolist() for q,r in loc.items()})
 if __name__=='__main__':
-    o={'run':clip('mocap/09_01.bvh',62,105,arm=7,lean=9)[0],'walk':clip('mocap/35_01.bvh',105,165,arm=6,lean=1,fly=35)[0]}
+    c=len(sys.argv)>1
+    o={'run':clip('mocap/09_01.bvh',62,105,arm=7,lean=9)[0],'walk':clip('mocap/91_23.bvh',105,175,arm=3,lean=0,fly=35)[0]}
+    o['idle']=loop('mocap/137_41.bvh',2,14,140,arm=-1);o['talk']=loop('mocap/18_08.bvh',3,13,150,arm=0,calm=.6)
+    if c:
+        o['i2']=loop('mocap/137_41.bvh',14,14,140,arm=5);o['i3']=loop('mocap/111_28.bvh',1,13,140,arm=5)
+        o['w2']=clip('mocap/91_23.bvh',105,175,arm=5,lean=0,fly=35)[0];o['w3']=clip('mocap/137_42.bvh',105,185,arm=5,lean=0,fly=35)[0]
     hd['anim']=o;json.dump(hd,open('tank.json','w'))

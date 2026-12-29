@@ -32,10 +32,10 @@ for S in'LR':
     for a,b in(('clavicle','spine01'),('upperarm01','clavicle.'+S),('lowerarm01','upperarm01.'+S),('wrist','lowerarm01.'+S),('upperleg01','root'),('lowerleg01','upperleg01.'+S),('foot','lowerleg01.'+S),('toe1-1','foot.'+S)):Pn[a+'.'+S]=b
 for S in'LR':
     for f_ in range(1,6):Pn[f'finger{f_}-1.{S}']='wrist.'+S;Pn[f'finger{f_}-2.{S}']=f'finger{f_}-1.{S}'
-Pn.update({'sw_hem':'root','sw_strL':'spine02','sw_strR':'spine02','sw_chain':'spine01'})
+Pn.update({'sw_hem':'root','sw_strL':'spine02','sw_strR':'spine02','sw_chain':'spine02'})
 H['sw_hem']=np.array([0,float(c['hem'])+.2,0.])
 for k_ in('strL','strR'):q_=Pz[k_+'_p'];H['sw_'+k_]=q_[np.argsort(-q_[:,1])[:12]].mean(0)
-q_=Pz['chain_p'];H['sw_chain']=np.array([0,q_[q_[:,2].argmin(),1],q_[:,2].min()])
+q_=Pz['chain_p'];H['sw_chain']=np.array([0,q_[:,1].max(),np.median(q_[q_[:,1]>q_[:,1].max()-.02][:,2])])
 def swing(w,k,n):
     w=w*(1-k[:,None]);w[:,bi[n]]+=k;return w
 PAR=[-1 if n=='root' else bi[Pn[n]] for n in BN]
@@ -90,7 +90,7 @@ for _ in range(3):
             d=q-np.array([0,q[1],ce[2]]);d/=np.linalg.norm(d)+1e-9;g=(np.array(h_[0])-q)@d+.011
             if g>0:hp[i]=q+d*g
     lwm=np.clip((hem+.2-hp[:,1])/.08,0,1)*(np.abs(hp[:,0])<.25);hp=smooth(hp,hf,2,lwm,.5)
-hw=wt(hp,6,hf);hw=smooth(hw,hf,14,np.clip((hem+.16-hp[:,1])/.1,0,1)*(np.abs(hp[:,0])<.25));add('hoodie',hp,hf,hw,'hood')
+hw=wt(hp,22,hf);hw=smooth(hw,hf,14,np.clip((hem+.16-hp[:,1])/.1,0,1)*(np.abs(hp[:,0])<.25));add('hoodie',hp,hf,hw,'hood')
 hb=BVHTree.FromPolygons(hp.tolist(),tri(hf).tolist())
 for k in('collar','bag'):p,f=Pz[k+'_p'],Pz[k+'_f'];f=f[:,::-1] if k=='bag' else f;w=wt(p,8,f);w[:,bi['head']]=0;w/=np.maximum(w.sum(1,keepdims=True),1e-6);add(k,p,f,w,'hood')
 def patch(x0,x1,y0,y1,nx,ny,off,shape=None):
@@ -103,7 +103,7 @@ def patch(x0,x1,y0,y1,nx,ny,off,shape=None):
     vs=np.array(vs);z_=vs[:,2].reshape(ny,nx);z_=np.where(np.isnan(z_),np.nanmedian(z_),z_)
     for _ in range(2):zz=np.pad(z_,1,'edge');z_=np.maximum(z_,(zz[2:,1:-1]+zz[:-2,1:-1]+zz[1:-1,2:]+zz[1:-1,:-2])/4)
     vs[:,2]=z_.ravel()+off;return vs,np.array([[j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i] for j in range(ny-1) for i in range(nx-1)]),np.array(uv)
-v,f,uv=patch(-.125,.125,1.245,1.475,30,30,.0022);add('print',v,f,wt(v),'print',uv=uv)
+v,f,uv=patch(-.108,.108,1.172,1.371,30,30,.0022);add('print',v,f,wt(v),'print',uv=uv)
 # front pocket with thickness
 v,f,uv=patch(-.15,.15,hem+.03,hem+.2,26,14,.0,lambda u,v,x:x*(1-.42*max(0,(v-.18)/.82)));e=np.minimum(np.minimum(uv[:,0],1-uv[:,0])/.05,np.minimum(uv[:,1],1-uv[:,1])/.1);v[:,2]+=.0085*np.clip(e,0,1)-.002;pc=np.where((e<.55)[:,None],.72,1.);add('pocket',v,f,wt(v),'hood',pc)
 for k in('strL','strR'):p,f=Pz[k+'_p'],Pz[k+'_f'];add(k,p,f,wt(p),'cream',(.93,.88,.74))
@@ -249,7 +249,7 @@ EP=np.array(EP);ts=np.array(ts);ef=np.array(ef);et=np.array(et);uvm=ts[et].mean(
 for m in M:
     P_=m['P']
     if m['n'] in('strL','strR'):t_=np.clip((P_[:,1].max()-.02-P_[:,1])/(np.ptp(P_[:,1])-.02),0,1);m['W']=swing(m['W'],t_**.7,'sw_'+m['n'])
-    if m['n']=='chain':t_=(P_[:,2]-P_[:,2].min())/np.ptp(P_[:,2]);m['W']=swing(m['W'],np.clip((t_-.15)/.7,0,1)*.85,'sw_chain')
+    if m['n']=='chain':t_=(P_[:,1].max()-P_[:,1])/.15;m['W']=swing(m['W'],np.clip((t_-.12)/.75,0,1)*.94,'sw_chain')
     if m['n'] in('hoodie','hem','pocket'):m['W']=swing(m['W'],np.clip((hem+.2-P_[:,1])/.2,0,1)*.5*(np.abs(P_[:,0])<.26),'sw_hem')
 # ---- shade in the creases
 aP=[];aT=[];o=0

@@ -47,23 +47,40 @@ OUT['bag']=(np.array(vs),np.array(fs)[:,::-1] if 0 else np.array(fs))
 for s in(1,-1):
     pts=[];y=nk[1]-.055
     for k in range(15):
-        x=s*(.03+.006*math.sin(k*.5+(0 if s>0 else 1)));yy=y-k*.0125*(1 if s>0 else .92);h=hb.ray_cast(Vector((x,yy,1)),Vector((0,0,-1)))[0];pts.append([x,yy,(h.z if h else .1)+.007+(.012 if k==0 else 0)])
+        x=s*(.03+.004*math.sin(k*.5+(0 if s>0 else 1)));yy=y-k*.0082*(1 if s>0 else .92);h=hb.ray_cast(Vector((x,yy,1)),Vector((0,0,-1)))[0];pts.append([x,yy,(h.z if h else .1)+.007+(.012 if k==0 else 0)])
     OUT['str'+('L' if s>0 else 'R')]=tube(pts,[.0034]*12+[.0045]*3,7)
-# chain on the neck
-pts=[];m=64
-for i in range(m):
-    a=2*math.pi*i/m;d=Vector((math.sin(a),0,math.cos(a)));y=nk[1]+.05-.036*max(0,math.cos(a))+.012*max(0,-math.cos(a));o=Vector((0,y,nk[2]+.01));h=bb.ray_cast(o+d*.4,-d)[0];q=h if h else o+d*.07;pts.append(np.array(q)+np.array(d)*.0035)
+# chain hanging over the hoodie, medallion on the end
+yb,yt=1.432,nk[1]-.012;pts=[]
+for k in range(61):
+    u=k/30-1;x=.092*(abs(u)**.72)*np.sign(u);yy=yb+(yt-yb)*abs(u)**1.7;h=hb.ray_cast(Vector((x,yy,1)),Vector((0,0,-1)))[0];pts.append([x,yy,(h.z if h else .1)+.0085])
 pts=np.array(pts)
-for _ in range(3):pts=(np.roll(pts,1,0)+np.roll(pts,-1,0)+pts*2)/4
-d_=np.r_[pts,pts[:1]];sl=np.r_[0,np.cumsum(np.linalg.norm(np.diff(d_,axis=0),axis=1))];nl=66;cv=[];cf=[]
+for _ in range(4):q=(pts[:-2]+pts[2:]+pts[1:-1]*2)/4;q[:,2]=np.maximum(q[:,2],pts[1:-1,2]);pts[1:-1]=q
+uu=np.clip((np.abs(np.linspace(-1,1,61))-.8)/.2,0,1);pts[:,2]-=uu**1.5*.05;pts[:,1]+=uu*.012
+sl=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pts,axis=0),axis=1))];nl=int(sl[-1]/.0088);cv=[];cf=[];at=lambda q:np.array([np.interp(q,sl,pts[:,c_]) for c_ in range(3)])
 for k in range(nl):
-    at=lambda q:np.array([np.interp(q%sl[-1],sl,d_[:,c_]) for c_ in range(3)])
-    s0=sl[-1]*k/nl;c0=at(s0);tg=at(s0+.003)-at(s0-.003);tg/=np.linalg.norm(tg);out=c0-np.array([0,c0[1],nk[2]+.01]);out/=np.linalg.norm(out);sd=np.cross(tg,out);sd/=np.linalg.norm(sd);out=np.cross(sd,tg);q=.75;s2=sd*math.cos(q)+out*math.sin(q);o2=np.cross(tg,s2);b0=len(cv);L_=sl[-1]/nl*.86
+    s0=sl[-1]*(k+.5)/nl;c0=at(s0);tg=at(min(sl[-1],s0+.004))-at(max(0,s0-.004));tg/=np.linalg.norm(tg);out=np.array([0,0,1.]);sd=np.cross(tg,out);sd/=np.linalg.norm(sd);out=np.cross(sd,tg);q=.7;s2=sd*math.cos(q)+out*math.sin(q);o2=np.cross(tg,s2);b0=len(cv);L_=.0074
     for a in range(10):
-        A=2*math.pi*a/10;c1=c0+out*.002+tg*math.cos(A)*L_+s2*math.sin(A)*.0043;rd=tg*math.cos(A)+s2*math.sin(A)
+        A=2*math.pi*a/10;rd=tg*math.cos(A)+s2*math.sin(A);c1=c0+out*.002+tg*math.cos(A)*L_+s2*math.sin(A)*.0062
         for b in range(6):
-            E_=2*math.pi*b/6;cv.append(c1+rd*math.cos(E_)*.0017+o2*math.sin(E_)*.0017)
+            E_=2*math.pi*b/6;cv.append(c1+rd*math.cos(E_)*.0025+o2*math.sin(E_)*.0025)
     cf+=[[b0+a*6+b,b0+a*6+(b+1)%6,b0+((a+1)%10)*6+(b+1)%6,b0+((a+1)%10)*6+b] for a in range(10) for b in range(6)]
+pz=pts[30][2]+.004;pc=np.array([0,yb-.034,pz])
+def ringm(c,R_,r_,n1=36,n2=8,sq=1.):
+    b0=len(cv)
+    for i in range(n1):
+        a=2*math.pi*i/n1
+        for j in range(n2):e=2*math.pi*j/n2;cv.append(c+np.array([math.sin(a)*(R_+r_*math.cos(e)),math.cos(a)*(R_+r_*math.cos(e))*sq,r_*math.sin(e)]))
+    cf.extend([[b0+i*n2+j,b0+i*n2+(j+1)%n2,b0+((i+1)%n1)*n2+(j+1)%n2,b0+((i+1)%n1)*n2+j] for i in range(n1) for j in range(n2)])
+ringm(np.array([0,yb-.004,pz]),.0052,.0017,14,6);ringm(pc,.0245,.0034)
+b0=len(cv);cv.append(pc+[0,0,.0012])
+for i in range(36):a=2*math.pi*i/36;cv.append(pc+[math.sin(a)*.0245,math.cos(a)*.0245,.0002])
+cf+=[[b0,b0+1+(i+1)%36,b0+1+i,b0+1+i] for i in range(36)]
+# raised crown on the medallion
+cr=np.array([[-.0135,-.0095],[.0135,-.0095],[.0155,.009],[.0068,.0005],[0,.013],[-.0068,.0005],[-.0155,.009]]);b0=len(cv)
+for z_,k_ in((.0008,1.08),(.0046,1.),(.0052,.8)):
+    for x,y in cr:cv.append(pc+[x*k_,y*k_,z_])
+cv.append(pc+[0,-.002,.0056]);n7=7
+cf+=[[b0+j*n7+i,b0+j*n7+(i+1)%n7,b0+(j+1)*n7+(i+1)%n7,b0+(j+1)*n7+i] for j in(0,1) for i in range(n7)]+[[b0+14+i,b0+14+(i+1)%n7,b0+21,b0+21] for i in range(n7)]
 OUT['chain']=(np.array(cv),np.array(cf))
 # shoes: melt the toes together, puff it up, flatten the bottom
 ft=W[:,[i for i,n in enumerate(N) if n.startswith(('foot','toe'))]].sum(1)

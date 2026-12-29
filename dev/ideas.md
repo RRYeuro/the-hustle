@@ -311,3 +311,5 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
   - More Tank moves when needed: punch, hit react, get in/out car, crouch. Use CMU mocap (free, ok in a public repo), not Mixamo files.
 - Gemini is the assistant (Chris, Dec 29): when 3D needs flat art (faces, posters, signs, shop pictures) send Chris one prompt for Gemini instead of doing it here.
 - 3D TAG TEAM (Chris, Dec 29): Gemini drafts the next step (step 2, the block, as buildBlock(THREE, scene)) while Claude finishes the current one. Claude checks and fixes everything Gemini makes before it goes in.
+- 3D IS LAPTOP FIRST (Chris, Dec 29): the 3D version may never be for phones, too much in the game. The 2D web game stays the phone version. Still one block loaded at a time so normal laptops run it.
+- 3D PLATFORM (Chris, Dec 29): laptop first, phone only a bonus if it runs. The 2D game stays live for phone players.
