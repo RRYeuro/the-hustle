@@ -313,3 +313,12 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - 3D TAG TEAM (Chris, Dec 29): Gemini drafts the next step (step 2, the block, as buildBlock(THREE, scene)) while Claude finishes the current one. Claude checks and fixes everything Gemini makes before it goes in.
 - 3D IS LAPTOP FIRST (Chris, Dec 29): the 3D version may never be for phones, too much in the game. The 2D web game stays the phone version. Still one block loaded at a time so normal laptops run it.
 - 3D PLATFORM (Chris, Dec 29): laptop first, phone only a bonus if it runs. The 2D game stays live for phone players.
+- TANK'S VOICE (Chris, Dec 29), waiting on Chris: he records Tank himself later (or ElevenLabs). One recording, 2 seconds between lines, low and calm. Claude cuts it, cleans it, and replaces dev/3d/voices/tank_*_1.mp3, then rebuilds voice.json so the mouth matches. Lines in order:
+  1 greet: What's good? You made it out here.
+  2 hustle: I used to run this field. Now, I run this block.
+  3 chase_warn: Watch that car. It came by twice already.
+  4 hit: Ah! You just messed up.
+  5 payout: That's money. Count it twice.
+  6 talk_open: You need something? Or you just standin' here?
+  7 talk_win: See? That's all you had to say.
+  8 talk_fail: Nah. We done here.
