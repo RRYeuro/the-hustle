@@ -338,3 +338,4 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - **v237x** (Dec 30): gym is your character on the bench (all six, real lift motion, Shade with no mask). Art made on Gemini + Hugging Face, joints bent in /home/claude/gym/rig.py.
 - **v237y** (Dec 30): counting, hand-off and stick up in FIRST PERSON (he said keep it first person). Your own hands count and hand off. New scared clerk, 6 poses. Gun hand added in v237za (h361_{who}_g). Side view art kept, not used.
 - **v237z** (Dec 30): plug talk has no boxes (skin361): paper price tag on the bag, your lines along the bottom, Rob fills the screen. Idea waiting: plug faces that react (needs a Gemini sheet).
+- **v237zb** (Dec 30): every talking screen is full screen now: people outside, partner, cops, family, friends (skin361).

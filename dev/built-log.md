@@ -757,3 +757,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237y (silent): v237y: first person money count, hand-off and new store clerk [silent]
 - v237z (silent): v237z: plug talk and rob screen without the boxes [silent]
 - v237za (silent): v237za: first person gun hand in the stick up [silent]
+- v237zb (silent): v237zb: full screen talking for everybody [silent]
