@@ -770,3 +770,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237zl (silent): Customers want what you got, lock in while you sell with real lines, I'm open is one tap, skill point pop-up [silent]
 - v237zm (silent): Hidden case file, the dirty cop comes to you, detectives call, customers tag you, season pictures [silent]
 - v237zn (silent): Plugs come to you once they trust you: some drive, some send somebody, Lil Dre has no ride. Quick re-up is gone [silent]
+- v237zo (silent): Runners are one group now, on a corner or in a trap house. Your bag shows the 3 places your work can be [silent]
