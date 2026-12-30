@@ -158,7 +158,6 @@ h1{font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.02e
     <button role="tab" data-t="beef" aria-selected="false">👥 Your Circle</button>
     <button role="tab" data-t="crew" aria-selected="false">🧍 Me</button>
     <button role="tab" data-t="phone" aria-selected="false" id="phtab">📱 Phone</button>
-    <button role="tab" data-t="cards" aria-selected="false" id="cardtab">🃏 Cards</button>
     <button role="tab" data-t="exp" aria-selected="false" id="exptab">💸 Expenses</button>
   </div>
   <div class="btns" id="fx"></div>
@@ -262,18 +261,6 @@ function avatar(bi,sz=64){let P=PINFO[bi];try{const u=window.N341&&N341[plugName
     <ellipse cx="32" cy="32" rx="13" ry="14" fill="${P.skin}"/>${hat}
     <circle cx="27" cy="33" r="1.6" fill="#111"/><circle cx="37" cy="33" r="1.6" fill="#111"/>${gl}
     <path d="M28 40 Q32 42 36 40" stroke="#111" stroke-width="1.4" fill="none"/></svg>`}
-const CARDS=[
- {id:'discount',name:'Plug Love',r:'Common',w:22,txt:'Your next buy is 30% off.'},
- {id:'hype',name:'Hype Day',r:'Common',w:22,txt:'Your next sell pays 40% more.'},
- {id:'medic',name:'Patch Up',r:'Common',w:18,txt:'+40 health right now.'},
- {id:'ghost',name:'Ghost',r:'Rare',w:10,txt:'Heat drops 35 right now.'},
- {id:'ride',name:'Ride or Die',r:'Rare',w:10,txt:'+12 strength for your next fight.'},
- {id:'lawyer',name:'Lawyer on Call',r:'Rare',w:8,txt:'Next time you get jammed up there is a 50% chance he gets it thrown out: no strike, half your fine back. On payroll it is 70%. The stash is still gone.'},
- {id:'peace',name:'Peace Talk',r:'Rare',w:6,txt:'Every crew cools off by 40 beef.'},
- {id:'stash',name:'Secret Spot',r:'Legendary',w:2,txt:'Room for 6 oz more for good.'},
- {id:'bag',name:'Big Bag',r:'Legendary',w:2,txt:'+$4,000 cash right now.'},
-];
-const RCOL={Common:'var(--dim)',Rare:'var(--heat)',Legendary:'var(--accent)'};
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const pick=a=>a[rnd(0,a.length-1)];
@@ -288,7 +275,7 @@ const CHARS=[
  {id:'val',name:'Val',role:'The Boss Lady',cash:2500,story:'Valentina "Val" Reyes. Ran the register at her family\'s taqueria since she was twelve and learned the back door moves more money than the front. When her dad got sick, she took over everything.',perk:'Knows 2 plugs. Runs it like a business: the Js pay her 10% more and her workers never steal.'},
  {id:'country',name:'Casper',role:'Raised by the Block',cash:2000,story:'Cody "Casper" Walsh. Only white boy on Eastside growing up. His mom worked doubles, so the block raised him: the corner store fed him, the older homies taught him. Everybody knows Casper, and he ain\'t going nowhere.',perk:'Knows 1 plug. The block raised him: every crew starts out respecting him, and staying cool with cops is easier.'},
  {id:'life',name:'You',role:'Your life',cash:1000,story:'',perk:''},
- {id:'lucky',name:'Lucky',role:'The Rich Girl',cash:4000,story:'Keisha "Lucky" Grant. Gated community, private school, daddy\'s money. She started rapping and nobody took her seriously because she never struggled. Now she is out here to prove she is real, and she is spending her trust fund to do it.',perk:'Only plug she knows is her ex, Tre. Starts with the most cash, and things just fall her way: double the odds on every card drop.'},
+ {id:'lucky',name:'Lucky',role:'The Rich Girl',cash:4000,story:'Keisha "Lucky" Grant. Gated community, private school, daddy\'s money. She started rapping and nobody took her seriously because she never struggled. Now she is out here to prove she is real, and she is spending her trust fund to do it.',perk:'Only plug she knows is her ex, Tre. Starts with the most cash, and things just fall her way: she comes up on extra money twice as much.'},
 ];
 const is=id=>S.char===id;
 const KNOWN={life:1,slick:2,tank:1,shade:3,lucky:1,val:2,country:1};
@@ -315,26 +302,15 @@ function fresh(ch='tank',mode='story'){
     prices:{},prev:{},log:[],over:false,
     home:'couch',rentDay:8,pk:{},burned:{},pname:{},pfem:{},pbio:{},path:'trap',rapOn:0,robOn:0,rap:{fans:0,hype:0,songs:[],show:0,signed:0},rob:{noto:0,mask:0,car:0,heists:0},mode,stress:0,rk:0,pad:0,gf:null,gst:{},dm:0,chill:0,traps:{},workers:[],cands:[],candDay:-9,units:1,sk:{stamina:3,charm:3,biz:3,discipline:3,...SKSTART[ch]},xp:0,lvl:1,pts:0,park:0,ms:0,st:{sold:0,profit:0,fights:0,blocks:0,cops:0,talks:0,cards:0},hand:[],fx:{},trust:BLOCKS.map(()=>ch==='slick'?50:30),talked:{},deal:null,offer:{},tested:{},q:Object.fromEntries(GOODS.map(g=>[g.id,50])),fake:Object.fromEntries(GOODS.map(g=>[g.id,0])),known:knownStart(ch),deals:{},ex:-1};
 }
-function migrate(s){if(!s.char)return null;if(s.clean==null)s.clean=Math.min(s.cash||0,(s.day||1)>3?500:(s.cash||0));if(!s.v7){s.v7=1;s.cap=(s.cap||100)+80}if(s.homeAt===undefined)s.homeAt=0;if(!s.v5){s.v5=1;if(s.ms>=3)s.storyDone=1;if(s.safe===undefined)s.safe=0}if(s.crews&&!s.crews.find(c=>c.id==='c')){s.crews.push({id:'c',str:15,beef:0,alive:true,respect:0,envy:0});if(s.owner[1]==='v')s.owner[1]='c'}if(s.crews)s.crews.forEach(c=>{if(c.respect===undefined){c.respect=0;c.envy=0}});const f=fresh(s.char);if(s.stress===undefined){s.stress=0;s.rk=0;s.mode='story'}if(s.pad===undefined)s.pad=0;if(!s.home){s.home='couch';s.rentDay=s.day+7}if(!s.pk){s.pk={};s.burned={};s.pname={};s.pfem={};s.pbio={}}if(s.rapOn===undefined){s.rapOn=s.path==='rap'?1:0;s.robOn=s.path==='rob'?1:0}if(!s.path){s.path='trap';s.rap={fans:0,hype:0,songs:[],show:0,signed:0};s.rob={noto:0,mask:0,car:0,heists:0}}if(s.gst===undefined){s.gf=null;s.gst={};s.dm=0;s.chill=0}if(!s.traps){s.traps={};s.workers=[];s.cands=[];s.candDay=-9}if(!s.sk){s.sk={...SKSTART[s.char]};s.xp=0;s.lvl=1;s.pts=0;s.park=0}
+function migrate(s){if(!s.char)return null;if(s.hand&&s.hand.length){s.cash=(s.cash||0)+500*s.hand.length;if(s.log)s.log.unshift({d:s.day,t:`Cards are gone from the game. Yours turned into $${500*s.hand.length}.`})}s.hand=[];if(s.clean==null)s.clean=Math.min(s.cash||0,(s.day||1)>3?500:(s.cash||0));if(!s.v7){s.v7=1;s.cap=(s.cap||100)+80}if(s.homeAt===undefined)s.homeAt=0;if(!s.v5){s.v5=1;if(s.ms>=3)s.storyDone=1;if(s.safe===undefined)s.safe=0}if(s.crews&&!s.crews.find(c=>c.id==='c')){s.crews.push({id:'c',str:15,beef:0,alive:true,respect:0,envy:0});if(s.owner[1]==='v')s.owner[1]='c'}if(s.crews)s.crews.forEach(c=>{if(c.respect===undefined){c.respect=0;c.envy=0}});const f=fresh(s.char);if(s.stress===undefined){s.stress=0;s.rk=0;s.mode='story'}if(s.pad===undefined)s.pad=0;if(!s.home){s.home='couch';s.rentDay=s.day+7}if(!s.pk){s.pk={};s.burned={};s.pname={};s.pfem={};s.pbio={}}if(s.rapOn===undefined){s.rapOn=s.path==='rap'?1:0;s.robOn=s.path==='rob'?1:0}if(!s.path){s.path='trap';s.rap={fans:0,hype:0,songs:[],show:0,signed:0};s.rob={noto:0,mask:0,car:0,heists:0}}if(s.gst===undefined){s.gf=null;s.gst={};s.dm=0;s.chill=0}if(!s.traps){s.traps={};s.workers=[];s.cands=[];s.candDay=-9}if(!s.sk){s.sk={...SKSTART[s.char]};s.xp=0;s.lvl=1;s.pts=0;s.park=0}
   ['inv','paid','q','fake'].forEach(k=>{if(s[k])GOODS.forEach(g=>{if(s[k][g.id]===undefined)s[k][g.id]=f[k][g.id]})});for(const k in f)if(s[k]===undefined)s[k]=f[k];return s}
+/* extra money you come up on. Luck makes it more likely, Lucky finds it twice as much */
 function drawCard(chance,why){
   if(is('lucky'))chance*=2;
   chance*=1+(S.sk.luck-3)*.1;
   if(Math.random()>=chance)return;
-  const tot=CARDS.reduce((a,c)=>a+c.w,0);let x=Math.random()*tot;
-  const c=CARDS.find(c=>(x-=c.w)<0)||CARDS[0];
-  if(S.hand.length>=3){say(`${why} you found a ${c.name} card, but your hand is full.`);return}
-  S.hand.push(c.id);say(`${why} you pulled a ${c.r} card: ${c.name}.`);
-}
-function useCard(i){
-  const id=S.hand.splice(i,1)[0],c=CARDS.find(c=>c.id===id);
-  if(id==='medic')S.hp=Math.min(100,S.hp+40);
-  else if(id==='ghost')S.heat=Math.max(0,S.heat-35);
-  else if(id==='peace')S.crews.forEach(k=>k.beef=Math.max(0,k.beef-40));
-  else if(id==='stash')S.cap+=40;
-  else if(id==='bag')S.cash+=4000;
-  else S.fx[id]=1;
-  S.st.cards++;say(`Played ${c.name}. ${c.txt}`);
+  const n=Math.round((chance>=.5?rnd(400,900):chance>=.2?rnd(150,450):rnd(40,160))/10)*10;
+  S.cash+=n;say(`${why} you came up on ${money(n)}.`);
 }
 function crew(id){return S.crews.find(c=>c.id===id)}
 function cdef(id){return CREWS.find(c=>c.id===id)}
@@ -416,10 +392,9 @@ function render(){try{heatSync()}catch(e){}try{wTabBtns()}catch(e){}setTimeout(a
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));{const n=[...document.querySelectorAll('.tabs button')].filter(b=>!b.hidden).length;document.querySelector('.tabs').style.setProperty('--tc',n<=6?n:Math.ceil(n/2))}
   document.querySelector('.tabs').style.display=S.pr?'none':'';
   try{$('phtab').textContent='📱 Phone';}catch(e){console.error('phtab',e)}
-  try{$('cardtab').textContent=(S.hand||[]).length?`🃏 Cards ${S.hand.length}`:'🃏 Cards'}catch(e){console.error('cardtab',e)}
   const FXN={discount:'Plug Love',hype:'Hype Day',ride:'Ride or Die',lawyer:'Lawyer'};
   $('fx').innerHTML=Object.keys(S.fx||{}).filter(k=>S.fx[k]).map(k=>`<span class="chip here">Active: ${FXN[k]}</span>`).join('');
-  let _ph;try{_ph={sch:paneSchool,rap:paneRap,rob:paneRob,scam:()=>paneScam(),sp:paneSports,phone:panePhone,block:()=>sf(haHTML)+sf(poHTML)+paneBlock()+paneGuns()+(()=>{try{return x8On()?goalHTML():''}catch(e){return ''}})(),move:paneMove,beef:paneBeef,crew:paneCrew,cards:paneCards,exp:paneExp,prison:panePrison,spots:paneSpots,biz:paneBiz,bag:paneBag,money:paneMoney,str:()=>paneStr()}[tab]()}catch(e){console.error('tab',tab,e);_ph=`<div class="row"><div class="info"><div class="t" style="color:var(--blood)">This tab hit an error</div><div class="s">${esc(e.message||'')} (tell Euro: ${esc(tab)})</div></div></div>`}
+  let _ph;try{_ph={sch:paneSchool,rap:paneRap,rob:paneRob,scam:()=>paneScam(),sp:paneSports,phone:panePhone,block:()=>sf(haHTML)+sf(poHTML)+paneBlock()+paneGuns()+(()=>{try{return x8On()?goalHTML():''}catch(e){return ''}})(),move:paneMove,beef:paneBeef,crew:paneCrew,exp:paneExp,prison:panePrison,spots:paneSpots,biz:paneBiz,bag:paneBag,money:paneMoney,str:()=>paneStr()}[tab]()}catch(e){console.error('tab',tab,e);_ph=`<div class="row"><div class="info"><div class="t" style="color:var(--blood)">This tab hit an error</div><div class="s">${esc(e.message||'')} (tell Euro: ${esc(tab)})</div></div></div>`}
   $('pane').innerHTML=waveTop()+_ph;
   $('log').innerHTML=S.log.map(l=>`<p><span class="d">D${l.d}</span>${l.t}</p>`).join('');
   {const lb=document.querySelector('.where .sec');if(S.pr){$('here').textContent='Locked up · '+S.pr.place;$('owner').innerHTML='';const w=document.querySelector('.where');if(w)w.style.backgroundImage='';if(lb)lb.textContent='Inside'}else if(lb)lb.textContent="You're on"}
@@ -3107,43 +3082,32 @@ function paneExp(){
   h+=`<div class="sec">Debt</div>`+(loan?row('Mr. Vince',`You owe ${money(loan.owe)}. Due day ${loan.due}${S.day>loan.due?'. You are late and the interest is growing.':'.'}`,money(loan.owe)):'')+(()=>{try{const B=b5();return B.gdebt>0?row('Backer',`You owe ${money(B.gdebt)}, due ${dayTxt?dayTxt(B.gdue):'soon'}. Pay it on the Expenses tab.`,money(B.gdebt)):''}catch(e){return ''}})()+(!loan&&!(()=>{try{return b5().gdebt>0}catch(e){return false}})()?row('Loans','You do not owe anybody.','$0'):'');
   h+=`<div class="sec">Total</div><div class="row"><div class="info"><div class="t">About ${money(weekly)} a week</div><div class="s">Rent, living costs, lawyer, your cousin and soldiers, added up. Worker pay and debt are not in this number. Keep that much clean and ready so you never miss a bill.</div><div class="s"><b>Autopay:</b> bills come out of your cash first, then the safe. ${money(S.cash)} cash + ${money(S.safe||0)} in the safe${weekly>0?` covers about ${Math.floor((S.cash+(S.safe||0))/weekly)} week${Math.floor((S.cash+(S.safe||0))/weekly)===1?'':'s'} of bills`:''}.${loan?` Mr. Vince wants ${money(loan.owe)} by day ${loan.due}.`:''}${(()=>{try{const B=b5();return B.gdebt>0?` The backer wants ${money(B.gdebt)}, due ${dayTxt(B.gdue)}.`:''}catch(e){return ''}})()}</div></div></div>`;
   return h}
-function paneCards(){
-  let h=`<div class="sec">Your hand (${S.hand.length}/3)</div>`;
-  h+=S.hand.length?S.hand.map((id,i)=>{const c=CARDS.find(c=>c.id===id);
-    return `<div class="row" style="border-color:${RCOL[c.r]}"><div class="info"><div class="t">${c.name} <span class="chip" style="color:${RCOL[c.r]};border-color:${RCOL[c.r]}">${c.r}</span></div><div class="s">${c.txt}</div></div>
-    <button class="btn go" data-a="use" data-i="${i}">Play</button></div>`}).join('')
-    :`<div class="row"><div class="info"><div class="t">No cards yet</div><div class="s">Cards are rare. You can pull one any day, and your odds go up when you win a fight or take a block.</div></div></div>`;
-  h+=`<div class="sec">Every card in the game</div>`;
-  const tot=CARDS.reduce((a,c)=>a+c.w,0);
-  h+=CARDS.map(c=>`<div class="row" style="padding:8px 12px"><div class="info"><div class="t" style="color:${RCOL[c.r]}">${c.name}</div><div class="s">${c.txt}</div></div><div class="s" style="color:var(--dim);font-size:13px">${c.r}</div></div>`).join('');
-  return h;
-}
 /* ---------- story missions ---------- */
 const myTurf=()=>S.owner.filter(o=>o==='me').length;
 const MISSIONS={
  tank:[
   {name:'Back on the field',goal:'Win 2 fights',n:2,get:()=>S.st.fights,reward:{cash:1000},beat:'It felt like Friday night again. The crowd was different, but the rush was the same.'},
-  {name:'Hometown hero',goal:'Get to 40 rep',n:40,get:()=>S.rep,reward:{soldier:1,card:1},beat:'Kids on the block call him Tank again. One of his old teammates wants in.'},
+  {name:'Hometown hero',goal:'Get to 40 rep',n:40,get:()=>S.rep,reward:{soldier:1,cash:1000},beat:'Kids on the block call him Tank again. One of his old teammates wants in.'},
   {name:'Own the field',goal:'Own 3 blocks',n:3,get:myTurf,reward:{cash:8000},beat:'No scholarship, no league. But now Darius runs the field, and nobody can take him out of the game.'}],
  slick:[
   {name:'Back in the game',goal:'Win 3 price talks with plugs',n:3,get:()=>S.st.talks,reward:{cash:1500},beat:'Three years inside and he did not lose a step. The plugs remember that voice.'},
-  {name:'Plug list',goal:'Get 3 plugs to 60 trust',n:3,get:()=>S.trust.filter(t=>t>=60).length,reward:{card:1},beat:'He got the city on speed dial. Every plug answers when Slick calls.'},
+  {name:'Plug list',goal:'Get 3 plugs to 60 trust',n:3,get:()=>S.trust.filter(t=>t>=60).length,reward:{cash:1500},beat:'He got the city on speed dial. Every plug answers when Slick calls.'},
   {name:'Talk the city',goal:'Make $15,000 profit',n:15000,get:()=>S.st.profit,reward:{cash:8000},beat:'From stealing cars to owning the conversation. Jalen talked his way all the way up.'}],
  shade:[
   {name:'Stay faceless',goal:'Get away from the cops 2 times',n:2,get:()=>S.st.cops,reward:{cash:1000},beat:'Twelve looked right at him and saw nobody. Just like his album covers.'},
-  {name:'Everywhere, nowhere',goal:'Move 200 units of product',n:200,get:()=>S.st.sold,reward:{card:1},beat:'His product is all over the city, same as his music. Nobody can say where it comes from.'},
+  {name:'Everywhere, nowhere',goal:'Move 200 units of product',n:200,get:()=>S.st.sold,reward:{cash:1500},beat:'His product is all over the city, same as his music. Nobody can say where it comes from.'},
   {name:'The mystery man',goal:'Have $20,000 cash with heat under 20',n:1,get:()=>S.cash>=20000&&S.heat<20?1:0,reward:{cash:8000},beat:'Rich, quiet, and still a rumor. Andre Wallace stays a ghost.'}],
  val:[
   {name:'Open for business',goal:'Open a trap house',n:1,get:()=>Object.keys(S.traps).length,reward:{cash:1500},beat:'Same as the taqueria: keep the front clean and let the back do the work.'},
-  {name:'Staff up',goal:'Have 3 workers',n:3,get:()=>S.workers.length,reward:{card:1},beat:'Three people on payroll. Her dad would be proud, if he knew what kind of payroll.'},
+  {name:'Staff up',goal:'Have 3 workers',n:3,get:()=>S.workers.length,reward:{cash:1500},beat:'Three people on payroll. Her dad would be proud, if he knew what kind of payroll.'},
   {name:'Franchise',goal:'Run 2 trap houses',n:2,get:()=>Object.keys(S.traps).length,reward:{cash:8000},beat:'Two locations. Val Reyes runs the most organized operation in the city.'}],
  country:[
   {name:'Eastside forever',goal:'Get a crew to 60 respect',n:60,get:()=>Math.max(...S.crews.map(c=>c.respect)),reward:{cash:1000},beat:'The big homies he grew up under finally gave him the green light. Casper is one of them.'},
-  {name:'Pay it back',goal:'Move 300 units of product',n:300,get:()=>S.st.sold,reward:{card:1},beat:'He hit the corner store owner with a stack for all the free sandwiches. The block takes care of its own.'},
+  {name:'Pay it back',goal:'Move 300 units of product',n:300,get:()=>S.st.sold,reward:{cash:1500},beat:'He hit the corner store owner with a stack for all the free sandwiches. The block takes care of its own.'},
   {name:'Got mama out',goal:'Have $25,000 cash',n:25000,get:()=>S.cash,reward:{cash:8000},beat:'His mom don\'t work doubles no more. Casper never forgot who raised him.'}],
  lucky:[
-  {name:'Prove it',goal:'Make $5,000 profit',n:5000,get:()=>S.st.profit,reward:{card:1},beat:'First real money she ever made on her own. Daddy did not hand her this.'},
-  {name:'Pull up',goal:'Play 3 cards',n:3,get:()=>S.st.cards,reward:{cash:2000},beat:'They called it luck. She calls it knowing when to play her hand.'},
+  {name:'Prove it',goal:'Make $5,000 profit',n:5000,get:()=>S.st.profit,reward:{cash:1500},beat:'First real money she ever made on her own. Daddy did not hand her this.'},
+  {name:'Pull up',goal:'Get to 25 rep',n:25,get:()=>S.rep,reward:{cash:2000},beat:'They called it luck. She pulled up every single time until they stopped saying it.'},
   {name:'Real one',goal:'Take a block from a crew',n:1,get:()=>S.st.blocks,reward:{cash:8000},beat:'Nobody calls Keisha a rich girl anymore. They call her the boss of the block.'}],
 };
 const M5BEAT={slick:'Car thief, convict, rapper, connect. Jalen talked his way to the top of the whole city.',tank:'No league, no scholarship, no problem. Darius runs the whole field now.',
@@ -3161,7 +3125,7 @@ Object.keys(MISSIONS).forEach(k=>{if(k==='life')return;
   MISSIONS[k].forEach(m=>{const f=''+m.get;if(m.n>=300&&(/S\.st\.profit|S\.cash|S\.st\.sold/.test(f))){const o=m.n,nn=Math.round(o*1.8/50)*50;m.goal=m.goal.replace(o.toLocaleString(),nn.toLocaleString());m.n=nn}});
   const lastM=MISSIONS[k].pop();
   MISSIONS[k].push({name:'A real roof',goal:'Move into a nice apartment or better',n:3,get:htier,reward:{cash:3000},beat:'No more roaches, no more nosy neighbors. Your own door, your own lock.'});
-  MISSIONS[k].push({name:'Room to work',goal:'Get your stash space to 250',n:250,get:()=>S.cap,reward:{card:1},beat:'Heavy product needs a heavy spot. Now you can hold real weight.'});
+  MISSIONS[k].push({name:'Room to work',goal:'Get your stash space to 250',n:250,get:()=>S.cap,reward:{cash:1500},beat:'Heavy product needs a heavy spot. Now you can hold real weight.'});
   MISSIONS[k].push({name:'Out the way',goal:'Move into a condo or house',n:4,get:htier,reward:{cash:10000},beat:'Doorman or driveway, nobody asks questions up here.'});
   MISSIONS[k].push(lastM);
 });
@@ -3189,15 +3153,13 @@ const TEENB={
  shade:['Twelve rolled right past a high schooler. Nobody suspected a thing.','His product is everywhere and his teachers think he\'s just quiet.','A teenager with money and no heat. Nobody even knows it\'s him.'],
  val:['Still doing homework at the register, and she got a trap house running.','A teenager with a payroll. Papá thinks she\'s just good at math.','Two spots before graduation. She runs it like the family business.'],
  country:['The big homies look out for the kid now. He earned it young.','Still a teenager and the whole block eats off him.','He ain\'t even grown and he already got his mom out the doubles.'],
- lucky:['Still in private school, already making her own money.','She keeps playing her hand right, and she ain\'t even 18.','A high schooler took a block. Nobody calls her the rich girl now.']};
+ lucky:['Still in private school, already making her own money.','She keeps pulling up, and she ain\'t even 18.','A high schooler took a block. Nobody calls her the rich girl now.']};
 const TEENB2=['Still in high school and three blocks got your name on them.','A teenager just took out a whole crew. The whole city is talking.'];
 function finishMission(m){if(S.age&&S.age<18&&S.mode==='story'&&teenCount()&&S.ms>=teenCount()){const i=S.ms-teenCount(),t=(TEENB[S.char]||[])[i]||TEENB2[i-3];if(t)m={...m,beat:t}}
   else if(S.cal&&S.char==='slick'&&m.name==='Back in the game')m={...m,beat:(S.fate||{}).jail?'Two years inside and he did not lose a step. The plugs remember that voice.':'He did not lose a step. The plugs remember that voice.'};
   S.ms++;addXP(10);const r=m.reward,got=[];
   if(r.cash){S.cash+=r.cash;got.push(money(r.cash))}
   if(r.soldier){S.soldiers+=r.soldier;got.push('a soldier')}
-  if(r.card){const pool=CARDS.filter(c=>c.r!=='Common');const c=pick(pool);
-    if(S.hand.length<3){S.hand.push(c.id);got.push(`a ${c.r} card (${c.name})`)}else{S.cash+=1000;got.push('$1,000 (your hand was full)')}}
   say(`Mission done: ${m.name}. Got ${got.join(' and ')}.`);
   modal(`<div class="sec" style="margin:0;color:var(--accent)">Mission complete</div><h2>${m.name}</h2><p>${m.beat}</p><p><b>Reward:</b> ${got.join(' and ')}</p>
     ${freeMode()?`<p><b>Story done. Kingpin mode is on:</b> ${S.cal?'':'no more day limit. '}Take every block and stack it up. Retire when you want your score.</p>`:''}
@@ -3207,7 +3169,7 @@ function finishMission(m){if(S.age&&S.age<18&&S.mode==='story'&&teenCount()&&S.m
 /* ---------- stats ---------- */
 const skFx=k=>{const v=(S.sk&&S.sk[k])||0,o=v-3,sg=x=>(x>=0?'+':'−')+Math.abs(x);return ({hustle:sg(o*2)+'% customer price',talk:sg(o*6)+'% plug haggle odds',muscle:'+'+v*2+' fight strength',smarts:sg(o*4)+'% quiet heist odds',luck:sg(o)+'% casino wins',stamina:sg(o)+' hr before you get tired',charm:sg(o*5)+'% song and show income',biz:sg(o*6)+'% business income'})[k]||''};
 const SKN={hustle:'Hustle',talk:'Talk',muscle:'Muscle',smarts:'Street Smarts',luck:'Luck',stamina:'Stamina',charm:'Charm',biz:'Business',discipline:'Discipline'};
-const SKD={hustle:'Better prices, more customers, bigger profit and bigger scam payouts. Faster fire in the firewall game.',talk:'Haggle plugs and the label, talk parents and cops down, win people over. A wider window in talk-it-out and slower patterns in phishing. Settles crew beef.',muscle:'Win fights, block wars and robberies. You last longer. An extra life in the firewall game at 7.',smarts:'Escape cops and crews, spot setups and fakes. More maze time, slower traces, and ghost work at 6. Homework with your kids goes faster.',luck:'Better card drops, closer calls go your way. Gambling, viral songs, and a shot at saving a failed scam step.',stamina:'You stay fresh longer (+1 hour a day per point over 3), so you get more done before you are wiped.',charm:'Your songs reach more fans and shows pay more (+5% per point over 3). People warm up to you.',biz:'Your businesses and label artists pay more (+6% per point over 3) and upgrades cost less.',discipline:'Stress builds slower, school grades climb faster from 5, and you pass more drug tests.'};
+const SKD={hustle:'Better prices, more customers, bigger profit and bigger scam payouts. Faster fire in the firewall game.',talk:'Haggle plugs and the label, talk parents and cops down, win people over. A wider window in talk-it-out and slower patterns in phishing. Settles crew beef.',muscle:'Win fights, block wars and robberies. You last longer. An extra life in the firewall game at 7.',smarts:'Escape cops and crews, spot setups and fakes. More maze time, slower traces, and ghost work at 6. Homework with your kids goes faster.',luck:'You find extra money more, closer calls go your way. Gambling, viral songs, and a shot at saving a failed scam step.',stamina:'You stay fresh longer (+1 hour a day per point over 3), so you get more done before you are wiped.',charm:'Your songs reach more fans and shows pay more (+5% per point over 3). People warm up to you.',biz:'Your businesses and label artists pay more (+6% per point over 3) and upgrades cost less.',discipline:'Stress builds slower, school grades climb faster from 5, and you pass more drug tests.'};
 function addXP(n){if(!n)return;S.xp+=n;while(S.xp>=S.lvl*20){S.xp-=S.lvl*20;S.lvl++;S.pts++;say(`Level up! You're level ${S.lvl}. Spend your skill point in the Me tab.`)}
   const ri=RANKS.indexOf(rank());if(ri>S.rk){S.rk=ri;const r=RANKS[ri];if(r[3])r[3]();S.rankPop=ri;say(`Moved up to ${rname(ri)}! ${r[2]}`)}}
 const RANKS=[[1,'Corner Boy','Just starting out.'],[3,'Petty Dealer','Room for 4 oz more.',()=>{S.cap+=25}],[6,'Middle Man','Big plugs serve you no matter your rep.'],
@@ -3425,7 +3387,7 @@ function robTitle(){const n=S.rob.noto;return n>=500?'Most Wanted':n>=300?'Crew 
 function identity(){const t=[rname()];if(S.rapOn)t.push(rapTitle());if(S.robOn)t.push(robTitle());if(S.scamOn)t.push(scamTitle());return t.join(' / ')}
 const PATHM={
  rap:[{name:'First drop',goal:'Record and drop 3 songs',n:3,get:()=>S.rap.songs.length,reward:{cash:1500},beat:'Three songs out. The block is playing your stuff in the car.'},
-      {name:'They know your name',goal:'Get to 1,000 fans',n:1000,get:()=>S.rap.fans,reward:{card:1},beat:'People stop you at the gas station now. The buzz is real.'},
+      {name:'They know your name',goal:'Get to 1,000 fans',n:1000,get:()=>S.rap.fans,reward:{cash:1500},beat:'People stop you at the gas station now. The buzz is real.'},
       {name:'Get signed',goal:'Sign a record deal',n:1,get:()=>S.rap.signed,reward:{cash:8000},beat:'Ink on the paper. From the block to the label, nobody can say you didn\'t make it.'}],
  rob:[{name:'Stick up kid',goal:'Pull off 3 licks',n:3,get:()=>S.st.licks||0,reward:{cash:1500},beat:'Three licks, no cuffs. You got a name for yourself now.'},
       {name:'Gear up',goal:'Own a ski mask and a getaway car',n:2,get:()=>S.rob.mask+S.rob.car,reward:{soldier:1},beat:'Mask on, engine running. A young boy wants to ride with you.'},
@@ -4010,7 +3972,7 @@ function invModal(){
   R+=mine.map(k=>`<div class="row" data-t="active" style="padding:6px 12px">${gunPic(k,40)}<div class="info"><div class="t">${gName(k)}</div><div class="s">On you · +${gStr(k)} strength</div></div>${B('gput',k,'','Put in safe',lock||vg.length>=VGUNS)}</div>`).join('')
     +vg.map(k=>`<div class="row" data-t="storage" style="padding:6px 12px">${gunPic(k,40)}<div class="info"><div class="t">${gName(k)}</div><div class="s">In the safe · not counting in fights</div></div>${B('gtake',k,'','Take out',lock)}</div>`).join('')
     +A.map(k=>`<div class="row" data-t="active" style="padding:6px 12px">${gunPic(k,40)}<div class="info"><div class="t">${gName(k)}</div><div class="s">One of your soldiers is holding it</div></div></div>`).join('');
-  const gear=[S.car?`${CARS[S.car].name} (trunk holds ${bagLb(CARS[S.car].trunk*4)})`:'',S.safeLv?`${SAFEUP[S.safeLv-1].n} (+${SAFEUP.slice(0,S.safeLv).reduce((a,u)=>a+u.v,0)} safe space)`:'',S.bag?'Bookbag (holds about a pound)':'',S.duf?'Duffel bag (holds about 5 pounds)':'',S.rob&&S.rob.mask?'Ski mask':'',S.rob&&S.rob.car?'Getaway car':'',S.fx&&S.fx.lawyer?'Lawyer on call':'',S.soldiers?`${S.soldiers} soldier${S.soldiers>1?'s':''}`:'',S.hand&&S.hand.length?`${S.hand.length} card${S.hand.length>1?'s':''} in hand`:''].filter(Boolean);
+  const gear=[S.car?`${CARS[S.car].name} (trunk holds ${bagLb(CARS[S.car].trunk*4)})`:'',S.safeLv?`${SAFEUP[S.safeLv-1].n} (+${SAFEUP.slice(0,S.safeLv).reduce((a,u)=>a+u.v,0)} safe space)`:'',S.bag?'Bookbag (holds about a pound)':'',S.duf?'Duffel bag (holds about 5 pounds)':'',S.rob&&S.rob.mask?'Ski mask':'',S.rob&&S.rob.car?'Getaway car':'',S.fx&&S.fx.lawyer?'Lawyer on call':'',S.soldiers?`${S.soldiers} soldier${S.soldiers>1?'s':''}`:''].filter(Boolean);
   R+=`<div class="sec">Gear</div><div class="row"><div class="info"><div class="s">${gear.length?gear.join(' · '):'Nothing yet. The mall has a bookbag and a ski mask.'}</div></div></div>`;
   const note=home?`You're home on ${hb}. The safe is open.`:`<b style="color:var(--blood)">The safe is at your place on ${hb}.</b> You're on ${BLOCKS[S.at]}. Go home to put things in or take them out.`;
   const cb=(lab,u,c)=>{const pc=c>0?Math.min(100,Math.round(u/c*100)):0,col=pc<60?'var(--money)':pc<85?'var(--heat)':'var(--blood)';return `<div class="s" style="display:flex;justify-content:space-between"><span>${lab}</span><span>${bagTx(u,c)} · holds ${bagLb(c)}</span></div><div class="bar" style="height:8px;margin-bottom:6px"><i style="width:${pc}%;background:${col}"></i></div>`};
@@ -5358,7 +5320,7 @@ function devPanel(){if(!S||S.ph)return;
     <div class="sec">Money and stats</div><div class="btns">${B('c10','+$10K','green')}${B('c100','+$100K','green')}${B('lvl','+1 level')}${B('lvl5','+5 levels')}${B('rep','+10 rep')}${B('sk','Max skills')}${B('pts','+5 skill points')}</div>
     <div class="sec">Fix yourself</div><div class="btns">${B('heal','Full health')}${B('cool','Heat 0')}${B('chill','Stress 0')}${B('stash','+200 stash')}${B('grades','Grades 100')}</div>
     <div class="sec">Time</div><div class="btns">${B('d1','+1 turn')}${B('d7','+7 turns')}${B('d30','+30 turns')}${S.age?B('age',S.cal?'To next birthday':'+1 year'):''}${S.cal?B('syear','To next school year')+B('sevent','School events')+B('gev','Parent event'):''}</div>
-    <div class="sec">Unlock</div><div class="btns">${B('plugs','Know every plug')}${B('trust','All plugs 100 trust')}${B('cards','3 random cards')}${B('rap','Rap on')}${B('rob','Robbing on')}${B('scam','Scamming on')}${B('mis','Finish current mission')}</div>
+    <div class="sec">Unlock</div><div class="btns">${B('plugs','Know every plug')}${B('trust','All plugs 100 trust')}${B('rap','Rap on')}${B('rob','Robbing on')}${B('scam','Scamming on')}${B('mis','Finish current mission')}</div>
     <div class="sec">Trigger events</div><div class="btns">${B('ecops','Cops')}${B('eamb','Crew ambush')}${B('ejack','Jackboys')}${B('elink','Link-up')}${B('eraid','Raid')}${B('efight','Test fight')}</div>
     <div class="sec">Polish tests</div><div class="btns">${B('pa_tip','Show next tip')}${B('pa_tipreset','Reset tips')}${B('pa_sk8','New skills 8')}${B('pa_sk1','New skills 1')}${B('pa_split','Safe clean split test')}${B('pa_needclean','Too dirty popup')}${B('pa_money','Money tab')}</div>
     <div class="sec">Waves 1 and 2 tests</div><div class="btns">${B('v_lay7','Skip week')}${B('v_bday','Skip to birthday')}${B('v_next','Skip to event')}${B('v_nap','Nap')}${B('v_areq','Artist request')}${B('v_afeat','Artist feature')}${B('v_aviral','Artist viral')}${B('v_awalk','Artist walk')}${B('v_rec','Rec center')}${B('v_stad','Stadium')}${B('v_barb','Barber')}${B('v_gym','Gym place')}${B('v_sum','Morning summary')}${B('v_goal','Goal bar')}${B('v_quick','Quick bar')}${B('v_dangon','Danger on')}${B('v_dangoff','Danger off')}${B('v_winter','Winter toggle')}${B('v_rain','Rain')}${B('v_dots','Dots all tabs')}${B('v_wide','Wide hint')}</div>
@@ -5426,7 +5388,6 @@ function devDo(k){
   if(k==='gev'){if(!S.par)return done('no guardian');$('modal').hidden=true;S.heat=Math.max(S.heat,40);const R=Math.random;Math.random=()=>0.001;let f;try{f=guardianEvent()}finally{Math.random=R}if(!f)return done('no guardian event (need to live at home, under 18)');return}
   if(k==='plugs'){S.known=[0,1,2,3,4,5];return done('every plug knows you')}
   if(k==='trust'){S.trust=S.trust.map(()=>100);S.known=[0,1,2,3,4,5];return done('all plugs at 100 trust')}
-  if(k==='cards'){for(let i=0;i<3&&S.hand.length<3;i++)S.hand.push(pick(CARDS).id);return done('cards added')}
   if(k==='rap'){S.rapOn=1;return done('rap on')}
   if(k==='rob'){S.robOn=1;return done('robbing on')}
   if(k==='scam'){S.scamOn=1;S.scam=S.scam||{noto:0,laptop:0,did:{}};return done('scamming on')}
@@ -6489,7 +6450,6 @@ function act(a,el){
   if(a==='gally'){const c=crew(el.dataset.c),ac=3000+c.str*50;S.cash-=ac;c.ally=1;c.envy=0;say(`You and the ${cdef(c.id).name} are allies now. Y'all share the block and they won't run up on you.`)}
   if(a==='gopps'){const c=crew(el.dataset.c);c.ally=0;c.foe=1;c.beef=100;c.respect=0;S.rep+=3;say(`You turned on the ${cdef(c.id).name}. Y'all opps now.`)}
   if(a==='gbuy'){const br=blockReq();if(br){say(br);return render()}const c=crew(el.dataset.c),bc=8000+c.str*300;S.cash-=bc;S.owner[S.at]='me';c.respect=Math.max(0,c.respect-10);S.rep+=8;S.st.blocks++;say(`Bought ${BLOCKS[S.at]} off the ${cdef(c.id).name} for ${money(bc)}. It's yours now.`);if(!S.owner.includes(c.id)){c.alive=false;say(`The ${cdef(c.id).name} cashed out of the city.`)}else{c.ally=1;c.foe=0;c.envy=0;say(`The deal made y'all allies. They still got your back.`)}}
-  if(a==='use')useCard(+el.dataset.i);
   if(a==='sk'&&S.pts>0&&S.sk[el.dataset.k]<10){S.pts--;S.sk[el.dataset.k]++;say(`${SKN[el.dataset.k]} went up to ${S.sk[el.dataset.k]}.`)}
   if(a==='hoops')return hoops();
   if(a==='trap'){if(proStop())return;if(S.age&&S.age<16){say('Opening a trap house starts at 16.');return render()}const bi=+el.dataset.i;S.cash-=trapCost();S.traps[bi]={w:null,g:null};say(`Opened a trap house on ${BLOCKS[bi]}.`)}
@@ -6672,7 +6632,7 @@ function pickChar(mode='story',skip){
     ${CHARS.filter(c=>c.id!=='life').map(c=>`<button class="btn" data-ch="${c.id}" style="text-align:left;white-space:normal;padding:10px 12px;text-transform:none;letter-spacing:0">${PORTRAITS[c.id]?`<img src="${PORTRAITS[c.id]}" alt="" style="width:64px;height:64px;border-radius:6px;object-fit:cover;float:right;margin-left:10px">`:''}
       <span style="font-family:var(--display);font-size:20px;color:var(--accent)">${c.name}</span> <span class="chip">${mode==='story'&&c.id==='tank'?'The Running Back':c.role}</span>
       <span style="display:block;font-family:var(--body);font-weight:400;font-size:14px;margin-top:4px;color:var(--dim);font-style:italic">${mode==='story'?YOUNG[c.id]:c.story}</span>
-      <span style="display:block;font-family:var(--body);font-weight:400;font-size:14px;margin-top:4px">${mode==='story'&&c.id==='tank'?'Knows 1 plug. The hood remembers him: starts with 10 rep. He can fight his way back on a field.':mode==='story'&&c.id==='lucky'?'Knows 1 plug: Tre, her cousin\'s homeboy. Things just fall her way: double the odds on every card drop.':c.perk}${mode==='story'?' Lives with '+GUARD[c.id].name+'.':' Starts with '+money(c.cash)+'.'}</span></button>`).join('')}<div class="btns"><button class="btn" id="pbk">Back</button></div>`);
+      <span style="display:block;font-family:var(--body);font-weight:400;font-size:14px;margin-top:4px">${mode==='story'&&c.id==='tank'?'Knows 1 plug. The hood remembers him: starts with 10 rep. He can fight his way back on a field.':mode==='story'&&c.id==='lucky'?'Knows 1 plug: Tre, her cousin\'s homeboy. Things just fall her way: she comes up on extra money twice as much.':c.perk}${mode==='story'?' Lives with '+GUARD[c.id].name+'.':' Starts with '+money(c.cash)+'.'}</span></button>`).join('')}<div class="btns"><button class="btn" id="pbk">Back</button></div>`);
   $('pbk').onclick=()=>diffPick(mode);
   const begin=id=>{
     S=fresh(id,mode);S.diff=pendingDiff;S.v5=1;S.safe=0;S.dc=window.pendingDaily?dcToday():0;if(S.dc){S.diff='normal';mode==='story'}window.pendingDaily=0;if(!S.dc)dcReseed();if(mode==='sandbox')S.cash+=5000;if(mode==='story'){teenStart(S.char,18);S.cash=S.char==='lucky'?1500:600;S.rep=S.char==='tank'?10:0}if(S.dc)dcReseed();roll();if(S.char==='country')S.crews.forEach(c=>c.respect=mode==='story'?10:25);tab='block';if(S.char==='lucky')S.ex=S.known[0];
@@ -6910,30 +6870,30 @@ function guardianEvent(){const P=S.par;if(!S.cal||!P||S.home!=='family'||S.age>=
   return false}
 const TEENM={
  tank:[{name:'Freshman phenom',goal:'Get your scout buzz to 60',n:60,get:()=>S.ball||0,reward:{cash:300},beat:'Varsity as a freshman. Grandma put the newspaper clipping on the fridge.'},
-  {name:'Grandma\'s rules',goal:'Pass a school year',n:1,get:()=>S.yrs||0,reward:{card:1},beat:'Grades up, practice every day. Grandma said she\'s proud. She don\'t say that much.'},
+  {name:'Grandma\'s rules',goal:'Pass a school year',n:1,get:()=>S.yrs||0,reward:{cash:1500},beat:'Grades up, practice every day. Grandma said she\'s proud. She don\'t say that much.'},
   {name:'Lunch money',goal:'Have $2,000 cash',n:2000,get:()=>S.cash,reward:{cash:500},beat:'Cleats, gas, food for the house. Tank is making his own money now.'}],
  slick:[{name:'Smooth talker',goal:'Win 2 price talks with plugs',n:2,get:()=>S.st.talks,reward:{cash:300},beat:'Fourteen and already talking grown men down on price.'},
-  {name:'Joyride',goal:'Get away from the cops 1 time',n:1,get:()=>S.st.cops,reward:{card:1},beat:'Lights behind him, heart in his throat, and then gone. He was hooked on that feeling.'},
+  {name:'Joyride',goal:'Get away from the cops 1 time',n:1,get:()=>S.st.cops,reward:{cash:1500},beat:'Lights behind him, heart in his throat, and then gone. He was hooked on that feeling.'},
   {name:'Little hustle',goal:'Make $2,000 profit',n:2000,get:()=>S.st.profit,reward:{cash:500},beat:'Aunt Rhonda never asks about the new shoes. Jalen never tells.'}],
  shade:[{name:'Back of the class',goal:'Pass a school year',n:1,get:()=>S.yrs||0,reward:{cash:300},beat:'Quiet, B average, nobody looks twice. That\'s how he likes it.'},
-  {name:'Quiet money',goal:'Move 50 units of product',n:50,get:()=>S.st.sold,reward:{card:1},beat:'Nobody at school even knows it\'s him.'},
+  {name:'Quiet money',goal:'Move 50 units of product',n:50,get:()=>S.st.sold,reward:{cash:1500},beat:'Nobody at school even knows it\'s him.'},
   {name:'The notebook',goal:'Have a song out',n:1,get:()=>(S.rap&&S.rap.songs||[]).length,reward:{cash:500},beat:'The bars finally left the notebook.'}],
  val:[{name:'Back door',goal:'Move 50 units of product',n:50,get:()=>S.st.sold,reward:{cash:300},beat:'Same back door as the deliveries. Papá never checks the back.'},
-  {name:'Good daughter',goal:'Pass a school year',n:1,get:()=>S.yrs||0,reward:{card:1},beat:'Straight to the taqueria after school, grades in order. Papá thinks she\'s perfect.'},
+  {name:'Good daughter',goal:'Pass a school year',n:1,get:()=>S.yrs||0,reward:{cash:1500},beat:'Straight to the taqueria after school, grades in order. Papá thinks she\'s perfect.'},
   {name:'Rainy day',goal:'Have $3,000 saved (cash + safe)',n:3000,get:()=>S.cash+(S.safe||0),reward:{cash:500},beat:'She runs her money like the register: every dollar counted.'}],
  country:[{name:'Block kid',goal:'Get a crew to 40 respect',n:40,get:()=>Math.max(...S.crews.map(c=>c.respect)),reward:{cash:300},beat:'The big homies started calling him Casper. He\'s one of them now.'},
-  {name:'Help mom out',goal:'Have $1,500 cash',n:1500,get:()=>S.cash,reward:{card:1},beat:'He left an envelope on the counter. She cried and didn\'t ask.'},
+  {name:'Help mom out',goal:'Have $1,500 cash',n:1500,get:()=>S.cash,reward:{cash:1500},beat:'He left an envelope on the counter. She cried and didn\'t ask.'},
   {name:'Raised by the block',goal:'Win 2 fights',n:2,get:()=>S.st.fights,reward:{cash:500},beat:'Nobody tries the white boy from Eastside anymore.'}],
  lucky:[{name:'Two lives',goal:'Pass a school year',n:1,get:()=>S.yrs||0,reward:{cash:300},beat:'Private school by day. Nobody there knows where she goes at night.'},
-  {name:'Allowance flip',goal:'Make $2,000 profit',n:2000,get:()=>S.st.profit,reward:{card:1},beat:'She turned Daddy\'s allowance into her own money.'},
+  {name:'Allowance flip',goal:'Make $2,000 profit',n:2000,get:()=>S.st.profit,reward:{cash:1500},beat:'She turned Daddy\'s allowance into her own money.'},
   {name:'Face card',goal:'Get to 20 rep',n:20,get:()=>S.rep,reward:{cash:500},beat:'The block knows her name now, and not as the rich girl.'}]};
 const SUM18={
- tank:[{name:'Still got it',goal:'Win 1 fight',n:1,get:()=>S.st.fights,reward:{cash:300},beat:'Bad knee and all, nobody on the block is moving Tank Coleman.'},{name:'Cleats and gas',goal:'Have $2,000 cash',n:2000,get:()=>S.cash,reward:{card:1},beat:'Food in the house and money in his pocket. Grandma ain\'t ask. She just hugged him.'},{name:'They still know you',goal:'Get to 20 rep',n:20,get:()=>S.rep,reward:{cash:500},beat:'People stopped asking about the knee. They started asking what he got.'}],
- slick:[{name:'Smooth talker',goal:'Win 2 price talks with plugs',n:2,get:()=>S.st.talks,reward:{cash:300},beat:'Two years gone and the mouth still works.'},{name:'Not going back',goal:'Get away from the cops 1 time',n:1,get:()=>S.st.cops,reward:{card:1},beat:'Lights behind him, heart in his throat, and then gone. Not this time.'},{name:'Little hustle',goal:'Make $2,000 profit',n:2000,get:()=>S.st.profit,reward:{cash:500},beat:'Aunt Rhonda never asks about the new shoes. Jalen never tells.'}],
- shade:[{name:'Quiet money',goal:'Move 50 units of product',n:50,get:()=>S.st.sold,reward:{cash:300},beat:'Nobody on the block even knows it\'s him.'},{name:'Rainy day',goal:'Have $2,000 saved (cash + safe)',n:2000,get:()=>S.cash+(S.safe||0),reward:{card:1},beat:'Saved up and nobody noticed. That\'s how he likes it.'},{name:'The notebook',goal:'Have 2 songs out',n:2,get:()=>(S.rap&&S.rap.songs||[]).length,reward:{cash:500},beat:'The bars finally left the notebook.'}],
- val:[{name:'Back door',goal:'Move 50 units of product',n:50,get:()=>S.st.sold,reward:{cash:300},beat:'Same back door as the deliveries. Papá never checks the back.'},{name:'Good customer',goal:'Get a plug to 50 trust',n:50,get:()=>Math.max(0,...S.trust),reward:{card:1},beat:'Same as the taqueria. Pay on time and they save you the good stuff.'},{name:'Rainy day',goal:'Have $3,000 saved (cash + safe)',n:3000,get:()=>S.cash+(S.safe||0),reward:{cash:500},beat:'She runs her money like the register: every dollar counted.'}],
- country:[{name:'Block kid',goal:'Get a crew to 40 respect',n:40,get:()=>Math.max(...S.crews.map(c=>c.respect)),reward:{cash:300},beat:'The big homies started calling him Casper. He\'s one of them now.'},{name:'Help mom out',goal:'Have $1,500 cash',n:1500,get:()=>S.cash,reward:{card:1},beat:'He left an envelope on the counter. She cried and didn\'t ask.'},{name:'Raised by the block',goal:'Win 2 fights',n:2,get:()=>S.st.fights,reward:{cash:500},beat:'Nobody tries the white boy from Eastside anymore.'}],
- lucky:[{name:'Two lives',goal:'Sell 20 units of product',n:20,get:()=>S.st.sold,reward:{cash:300},beat:'Gated community by day. Nobody there knows where she goes at night.'},{name:'Allowance flip',goal:'Make $2,000 profit',n:2000,get:()=>S.st.profit,reward:{card:1},beat:'She turned Daddy\'s allowance into her own money.'},{name:'Face card',goal:'Get to 20 rep',n:20,get:()=>S.rep,reward:{cash:500},beat:'The block knows her name now, and not as the rich girl.'}]};
+ tank:[{name:'Still got it',goal:'Win 1 fight',n:1,get:()=>S.st.fights,reward:{cash:300},beat:'Bad knee and all, nobody on the block is moving Tank Coleman.'},{name:'Cleats and gas',goal:'Have $2,000 cash',n:2000,get:()=>S.cash,reward:{cash:1500},beat:'Food in the house and money in his pocket. Grandma ain\'t ask. She just hugged him.'},{name:'They still know you',goal:'Get to 20 rep',n:20,get:()=>S.rep,reward:{cash:500},beat:'People stopped asking about the knee. They started asking what he got.'}],
+ slick:[{name:'Smooth talker',goal:'Win 2 price talks with plugs',n:2,get:()=>S.st.talks,reward:{cash:300},beat:'Two years gone and the mouth still works.'},{name:'Not going back',goal:'Get away from the cops 1 time',n:1,get:()=>S.st.cops,reward:{cash:1500},beat:'Lights behind him, heart in his throat, and then gone. Not this time.'},{name:'Little hustle',goal:'Make $2,000 profit',n:2000,get:()=>S.st.profit,reward:{cash:500},beat:'Aunt Rhonda never asks about the new shoes. Jalen never tells.'}],
+ shade:[{name:'Quiet money',goal:'Move 50 units of product',n:50,get:()=>S.st.sold,reward:{cash:300},beat:'Nobody on the block even knows it\'s him.'},{name:'Rainy day',goal:'Have $2,000 saved (cash + safe)',n:2000,get:()=>S.cash+(S.safe||0),reward:{cash:1500},beat:'Saved up and nobody noticed. That\'s how he likes it.'},{name:'The notebook',goal:'Have 2 songs out',n:2,get:()=>(S.rap&&S.rap.songs||[]).length,reward:{cash:500},beat:'The bars finally left the notebook.'}],
+ val:[{name:'Back door',goal:'Move 50 units of product',n:50,get:()=>S.st.sold,reward:{cash:300},beat:'Same back door as the deliveries. Papá never checks the back.'},{name:'Good customer',goal:'Get a plug to 50 trust',n:50,get:()=>Math.max(0,...S.trust),reward:{cash:1500},beat:'Same as the taqueria. Pay on time and they save you the good stuff.'},{name:'Rainy day',goal:'Have $3,000 saved (cash + safe)',n:3000,get:()=>S.cash+(S.safe||0),reward:{cash:500},beat:'She runs her money like the register: every dollar counted.'}],
+ country:[{name:'Block kid',goal:'Get a crew to 40 respect',n:40,get:()=>Math.max(...S.crews.map(c=>c.respect)),reward:{cash:300},beat:'The big homies started calling him Casper. He\'s one of them now.'},{name:'Help mom out',goal:'Have $1,500 cash',n:1500,get:()=>S.cash,reward:{cash:1500},beat:'He left an envelope on the counter. She cried and didn\'t ask.'},{name:'Raised by the block',goal:'Win 2 fights',n:2,get:()=>S.st.fights,reward:{cash:500},beat:'Nobody tries the white boy from Eastside anymore.'}],
+ lucky:[{name:'Two lives',goal:'Sell 20 units of product',n:20,get:()=>S.st.sold,reward:{cash:300},beat:'Gated community by day. Nobody there knows where she goes at night.'},{name:'Allowance flip',goal:'Make $2,000 profit',n:2000,get:()=>S.st.profit,reward:{cash:1500},beat:'She turned Daddy\'s allowance into her own money.'},{name:'Face card',goal:'Get to 20 rep',n:20,get:()=>S.rep,reward:{cash:500},beat:'The block knows her name now, and not as the rich girl.'}]};
 function mlist(){const L=MISSIONS[S.char]||[];if(S.s18&&S.mode==='story'&&SUM18[S.char])return [...SUM18[S.char],...L];return S.cal&&S.mode==='story'&&TEENM[S.char]?[...TEENM[S.char],...L]:L}
 const teenCount=()=>S.cal&&!S.s18&&S.mode==='story'&&TEENM[S.char]?TEENM[S.char].length:0;
 /* ---------- gang life 2 ---------- */
@@ -7109,7 +7069,7 @@ function ckReport(){try{ckState()}catch(e){}const done=CKL.filter(x=>{try{return
 $('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||b.onclick||!$('mcard').contains(b))return;sfx('tap');try{act(b.dataset.a,b)}catch(err){console.error(err)}});
 $('pane').onclick=e=>{sfx('tap');const pp=e.target.closest('.mapp');if(pp)return openPlace(pp.dataset.p);const m=e.target.closest('.mapb');if(m){if(m.dataset.a==='go')act('go',m);return}const b=e.target.closest('button[data-a]');if(b&&!b.disabled){let ak=null;try{ak=ACTART[b.dataset.a+(b.dataset.k?':'+b.dataset.k:'')]||ACTART[b.dataset.a]||null}catch(_){};const top=S&&S.log&&S.log[0];let pk=null;try{if(b.closest('#pane'))pk=artFor(b)}catch(_){}act(b.dataset.a,b);try{if(pk&&$('modal').hidden)setTimeout(()=>{try{if($('modal').hidden)artPop(pk)}catch(_){}},80)}catch(_){}const nw=S&&S.log&&S.log[0];if(nw&&nw!==top&&$('modal').hidden){if(ak&&ARTX(ak)&&!(ak===_apk&&Date.now()-_apt<2500)){_apk=ak;_apt=Date.now();modal(`${a2(ak,340)}<p>${esc(nw.t)}</p><div class="btns"><button class="btn go" id="apk">OK</button></div>`);$('apk').onclick=close}else toast(nw.t)}}};
 $('retire').onclick=()=>{modal(`${a2('retire',320)}<h2>Retire your career?</h2><p>This ends the run and shows your final score. You cannot undo it.</p><div class="btns"><button class="btn red" id="rok">Retire</button><button class="btn" id="rno">Keep playing</button></div>`);$('rok').onclick=()=>{$('modal').hidden=true;S.over=true;checkEnd()};$('rno').onclick=close};
-const BUILD='v237';const FIX='zi';
+const BUILD='v237';const FIX='zj';
 const DISCORD_INVITE='https://discord.gg/bVsvWzbGW';const OG_UNTIL=Infinity;
 
 
@@ -7658,12 +7618,6 @@ const esc2=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}
 function split(h){const t=T(h),head=[],secs=[];let cur=null;t.content.childNodes.forEach(n=>{if(n.nodeType===1&&n.classList&&n.classList.contains('sec')){cur={t:n.textContent.trim(),nodes:[]};secs.push(cur)}else(cur?cur.nodes:head).push(n)});return {head,secs}}
 const ser=ns=>ns.map(n=>n.nodeType===1?n.outerHTML:(n.textContent||'')).join('');
 const acc=(key,title,body,open,cls)=>`<details class="acc ${cls||''}" data-acc="${esc2(key)}" ${(window._acc[key]!==undefined?window._acc[key]:open)?'open':''}><summary><span>${title}</span></summary><div class="accb">${body}</div></details>`;
-/* Cards */
-const _pc=paneCards;paneCards=function(){const h=_pc.apply(this,arguments);try{const {head,secs}=split(h);let out=ser(head);
- secs.forEach(s=>{if(/^Your hand/i.test(s.t)){const m=/\((\d+)\s*\/\s*(\d+)\)/.exec(s.t),n=m?+m[1]:0,mx=m?+m[2]:3;out+=`<div class="sec">${esc2(s.t)}</div>`+ser(s.nodes)+`<div class="cslots">${Array.from({length:Math.max(0,mx-n)}).map(()=>'<div>Empty slot</div>').join('')}</div>`}
-  else if(/^Every card/i.test(s.t)){const g={};s.nodes.forEach(n=>{if(n.nodeType!==1)return;const t=T(n.outerHTML).content.firstChild;const r=(t.querySelector(':scope > .s')||{textContent:'Other'}).textContent.trim();(g[r]=g[r]||[]).push(n.outerHTML)});const cnt=Object.values(g).reduce((a,x)=>a+x.length,0);
-   out+=`<details class="acc" data-acc="cardbook" ${window._acc.cardbook?'open':''}><summary><span>Card book<small>Every card in the game · ${cnt} cards</small></span></summary><div class="accb">`+['Common','Rare','Legendary'].concat(Object.keys(g).filter(k=>!['Common','Rare','Legendary'].includes(k))).filter(k=>g[k]).map(k=>`<div class="sec">${esc2(k)}</div>`+g[k].join('')).join('')+`</div></details>`}
-  else out+=`<div class="sec">${esc2(s.t)}</div>`+ser(s.nodes)});return out}catch(e){return h}};
 /* Expenses stub */
 const _pe=paneExp;paneExp=function(){const h=_pe.apply(this,arguments);try{const {head,secs}=split(h);let out=ser(head);
  const line=n=>{if(n.nodeType!==1||!n.classList.contains('row'))return '';const lab=(n.querySelector('.t')||{}).textContent||'',ds=(n.querySelector('.info .s')||{}).textContent||'',ch=n.querySelector('.chip'),amt=ch?ch.textContent.trim():'',btn=n.querySelector('button');
@@ -7807,7 +7761,7 @@ window.addEventListener('keyup',e=>{const b=held[e.key];if(!b)return;delete held
 </script>
 <script id="skin16js">
 (function(){
-const MORE=['str','beef','crew','bag','cards','exp','sch','rap','rob','scam','sp'];
+const MORE=['str','beef','crew','bag','exp','sch','rap','rob','scam','sp'];
 function tidy(){
  try{const m=document.getElementById('mission'),g=document.querySelector('#pane .wgoal');if(g)g.style.display=(m&&m.innerText.trim())?'none':''}catch(e){}
  try{const tabs=document.querySelector('.tabs');if(tabs){
@@ -18126,7 +18080,7 @@ function bag(){const c=$('mcard');if(!c||$('modal').hidden||!(c.querySelector('h
   if(ds&&ds.dataset.k==='cash'){I.push({id:'cash',r,vis:1,em:'💵',src:'art/ic_'+(T==='storage'?'safe':'cash')+'.webp',n:T==='storage'?money(S.safe||0):money(S.cash)});return}
   if(ds&&f(()=>G(ds.dataset.k),0)){const g=G(ds.dataset.k),im=r.querySelector('img'),n=T==='storage'?f(()=>vt().n[g.id],0)||0:S.inv[g.id];if(vis)I.push({id:g.id,r,vis,src:im&&im.src,n:wtTx(n,g)+' of '+g.name,nm:g.name,fk:(S.fkKnown||{})[g.id]&&S.fake[g.id]>0});return}
   if(vis&&r.querySelector('img')&&t)I.push({id:'g'+t,r,vis,src:r.querySelector('img').src,n:t})});
- if(T==='active'){const gr=[[S.bag,'🎒','Bookbag','About a pound','art/02a892c57c26.jpg'],[S.duf,'🧳','Duffel bag','About 5 pounds','duffel'],[S.rob&&S.rob.mask,'🥷','Ski mask','Less heat on licks','art/dc5a5d6b724f.jpg'],[S.rob&&S.rob.car,'🚙','Getaway car','Cops drive slower in a chase','getaway'],...(window.L321?L321.bag():[]),[(S.burner||0)>0,'📱','Burner','Covers your tracks'],[(S.narcan||S.nar||0)>0,'🧴','Narcan','Reverses an overdose'],[(S.hand||[]).length,'🃏',(S.hand||[]).length+' cards','In your hand','cards']];gr.forEach(g=>{if(g[0])I.push({id:'x'+g[2],em:g[1],src:g[4]&&(/\//.test(g[4])?g[4]:'art/ic_'+g[4]+'.webp'),n:g[2],tx:g[3]})})}
+ if(T==='active'){const gr=[[S.bag,'🎒','Bookbag','About a pound','art/02a892c57c26.jpg'],[S.duf,'🧳','Duffel bag','About 5 pounds','duffel'],[S.rob&&S.rob.mask,'🥷','Ski mask','Less heat on licks','art/dc5a5d6b724f.jpg'],[S.rob&&S.rob.car,'🚙','Getaway car','Cops drive slower in a chase','getaway'],...(window.L321?L321.bag():[]),[(S.burner||0)>0,'📱','Burner','Covers your tracks'],[(S.narcan||S.nar||0)>0,'🧴','Narcan','Reverses an overdose']];gr.forEach(g=>{if(g[0])I.push({id:'x'+g[2],em:g[1],src:g[4]&&(/\//.test(g[4])?g[4]:'art/ic_'+g[4]+'.webp'),n:g[2],tx:g[3]})})}
  G0.querySelectorAll('.sec').forEach(hide);{const q=rows.find(r=>/^\s*Quick stash/.test((r.querySelector('.t')||{}).textContent||''));if(q){q.querySelector('.s').textContent='Everything at once.';G0.after(q)}}if(tabs)[...tabs.children].forEach((b,i)=>{b.textContent=['On you','In the safe','On the way'][i]});rows.forEach(r=>{if(!/^\s*Quick stash/.test((r.querySelector('.t')||{}).textContent||''))hide(r)});
  if(!I.some(i=>i.id===sel))sel=(I.find(i=>i.id!=='cash'&&i.r)||I[0]||{}).id;
  const W=innerWidth>=900?8:4,N=Math.max(W*2,Math.ceil(I.length/W)*W),B=document.createElement('div');B.className='bg302';
@@ -22234,7 +22188,7 @@ f(()=>{const _c=L258.crime;L258.crime=function(id,b,o){return on('dark')&&/rob|b
 function card(){const e=cur();if(!e)return;const v=EV[e.k],n=e.on?e.to-D()+1:e.from-D(),known=e.on||e.who;if(!known)return;const war=e.on&&e.k==='war'&&!e.side;modal(`<div class="c367"><i>${v.i}</i><h2>${E(v.n())}</h2><p>${e.on?`${E(v.s())} It has ${lng(n)} left.`:`Coming in ${lng(n)}.${e.who&&e.who!=='you'?` ${E(e.who)} told you.`:''}`}</p><ul>${v.l().map(x=>`<li>${E(x)}</li>`).join('')}</ul>${e.k==='dry'&&e.hold!=null?`<p class="g">🤝 ${E(plugName(e.hold))} is holding some for you at the old price.</p>`:''}${war?`<div class="btns">${e.cr.map((id,i)=>`<button class="btn" data-s367="side:${i}" ${S.cash<1000?'disabled':''}>Back ${E(cn(id))} · $1,000</button>`).join('')}</div>`:e.side?`<p class="g">You backed ${E(cn(e.side))}.</p>`:''}<div class="btns"><button class="btn go" data-s367="x">Got it</button></div></div>`)}
 f(()=>{const _l=window.l97line;window.l97line=function(){const h=_l?_l():'',e=cur();if(!e||!(e.on||e.who))return h;const v=EV[e.k],c=`<button type="button" class="s367" data-s367="card">${v.i} ${E(v.n())}${e.on?'':' coming'}</button>`;return h+c}});
 /* phones do not show the block card, so the tag sits on top of the block there */
-f(()=>{const _r=render;render=function(){const r=_r.apply(this,arguments);f(()=>{const e=cur(),p=$('pane'),w=document.querySelector('.where');if(!e||!(e.on||e.who)||tab!=='block'||!p||S.place||p.querySelector('.s367')||w&&w.offsetParent&&w.getBoundingClientRect().height>20)return;const d=document.createElement('button');d.type='button';d.className='s367';d.dataset.s367='card';d.style.margin='0 0 10px';d.textContent=EV[e.k].i+' '+EV[e.k].n()+(e.on?'':' coming');p.prepend(d)});return r}});
+f(()=>{const _r=render;render=function(){const r=_r.apply(this,arguments);f(()=>{const e=cur(),p=$('pane'),w=document.querySelector('.where');if(!e||!(e.on||e.who)||tab!=='block'||!p||S.place||p.querySelector('.s367')||w&&w.offsetParent&&w.getBoundingClientRect().height>20)return;const d=document.createElement('button');d.type='button';d.className='s367';d.dataset.s367='card';d.style.cssText='margin:0 0 10px;order:-9;align-self:flex-start;width:auto';d.textContent=EV[e.k].i+' '+EV[e.k].n()+(e.on?'':' coming');p.prepend(d);const up=()=>{const q=$('pane');if(d.isConnected&&q&&q.firstElementChild!==d)q.prepend(d)};setTimeout(up,40);setTimeout(up,300)});return r}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-s367]');if(!b||b.disabled)return;e.preventDefault();e.stopPropagation();const [k,i]=b.dataset.s367.split(':');if(k==='card')return card();if(k==='x'){$('modal').hidden=true;return render()}if(k==='side'){const v=cur(),a=(S.crews||[]).find(c=>c.id===v.cr[+i]),z=(S.crews||[]).find(c=>c.id===v.cr[1-i]);S.cash-=1000;f(()=>cleanCash());v.side=a.id;a.respect=cl((a.respect||0)+15,0,100);a.beef=cl((a.beef||0)-15,0,100);a.str=(a.str||10)+4;z.beef=cl((z.beef||0)+15,0,100);say(`You put $1,000 behind ${cn(a.id)}. ${cn(z.id)} will remember that.`);card()}},true);
 const news=()=>{const e=cur();if(!e)return null;const v=EV[e.k];return e.on?[v.i,v.n(),`${v.s()} ${lng(e.to-D()+1)} left. ${v.l().slice(-1)[0].replace('💡 ','')}.`]:e.who?[v.i,v.n()+' is coming',`In ${lng(e.from-D())}.`]:['👀','Something is coming','Nobody will say what. Somebody who trusts you might.']};
 const talk=()=>on()?EV[cur().k].h():[];

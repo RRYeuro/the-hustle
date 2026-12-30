@@ -353,3 +353,15 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 ## Social (built v237zd). Later: seasons post on the feed with L364.add(kind, who, words, replies)
 
 ## City seasons: BUILT v237zi (skin367). Plug limits are gone except in a drought. Later: pictures for each season (needs a Gemini sheet)
+
+## His clip, Dec 30 4:18pm (asked what I think, wait for his go)
+- Skill points: no notification when you get one. Case file: should be hidden until a lawyer, dirty cop or hack tells you. More info with a better source. Nobody ever called him about a case.
+- Business tab: own a business at a real place on the map (real estate office, houses side and business side), get a license, not as easy. Go legit moves to the good lawyer. Make it moves to the black market or Javi: he texts you to meet somebody, then the spot unlocks on the map.
+- Runners and soldiers feel the same. Stash is confusing. Petty Dealer +25 space did not feel real, 555 looked wrong (shown as drugs and weight since v237ze).
+- I'm open: do not make him pick the drug. Customers only want what you sell now. New customer comes when you sell on the block, with funny lines, dissing another plug you got it from.
+- More tab is messy and doubled.
+- Small: season tag on phones sits too low, move it to the top of the block.
+- Layout he is leaning to (Dec 30 4:28pm): Next day, Skip time, Lay low, Nap come off the Block and live on your bed at home. Block gets one Go home button. When energy is low: Go home or Stay out. Take off Quick re-up, the shortcut chips and the Yesterday card (yesterday goes in the phone News, or once when you wake up). Bottom bar: Block, Map, Circle, Me, Phone.
+- Cards: OUT since v237zj. Fights, blocks and houses give found cash instead, Lucky twice as often.
+- Plugs pull up on you (Dec 30 4:30pm, his idea, replaces Quick re-up): some have a car and come, some send a runner, some cannot and you go to them. By plug level and trust.
+- Inside of More: Streets (gangs to map turf, prices to phone News/market, out of town to airport, rankings to Me), Circle, Studio, Scams, Bag, Expenses mapped in chat, Dec 30.
