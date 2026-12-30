@@ -762,3 +762,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237zd (silent): Social rebuilt as one app: feed from your real life, posts from what you own, crowd answers live, DMs in the app, old layers removed [silent]
 - v237ze (silent): Rap about what you did, licks on Social, drugs shown on you in lb and oz, ask a friend to join your crew, block text readable [silent]
 - v237zf (silent): Rap game: timing matches your speakers, hit and miss sounds, burst when you nail it [silent]
+- v237zg (silent): Build your car: engine, tires, gearbox, nitro. Five street racers, last one races for keys [silent]

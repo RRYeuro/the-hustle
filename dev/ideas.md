@@ -344,7 +344,7 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - **IDEA: money too big late game.** A pound of coke costs about $21K and sells for about $78K, most expensive things in the game are about $340K. Short numbers ($1.2M), slower big weight, bigger things to spend on.
 - **IDEA: city seasons** (Chris, Dec 30: "more events like drought season"). Now a drought only happens on one block for 5 to 9 days after you rob that plug. Make it city wide and last a week or two: drought, flood, the feds in town, block war, fake batch, tax season, hot summer, blackout. One at a time, warned by plugs/news/dirty cop a few days before, prices and dialogue change. Doubles as the late game money fix. Build together with short numbers.
 
-## Race and garage (from his Dec 30 links: Drag Racing Streets, Pixel Car Racer, Drag Rivals, Drag Racer V2). Keep it simple
+## Race and garage: BUILT v237zg (from his Dec 30 links: Drag Racing Streets, Pixel Car Racer, Drag Rivals, Drag Racer V2). Keep it simple
 - Your own car gets 4 upgrades, 3 levels each: engine (top speed), tires (launch), nitro (one boost), weight (quick shifts). Bought at the chop shop or mechanic, part goes on the car you see.
 - Race: hold the gas at the light, launch on green, shift in the green zone, tap nitro once. Keys: space gas, right arrow shift, N nitro.
 - Bet cash or pink slips. Beat 5 street racers in order, the last one gives up a car. Paint and rims are looks only, and rep.

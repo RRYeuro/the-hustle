@@ -16,6 +16,7 @@ const LN={plug:(w,fm)=>[[['Ran up on',w,'took the pack','took the bread'],[fm?'T
  strap:()=>[[['He had one','so did I','only one of us','was shy'],['Took the strap','and his pockets','left him standing','asking why']],[['Said he outside','he was right','now he empty','every night'],['Gun was heavy','talk was heavy','he was light','in the fight']]],
  car:()=>[[['Push start','no key','whole engine','talk to me'],['Three blocks over','different color','by the time','they come see']],[['Parked it','in the street','came back','no seat'],['Chop shop','like a kitchen','every part','is a treat']]],
  scam:()=>[[['He sent the money','I sent the wind','he still waiting','for the pin'],['Fake page','real cash','new name','do it again']],[['Typed it up','like a lawyer','he believed me','like a voter'],['Every dollar','out the screen','I ain\'t never','seen the owner']]],
+ race:w=>[[['Green light',w,'in my mirror','getting small'],['Four gears','no brakes','took the money','took it all']],[['Whole block','on the curb','engine loud','like a bird'],['Still sitting','at the start line','I was home','ain\'t you heard']]],
  block:b=>[[['Post up on',b,'rain or shine','never late'],['Phone jumping','line long','everybody','want a plate']],[['First one out','last one in','same corner','where I been'],['They know my name','by the numbers','ask around','ask again']]],
  heat:b=>[[['Unmarked car','two deep','on my street','losing sleep'],['Blue lights','in my mirror','every secret','that I keep']],[['They took pictures','took names','I took off','switched lanes'],['Every siren','got my number','I just smile','through the rain']]],
  opp:w=>[[[w,'on the net','ain\'t seen them','outside yet'],['Say the word','drop the pin','that\'s a promise','not a threat']],[['Y\'all block','look sleepy','y\'all shooters','too creepy'],['Every time','that I slide through','they get quiet','like a freebie']]],
@@ -24,7 +25,7 @@ const LN={plug:(w,fm)=>[[['Ran up on',w,'took the pack','took the bread'],[fm?'T
  jail:()=>[[['Four walls','one light','wrote this','every night'],['Mama crying','through the glass','told her','I\'m alright']],[['Came home','same block','new faces','same clock'],['They forgot','I remember','every name','every knock']]],
  up:()=>[[['Noodles','twice a day','lights off','found a way'],['Now I\'m eating','off of plates','that my mama','couldn\'t pay']],[['Dollar store','to the mall','I was nothing','lost it all'],['Built it back','with my hands','I still hear','the first call']]]};
 function topics(){const o=[],s=st(),seen={},op=(S.crews||[]).filter(c=>c.alive&&!c.ally&&(c.beef||0)>=20).sort((a,b)=>b.beef-a.beef)[0],ago=d=>{const n=D()-d;return n<1?'today':n===1?'yesterday':n+' days ago'};
- s.ev.forEach(e=>{if(seen[e.k+e.who]||Object.keys(seen).length>=3||!LN[e.k])return;seen[e.k+e.who]=1;o.push({k:e.k,e:{plug:'🔌',store:'🏪',pharm:'💊',house:'🏠',strap:'🔫',car:'🚗',scam:'📱'}[e.k],t:e.k==='plug'?'How you robbed '+e.who:'How you hit '+e.who,s:ago(e.d)+(e.m?' · '+money(e.m):''),who:e.who,pb:e.pb,cr:1,b:LN[e.k](e.who,e.pb!=null&&e.fm)})});
+ s.ev.forEach(e=>{if(seen[e.k+e.who]||Object.keys(seen).length>=3||!LN[e.k])return;seen[e.k+e.who]=1;o.push({k:e.k,e:{plug:'🔌',store:'🏪',pharm:'💊',house:'🏠',strap:'🔫',car:'🚗',scam:'📱',race:'🏁'}[e.k],t:e.k==='race'?'Beating '+e.who+' in a race':e.k==='plug'?'How you robbed '+e.who:'How you hit '+e.who,s:ago(e.d)+(e.m?' · '+money(e.m):''),who:e.who,pb:e.pb,cr:e.k==='race'?0:1,nm:e.k==='race'?1:0,b:LN[e.k](e.who,e.pb!=null&&e.fm)})});
  if((S.st&&S.st.sold||0)>=20)o.push({k:'block',e:'🧱',t:'How you been beating the block',s:'Brings customers',who:near(),nm:1,b:LN.block(near())});
  if((S.heat||0)>=35)o.push({k:'heat',e:'🚔',t:'The heat on you',s:'Fans love it, so do detectives',b:LN.heat()});
  if(op){const n=cdef(op.id).name;o.push({k:'opp',e:'😤',t:'The '+n.replace(/^The /,''),s:'Hype up, beef up',who:n,c:op.id,nm:1,b:LN.opp(n)})}
@@ -45,6 +46,7 @@ function drop(x,tp,gain){const m=[],soft=is('shade')?.5:1,smart=sk('smarts')>=6?
  if(tp.k==='opp'){const c=(S.crews||[]).find(q=>q.id===tp.c),n=tp.r?(is('tank')?12:20):7;if(c){c.beef=cl((c.beef||0)+n,0,100);m.push(`Beef +${n}`)}S.rap.hype=cl((S.rap.hype||0)+(tp.r?12:5),0,100);S.rep+=tp.r?2:0;fans(tp.r?.4:.15)}
  if(tp.k==='girl'&&S.gf){S.gf.rel=cl(S.gf.rel+8,0,100);m.push('Relationship +8');f(()=>L364.add('girl',S.gf.name,`Y'all hear what they wrote about me?? “${x}” 😭❤️`,'gf'))}
  if(tp.k==='kid'){f(()=>addStress(-10));if(S.par)S.par.trust=cl(S.par.trust+5,0,100);m.push('Stress −10');fans(.12)}
+ if(tp.k==='race'){fans(tp.r?.35:.2);S.rap.hype=cl((S.rap.hype||0)+5,0,100);hot(1)}
  if(tp.k==='jail'){S.rep+=3;m.push('Rep +3');fans(.2)}
  if(tp.k==='up'){if(S.par)S.par.trust=cl(S.par.trust+4,0,100);fans(.15)}
  say(`People feel what “${x}” is about. ${m.join(', ')}.`);return m}
