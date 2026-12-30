@@ -735,3 +735,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237c (silent): Every new life starts at 18: high school start removed, who were you in high school, bills at home
 - v237d (silent): Who were you in high school: 15 picks instead of 4
 - v237e (silent): Block tab reordered: alerts, on you, actions, people, today. No more holes on the right
+- v237f (silent): Achievements start empty in a new life, only what you do counts, free day-one ones taken back

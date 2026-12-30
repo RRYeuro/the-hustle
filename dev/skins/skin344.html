@@ -22,7 +22,7 @@ const up=(k,n=1)=>{S.sk[k]=Math.max(1,(S.sk[k]||3)+n)},PASTS={
  FIT={tank:'ath',slick:'car',shade:'gho',val:'job',country:'fgt',lucky:'rap'};
 const FN=['Kash','Bean','Lil Mo','Trey','Nae','Dre Dre','Peanut','Quan'];
 function friend(t,w){S.friends=S.friends||[];const used=f(()=>takenNames(),[])||[],has=n=>S.friends.some(x=>x.name===n)||(used.has?used.has(n):used.includes&&used.includes(n)),n=FN.filter(x=>!has(x)&&!(PLUGS||[]).includes(x));if(!n.length)return null;const nm=pk(n);S.friends.push({name:nm,trait:t,role:'none',close:45,met:S.day,sch:1});return `${nm}, ${w}`}
-function setPast(k){const P=PASTS[k];if(!P||S.past)return;S.past=k;P.go();Object.keys(S.sk).forEach(x=>{S.sk[x]=Math.min(10,S.sk[x])});if(S.par)S.par.trust=cl((S.par.trust||60)+P.tr,0,100);const a=P.fr?[friend(P.fr[0],P.fr[1])]:[];if(P.fr2)a.push(friend('loyal','who always had your back'));S.clean=Math.min(S.cash,(S.clean||0));{const w=a.filter(Boolean).join(' and ');say(`High school: ${P.n.toLowerCase()}.${w?` Still cool with ${w}.`:''}`)}}
+function setPast(k){const P=PASTS[k];if(!P||S.past)return;S.past=k;P.go();Object.keys(S.sk).forEach(x=>{S.sk[x]=Math.min(10,S.sk[x])});if(S.par)S.par.trust=cl((S.par.trust||60)+P.tr,0,100);const a=P.fr?[friend(P.fr[0],P.fr[1])]:[];if(P.fr2)a.push(friend('loyal','who always had your back'));S.clean=Math.min(S.cash,(S.clean||0));f(()=>L293.base());{const w=a.filter(Boolean).join(' and ');say(`High school: ${P.n.toLowerCase()}.${w?` Still cool with ${w}.`:''}`)}}
 function ask(then){const KS=Object.keys(PASTS);let at=KS.indexOf(FIT[S.char]);if(at<0)at=0;
  modal(`<h2>${S.char==='slick'?'Who were you before you got locked up?':'Who were you in high school?'}</h2><div class="p344" role="group" aria-label="Who were you">${KS.map(k=>`<button type="button" data-p344="${k}"><i>${PASTS[k].ic}</i><b>${PASTS[k].n}</b></button>`).join('')}</div><div class="d344" aria-live="polite"></div><div class="btns"><button class="btn go" id="go344">That was me</button></div>`);
  const c=$('mcard'),B=[...c.querySelectorAll('[data-p344]')];c.scrollTop=0;c.querySelectorAll('.mx').forEach(x=>x.hidden=true);
@@ -34,7 +34,7 @@ try{const _t=teenStart;teenStart=function(ch,age){const r=_t.call(this,ch,Math.m
   if(S.home!=='family'){const old=HOMES[S.home]||{stash:0};S.home='family';S.cap+=HOMES.family.stash-old.stash;S.at=homeBlock()}
   if(ch==='tank')F.knee=1;if(ch==='country')F.mom=1;
   if(ch==='shade'){F.upload=1;S.rapOn=1;S.rap.fans+=150;S.rap.songs.push({title:'Notebook',q:70,day:S.day})}
-  if(ch==='slick'){F.jail=1;S.rapOn=1;S.rap.fans+=200;S.sk.talk=Math.min(10,S.sk.talk+1);const x=PINFO.map((p,i)=>i).filter(i=>PINFO[i].lvl!=='Big'&&!S.known.includes(i));if(x.length)S.known.push(pk(x))}});return r}}catch(e){console.error('344 start',e)}
+  if(ch==='slick'){F.jail=1;S.rapOn=1;S.rap.fans+=200;S.sk.talk=Math.min(10,S.sk.talk+1);const x=PINFO.map((p,i)=>i).filter(i=>PINFO[i].lvl!=='Big'&&!S.known.includes(i));if(x.length)S.known.push(pk(x))}});f(()=>L293.base());return r}}catch(e){console.error('344 start',e)}
 try{const _l=l73start;window.l73start=l73start=function(){const a=arguments,t=this;if(S&&S.s18&&!S.past&&!S.custom&&S.day<=1&&S.mode!=='sandbox')return ask(()=>_l.apply(t,a));return _l.apply(t,a)}}catch(e){console.error('344 ask',e)}
 /* ---------- grown and still at home: put something on the bills ---------- */
 const K=()=>f(()=>L272.m('hom'),{x_bill:1,late:0}),BASE={tank:60,slick:60,shade:60,val:0,country:90,lucky:0};
