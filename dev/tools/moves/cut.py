@@ -2,7 +2,7 @@ import sys;sys.path.insert(0,'/home/claude/up')
 from up import up
 from PIL import Image
 import numpy as np,cv2
-U='/mnt/user-data/uploads/';FN=dict(gd='f1f2c695',gu='2844459f',ck='d3e2ebde',m0='b6518c46',m1='6834485c',h0='404a2931',h1='9ce03f59',b0='96d15b12',b1='a597fb2b')
+U='/mnt/user-data/uploads/';FN=dict(gd='f1f2c695',gu='2844459f',ck='d3e2ebde',m0='b6518c46',m1='6834485c',h0='404a2931',h1='9ce03f59',b0='96d15b12',b1='a597fb2b',fg='ad5564b1')
 KS=['tank','slick','shade','val','country','lucky'];S=900
 def panels(im):
   a=np.array(im.convert('RGB')).astype(int);d=a.max(2)<60;H,W=d.shape
@@ -21,7 +21,7 @@ def cut(c,sheet,k):
   im=up(c).resize((S,S),1);a=np.array(im).astype(int);bgc=np.median(np.concatenate([a[8:60,8:200].reshape(-1,3),a[8:60,-200:-8].reshape(-1,3)]),0)
   near=(np.abs(a-bgc).max(2)<13);n,l,st,_=cv2.connectedComponentsWithStats(near.astype('uint8'),connectivity=4)
   seed=set(l[3])|set(l[:,3]);
-  if sheet not in('b0','b1'):seed|=set(l[:,-4])
+  if sheet not in('b0','b1','fg'):seed|=set(l[:,-4])
   bg=np.zeros((S,S),bool)
   for i in range(1,n):
     m=l==i if (i in seed and st[i,4]>200) or st[i,4]>(700 if sheet!='ck' else 1500) else None

@@ -13,7 +13,7 @@ def fix(p,cl=None):
   b=cv2.dilate(bg.astype('uint8'),np.ones((3,3)));A=cv2.GaussianBlur((1-b).astype('float32'),(0,0),1.0);A=np.clip((A-.35)/.45,0,1)
   n,l,st,_=cv2.connectedComponentsWithStats((A>.3).astype('uint8'));A*=np.isin(l,[i for i in range(1,n) if st[i,4]>3000])
   return Image.fromarray(np.dstack([c.astype('uint8'),(A*255).astype('uint8')]),'RGBA')
-HR={('gu','val'):lambda x,y:x<212 or (x>428 and y<300),('gu','lucky'):lambda x,y:x<150 or (470<x<600 and y<500),('gd','val'):lambda x,y:x<400 and y<330,('gd','lucky'):lambda x,y:x<420 or x>560,
+HR={**{('fg',k):(lambda x,y:y<480) for k in KS},('gu','val'):lambda x,y:x<212 or (x>428 and y<300),('gu','lucky'):lambda x,y:x<150 or (470<x<600 and y<500),('gd','val'):lambda x,y:x<400 and y<330,('gd','lucky'):lambda x,y:x<420 or x>560,
  ('h0','val'):lambda x,y:x<400 and y<340,('h0','lucky'):lambda x,y:x<410 or x>575,('h1','lucky'):lambda x,y:x<300 or (x>500 and y<560),('h1','slick'):lambda x,y:x<270 and y>650,('h1','val'):lambda x,y:(x<290 and y<420) or (x<210 and y>700)}
 if __name__=='__main__':
   for s in sys.argv[1:]:
