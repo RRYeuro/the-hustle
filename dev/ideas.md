@@ -364,3 +364,10 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - DONE Dec 30: customers + skill pop-up (zl, skin368), hidden case file + cop who comes to you + detective + tagging (zm, skin369), plugs pull up (zn, skin370). NEXT: #58. FOUND: three groups do the same job: S.workers (trap house sellers, Trap page), b5().dl "Your runners" (friends, dealer orders, Circle, index ~9527-9554), S.crewM/S.soldiers. PLAN: turn dl into S.workers and call them all Runners, one place in Circle; crewM = Soldiers. Then the big cleanup.
 
 - DONE Dec 30: runners merged (zo, skin371): one group S.workers, Circle > Runners, corner or trap house. Dealer orders and Run the operation screen removed. Bag shows the 3 places your work can be. NEXT: big cleanup.
+
+## Dec 30 2026, 18:04 (his notes, saved, waiting for "build")
+- Old features tied into the new flow, or upgraded. College: there is NO college team today (school teams stop at high school). Tank's scholarship should lead to the college team, then draft.
+- Send a runner to re-up: text a plug "somebody about to pull up", pick the runner, he can get followed, robbed, or skim. Plug has to trust you.
+- Lifestyle: how you play decides it, plus one choice moment. Lanes: streets, music, sports, scams, boss, clean. Six out of town crews already come by how you move (heat = cartel, fame = Atlanta, clean money = New York...). Tie them.
+- Gangs: one corner person on each block is that gang's foot soldier. Talk: can I sell here, do a favor, join, warn, bad mouth. Personality: Vipers say hell no, Red Hill wants a cut, Kingz say enough to go around, Cuervos need a cousin to vouch.
+- Keep a T chart going of things that do not fit: where it is now, where it goes.

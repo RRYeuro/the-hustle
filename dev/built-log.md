@@ -772,3 +772,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237zn (silent): Plugs come to you once they trust you: some drive, some send somebody, Lil Dre has no ride. Quick re-up is gone [silent]
 - v237zo (silent): Runners are one group now, on a corner or in a trap house. Your bag shows the 3 places your work can be [silent]
 - v237zp (silent): Everything has one home: no More tab, no Business tab, your bed, go home or stay out, homeless sleep [silent]
+- v237zq (silent): Fix place pop-ups that could miss their picture [silent]
