@@ -738,3 +738,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237f (silent): Achievements start empty in a new life, only what you do counts, free day-one ones taken back
 - v237g (silent): Full screen plug meet with bubbles and hand-off, plugs notice changes, map keeps plug houses, room pictures, Raj face
 - v237h (silent): Plugs know you because somebody been watching, big plugs say why they will not sell yet and what it takes
+- v237i (silent): Dodging works in fights, workout counts the press, every tap faster, plugs show what an ounce costs

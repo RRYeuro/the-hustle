@@ -23,7 +23,7 @@ const st=document.createElement('style');st.textContent=`
 #pane .row{border-color:transparent!important;box-shadow:none!important;background:rgba(255,255,255,.05)!important;border-radius:14px!important}
 #moreSheet .mbox button{border-color:transparent!important;background:none!important;box-shadow:none!important}
 @media(min-width:901px){body #moreSheet .mbox{max-width:760px!important;margin:auto!important;border-radius:20px!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;max-height:92vh}body #moreSheet{align-items:center!important}}
-@media(max-width:900px){.stat:has(#home316){display:none}}
+@media(max-width:900px){.stat.h7-home316{display:none}}
 @media(min-width:901px){
 #pane.c316{grid-template-columns:repeat(3,minmax(0,1fr))}
 #pane.c316>.k316:hover{background:rgba(255,255,255,.1)!important}
@@ -37,16 +37,16 @@ const st=document.createElement('style');st.textContent=`
 .side .stat .v{order:3;font-size:14px!important;text-align:right;font-family:inherit!important;font-weight:700}
 .side .stat .v span{display:none}
 .side .stat .bar{order:2;margin:0!important;height:6px;border-radius:9px;overflow:hidden}
-.side .stat:has(#cash){grid-template-columns:auto 1fr;order:-1;border-bottom:1px solid rgba(255,255,255,.08)!important;padding-bottom:12px!important}
-.side .stat:has(#cash) .k{display:none}
-.side .stat:has(#cash) .v{order:0;font-size:28px!important;text-align:left;line-height:1}
+.side .stat.h7-cash{grid-template-columns:auto 1fr;order:-1;border-bottom:1px solid rgba(255,255,255,.08)!important;padding-bottom:12px!important}
+.side .stat.h7-cash .k{display:none}
+.side .stat.h7-cash .v{order:0;font-size:28px!important;text-align:left;line-height:1}
 .side #cashsplit{order:1;margin:0!important;text-align:right;font-size:12px!important;font-weight:600!important}
-.side .stat:has(#hp){order:1}.side .stat:has(#enb){order:2}.side .stat:has(#heat){order:3}.side .stat:has(#stress){order:4}
-.side .stat:has(#stash),.side .stat:has(#home316),.side .stat:has(#rep){order:5;grid-column:auto;grid-template-columns:1fr;gap:2px;justify-items:center;background:rgba(255,255,255,.05)!important;border-radius:10px!important;padding:8px 10px!important}
-.side .stat:has(#rep){order:7}.side .stat:has(#home316){order:6}
-.side .stat:has(#enb) .k{font-size:0!important}.side .stat:has(#enb) .k::before{content:'Energy';font-size:13px}.side .stat:has(#enb) .k *{display:none}
-.side .stat:has(#enb){grid-template-columns:56px 1fr 34px}
-.side .stat:has(#enb)::after{content:attr(data-e316);order:3;font-size:14px;font-weight:700;text-align:right}
+.side .stat.h7-hp{order:1}.side .stat.h7-enb{order:2}.side .stat.h7-heat{order:3}.side .stat.h7-stress{order:4}
+.side .stat.h7-stash,.side .stat.h7-home316,.side .stat.h7-rep{order:5;grid-column:auto;grid-template-columns:1fr;gap:2px;justify-items:center;background:rgba(255,255,255,.05)!important;border-radius:10px!important;padding:8px 10px!important}
+.side .stat.h7-rep{order:7}.side .stat.h7-home316{order:6}
+.side .stat.h7-enb .k{font-size:0!important}.side .stat.h7-enb .k::before{content:'Energy';font-size:13px}.side .stat.h7-enb .k *{display:none}
+.side .stat.h7-enb{grid-template-columns:56px 1fr 34px}
+.side .stat.h7-enb::after{content:attr(data-e316);order:3;font-size:14px;font-weight:700;text-align:right}
 .side .where{border:0!important;border-radius:16px!important}
 .side #me .t+.s~*{display:none}
 .tabs button[data-more]{display:none!important}

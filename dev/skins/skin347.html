@@ -1,0 +1,9 @@
+<script id="skin347js">
+/* skin347: speed. Flags on the body instead of rules that recheck the whole page on every tap, and buttons light up the moment you press */
+(function(){if(window._sk347)return;window._sk347=1;const $=i=>document.getElementById(i),b=document.body,set=(k,v)=>{const c='b7-'+k;if(b.classList.contains(c)!==v)b.classList.toggle(c,v)};
+const go=()=>{['mt31','dl275','emp289','nb301'].forEach(k=>set(k,!!$(k)));set('more',!!$('moreSheet'));const m=$('modal');set('modal',!!m&&!m.hidden)},pr=()=>set('pr319',!!document.querySelector('.pr319'));
+new MutationObserver(go).observe(b,{childList:true});if($('modal'))new MutationObserver(go).observe($('modal'),{attributes:true,attributeFilter:['hidden']});if($('pane'))new MutationObserver(pr).observe($('pane'),{childList:true});
+const st=()=>['enb','home316','rep','stash','stress','heat','hp','cash'].forEach(i=>{const e=$(i),s=e&&e.closest('.stat');if(s&&!s.classList.contains('h7-'+i))s.classList.add('h7-'+i)});
+try{const _r=render;render=function(){const r=_r.apply(this,arguments);try{st();go();pr();document.querySelectorAll('.row.d302:not(.h7cl)').forEach(e=>{if(e.querySelector(':scope>.info>.s.cl302'))e.classList.add('h7cl')})}catch(e){}return r}}catch(e){}st();go();
+const c=document.createElement('style');c.textContent='button:not(:disabled):active{filter:brightness(1.28)}';document.head.appendChild(c)})();
+</script>
