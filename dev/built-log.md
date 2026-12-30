@@ -760,3 +760,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237zb (silent): v237zb: full screen talking for everybody [silent]
 - v237zc (silent): v237zc: more dialogue, dirty cop contact, street business moved [silent]
 - v237zd (silent): Social rebuilt as one app: feed from your real life, posts from what you own, crowd answers live, DMs in the app, old layers removed [silent]
+- v237ze (silent): Rap about what you did, licks on Social, drugs shown on you in lb and oz, ask a friend to join your crew, block text readable [silent]

@@ -57,7 +57,7 @@ const st=document.createElement('style');st.textContent=`
 .tabs button[aria-selected=false]{background:none!important}
 }`;document.head.appendChild(st);
 const SAY={'You got wheels parked':'Garage','Post up on the corner':'Post up','Open a trap here':'Open a trap','Done for today?':'Head home','Snatch something':'Snatch'},SUB={'You got wheels parked':'Your cars','Open a trap here':'Set up shop'};
-function energy(){const b=document.getElementById('enb');const sp=document.getElementById('stash');if(sp&&sp.parentElement){let h=document.getElementById('home316');if(!h){const d=document.createElement('div');d.className='stat';d.innerHTML='<div class="k">At home</div><div class="v" id="home316"></div>';d.style.cursor='pointer';d.onclick=()=>invModal();sp.parentElement.after(d);h=d.lastChild}try{h.textContent=Math.round(vUsed())+'/'+vaultCap()}catch(e){}}
+function energy(){const b=document.getElementById('enb');const sp=document.getElementById('stash');if(sp&&sp.parentElement){let h=document.getElementById('home316');if(!h){const d=document.createElement('div');d.className='stat';d.innerHTML='<div class="k">At home</div><div class="v" id="home316"></div>';d.style.cursor='pointer';d.onclick=()=>invModal();sp.parentElement.after(d);h=d.lastChild}try{h.innerHTML=bagBox(vUsed(),vaultCap(),'home')}catch(e){}}
 if(b)b.closest('.stat').setAttribute('data-e316',Math.round(parseFloat(b.style.width)||0))}
 function clean(){energy();const p=document.getElementById('pane');if(!p)return;const on=tab==='block'&&!S.place&&!S.pr&&!!p.querySelector(':scope>.one302');p.classList.toggle('c316',on);if(!on)return;
  [...p.children].forEach(e=>{const t=e.querySelector('.t'),b=[...e.querySelectorAll('button')];
