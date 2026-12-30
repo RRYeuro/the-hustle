@@ -7150,7 +7150,7 @@ function ckReport(){try{ckState()}catch(e){}const done=CKL.filter(x=>{try{return
 $('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||b.onclick||!$('mcard').contains(b))return;sfx('tap');try{act(b.dataset.a,b)}catch(err){console.error(err)}});
 $('pane').onclick=e=>{sfx('tap');const pp=e.target.closest('.mapp');if(pp)return openPlace(pp.dataset.p);const m=e.target.closest('.mapb');if(m){if(m.dataset.a==='go')act('go',m);return}const b=e.target.closest('button[data-a]');if(b&&!b.disabled){let ak=null;try{ak=ACTART[b.dataset.a+(b.dataset.k?':'+b.dataset.k:'')]||ACTART[b.dataset.a]||null}catch(_){};const top=S&&S.log&&S.log[0];let pk=null;try{if(b.closest('#pane'))pk=artFor(b)}catch(_){}act(b.dataset.a,b);try{if(pk&&$('modal').hidden)setTimeout(()=>{try{if($('modal').hidden)artPop(pk)}catch(_){}},80)}catch(_){}const nw=S&&S.log&&S.log[0];if(nw&&nw!==top&&$('modal').hidden){if(ak&&ARTX(ak)&&!(ak===_apk&&Date.now()-_apt<2500)){_apk=ak;_apt=Date.now();modal(`${a2(ak,340)}<p>${esc(nw.t)}</p><div class="btns"><button class="btn go" id="apk">OK</button></div>`);$('apk').onclick=close}else toast(nw.t)}}};
 $('retire').onclick=()=>{modal(`${a2('retire',320)}<h2>Retire your career?</h2><p>This ends the run and shows your final score. You cannot undo it.</p><div class="btns"><button class="btn red" id="rok">Retire</button><button class="btn" id="rno">Keep playing</button></div>`);$('rok').onclick=()=>{$('modal').hidden=true;S.over=true;checkEnd()};$('rno').onclick=close};
-const BUILD='v237';const FIX='d';
+const BUILD='v237';const FIX='e';
 const DISCORD_INVITE='https://discord.gg/bVsvWzbGW';const OG_UNTIL=Infinity;
 
 
@@ -20727,4 +20727,55 @@ const st=document.createElement('style');st.textContent='.p344{display:grid;grid
 f(()=>{const _d=devPanel;devPanel=function(){const r=_d.apply(this,arguments);f(()=>{const c=$('mcard');if(!c||c.querySelector('[data-v344]'))return;const d=document.createElement('div');d.innerHTML='<div class="sec">Start at 18</div><div class="btns"><button class="btn" data-v344="ask">Who were you</button><button class="btn" data-v344="bill">Bill day</button><button class="btn" data-v344="broke">Broke on bill day</button><button class="btn" data-v344="fate">Next story moment</button></div>';c.appendChild(d);
   d.querySelectorAll('[data-v344]').forEach(b=>b.onclick=()=>{const k=b.dataset.v344;S.s18=S.s18||1;if(k==='ask'){S.past=null;return ask(()=>render())}if(k==='fate'){S.day=Math.max(S.day,31);$('modal').hidden=true;if(!fate())render();return}if(S.home!=='family')S.home='family';S.day=Math.max(S.day,14);if(k==='broke'){S.cash=0;S.safe=0}week();$('modal').hidden=true;render()})});return r}});
 window.L344={PASTS,bill,week,setPast,ask};
+})();</script><script id="skin345js">
+/* skin345: Block tab in one clear order with no holes. Alerts, what is on you, what you can do, who is around, today. Uses the grid only, nothing is moved in the page. */
+(function(){if(window._sk345)return;window._sk345=1;
+const st=document.createElement('style');st.textContent=`
+#pane.c316.g345{grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:10px!important}
+#pane.g345>*{grid-column:1/-1}
+#pane.g345>.k316{grid-column:auto}
+#pane.g345>[data-z345]{grid-column:span var(--z)!important;order:var(--o)}
+#pane.g345>[data-z345=hide]{display:none!important}
+#pane.g345>.st345{min-height:48px!important;height:auto!important;margin:0!important;border:0!important;border-radius:14px!important;background:rgba(255,255,255,.05)!important;padding:10px 14px!important;box-sizing:border-box;width:100%;font-size:14px!important;align-self:stretch;display:flex!important;align-items:center;gap:10px}
+#pane.g345>.st345.cf100{box-shadow:inset 4px 0 0 var(--accent)!important}
+#pane.g345>.st345.cf100.s2,#pane.g345>.st345.cf100.s3{box-shadow:inset 4px 0 0 var(--blood)!important}
+#pane.g345>.st345>span:last-child:not(:only-child){margin-left:auto}
+#pane.g345>.hd345{font:700 12px var(--label,var(--body));letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:6px!important;order:var(--o)}
+#pane.g345>.t98{margin:0!important;box-sizing:border-box;height:100%;border:0!important;background:rgba(255,255,255,.05)!important;border-radius:14px!important}
+#pane.g345>.gl345{height:100%;box-sizing:border-box;display:flex!important;flex-wrap:wrap;align-content:flex-start;padding:12px 14px!important}
+#pane.g345>.gl345::before{content:'Daily goal';flex:1 0 100%;font:700 12px var(--label,var(--body));letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+#pane.g345>.k316{min-height:62px}
+#pane.g345>.w288 .pn326{background:rgba(255,255,255,.07)!important;border-radius:999px!important;padding:10px 16px!important;min-height:44px;width:auto!important;margin:0!important;font-size:14px!important}
+@media(max-width:900px){#pane.g345>.w288 .pn326{width:100%!important}}
+@media(min-width:901px){#pane.g345>.w288{display:flex!important;align-items:center;justify-content:space-between;gap:16px}#pane.g345>.w288>div{flex:1 1 auto;min-width:0}#pane.g345>.w288>.pn326{flex:none}}`;document.head.appendChild(st);
+/* how many boxes on each line so the last line is always full */
+const split=(n,mx)=>{if(n<=mx)return [n];const r=Math.ceil(n/mx),o=[];let left=n;for(let i=0;i<r;i++){const k=Math.ceil(left/(r-i));o.push(k);left-=k}return o};
+const wide=()=>innerWidth>=901;
+function lay(){const p=document.getElementById('pane');if(!p)return;const on=p.classList.contains('c316');p.classList.toggle('g345',on);if(!on){const h=p.querySelector(':scope>.hd345');if(h)h.remove();return}
+ const G={al:[],you:[],act:[],ppl:[],mid:[],day:[],goal:[]};let sec='';
+ [...p.children].forEach(e=>{if(e.classList.contains('hd345')||e.classList.contains('x316'))return;e.classList.remove('st345','gl345');delete e.dataset.z345;
+  if(getComputedStyle(e).display==='none'&&!e.dataset.z345)return;
+  const tx=(e.textContent||'').trim();
+  if(e.classList.contains('sec')){sec=/daily goal/i.test(tx)?'goal':/^on you/i.test(tx)?'you':'mid';if(sec==='goal'){e.dataset.z345='hide';return}G[sec].push(e);return}
+  if(e.classList.contains('k316')&&(sec!=='mid'||e.matches('.hm301,.pu92'))){G.act.push(e);return}
+  if(e.matches('.bk335,.cf100,.wgoal')){e.classList.add('st345');G.al.push(e);return}
+  if(e.matches('.w288')){G.ppl.push(e);return}
+  if(e.matches('.wq')){G.act.wq=e;return}
+  if(e.matches('.t98')){G.day.push(e);return}
+  if(sec==='goal'&&e.classList.contains('row')){e.classList.add('gl345');G.goal.push(e);return}
+  if(!sec){G.ppl.push(e);return}
+  G[sec].push(e)});
+ let o=1;const put=(e,z)=>{e.dataset.z345=1;e.style.setProperty('--z',z);e.style.setProperty('--o',o++)};
+ const fill=(L,mx)=>{let i=0;if(L.length)split(L.length,mx).forEach(k=>{for(let j=0;j<k;j++)put(L[i++],12/k)})};
+ fill(G.al,wide()?2:1);G.you.forEach(e=>put(e,12));
+ if(G.act.wq)put(G.act.wq,12);fill(G.act,wide()?(G.act.length===5||G.act.length===6||G.act.length===9?3:4):2);
+ let h=p.querySelector(':scope>.hd345');const w=G.ppl.some(e=>e.matches('.w288'));if(w&&!h){h=document.createElement('div');h.className='hd345';h.textContent='Who is outside';p.appendChild(h)}else if(!w&&h){h.remove();h=null}
+ if(h)h.style.setProperty('--o',o++);G.ppl.forEach(e=>put(e,12));{let run=[];const flush=()=>{fill(run,wide()?(run.length===5||run.length===6||run.length===9?3:4):2);run=[]};G.mid.forEach(e=>{if(e.classList.contains('k316'))run.push(e);else{flush();put(e,12)}});flush()}
+ if(wide()&&G.day.length===1&&G.goal.length===1){put(G.day[0],7.01);G.day[0].style.setProperty('--z',7);put(G.goal[0],5)}else G.day.concat(G.goal).forEach(e=>put(e,12))}
+const safe=()=>{try{lay()}catch(e){console.error('345',e)}};
+const _r=render;render=function(){const r=_r.apply(this,arguments);safe();return r};
+let q=0;const soon=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;safe()})};
+new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes,...x.removedNodes].some(n=>n.nodeType===1&&!n.classList.contains('hd345'))))requestAnimationFrame(soon)}).observe(document.getElementById('pane'),{childList:true});
+let w0=wide();addEventListener('resize',()=>{if(wide()!==w0){w0=wide();soon()}});
+window.L345={lay:safe,split};safe();
 })();</script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
