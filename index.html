@@ -7069,7 +7069,7 @@ function ckReport(){try{ckState()}catch(e){}const done=CKL.filter(x=>{try{return
 $('mcard').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||b.onclick||!$('mcard').contains(b))return;sfx('tap');try{act(b.dataset.a,b)}catch(err){console.error(err)}});
 $('pane').onclick=e=>{sfx('tap');const pp=e.target.closest('.mapp');if(pp)return openPlace(pp.dataset.p);const m=e.target.closest('.mapb');if(m){if(m.dataset.a==='go')act('go',m);return}const b=e.target.closest('button[data-a]');if(b&&!b.disabled){let ak=null;try{ak=ACTART[b.dataset.a+(b.dataset.k?':'+b.dataset.k:'')]||ACTART[b.dataset.a]||null}catch(_){};const top=S&&S.log&&S.log[0];let pk=null;try{if(b.closest('#pane'))pk=artFor(b)}catch(_){}act(b.dataset.a,b);try{if(pk&&$('modal').hidden)setTimeout(()=>{try{if($('modal').hidden)artPop(pk)}catch(_){}},80)}catch(_){}const nw=S&&S.log&&S.log[0];if(nw&&nw!==top&&$('modal').hidden){if(ak&&ARTX(ak)&&!(ak===_apk&&Date.now()-_apt<2500)){_apk=ak;_apt=Date.now();modal(`${a2(ak,340)}<p>${esc(nw.t)}</p><div class="btns"><button class="btn go" id="apk">OK</button></div>`);$('apk').onclick=close}else toast(nw.t)}}};
 $('retire').onclick=()=>{modal(`${a2('retire',320)}<h2>Retire your career?</h2><p>This ends the run and shows your final score. You cannot undo it.</p><div class="btns"><button class="btn red" id="rok">Retire</button><button class="btn" id="rno">Keep playing</button></div>`);$('rok').onclick=()=>{$('modal').hidden=true;S.over=true;checkEnd()};$('rno').onclick=close};
-const BUILD='v237';const FIX='zj';
+const BUILD='v237';const FIX='zk';
 const DISCORD_INVITE='https://discord.gg/bVsvWzbGW';const OG_UNTIL=Infinity;
 
 
@@ -17965,11 +17965,11 @@ body[data-t301="crew"] #pane .g301>details>summary{font-size:13px}
 /* ---------- the news bar: one at a time, never blocks, leaves by itself ---------- */
 const Q=[];let cur=null,tm=0;
 const tut=()=>!!f(()=>l73on73(),0),quiet=()=>!S||S.over||window.FF||!!$('emp289')||document.body.classList.contains('mg297')||(typeof mgOn!=='undefined'&&mgOn);
-function bar(o){if(Q.some(q=>q.x===o.x)||cur&&cur.x===o.x)return;if(Q.length>3)Q.pop();if(o.b){if(cur&&!cur.b){Q.unshift(cur);drop()}Q.unshift(o)}else Q.push(o);next()}
+function bar(o){if(Q.some(q=>q.x===o.x)||cur&&cur.x===o.x)return;o.q=Date.now();if(Q.length>3)Q.pop();if(o.b){if(cur&&!cur.b){Q.unshift(cur);drop()}let i=0;while(i<Q.length&&Q[i].b)i++;Q.splice(i,0,o)}else Q.push(o);/* somebody is waiting: the one on screen gets 3 seconds from when it showed, not 16 */if(cur&&Q.length){clearTimeout(tm);tm=setTimeout(()=>{drop();next()},Math.max(300,3000-(Date.now()-(cur.at||0))))}next()}
 function drop(){clearTimeout(tm);const b=$('nb301');if(b)b.remove();document.querySelectorAll('.gl301').forEach(e=>e.classList.remove('gl301'));cur=null}
-function next(){if(cur||!Q.length)return;if(quiet()||tut()){clearTimeout(tm);tm=setTimeout(next,900);return}cur=Q.shift();const d=document.createElement('div');d.id='nb301';d.setAttribute('role','status');
+function next(){if(cur||!Q.length)return;if(quiet()||tut()){clearTimeout(tm);tm=setTimeout(next,900);return}/* old news is already in the phone, so do not show it late */const nw=Date.now(),fr=Q.filter(q=>q.fn||q.el||nw-(q.q||nw)<8000);Q.length=0;Q.push(...fr);if(!Q.length)return;cur=Q.shift();cur.at=nw;const d=document.createElement('div');d.id='nb301';d.setAttribute('role','status');
  d.innerHTML=`<div class="n"><b>${E(cur.t)}</b><span>${E(cur.x)}</span></div>${cur.b?`<button class="btn go" data-nb="go">${E(cur.b)}</button>`:''}<button class="x" data-nb="x" aria-label="Close">✕</button>`;document.body.appendChild(d);
- const e=cur.el&&f(cur.el);if(e)e.classList.add('gl301');clearTimeout(tm);tm=setTimeout(()=>{drop();next()},cur.ms||Math.min(12000,4500+cur.x.length*28))}
+ const e=cur.el&&f(cur.el);if(e)e.classList.add('gl301');clearTimeout(tm);tm=setTimeout(()=>{drop();next()},Q.length?3500:cur.ms||Math.min(12000,4500+cur.x.length*28))}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#nb301');if(!b)return;e.preventDefault();e.stopPropagation();const k=(e.target.closest('[data-nb]')||{dataset:{}}).dataset.nb,c=cur;if(k==='go'){drop();c&&f(c.fn);setTimeout(next,600)}else if(k==='x'){drop();setTimeout(next,250)}else b.classList.toggle('op')},true);
 window.l301tip=(el,txt)=>{const d=document.createElement('div');d.innerHTML=txt;bar({t:'💡 Tip',x:d.textContent,el,ms:11000})};
 /* ---------- which popups are only news ---------- */
