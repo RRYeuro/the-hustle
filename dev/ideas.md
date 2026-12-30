@@ -367,3 +367,5 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - Inside of More: Streets (gangs to map turf, prices to phone News/market, out of town to airport, rankings to Me), Circle, Studio, Scams, Bag, Expenses mapped in chat, Dec 30.
   (Plug pull up must be UNLOCKED: he said so 4:31pm. Trust per plug, some never, some send a runner)
 - Homeless: car if you own one, shelter, friend's couch, park bench; each sleeps different (from his Q 4:32pm)
+## BUILD ALL said Dec 30 4:37pm: today's list, then a full scan (logic, bugs, adds up, matches, nothing stacked)
+- HIS EDITABLE LIST (Dec 30 4:40pm): Claude Doc "The Hustle: idea list", doc id 93f5ebb1-3e93-4f42-88dd-63b6a56b83d6, body node 58eb9127-e274. READ IT before building each part: lines he deleted are out, lines he added are in.
