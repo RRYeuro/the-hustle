@@ -17,7 +17,7 @@ function open(){let o=$('lt352');if(!o){o=document.createElement('div');o.id='lt
  const h=BOOT?'<div class="bt352"><i>💻</i><u></u></div>':desk();if(h===KEY)return;KEY=h;o.innerHTML=`<img class="bg352" src="art/h351_room.webp" alt=""><div class="fr352"><div class="sr352 w${lv()}">${h}${lv()?'':'<svg class="cr352" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M100 4L84 16L88 27L72 34M84 16L70 13M88 27L98 38" /></svg>'}</div></div><div class="ky352"></div>`}
 function shut(){const o=$('lt352');if(o)o.remove();document.body.classList.remove('on352');WIN='';KEY=''}
 const live=()=>S&&!S.over&&!S.pr&&!S.inJail&&tab==='scam'&&!S.place&&!S.meet&&has()&&atH();
-function sync(){if(f(live,false))open();else if($('lt352'))shut()}
+function sync(){if(window.L353&&L353.on())return;if(f(live,false))open();else if($('lt352'))shut()}
 function leave(){shut();tab='block';render()}
 function run(){const k=WIN,o=info(k);if(!k||o.done||o.no)return;if(k==='rec'){leave();return L351.rec()}if(k==='punch'){S.cash-=400;S.clean=Math.min(S.clean||0,S.cash);sc().li352=1;f(()=>sfx('coin'));say('Bought a card list. Go swipe them at the mall.');return render()}WIN=k;scamRun(k)}
 function tapA(k){if(k==='x')return leave();if(k==='w'){WIN='';return sync()}if(k==='run')return run();SEL=Math.max(0,apps().findIndex(a=>a[0]===k));WIN=k;f(()=>sfx('tap'));sync()}
