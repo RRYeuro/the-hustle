@@ -754,3 +754,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237v (silent): Weigh and bag moved to the trap house [silent]
 - v237w (silent): v237w: rob screen with intel, race by car, strip parts, harder safe, dev search [silent]
 - v237x (silent): v237x: your character lifts in the gym [silent]
+- v237y (silent): v237y: first person money count, hand-off and new store clerk [silent]
