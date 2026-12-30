@@ -736,3 +736,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237d (silent): Who were you in high school: 15 picks instead of 4
 - v237e (silent): Block tab reordered: alerts, on you, actions, people, today. No more holes on the right
 - v237f (silent): Achievements start empty in a new life, only what you do counts, free day-one ones taken back
+- v237g (silent): Full screen plug meet with bubbles and hand-off, plugs notice changes, map keeps plug houses, room pictures, Raj face
