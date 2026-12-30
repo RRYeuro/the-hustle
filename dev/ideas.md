@@ -369,3 +369,4 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - Homeless: car if you own one, shelter, friend's couch, park bench; each sleeps different (from his Q 4:32pm)
 ## BUILD ALL said Dec 30 4:37pm: today's list, then a full scan (logic, bugs, adds up, matches, nothing stacked)
 - HIS EDITABLE LIST (Dec 30 4:40pm): Claude Doc "The Hustle: idea list", doc id 93f5ebb1-3e93-4f42-88dd-63b6a56b83d6, body node 58eb9127-e274. READ IT before building each part: lines he deleted are out, lines he added are in.
+- ON THAT LIST: a CHECKED box means TAKE IT OUT (Chris, Dec 30), not done. Never tick a box myself. Unchecked = build it.
