@@ -749,3 +749,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237q (silent): Sell choices, word on the block, laptop screen at home for scams, home recording [silent]
 - v237r (silent): Scams play inside their own laptop apps [silent]
 - v237s (silent): Mall checkout for card swiping [silent]
+- v237t (silent): Rebuilt mini games: gym, talk price, poker face, phones, alarms, safes, weigh, count, stick up, shelves [silent]
