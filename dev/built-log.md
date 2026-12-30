@@ -764,3 +764,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237zf (silent): Rap game: timing matches your speakers, hit and miss sounds, burst when you nail it [silent]
 - v237zg (silent): Build your car: engine, tires, gearbox, nitro. Five street racers, last one races for keys [silent]
 - v237zh (silent): Garage: merge button no longer hides behind the menu, real painted cars, car upgrades live in the garage [silent]
+- v237zi (silent): City seasons: drought, flood, feds, bad batch, block war, check season, blackout. Plugs do not run out anymore [silent]

@@ -351,3 +351,5 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - Tie ins: strip mini game gives parts you can keep instead of sell, Social posts the win, cops can break it up, driver crew member skill helps, Casper drives best.
 - Learned from their reviews: no slow grind, no laggy shop screens, no deep gear menus.
 ## Social (built v237zd). Later: seasons post on the feed with L364.add(kind, who, words, replies)
+
+## City seasons: BUILT v237zi (skin367). Plug limits are gone except in a drought. Later: pictures for each season (needs a Gemini sheet)

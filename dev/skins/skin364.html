@@ -48,7 +48,6 @@ function day(){if(!S||S.over)return;const s=so();if(s.d===D())return;s.d=D();s.d
  const fr=(S.friends||[]).slice().sort(()=>R()-.5)[0],g=girl(),op=(S.crews||[]).filter(c=>c.alive&&!c.ally&&(c.beef||0)>=20).sort((a,b)=>b.beef-a.beef)[0],bz=Object.keys(S.biz||{}).filter(k=>S.biz[k]),pt=f(()=>l36Pat(),[])||[],hot=[];
  /* first the real stuff, best two only, so the feed never fills up with nothing */
  const v=f(()=>S.rap.songs.find(x=>x.viral&&x.viral.until>=D()),0);if(v)hot.push(()=>add('fan',rnd1(),`“${v.title}” is EVERYWHERE. Heard it three times today.`,'fan'));
- if(S.short&&S.short.u>D())hot.push(()=>add('rand',rnd1(),`Why is it so dry out here? Can't find no ${f(()=>G(S.short.g).name.toLowerCase(),'nothing')} nowhere.`,'dry'));
  if((S.heat||0)>=60)hot.push(()=>add('rand',rnd1(),`Unmarked car been sitting on ${near()} since this morning. Y'all be careful.`,'warn'));
  if(bz.length&&R()<.4){const b=pk(bz);hot.push(()=>add('rand',rnd1(),pk(['@ got the nicest people on the block 💯','Line out the door at @ today. Worth it.','Put my nephew on at @ if y\'all hiring','@ been holding this block down']).replace('@',f(()=>BIZ[b].name,'that spot')),'cust',{im:f(()=>ARTX(b),'')}))}
  if(op&&R()<.6)hot.push(()=>{const b=(S.owner||[]).findIndex(o=>o===op.id),x=line('opp',gname(op),b>=0?BLOCKS[b]:null);if(x)x.c=op.id});
