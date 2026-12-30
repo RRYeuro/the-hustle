@@ -6,10 +6,10 @@ const $=i=>document.getElementById(i),f=(a,b)=>{try{const v=a();return v===undef
 const busy=()=>(typeof mgOn!=='undefined'&&mgOn)||!!(!$('modal').hidden&&$('gst'))||!!$('dg295')||!!$('hb304');
 setInterval(()=>f(()=>document.body.classList.toggle('mg297',busy())),120);
 const css=document.createElement('style');css.textContent=`body.mg297 #q278,body.mg297 #rd76,body.mg297 #toast,body.mg297 #sms,body.mg297 #hToast,body.mg297 #ap293{display:none!important}
-#modal:not([hidden])~#q278,body.b7-modal #q278,body.b7-modal .q278{pointer-events:none!important;visibility:hidden!important}
-#modal #mcard:has(#gst)>img,#modal #mcard:has(#gst)>div:first-child:not(.scn26-bg)>img{height:min(150px,20vh)!important;min-height:0!important;max-height:none!important;width:100%!important;max-width:100%!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center 45%!important;display:block}
-#modal #mcard:has(#gst)>div:first-child:not(.scn26-bg):has(>img){height:auto!important;max-height:none!important;width:100%!important;aspect-ratio:auto!important}
-@media(max-height:700px){#modal #mcard:has(#gst)>img,#modal #mcard:has(#gst)>div:first-child:not(.scn26-bg)>img{height:96px!important}}`;document.head.appendChild(css);
+#modal:not([hidden])~#q278,body:has(#modal:not([hidden])) #q278,body:has(#modal:not([hidden])) .q278{pointer-events:none!important}
+#modal #mcard:has(#gst)>img,#modal #mcard:has(#gst)>div:first-child>img{height:min(150px,20vh)!important;min-height:0!important;max-height:none!important;width:100%!important;max-width:100%!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center 45%!important;display:block}
+#modal #mcard:has(#gst)>div:first-child:has(>img){height:auto!important;max-height:none!important;width:100%!important;aspect-ratio:auto!important}
+@media(max-height:700px){#modal #mcard:has(#gst)>img,#modal #mcard:has(#gst)>div:first-child>img{height:96px!important}}`;document.head.appendChild(css);
 /* pins: once you took it, it is gone */
 const took=k=>{if(k!=='car')return;const C=(S.lk59||{}).car;if(!C||!C.l)return;C.l=C.l.filter(b=>b!==S.at);C.x=(C.x||[]).concat(S.at)};
 let sig='';

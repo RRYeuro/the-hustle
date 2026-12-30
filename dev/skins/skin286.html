@@ -14,10 +14,10 @@ const lite=()=>mode==='smooth'||(mode==='auto'&&!!slow);
 const paint=()=>document.body.classList.toggle('lite286',lite());
 f(()=>{const d=Object.getOwnPropertyDescriptor(window,'devicePixelRatio')||Object.getOwnPropertyDescriptor(Window.prototype,'devicePixelRatio');if(d&&d.get)Object.defineProperty(window,'devicePixelRatio',{configurable:true,get(){const v=d.get.call(window);return lite()?Math.min(1,v):v}})});
 function measure(ms,cb){let n=0,t0=0,bad=0,last=0;const go=t=>{if(document.hidden)return cb(null);if(!t0){t0=last=t}else{n++;if(t-last>50)bad++;last=t}if(t-t0<ms)requestAnimationFrame(go);else cb(n/((t-t0)/1000),bad/Math.max(1,n))};requestAnimationFrame(go)}
-let low=0;function check(){if(mode!=='auto'||slow||document.hidden)return;measure(2500,(fps,bad)=>{if(fps==null)return;low=fps<38||bad>.2?low+1:0;if(low>=2){slow=1;put('slow',1);paint();f(()=>say('Smooth mode turned on so the game runs better on this device. Change it in ☰ More, Settings.'))}})}
+let low=0;function check(){if(mode!=='auto'||slow||document.hidden)return;measure(2500,(fps,bad)=>{if(fps==null)return;low=fps<38||bad>.2?low+1:0;if(low>=2){slow=1;put('slow',1);paint();f(()=>say('Smooth mode turned on so the game runs better on this device. Change it in Me, Settings.'))}})}
 setTimeout(check,6000);setTimeout(check,12000);setInterval(check,45000);
 /* ---------- keys ---------- */
-const MENU=[['block','Block','b'],['map','Map','m'],['biz','Business','u'],['phone','Phone','p'],['more','More','o'],['next','Next day','n'],['skip','Skip time','k'],['msg','Messages','t'],['bag','Your bag','i'],['open',"I'm open",'j'],['help','Settings and keys','h']];
+const MENU=[['block','Block','b'],['map','Map','m'],['circle','Circle','c'],['me','Me','e'],['phone','Phone','p'],['next','Go home / Sleep','n'],['skip','Wait','k'],['msg','Messages','t'],['bag','Your bag','i'],['open',"I'm open",'j'],['help','Settings and keys','h']];
 const GAME=[['up','Up','ArrowUp'],['down','Down','ArrowDown'],['left','Left','ArrowLeft'],['right','Right','ArrowRight'],['act','Action','  '.slice(1)],['ok','Confirm','Enter'],['close','Close','Escape']];
 const ALL=MENU.concat(GAME),DEF=Object.fromEntries(ALL.map(a=>[a[0],a[2]]));let K=Object.assign({},DEF,get('keys',{}));
 const nk=k=>k&&k.length===1?k.toLowerCase():k,nm=k=>({' ':'Space',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Escape:'Esc'})[k]||(k.length===1?k.toUpperCase():k);
@@ -44,8 +44,9 @@ function settings(pg){grab=null;const back=pg?'':'';
  <div class="sec">Performance</div><div class="p286">${P('auto','Auto',slow?'Picked Smooth':'Picked Full')}${P('smooth','Smooth','Slow phone')}${P('full','Full','Everything on')}</div><p class="s">Smooth turns off weather, glow and small animations, and draws scenes lighter. Saves battery too.</p>
  ${touch()?'':'<div class="sec">Controls</div><button class="btn w286" data-s286="keys">⌨️ Change keys</button>'}
  ${window.l253?'<div class="sec">Now playing</div><div id="np286" class="np2"></div>':''}
- <div class="btns"><button class="btn go" data-s286="x">Done</button></div>`);f(()=>{const e=$('np286');l253.label();if(e&&!e.innerHTML)e.textContent='Music is off. Turn it on in the main menu.'})}
+ <div class="sec">Game</div><div class="btns"><button class="btn" data-a286="help">📖 How to play</button><button class="btn" data-a286="menu">🏠 Main menu</button></div><div class="btns"><button class="btn go" data-s286="x">Done</button></div>`);f(()=>{const e=$('np286');l253.label();if(e&&!e.innerHTML)e.textContent='Music is off. Turn it on in the main menu.'})}
 window.KEY286=id=>nm(K[id]);
+window.L286set=()=>settings();
 window.l230help=()=>settings(touch()?'':'keys');
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-s286],[data-p286],[data-k286],[data-a286]');if(!t)return;e.preventDefault();e.stopPropagation();const d=t.dataset;
  if(d.k286){grab=d.k286;document.querySelectorAll('[data-k286]').forEach(b=>b.classList.remove('go'));t.classList.add('go');t.textContent='Press a key';t.blur();return}
@@ -57,7 +58,6 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 const ACT=[['next','🌙','Next day',/^next day$/i],['skip','⏩','Skip time',/skip time/i],['lay','🛑','Lay low',/^lay low$/i],['nap','😴','Nap',/^nap$/i],['re','🔌','Re-up',/^re-?up$/i],['menu','🏠','Main menu',/^menu$/i]];
 const live=()=>typeof S!=='undefined'&&S&&!S.over&&!S.ph&&!!S.char;
 const find=q=>{const a=ACT.find(x=>x[0]===q);if(!a)return null;const go=()=>[...document.querySelectorAll('.app button')].find(b=>!b.disabled&&!b.closest('.tabs')&&a[3].test(b.textContent.replace(/[^\w\s-]/g,'').trim()));let b=go();if(!b&&q!=='menu'){const t=document.querySelector('.tabs button[data-t="block"]');if(t){t.click();b=go()}}return b};
-new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.id==='moreSheet')fill(n)}).observe(document.body,{childList:true});
 function fill(d){const bx=d.querySelector('.mbox');if(!bx||bx.querySelector('[data-a286]'))return;const B=(k,i,n)=>`<button type="button" data-a286="${k}"><i>${i}</i>${n}</button>`,jail=!!(live()&&S.pr);
  bx.insertAdjacentHTML('afterbegin',(live()&&!jail?`<div class="mh286">Do something</div>${ACT.map(a=>B(a[0],a[1],a[2])).join('')}`:'')+(bx.children.length?'<div class="mh286">Go to</div>':''));
  bx.insertAdjacentHTML('beforeend','<div class="mh286">Game</div>'+(alone()&&!inFS()?'':B('full','⛶',inFS()?'Leave full screen':'Full screen'))+B('set','⚙️','Settings')+B('help','📖','How to play'))}

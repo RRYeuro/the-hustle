@@ -34,7 +34,6 @@ function ev(){const o=[],a=(d,i,t,s)=>{if(d!=null&&d>=D()&&d-D()<=130)o.push({d,
  if(S.crt)a(S.crt.due,'⚖️','Court fine due',money(S.crt.amt));if(S.po)a(S.po.due,'🚔','See your parole officer','Miss it and you go back');if(S.grounded>D())a(S.grounded,'🔓','You are off punishment','');
  (S.friends||[]).forEach(x=>{if(x.jl>D())a(x.jl,'🌤️',`${x.name} comes home`,'');if(x.aw>D())a(x.aw,'🧳',`${x.name} is back in town`,'');if(x.ow329)a(x.ow329.d,'🤝',`${x.name} owes you`,money(x.ow329.a))});(S.lost329||[]).forEach(z=>{if(!z.fn)a(z.d+3,'🕯️',`${z.n}'s service`,'')});
  f(()=>Object.values((S.mk||{}).g||{}).forEach(c=>{if(c&&c.ready>D())a(c.ready,'🌿','Crop ready','')}));if(S.rb51)a(S.rb51.d,'🔫',`The setup with ${plugName(S.rb51.bi)}`,BLOCKS[S.rb51.bi]);if(S.bus>D())a(S.bus,'🚌','Bus pass runs out','');
- f(()=>window.L339&&L339.dates().forEach(x=>a(...x)));
  if(S.cal){for(let n=0;n<=70;n++){const x=calDate(D()+n),y=calDate(D()+n+1);HD.forEach(h=>{const t=Date.UTC(x.getUTCFullYear()+(h[0]<x.getUTCMonth()?1:0),h[0],h[1]);if(t>=x.getTime()&&t<y.getTime()&&!o.some(q=>q.t===h[3]))o.push({d:D()+n,i:h[2],t:h[3],s:'',dt:t})})}}
  const tm=x=>x.dt||(S.cal?calDate(x.d).getTime():x.d);return o.sort((p,q)=>tm(p)-tm(q))}
 const bills=()=>{const o=[];f(()=>{const h=HOMES[S.home];if(h&&h.rent&&S.home!=='family')o.push(S.rentDay)});(S.debt||[]).forEach(x=>o.push(x.due||x.d));if(S.ls&&S.ls.owe)o.push(S.ls.due);return o.filter(x=>x>=D())};
