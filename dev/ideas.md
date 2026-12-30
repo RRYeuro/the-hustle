@@ -5,7 +5,6 @@ Last cleaned: Dec 18 (Chris deleted trailer clips, analytics and UI cleanup; sto
 ## Open
 - Phone merge: leave alone. The new phone builds its apps from the old pane code, so deleting it breaks them. Only reopen if Chris shows a second phone.
 - GTA idea: Jobs board. Plugs and friends post timed jobs (drop a package, pick up a car, collect a debt) with a payout and a risk. Choices, not a mini-game.
-- GTA idea: Radio. Pick a station (the 4 music tracks) and the game announces it like a car radio. Cheap, uses what exists.
 - GTA idea: Lose the cops. At Burning heat, a short escape: switch cars, hide, or run. Keyboard controls.
 - GTA idea: Random strangers. Short street encounters (a hitchhiker, a guy selling something, someone needs a ride) with real choices.
 - GTA idea: Safehouses. A second stash spot in another block that lowers raid losses but costs rent.
@@ -106,9 +105,6 @@ Before a break-in, when you have a house tip (tip lasts 3 days):
 
 ## Drone drop in prison (from Reta3rd, Dec 23) - DONE Dec 23
 - His words: "unless you get a drone to bring it in you aint gettin no gun in jail". Idea: pay somebody outside to fly in a package (phone, drugs, tools). Can get caught: hole time and extra days.
-
-## /ask bot for the Discord - ON HOLD (Chris, Dec 24: "just wait on it")
-- Someone types /ask and it answers from How to Play and the game rules while he is at work. No AI bill, says when it does not know. Check free hosting (Cloudflare) first. He puts the token in himself.
 
 ## Energy redesign - PICKED (Chris, Dec 24): "Just the clock" + "Tired, not stuck" is the new system. BUILT Dec 24 (v231h).
 - Energy bar goes away. The clock (skin82, 10 AM to 10 PM) is the only limit: every action shows its time, not energy points.
@@ -294,15 +290,8 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - BUILT v236g: 132 people, 8 kid faces, 16 scenes (skin341). Waiting on dev/prompts/Last-9-faces-prompt.txt (Lil Ro, Lil Mo, Lil Man, Lil Jay + 5 guards)
 - Waiting on dev/prompts/All-pictures-left-prompt.txt: 7 images. 1 = last 9 faces, 2 to 7 = 96 remakes of shadow people scenes (order /home/claude/art/scene-order.json). Then bump.
 - BUILT v236i: all 96 scenes in (skin342). DMs back (Social, Contacts, Circle > Family) and you talk your way in. Ask for a baby at 80 (YGfullydrizz, assistantcoachricky)
-- ROBLOX (Chris, Dec 28): asked how it would look. Second game, not a port. "Block Wars": crews, turf, car licks, jobs, no drugs, gambling or dating (Roblox rules). Start small after the bump, only if he says build.
-- ROBLOX money (Chris, Dec 28): sell food like people really do. Lemonade, cold water, hot plates, chips. Make it, set up on your block, serve people. This is the main hustle there, just food, never a code word for drugs.
-- ROBLOX trapping (Chris, Dec 28): keep how trapping plays (plug, re-up, cook, bag, corner, regulars, runners, turf, getting run up on) but the product is really food. Cops write you up for no permit. References he sent: Drill City: Chicago, Street Life Remastered, BlockSpin. Mockup: dev/roblox/mockup.html
-- ROBLOX DIRECTION (Chris, Dec 28, this one wins over the notes above): his game in Roblox built around ROBBING. Rob, run, get away, sell what you took. No food trapping, no drugs. Loop: pick a lick, get in, grab, run from cops and opps, stash it, fence it, buy gear, bigger lick. Crews split the take. Keep the way in arcade style, no real how-to. Not started, waiting on build.
-- ROBLOX PASSES / DLC (Chris, Dec 28): wants game passes and some special stuff locked as DLC. Rule: lock new places, new stories and looks, never the best gun, skipping jail or the main rob loop. Picks: Downtown pack 399, Crew HQ 499, Dirty cop 349, Story packs 149 each (Tank, Slick, Shade, Val, Casper, Lucky), Drip pack 199, Tuner garage 249, VIP 399. If one crew member owns the Downtown pack the whole crew can go in.
 - BUILT v237a: RICO and murder harder (skin259). Best lawyer, half a case: 3 to 4 of 10
 - BUILT v237b: final score redone (skin343). Money, family, skills and how you got out all count, with a reason on each line
-- 3D OPEN WORLD (Chris, Dec 29): wants it in the browser, not Roblox or Unreal. Real looking people, not blocky. Tank test made (dev/3d: MakeHuman CC0 body, Blender cloth, three.js comic shading). Free assets only: Kenney, Quaternius, Poly Haven, ambientCG. One shader, one light set, one palette. No real brands. Next if he likes Tank: one block with people, a store and a car.
-- 3D RULE (Chris, Dec 29): one step at a time. Finish one thing all the way before starting the next. That's where The Hustle went wrong. Order: 1 Tank finished and approved by Chris, 2 one block, 3 people outside, 4 the store, 5 serve somebody, 6 a car. Never start the next one until he says the last one is done.
 - 3D NOTES FOR LATER (Chris, Dec 29), each waits its turn after Tank is approved:
   - Car: body separate from wheels, lean back on gas, nose dips on brakes, leans in turns, wheels spin and steer, skid marks, smoke, camera widens 50 to 62 with speed.
   - Mini games in 3D: chase cam over the shoulder with shake when close, talk cam two shot over the shoulder, pad/lock camera glides to the door with the 2D one thumb game on top.
@@ -310,9 +299,6 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
   - Hit feel: 40 to 60 ms freeze on hits, tiny camera shake, quick white/gold flash, speed lines, siren pulse.
   - More Tank moves when needed: punch, hit react, get in/out car, crouch. Use CMU mocap (free, ok in a public repo), not Mixamo files.
 - Gemini is the assistant (Chris, Dec 29): when 3D needs flat art (faces, posters, signs, shop pictures) send Chris one prompt for Gemini instead of doing it here.
-- 3D TAG TEAM (Chris, Dec 29): Gemini drafts the next step (step 2, the block, as buildBlock(THREE, scene)) while Claude finishes the current one. Claude checks and fixes everything Gemini makes before it goes in.
-- 3D IS LAPTOP FIRST (Chris, Dec 29): the 3D version may never be for phones, too much in the game. The 2D web game stays the phone version. Still one block loaded at a time so normal laptops run it.
-- 3D PLATFORM (Chris, Dec 29): laptop first, phone only a bonus if it runs. The 2D game stays live for phone players.
 - TANK'S VOICE (Chris, Dec 29), waiting on Chris: he records Tank himself later (or ElevenLabs). One recording, 2 seconds between lines, low and calm. Claude cuts it, cleans it, and replaces dev/3d/voices/tank_*_1.mp3, then rebuilds voice.json so the mouth matches. Lines in order:
   1 greet: What's good? You made it out here.
   2 hustle: I used to run this field. Now, I run this block.
@@ -322,7 +308,6 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
   6 talk_open: You need something? Or you just standin' here?
   7 talk_win: See? That's all you had to say.
   8 talk_fail: Nah. We done here.
-- 3D STYLE (Chris, Dec 29, he picked it): comic, like the game's own art. Ink lines, flat colors, hard shadows, calm palette. Everything 3D has to match art/s337_*. Never the smooth shiny look.
 - DONE (v237c, Dec 29) START AT 18: high school start removed. Past pick, bills at home, chapter 1 is now the summer after school, Tank/Slick/Shade/Casper backstories set, Val/Lucky/Tank moments spread over the first month. Old lives untouched.
 - DONE (v237k, Dec 30) BLACK MARKET (Unc's back room renamed, scam gear, scanner, printer moved in, Scams has its own page). One place for all the illegal stuff that is spread around (guns, laptop and scam gear, Pro Pad, fake IDs, burners, lick tools, bags). He could not find the laptop.
 - DONE (v237l, m) hotwire (skin348) and studio (skin349). NEXT: weight discounts (oz 15%, QP 25%, lb 35%), sell choices, purity matters.
@@ -370,3 +355,5 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 ## BUILD ALL said Dec 30 4:37pm: today's list, then a full scan (logic, bugs, adds up, matches, nothing stacked)
 - HIS EDITABLE LIST (Dec 30 4:40pm): Claude Doc "The Hustle: idea list", doc id 93f5ebb1-3e93-4f42-88dd-63b6a56b83d6, body node 58eb9127-e274. READ IT before building each part: lines he deleted are out, lines he added are in.
 - ON THAT LIST: a CHECKED box means TAKE IT OUT (Chris, Dec 30), not done. Never tick a box myself. Unchecked = build it.
+- PICTURES SENT TO GEMINI (Dec 30): dev/prompts/New-stuff-prompt.txt, 2 images 4x4. Image 1 = customers, plugs pulling up, where you sleep, stay out, Javi and the spot. Image 2 = 7 seasons in EV order + normal day, detective, case file, real estate, license, wake up. Slice in that order.
+- DROPPED by Chris (checked off Dec 30): car radio, /ask Discord bot, 3D version, Roblox version. Do not bring back.
