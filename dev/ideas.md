@@ -355,5 +355,8 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 ## BUILD ALL said Dec 30 4:37pm: today's list, then a full scan (logic, bugs, adds up, matches, nothing stacked)
 - HIS EDITABLE LIST (Dec 30 4:40pm): Claude Doc "The Hustle: idea list", doc id 93f5ebb1-3e93-4f42-88dd-63b6a56b83d6, body node 58eb9127-e274. READ IT before building each part: lines he deleted are out, lines he added are in.
 - ON THAT LIST: a CHECKED box means TAKE IT OUT (Chris, Dec 30), not done. Never tick a box myself. Unchecked = build it.
-- PICTURES SENT TO GEMINI (Dec 30): dev/prompts/New-stuff-prompt.txt, 2 images 4x4. Image 1 = customers, plugs pulling up, where you sleep, stay out, Javi and the spot. Image 2 = 7 seasons in EV order + normal day, detective, case file, real estate, license, wake up. Slice in that order.
+- PICTURES SENT TO GEMINI (Dec 30): dev/prompts/New-stuff-prompt.txt, v2, 4 images. Images 1-2 = the 6 characters on green, 5 across x 3 down (phone, behind, sitting, asleep, walking; rows tank slick shade / val country lucky). Images 3-4 = places with NO player, 4x4: 3 = customers, plugs pulling up, where you sleep, stay out, Javi and the spot. 4 = 7 seasons in EV order + normal day, detective, case file, real estate, license, wake up. Slice in that order.
 - DROPPED by Chris (checked off Dec 30): car radio, /ask Discord bot, 3D version, Roblox version. Do not bring back.
+
+- ART RULE (Chris, Dec 30): do not ask Gemini to draw the player in a scene. Characters come on green from Cast-sheet.png, scenes come empty, the game puts the picked character in.
+- FACES (Chris idea, Dec 30): dev/prompts/Player-faces-prompt.txt, 2 images 6 across x 3 down, heads only on green (calm, laugh, mad, scared, worn out, side). Same row order as the bodies. Snap onto anything new.
