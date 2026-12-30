@@ -324,5 +324,6 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
   8 talk_fail: Nah. We done here.
 - 3D STYLE (Chris, Dec 29, he picked it): comic, like the game's own art. Ink lines, flat colors, hard shadows, calm palette. Everything 3D has to match art/s337_*. Never the smooth shiny look.
 - DONE (v237c, Dec 29) START AT 18: high school start removed. Past pick, bills at home, chapter 1 is now the summer after school, Tank/Slick/Shade/Casper backstories set, Val/Lucky/Tank moments spread over the first month. Old lives untouched.
-- NEXT (Chris, Dec 30): BLACK MARKET. One place for all the illegal stuff that is spread around (guns, laptop and scam gear, Pro Pad, fake IDs, burners, lick tools, bags). He could not find the laptop.
-- NEXT (Chris, Dec 30): real hotwire game, studio game where you feel like you are recording. Then weight discounts (oz 15%, QP 25%, lb 35%), sell choices, purity matters.
+- DONE (v237k, Dec 30) BLACK MARKET (Unc's back room renamed, scam gear, scanner, printer moved in, Scams has its own page). One place for all the illegal stuff that is spread around (guns, laptop and scam gear, Pro Pad, fake IDs, burners, lick tools, bags). He could not find the laptop.
+- DONE (v237l, m) hotwire (skin348) and studio (skin349). NEXT: weight discounts (oz 15%, QP 25%, lb 35%), sell choices, purity matters.
+- Plug meet (skin346) is full screen with drugs on the table. Could use new art: 6 wide spots, plugs standing with more poses, Unc behind his counter in the same view.

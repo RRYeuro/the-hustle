@@ -742,3 +742,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237j (silent): Drugs on the table: arrow keys or mouse, he tells you where it moves and which crew to watch
 - v237k (silent): Black market: guns, getaway gear, car stuff, laptop, scanner, printer in one place. Scams has its own page
 - v237l (silent): New hotwire game: find the hot wires, twist them, crank it before the owner gets there
+- v237m (silent): Studio: pick a beat you can hear, rap it word by word, punch in the bad bars
