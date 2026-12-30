@@ -360,3 +360,4 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 
 - ART RULE (Chris, Dec 30): do not ask Gemini to draw the player in a scene. Characters come on green from Cast-sheet.png, scenes come empty, the game puts the picked character in.
 - FACES (Chris idea, Dec 30): dev/prompts/Player-faces-prompt.txt, 2 images 6 across x 3 down, heads only on green (calm, laugh, mad, scared, worn out, side). Same row order as the bodies. Snap onto anything new.
+- PICTURES IN (Dec 30 4:53pm), cut by dev/creator/cut_dec30.py: art/hd_{tank,slick,shade,val,country,lucky}_{0 calm,1 laugh,2 mad,3 scared,4 worn,5 side}.webp heads; art/bd_{same}_{0 phone,1 behind,2 sitting,3 asleep,4 walking}.webp; places art/z_*.webp. USED: z_ev_* (seasons), z_lw_desk/ring, np_harlan. TO USE: sl_* st_* hm_wake (sleep, stay out), pl_* (plugs pull up), mk_* (Make it), re_* (real estate), cu_* (customers), lw_file (lawyer), lw_diner.
