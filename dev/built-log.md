@@ -746,3 +746,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237n (silent): Studio: write your own lyrics and rap them
 - v237o (silent): Saved songs in Your songs, mixtapes and albums, reviews, features, award night, setlist tours, cheaper weight [silent]
 - v237p (silent): Song rows clean on phones [silent]
+- v237q (silent): Sell choices, word on the block, laptop screen at home for scams, home recording [silent]

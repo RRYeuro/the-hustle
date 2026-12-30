@@ -328,4 +328,5 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - DONE (v237l, m) hotwire (skin348) and studio (skin349). NEXT: weight discounts (oz 15%, QP 25%, lb 35%), sell choices, purity matters.
 - Plug meet (skin346) is full screen with drugs on the table. Could use new art: 6 wide spots, plugs standing with more poses, Unc behind his counter in the same view.
 - MUSIC (Chris, Dec 30: take inspiration from Music Wars, Music Star, Rap Star). DONE: write your own lyrics (they are the words that fall in the booth). Proposed order: 1 albums and mixtapes (pick songs, order, cover, price), 2 reviews and fan comments on what you drop, 3 features with artists, 4 award night once a year, 5 better tours (pick setlist).
-- DONE (v237o, Dec 30) weight discounts, saved songs now show in Your songs, mixtapes and albums, reviews, features, award night, tours with a setlist (skin350). STILL OPEN: sell choices (break it down vs dump it) and purity bringing customers back.
+- DONE (v237o, Dec 30) weight discounts, saved songs now show in Your songs, mixtapes and albums, reviews, features, award night, tours with a setlist (skin350).
+- DONE (v237q, Dec 30) sell choices (break it down, regular, dump it), word on the block, record at home with laptop and mic (skin351), scams only from a real laptop screen at home (skin352), used laptop is $800.

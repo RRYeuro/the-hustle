@@ -28,7 +28,7 @@ function voice(l,good,B){const a=au();if(!a||!OUT)return;const t=a.currentTime,f
 const open=()=>{const a=au();if(!a)return null;OUT=a.createGain();OUT.gain.value=.55;OUT.connect(a.destination);return a},hush=()=>{if(OUT)f(()=>{OUT.gain.cancelScheduledValues(0);OUT.gain.value=0;OUT.disconnect()});OUT=null};
 /* ---- the room ---- */
 let R=null;const KEY={arrowleft:0,arrowdown:1,arrowup:2,arrowright:3,d:0,f:1,j:2,k:3},LC=['#ff5a4e','#ffb91a','#4ade80','#4aa3e8'],LK=['◀','▼','▲','▶'];
-function room(html){let o=$('st349');if(!o){o=document.createElement('div');o.id='st349';o.setAttribute('role','dialog');o.setAttribute('aria-label','Studio');document.body.appendChild(o)}o.innerHTML=`<img class="bg" src="art/h349_studio.webp" alt=""><div class="in">${html}</div>`;return o}
+function room(html){let o=$('st349');if(!o){o=document.createElement('div');o.id='st349';o.setAttribute('role','dialog');o.setAttribute('aria-label','Studio');document.body.appendChild(o)}o.innerHTML=`<img class="bg" src="${window.L351&&L351.bg()||'art/h349_studio.webp'}" alt=""><div class="in">${html}</div>`;return o}
 function quit(){hush();if(R&&R.raf)cancelAnimationFrame(R.raf);clearInterval(R&&R.iv);R=null;removeEventListener('keydown',kd,true);const o=$('st349');if(o)o.remove()}
 const kd=e=>{if(!R||!R.key)return;const k=(e.key||'').toLowerCase();if(R.key(k,e))(e.preventDefault(),e.stopImmediatePropagation())};
 function flow(title,done){mgOn=true;$('modal').hidden=true;removeEventListener('keydown',kd,true);addEventListener('keydown',kd,true);const M=f(()=>L272.m('stu'),null)||{win:1,punch:1},H=hot();R={title,done,M,H,beat:H,punch:Math.round(M.punch),bars:null,sc:null};pickBeat()}
