@@ -334,3 +334,4 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - DONE (v237s, Dec 30) mall checkout for card swiping (skin354): fresh, okay, old cards, cashier mood, small talk, phone call moment.
 
 - DONE (v237t and v237u, Dec 30) every old mini game rebuilt on one stage (skin355 to 358, K355): gym, talk price, poker face, phone, alarm, key fob, safe, weigh, count, stick up, shelves, street race, trap defense, windows, strip a car, lose a tail, yard, dead drop, clean money, snitch, delivery and rideshare (the old road was broken), tow truck, lockpick.
+- **v237w** (Dec 30): rob-a-plug screen shows your intel, plug talk buttons as bubbles, race runs on your car with 4 settings, strip uses real car parts, harder safe, faster poker face with examples, talk price lines no longer give the answer, dev menu search. Next: characters lifting in the gym (Tank, Slick, Shade bases made on Hugging Face).

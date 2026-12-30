@@ -752,3 +752,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237t (silent): Rebuilt mini games: gym, talk price, poker face, phones, alarms, safes, weigh, count, stick up, shelves [silent]
 - v237u (silent): All old mini games rebuilt, delivery and rideshare road fixed [silent]
 - v237v (silent): Weigh and bag moved to the trap house [silent]
+- v237w (silent): v237w: rob screen with intel, race by car, strip parts, harder safe, dev search [silent]
