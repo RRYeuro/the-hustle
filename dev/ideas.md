@@ -384,3 +384,4 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - Garage was already at Unc. It just also showed at the real estate office, now it does not.
 - LESSON: never restore tools/skin files from a backup folder. index.html is the truth. zp lost newer work that way, zs put it back.
 - Life codes start with HS1. Fields are in the comment above code() in skin377.
+- BUILT zv (20:25 note): gangs come to you once you been out there (respect / join / tax), name keeps jackboys and gangs off you, "pushing on" only shows for blocks you own.

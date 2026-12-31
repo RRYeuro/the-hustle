@@ -777,3 +777,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237zs (silent): Put back what the zp update knocked out, gang lines and block scenes, shop and draft scenes [silent]
 - v237zt (silent): Fix a text event when the person already left, notes [silent]
 - v237zu (silent): Guns live at the black market only, renamed everywhere [silent]
+- v237zv (silent): Gangs come to you, your name keeps people off you, no more pushing on alerts for blocks you do not own [silent]
