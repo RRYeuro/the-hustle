@@ -773,3 +773,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237zo (silent): Runners are one group now, on a corner or in a trap house. Your bag shows the 3 places your work can be [silent]
 - v237zp (silent): Everything has one home: no More tab, no Business tab, your bed, go home or stay out, homeless sleep [silent]
 - v237zq (silent): Fix place pop-ups that could miss their picture [silent]
+- v237zr (silent): Your name on the block: ask to sell, learn prices, plugs hear everything, shops go on a block, college team, who you are, life picture [silent]
