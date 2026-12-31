@@ -58,7 +58,7 @@ try{const _n=nextDay;nextDay=function(){const r=_n.apply(this,arguments);f(()=>{
 function did(k,g,n,bi){if(k==='plug')return;S.lt278={k,g,n,bi}}
 function again(){const L=S.lt278;if(!L||jail()||S.meet&&S.meet.bi!==L.bi||S.over)return null;const g=f(()=>G(L.g));if(!g)return null;const a=n=>f(()=>amt(n,g),n+' '+g.name).replace(/ \(.*\)/,'');
  if(L.k==='js'){const h=S.inv[L.g]||0;if(h<g.step||f(()=>jsLeftAt(S.at),1)<=0)return null;const n=Math.min(L.n,h);return {t:`Serve ${a(n)} of ${g.name} again`,s:`The Js on ${BLOCKS[S.at]}`,n,g,k:'js'}}
- const nm=f(()=>plugName(L.bi),'');if(!nm||!(S.known||[]).includes(L.bi)||(S.recr&&S.recr[L.bi]))return null;if(!S.meet&&S.at!==L.bi&&(S.trust[L.bi]||0)<40)return null;return {t:`Re-up ${a(L.n)} of ${g.name} again`,s:`From ${nm}${S.meet||S.at===L.bi?'':', pulls up to you'}`,n:L.n,g,k:'buy',bi:L.bi}}
+ const nm=f(()=>plugName(L.bi),'');if(!nm||!(S.known||[]).includes(L.bi)||(S.recr&&S.recr[L.bi]))return null;if(!S.meet&&S.at!==L.bi)return null;return {t:`Re-up ${a(L.n)} of ${g.name} again`,s:`From ${nm}${''}`,n:L.n,g,k:'buy',bi:L.bi}}
 function redo(){const o=again();if(!o)return;if(o.k==='buy'&&!S.meet){f(()=>S.at===o.bi?l31Meet(o.bi):l31PullUp(o.bi));if(!S.meet){if(!open())note({t:S.log&&S.log[0]&&S.log[0].t||'Not right now.',bad:1});return}}
  const m=S.dq275=S.dq275||{},key=(o.k==='js'?'sellj':'buy')+o.g.id;window._k275=null;m[key]=o.n;qtyModal(o.k==='js'?'sell':'buy',o.g,o.k==='js'?'js':undefined);
  const w=$('mcard').querySelector('.d5'),ok=$('ok');if(!open()||!w||!ok||ok.disabled)return;const c=+(($('qt')||{}).textContent||'').replace(/[^0-9.]/g,'')||0;if(o.k==='buy'&&(c>1000||+w._q.value<o.n))return;ok.click()}

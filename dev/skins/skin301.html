@@ -7,8 +7,9 @@ const st=document.createElement('style');st.id='s301';st.textContent=`
 #nb301 .n{flex:1;min-width:0;font-size:13px;line-height:1.35;color:#e9e4f2}#nb301 .n b{color:var(--accent)}#nb301 .n span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}#nb301.op .n span{-webkit-line-clamp:12}
 #nb301 .btn{padding:8px 12px!important;min-height:38px;flex:none}#nb301 .x{background:none;border:0;color:#a9a3b8;font-size:16px;min-width:36px;min-height:38px;cursor:pointer;flex:none}
 @media (min-width:900px){#nb301{left:max(10px,calc(50% - 590px));transform:none;width:360px}}
-body:has(#nb301) .totop{display:none!important}
+body.b7-nb301 .totop{display:none!important}
 body.mg297 #nb301{display:none!important}
+body.b7-modal #nb301{visibility:hidden!important;pointer-events:none!important}
 .gl301{outline:3px solid var(--accent)!important;outline-offset:3px;border-radius:8px}
 #clk82{margin-right:9px}.where .turf,.where .chip{white-space:nowrap}
 .rl48:not(.all301) .rk48.h301{display:none}.t301{display:block;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);color:var(--accent);padding:10px 0 4px;font:600 12px/1 inherit;cursor:pointer;min-height:36px}
@@ -23,11 +24,11 @@ body[data-t301="crew"] #pane .g301>details>summary{font-size:13px}
 /* ---------- the news bar: one at a time, never blocks, leaves by itself ---------- */
 const Q=[];let cur=null,tm=0;
 const tut=()=>!!f(()=>l73on73(),0),quiet=()=>!S||S.over||window.FF||!!$('emp289')||document.body.classList.contains('mg297')||(typeof mgOn!=='undefined'&&mgOn);
-function bar(o){if(Q.some(q=>q.x===o.x)||cur&&cur.x===o.x)return;if(Q.length>3)Q.pop();if(o.b){if(cur&&!cur.b){Q.unshift(cur);drop()}Q.unshift(o)}else Q.push(o);next()}
+function bar(o){if(Q.some(q=>q.x===o.x)||cur&&cur.x===o.x)return;o.q=Date.now();if(Q.length>3)Q.pop();if(o.b){if(cur&&!cur.b){Q.unshift(cur);drop()}let i=0;while(i<Q.length&&Q[i].b)i++;Q.splice(i,0,o)}else Q.push(o);/* somebody is waiting: the one on screen gets 3 seconds from when it showed, not 16 */if(cur&&Q.length){clearTimeout(tm);tm=setTimeout(()=>{drop();next()},Math.max(300,3000-(Date.now()-(cur.at||0))))}next()}
 function drop(){clearTimeout(tm);const b=$('nb301');if(b)b.remove();document.querySelectorAll('.gl301').forEach(e=>e.classList.remove('gl301'));cur=null}
-function next(){if(cur||!Q.length)return;if(quiet()||tut()){clearTimeout(tm);tm=setTimeout(next,900);return}cur=Q.shift();const d=document.createElement('div');d.id='nb301';d.setAttribute('role','status');
+function next(){if(cur||!Q.length)return;if(quiet()||tut()){clearTimeout(tm);tm=setTimeout(next,900);return}/* old news is already in the phone, so do not show it late */const nw=Date.now(),fr=Q.filter(q=>q.fn||q.el||nw-(q.q||nw)<8000);Q.length=0;Q.push(...fr);if(!Q.length)return;cur=Q.shift();cur.at=nw;const d=document.createElement('div');d.id='nb301';d.setAttribute('role','status');
  d.innerHTML=`<div class="n"><b>${E(cur.t)}</b><span>${E(cur.x)}</span></div>${cur.b?`<button class="btn go" data-nb="go">${E(cur.b)}</button>`:''}<button class="x" data-nb="x" aria-label="Close">✕</button>`;document.body.appendChild(d);
- const e=cur.el&&f(cur.el);if(e)e.classList.add('gl301');clearTimeout(tm);tm=setTimeout(()=>{drop();next()},cur.ms||Math.min(12000,4500+cur.x.length*28))}
+ const e=cur.el&&f(cur.el);if(e)e.classList.add('gl301');clearTimeout(tm);tm=setTimeout(()=>{drop();next()},Q.length?3500:cur.ms||Math.min(12000,4500+cur.x.length*28))}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#nb301');if(!b)return;e.preventDefault();e.stopPropagation();const k=(e.target.closest('[data-nb]')||{dataset:{}}).dataset.nb,c=cur;if(k==='go'){drop();c&&f(c.fn);setTimeout(next,600)}else if(k==='x'){drop();setTimeout(next,250)}else b.classList.toggle('op')},true);
 window.l301tip=(el,txt)=>{const d=document.createElement('div');d.innerHTML=txt;bar({t:'💡 Tip',x:d.textContent,el,ms:11000})};
 /* ---------- which popups are only news ---------- */

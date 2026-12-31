@@ -18,7 +18,7 @@ function sit(){const late=st()==='late',c=col();if(S.place!=='school'){if(S.at==
  S.lk284=0;f(()=>checkEnd())}
 /* the halls empty out an hour after the bell */
 const halls=()=>!(S.classDay===S.day&&now()>OUT+60)&&now()<=OUT+60;
-const CSS=document.createElement('style');CSS.textContent='body:has(#dl275) #toast,body:has(#dl275) #hToast{display:none!important}';document.head.appendChild(CSS);
+const CSS=document.createElement('style');CSS.textContent='body.b7-dl275 #toast,body.b7-dl275 #hToast{display:none!important}';document.head.appendChild(CSS);
 window.L284={no,gain,sit,st,eta,halls,note(){if(S.classDay===S.day)return '';const s=st(),c=col();return s==='shut'?(c?'Classes are over for today.':'The doors closed at 1 PM. You missed today.'):s==='late'?`You are late. You get about ${Math.round(cut()*100)}% credit. Out at 3 PM.`:c?'Takes 3 hours.':arr()!=null?'You are on time. Out at 3 PM.':'Be there by 11 AM. Out at 3 PM.'}};
 try{const _w=L283.walkTo;L283.walkTo=function(id){const r=_w.apply(this,arguments);if(id==='school'&&S&&!S.pr&&arr()==null)S.sa284={d:S.day,t:now()};return r}}catch(e){}
 /* school hustles need people in the halls */
