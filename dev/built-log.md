@@ -781,3 +781,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237zw (silent): Messages one at a time, shootout and fake gun sale full screen, real street for delivery and rideshare [silent]
 - v237zx (silent): Casino on the map, trips at the airport, short money, own a block, a team, an island, run for mayor [silent]
 - v237zy (silent): Taps fixed: popups kept their buttons, grey buttons say why, stuff moved card [silent]
+- v238 RUN THE CITY (bump, ping): everything from v237a to v237zy. What's new in skin303 updated.
