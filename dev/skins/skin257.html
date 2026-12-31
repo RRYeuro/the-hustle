@@ -4,9 +4,9 @@
 (function(){if(window._sk257)return;window._sk257=1;
 const q=(s,r)=>(r||document).querySelector(s),qa=(s,r)=>[...(r||document).querySelectorAll(s)];
 const phone=()=>window.innerWidth<700;
-const EM={park:'🌳',gym:'🏋️',store:'🏪',barber:'💈',rec:'🏀',tire:'🛞',stadium:'🏟️',carlot:'🚗',pawn:'💍',pharm:'💊',hosp:'🏥',school:'🏫',mall:'🛍️',lawyer:'⚖️',airport:'✈️',realty:'🏢',home:'🏠',club24:'🪩'};
+const EM={park:'🌳',gym:'🏋️',store:'🏪',barber:'💈',rec:'🏀',tire:'🛞',stadium:'🏟️',carlot:'🚗',pawn:'💍',pharm:'💊',hosp:'🏥',school:'🏫',mall:'🛍️',lawyer:'⚖️',airport:'✈️',casino:'🎰',realty:'🏢',home:'🏠',club24:'🪩'};
 const PN=id=>id==='home'?'Home':id==='club24'?'Nightclub':/^trap/.test(id)?'Trap house':((PLACES.find(p=>p.id===id)||{}).name||'');
-const SHORT={hosp:'Hospital',realty:'Realty',lawyer:'Lawyer',tire:'Tire shop',store:'Store',airport:'Airport',pawn:'Pawn shop',rec:'Rec center',stadium:'Stadium',gym:'Gym',park:'Park',mall:'Mall'};
+const SHORT={casino:'Casino',hosp:'Hospital',realty:'Realty',lawyer:'Lawyer',tire:'Tire shop',store:'Store',airport:'Airport',pawn:'Pawn shop',rec:'Rec center',stadium:'Stadium',gym:'Gym',park:'Park',mall:'Mall'};
 const enrolled=()=>S&&(S.school==='in'||S.college==='in');
 const locked=()=>!S||S.over||S.pr||S.inJail||S.ph;
 const cityA=()=>{try{return !!clCity()}catch(e){return false}};

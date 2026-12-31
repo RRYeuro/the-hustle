@@ -779,3 +779,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237zu (silent): Guns live at the black market only, renamed everywhere [silent]
 - v237zv (silent): Gangs come to you, your name keeps people off you, no more pushing on alerts for blocks you do not own [silent]
 - v237zw (silent): Messages one at a time, shootout and fake gun sale full screen, real street for delivery and rideshare [silent]
+- v237zx (silent): Casino on the map, trips at the airport, short money, own a block, a team, an island, run for mayor [silent]

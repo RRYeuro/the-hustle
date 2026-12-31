@@ -385,3 +385,9 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - LESSON: never restore tools/skin files from a backup folder. index.html is the truth. zp lost newer work that way, zs put it back.
 - Life codes start with HS1. Fields are in the comment above code() in skin377.
 - BUILT zv (20:25 note): gangs come to you once you been out there (respect / join / tax), name keeps jackboys and gangs off you, "pushing on" only shows for blocks you own.
+
+## BUILT Dec 30 2026 night, "build all" 20:48 (live zw and zx, silent, not bumped)
+- Messages: one spot, one at a time (378). Shootout, hoops, dice, fake gun sale fill the screen (379). Delivery and rideshare got a real street with day and night (358).
+- Casino is a pin on Westgate. Trips by car moved to the airport page. Gambling, Mini games and Out of town tiles are gone from the map page (hoops and dice were already at the park and rec).
+- Money over a million is short ($1.23M). "Own it" in Ball out: mansion, block, studio building, team, island, mayor, each with a good and a bad side (320).
+- T chart is empty now.
