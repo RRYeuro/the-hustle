@@ -4,7 +4,7 @@
 const $=i=>document.getElementById(i),f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){return d}},E=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const Q=[];let cur=null,tm=0,wt=0;
 /* now = answer to what you just tapped. Everything else waits for a calm moment */
-const busy=()=>!S||S.over||window.FF||f(()=>mgOn,false)||f(()=>l73on73(),0)||!$('modal').hidden||!!document.querySelector('#dl275,#op291,#emp289,#ach293,#mu350,#k355,#e340,#st349,#mt31,#rd76,.f327')||document.body.classList.contains('mg297')||!!S.meet;
+const busy=()=>!S||S.over||window.FF||f(()=>mgOn,false)||f(()=>l73on73(),0)||!$('modal').hidden||!!document.querySelector('#dl275,#op291,#emp289,#ach293,#mu350,#k355,#e340,#st349,#mt31,#g298,#w298,#rd76,.f327')||document.body.classList.contains('mg297')||!!S.meet;
 function push(o){if(!o||window.FF)return;const k=(o.t||'')+'|'+(o.x||'');if(cur&&cur.k===k||Q.some(q=>q.k===k))return;o.k=k;o.q=Date.now();
  if(o.now){if(cur&&!cur.now&&(cur.b||Date.now()-cur.at<1800))Q.unshift(cur);drop();return show(o)}
  if(o.sms){const w=Q.find(q=>q.sms);if(w){w.n=(w.n||1)+1;w.i='💬';w.t=w.n+' new texts';w.x=[...new Set((w.who||[w.w]).concat(o.w))].join(', ');w.who=w.x.split(', ');w.fn=()=>{tab='phone';render()};w.k='sms'+w.n;return}}

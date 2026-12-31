@@ -1,0 +1,24 @@
+<script id="skin380js">
+/* skin380: every tap counts. A greyed button says why, and a tap is not lost when the page redraws under your finger */
+(function(){if(window._sk380)return;window._sk380=1;
+const $=i=>document.getElementById(i),f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){return d}},SEL='button,a,[data-a],[role=button]';
+const sig=b=>b.tagName+'|'+[...b.attributes].filter(a=>/^data-|^id$/.test(a.name)).map(a=>a.name+'='+a.value).join('|')+'|'+(b.textContent||'').replace(/[\s\d]+/g,'').slice(0,40);
+const num=t=>{const m=/\$\s?([\d,.]+)\s?([MK])?/i.exec(t||'');return m?parseFloat(m[1].replace(/,/g,''))*(m[2]?/m/i.test(m[2])?1e6:1e3:1):0};
+/* why is it grey */
+function why(b){const l=(b.innerText||b.textContent||'').replace(/\s+/g,' ').trim(),w=b.dataset.why||b.title;if(w)return w;const r=b.closest('.row,.r320,.wk,.cc,.cd,.card,li')||b.parentElement,s=r&&r!==b?[...r.querySelectorAll('.s,small,p')].map(e=>(e.innerText||'').replace(/\s+/g,' ').trim()).find(t=>t&&t.length<150):'',p=num(l)||(/\$[\d,.]+[MK]?(?! (a|each|per))/.test(s||'')&&l.length<14&&/^(go|buy|get|start|open|drive|fly|do it|set it up)/i.test(l)?num(s):0),cash=(S&&S.cash)||0;
+ if(p>0&&cash<p)return `You need ${money(p)}. You got ${money(cash)}.`;const c=f(()=>cleanCash(),cash);if(p>0&&c<p&&/clean/i.test(l+' '+(r?r.innerText:'')))return `You need ${money(p)} clean. You got ${money(c)} clean.`;
+ if(/lift is taken/i.test(l))return 'Another car is on the lift. Get that one first.';if(/not yet|wait|days?$|week/i.test(l)&&!s)return 'Not yet. Come back later.';
+ if((S&&S.en!=null)&&S.en<12&&!s)return 'You are too tired for that. Get some sleep.';return s||(l?`You can not do that right now.`:'')}
+let last=0;function grey(e){const t=e.touches?e.touches[0]:e,n=Date.now();if(!t||n-last<500)return;const L=document.elementsFromPoint(t.clientX,t.clientY),T=L[0],hit=q=>{const r=q.getBoundingClientRect();return t.clientX>=r.left&&t.clientX<=r.right&&t.clientY>=r.top&&t.clientY<=r.bottom},b=T&&T.closest&&(T.closest('button')||[...T.querySelectorAll('button:disabled')].filter(q=>L.length<40&&T.children.length<12&&hit(q))[0]);if(!b||!b.disabled||f(()=>mgOn,0)||b.closest('#nt378,.op379,.k274,.b274,#k355'))return;last=n;const y=t.clientY,x=t.clientX;let mv=0;const m=v=>{const q=v.touches?v.touches[0]:v;if(q&&Math.hypot(q.clientX-x,q.clientY-y)>12)mv=1};addEventListener('pointermove',m,true);addEventListener('touchmove',m,true);addEventListener('scroll',m,true);
+ setTimeout(()=>{removeEventListener('pointermove',m,true);removeEventListener('touchmove',m,true);removeEventListener('scroll',m,true);if(mv||!b.isConnected||!b.disabled)return;const w=why(b);if(!w)return;b.classList.remove('no380');void b.offsetWidth;b.classList.add('no380');f(()=>sfx('tap'));f(()=>L378.push({x:w,bad:1,now:1}))},170)}
+addEventListener('pointerdown',grey,true);addEventListener('touchstart',grey,{capture:true,passive:true});
+/* the page redrew between finger down and finger up: press the same button where it is now */
+let d=null;
+addEventListener('pointerdown',e=>{d=null;if(e.button)return;const b=e.target.closest&&e.target.closest(SEL);if(!b||b.disabled)return;d={b,s:sig(b),x:e.clientX,y:e.clientY,t:Date.now(),c:0}},true);
+addEventListener('click',e=>{if(d&&e.isTrusted!==false)d.c=1},true);
+addEventListener('pointercancel',()=>{d=null},true);
+addEventListener('pointerup',e=>{const o=d;if(!o||Date.now()-o.t>900||Math.hypot(e.clientX-o.x,e.clientY-o.y)>14)return;setTimeout(()=>{if(o.c||o.b.isConnected)return;const L=document.elementFromPoint(o.x,o.y),b=L&&L.closest&&L.closest(SEL);if(b&&!b.disabled&&sig(b)===o.s)b.click()},50)},true);
+const cs=document.createElement('style');cs.textContent=`button,a,[data-a],summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.no380{animation:no380 .3s}@keyframes no380{25%{translate:-5px 0}60%{translate:5px 0}85%{translate:-2px 0}}#pane .lk59:after{content:"";position:absolute;inset:-12px -8px}`;document.head.appendChild(cs);
+window.L380={why};
+})();
+</script>
