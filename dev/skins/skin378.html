@@ -1,0 +1,34 @@
+<script id="skin378js">
+/* skin378: one spot for every small message. One at a time, top of the screen, never on a button */
+(function(){if(window._sk378)return;window._sk378=1;
+const $=i=>document.getElementById(i),f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){return d}},E=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const Q=[];let cur=null,tm=0,wt=0;
+/* now = answer to what you just tapped. Everything else waits for a calm moment */
+const busy=()=>!S||S.over||window.FF||f(()=>mgOn,false)||f(()=>l73on73(),0)||!$('modal').hidden||!!document.querySelector('#dl275,#op291,#emp289,#ach293,#mu350,#k355,#e340,#st349,#mt31,#rd76,.f327')||document.body.classList.contains('mg297')||!!S.meet;
+function push(o){if(!o||window.FF)return;const k=(o.t||'')+'|'+(o.x||'');if(cur&&cur.k===k||Q.some(q=>q.k===k))return;o.k=k;o.q=Date.now();
+ if(o.now){if(cur&&!cur.now&&(cur.b||Date.now()-cur.at<1800))Q.unshift(cur);drop();return show(o)}
+ if(o.sms){const w=Q.find(q=>q.sms);if(w){w.n=(w.n||1)+1;w.i='💬';w.t=w.n+' new texts';w.x=[...new Set((w.who||[w.w]).concat(o.w))].join(', ');w.who=w.x.split(', ');w.fn=()=>{tab='phone';render()};w.k='sms'+w.n;return}}
+ if(Q.length>4){const i=Q.findIndex(q=>!q.b&&!q.fn);Q.splice(i<0?0:i,1)}
+ let i=Q.length;if(o.b){i=0;while(i<Q.length&&Q[i].b)i++}Q.splice(i,0,o);if(cur&&cur.now)return;next()}
+function drop(){clearTimeout(tm);const e=$('nt378');if(e)e.remove();document.querySelectorAll('.gl301').forEach(x=>x.classList.remove('gl301'));cur=null}
+function bye(d){const e=$('nt378');if(e){e.classList.add('out');e.id='';setTimeout(()=>e.remove(),180)}clearTimeout(tm);document.querySelectorAll('.gl301').forEach(x=>x.classList.remove('gl301'));cur=null;clearTimeout(wt);wt=setTimeout(next,d||320)}
+function next(){clearTimeout(wt);if(cur||!Q.length)return;const n=Date.now();for(let i=Q.length-1;i>=0;i--){const q=Q[i];if(n-q.q>(q.keep?180000:q.b||q.fn?45000:9000))Q.splice(i,1)}if(!Q.length)return;if(busy()){wt=setTimeout(next,600);return}show(Q.shift())}
+/* top of the screen first. If a button sits there it goes to whichever end covers fewer of them */
+function place(d){const sc=y=>{const r=d.getBoundingClientRect(),h=r.height,s=new Set();for(let a=0;a<=8;a++)for(let b=0;b<=3;b++){const L=document.elementsFromPoint(r.left+4+(r.width-8)*a/8,y+3+(h-6)*b/3);for(const e of L){if(d.contains(e))continue;const t=e.closest&&e.closest('button,a,input,select,summary,[data-a]');if(t)s.add(t);break}}return s.size};
+ const h=d.offsetHeight,T=d.offsetTop,bar=document.querySelector('.tabs'),bt=bar?bar.getBoundingClientRect().top:innerHeight,by=(bt>innerHeight*.5?bt:innerHeight)-h-8;if(sc(T)>1&&sc(by)<sc(T))d.style.top=by+'px'}
+function show(o){if(o.on&&f(o.on,1)===false)return next();cur=o;o.at=Date.now();const d=document.createElement('div');d.id='nt378';d.className=(o.bad?'bad ':o.good?'good ':'')+(o.b||o.fn?'tp ':'');d.setAttribute('role','status');
+ d.innerHTML=`${o.img?`<img src="${E(o.img)}" alt="">`:o.i?`<i>${o.i}</i>`:''}<div class="n">${o.t?`<b>${E(o.t)}</b>`:''}${o.x?`<span>${E(o.x)}</span>`:''}</div>${o.b?`<button type="button" class="btn go" data-n="go">${E(o.b)}</button>`:''}${Q.length||o.b?`<button type="button" class="x" data-n="x" aria-label="Close">✕</button>`:''}`;
+ document.body.appendChild(d);place(d);if(o.snd)f(()=>sfx(o.snd));const g=o.el&&f(o.el);if(g)g.classList.add('gl301');
+ tm=setTimeout(()=>bye(),o.ms||Math.min(o.b?11000:8000,2400+String((o.t||'')+(o.x||'')).length*42+(o.b?3000:0)))}
+document.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('#nt378');if(!d)return;e.preventDefault();e.stopPropagation();const c=cur,k=(e.target.closest('[data-n]')||{dataset:{}}).dataset.n;if(k==='x'||!c||!c.fn){if(k!=='x'&&!d.classList.contains('op')&&d.querySelector('.n').scrollHeight>d.querySelector('.n').clientHeight+4){d.classList.add('op');return}return bye(200)}if(c.b&&k!=='go'){d.classList.toggle('op');return}bye(900);f(c.fn)},true);
+/* a screen opened on top of it: anything that was not the answer to a tap steps back and comes later */
+f(()=>{const _m=modal;modal=function(){const c=cur;if(c&&!c.now){drop();if(c.b||c.fn||Date.now()-c.at<1500){c.q=Date.now();Q.unshift(c)}clearTimeout(wt);wt=setTimeout(next,900)}return _m.apply(this,arguments)}});
+const cs=document.createElement('style');cs.textContent=`#nt378,.nx378{position:fixed;left:50%;transform:translateX(-50%);top:calc(6px + env(safe-area-inset-top,0px));z-index:9400;width:max-content;max-width:min(480px,calc(100vw - 16px));min-height:50px;box-sizing:border-box;display:flex;align-items:center;gap:11px;padding:7px 8px 7px 13px;border-radius:14px;background:#17131f;color:#fff;border:1.5px solid var(--accent,#f5b72a);box-shadow:0 8px 26px #000c;animation:nt378 .2s ease-out;text-align:left}
+#nt378.tp{cursor:pointer}#nt378.bad{border-color:#e8504a}#nt378.good{border-color:#5fd38d}#nt378 i{font-style:normal;font-size:24px;line-height:1;flex:none}#nt378 img{width:40px;height:40px;border-radius:9px;object-fit:cover;flex:none;margin:0}
+#nt378 .n{flex:1;min-width:0;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;padding-right:5px}#nt378.op .n{-webkit-line-clamp:10}#nt378 .n b{display:block;font-size:14.5px;color:var(--accent,#f5b72a)}#nt378.bad .n b{color:#ff8d86}#nt378.good .n b{color:#7be0a2}
+#nt378 .btn{flex:none;margin:0!important;min-height:38px!important;padding:6px 13px!important;font-size:14px!important;width:auto!important}#nt378 .x{flex:none;background:none;border:0;color:#a9a3b8;font-size:16px;min-width:34px;min-height:38px;cursor:pointer;padding:0}
+@keyframes nt378{from{opacity:0;transform:translate(-50%,-22px)}}body.mg297 #nt378{display:none}@media(prefers-reduced-motion:reduce){#nt378{animation:none}}`;document.head.appendChild(cs);
+window.L378={push,drop,Q,cur:()=>cur,busy};
+f(()=>DEV355.push(['Messages: 6 at once',()=>{$('modal').hidden=true;phoneMsg('Mom','You eat today? I got a plate in the fridge.');phoneMsg('Unc','Come see me when you get a minute.');f(()=>L301.bar({t:'📸 LackNsee posted',x:'Locked in at the studio.',b:'Pull up',fn(){}}));f(()=>l301tip(0,'Tap the map to move around.'));S.pt368=S.pts||0;S.pts=(S.pts||0)+1;render();toast('Sold 3 for $90',true)}]));
+})();
+</script>

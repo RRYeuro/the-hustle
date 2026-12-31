@@ -15,7 +15,7 @@ const $=id=>document.getElementById(id),f=(a,b)=>{try{return a()}catch(e){return
 const E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const quick=()=>!(S&&S.qt278==='off'),open=()=>!$('modal').hidden,en=()=>S.en==null?f(()=>enMax(),60):S.en,jail=()=>!!(S.pr||S.inJail);
 /* ---------- slide-in results ---------- */
-function note(o){let w=$('q278');if(!w){w=document.createElement('div');w.id='q278';w.setAttribute('role','status');document.body.appendChild(w)}
+function note(o){if(window.L378)return L378.push({t:o.h,x:o.t,img:o.img,bad:o.bad,b:o.btn,fn:o.go,now:1});let w=$('q278');if(!w){w=document.createElement('div');w.id='q278';w.setAttribute('role','status');document.body.appendChild(w)}
  while(w.children.length>2)w.firstChild.remove();const d=document.createElement('div');d.className='q278'+(o.bad?' bad':'');d.innerHTML=(o.img?`<img src="${E(o.img)}" alt="">`:'')+`<div class="x">${o.h?`<b>${E(o.h)}</b>`:''}${E(o.t||'')}</div>`;
  const bye=()=>{if(d._b)return;d._b=1;d.classList.add('out');setTimeout(()=>d.remove(),220)};
  if(o.btn){const b=document.createElement('button');b.className='btn go';b.textContent=o.btn;b.onclick=e=>{e.stopPropagation();bye();o.go()};d.appendChild(b)}
@@ -80,7 +80,7 @@ window.addEventListener('click',e=>{if(!e.isTrusted&&!window._t278)return;if(f((
 function route(who,txt){who=String(who||'').trim();if(jail()||f(()=>mgOn,false))return;if(open())return;
  if(/^shilla$/i.test(who)&&window.L276){const go=()=>L276.shop();return S.at===3?go():l58Go(3,go)}
  const n=who.toLowerCase();window._rph='messages';window._mcomp=false;const T=f(()=>[...new Set((S.inbox||[]).map(m=>m.f))],[]);window._mth=T.find(x=>String(x).toLowerCase()===n)||null;tab='phone';render()}
-document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('#sms');if(!s)return;const w=(s.querySelector('.f')||{}).textContent||'';s.classList.remove('on');route(w.replace(/^MESSAGES · /,''),(s.querySelector('.t')||{}).textContent)});
+window.L278r=route;document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('#sms');if(!s)return;const w=(s.querySelector('.f')||{}).textContent||'';s.classList.remove('on');route(w.replace(/^MESSAGES · /,''),(s.querySelector('.t')||{}).textContent)});
 /* ---------- drone drops: you pick what flies in ---------- */
 const PK=[['drugs','Product',1500,'Two to four packs each of three things to sell inside.'],['kit','Survival kit',1200,'A shank, 15 cigarettes and food. Good for trades and trouble.'],['strap','A strap',5000,'One small pistol. Show it once and a fight is over. If guards find it you catch 10 more days.']];
 const inAir=()=>f(()=>S.pr.inc.some(d=>d.k==='drone'),false),who=()=>f(()=>crewOk()[0].name,'')||f(()=>S.gf&&S.gf.rel>=60&&S.gf.name,'')||'A runner you paid';
