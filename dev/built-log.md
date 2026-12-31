@@ -775,3 +775,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237zq (silent): Fix place pop-ups that could miss their picture [silent]
 - v237zr (silent): Your name on the block: ask to sell, learn prices, plugs hear everything, shops go on a block, college team, who you are, life picture [silent]
 - v237zs (silent): Put back what the zp update knocked out, gang lines and block scenes, shop and draft scenes [silent]
+- v237zt (silent): Fix a text event when the person already left, notes [silent]

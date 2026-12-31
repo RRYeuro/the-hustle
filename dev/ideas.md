@@ -378,3 +378,9 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - GLUE (18:28, he said his ideas feel like they do not mix, and wants reputation in it): build all of it on ONE thing, your name on each block. Use what is already there (block card "The Bottom: Don't know you yet", "The block remembers you"), no second meter. Your name on a block decides: what the foot soldier says, if you can sell, the real prices people tell you, how your shop does, if your runner gets robbed, how plugs treat you. What you do raises or drops it. Lifestyle = what they know you for.
 - Plugs too (18:31): your name on the block works on the plug who lives there. They hear what you did (robbed, snitch talk, jokes, favors, short money) and it changes price, front, who pulls up, if they vouch for you to the next plug. Plugs talk to each other. Keep trust per plug, block name moves it, no second meter.
 - BUILD ALL said 18:34. Plus: end of life stats card (fav plug, what you sold most, short juicy numbers), share to Discord. Card says out loud the code helps balance the game. No webhook in the game.
+
+## BUILT Dec 30 2026 night (live zp to zt, silent, not bumped)
+- Name on the block (374), shops on blocks (375), send who you want + college team + who you are (376), life picture (377), T chart moves (372), 9 block places art, gang lines.
+- Garage was already at Unc. It just also showed at the real estate office, now it does not.
+- LESSON: never restore tools/skin files from a backup folder. index.html is the truth. zp lost newer work that way, zs put it back.
+- Life codes start with HS1. Fields are in the comment above code() in skin377.
