@@ -783,3 +783,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v237zy (silent): Taps fixed: popups kept their buttons, grey buttons say why, stuff moved card [silent]
 - v238 RUN THE CITY (bump, ping): everything from v237a to v237zy. What's new in skin303 updated.
 - v238a (silent): Bond your runners out from their page, popup takes you right there [silent]
+- v238b (silent): Put back things the cleanups hid: hits, bodyguard, stolen goods, Last Big Deal, Ball out, friend set ups. New missing stuff check in dev/check

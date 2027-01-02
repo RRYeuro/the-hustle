@@ -1,0 +1,26 @@
+Make ONE image: a 3 by 3 grid of 9 equal square pictures with thin black borders between them. Use the attached picture for the art style only. Do not edit it and do not copy anybody from it.
+
+Style: hood anime comic, bold black outlines, warm colors, the same style as my game characters. Not realistic, not 3D.
+
+All 9 pictures are the SAME family house in a working class neighborhood. First person view: I am standing in the room at eye height looking in, like I just walked through the door. Same wall color, same wood floor and same wood trim in every room so it feels like one house. It is lived in and clean, not rich.
+
+Every picture is an EMPTY ROOM. No people, no faces, no hands. Show the whole room, wide, straight on. Keep every object I name big, easy to see and not covering each other, because the player taps on them.
+
+No words, letters, numbers, logos or brand names anywhere. Picture frames on the walls are blank or show plants.
+
+Row 1
+1. The front hallway just inside the door: an open doorway on the left to a kitchen, an open doorway on the right to a living room, a closed bedroom door at the end, a second door half open with stairs going down.
+2. The living room: a couch facing a TV, a coffee table, a window with curtains, an old recliner.
+3. The kitchen: a fridge on the left, a stove in the middle, a sink under a window, a small table with two chairs, a back door on the right.
+
+Row 2
+4. A young man's small bedroom at night: a bed on the right, a dresser on the left, a closet with the door open, a small desk with a lamp, a window in the middle.
+5. The same bedroom, looking back at the door: the door is cracked open and bright hallway light is coming in across the dark floor.
+6. The bathroom: a toilet, a sink with a mirror, a shower curtain, a small window.
+
+Row 3
+7. The top of the basement stairs looking down into the dark, one bare light bulb at the bottom.
+8. The basement: a washer and dryer on the left, a long empty work table in the middle under a hanging light, shelves with boxes on the right, a small high window.
+9. The backyard at night seen from the back door: a chain link fence with a gate, a trash can, a shed, a street light far off.
+
+Before you finish, check: 9 pictures, equal size, same house, no people, no words.

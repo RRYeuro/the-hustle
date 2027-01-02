@@ -391,3 +391,8 @@ ART IN (v235y), was: 8 faces (Mom, Granddad, Big sister, Dad for made up charact
 - Casino is a pin on Westgate. Trips by car moved to the airport page. Gambling, Mini games and Out of town tiles are gone from the map page (hoops and dice were already at the park and rec).
 - Money over a million is short ($1.23M). "Own it" in Ball out: mansion, block, studio building, team, island, mayor, each with a good and a bad side (320).
 - T chart is empty now.
+
+## LATER, input only (Jan 1 2027, he asked what about big luxury, NOT a build)
+- Luxury homes in first person, 2 looks: penthouse and mansion. Plays different from the family house: showing off and being watched. Cars out front, closet with your fits and ice, safe room behind a wall, cameras, pool people pull up to. Flip side: staff talk, crew casing the gate, detectives outside. The house shows your life (chain in the closet, race car out front, her side empty if she leaves).
+- Family house art came back Jan 1: /home/claude/art-family-house.png, 3x3: hall, living, kitchen / bedroom, bedroom door cracked, bathroom / basement stairs, basement, backyard.
+- RULE for walk-in places (Jan 1, his worry: "mfers be like wth is going on"): any door you go through = first person room, every time; outside and phone stay as they are. Build family house first, dev menu only, then the other insides, all go live together.

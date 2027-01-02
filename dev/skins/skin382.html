@@ -1,0 +1,18 @@
+<script id="skin382js">
+/* skin382: things the cleanups hid by accident, put back where they belong. Found by dev/check/missing.py.
+   Hits are on the gang page (skin305). Stolen goods on you: Your bag. Last Big Deal: Licks and heists. A hit on you and the bodyguard: Circle. */
+(function(){if(window._sk382)return;window._sk382=1;
+const f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){console.error('sk382',e);return d}},T=h=>{const t=document.createElement('template');t.innerHTML=h;return t.content};
+const licks=()=>T(f(()=>paneLicks(),''));
+const loot=()=>[...new Set([...licks().querySelectorAll('[data-l27]')].map(b=>b.closest('.row')))].filter(Boolean);
+f(()=>{const _b=paneBag;paneBag=function(){const h=_b.apply(this,arguments);if(!(S.loot||[]).length&&!(S.lootH||[]).length)return h;const r=loot();return r.length?h+'<div class="sec">Stolen goods</div>'+r.map(x=>x.outerHTML).join(''):h}});
+f(()=>{const _r=paneRob;paneRob=function(){const h=_r.apply(this,arguments);return S.robOn&&!S.lbd&&(S.lvl||1)>=10&&(S.age||18)>=18?h+f(()=>lbdHTML(),''):h}});
+f(()=>{const _c=paneBeef;paneBeef=function(){const h=_c.apply(this,arguments),x=f(()=>hitHTML(),'');if(!x)return h;const r=T(x).querySelector('.row');r.style.cssText='border:1px solid var(--blood);flex-wrap:wrap';return r.outerHTML+h}});
+f(()=>{const _s=paneStr;paneStr=function(){return _s.apply(this,arguments).replace(/<div class="s[^"]*"[^>]*>Tap a place to go in\. The farther[^<]*<\/div>/,'')}});
+/* a contact's page opens the real page for a runner or a soldier, and a friend's own move (set somebody up, meet a plug) is there */
+f(()=>{const _r=render;render=function(){const r=_r.apply(this,arguments);f(()=>{const n=window._ct55,c=tab==='phone'&&window._rph==='contacts'&&n&&document.querySelector('#pane .ct55c');if(!c||c.querySelector('.m382'))return;let h='';const a=(S.friends||[]).findIndex(x=>x.name===n),w=(S.workers||[]).findIndex(x=>x.name===n),m=f(()=>crewList().findIndex(x=>x.name===n),-1);
+ if(a>=0)h=f(()=>roleBtn(S.friends[a],a),'')||'';else if(w>=0)h=`<button type="button" class="btn go" data-r371="open:${w}">Money, product, moves</button>`;else if(m>=0)h=`<button type="button" class="btn go" data-h307="open:${m}">Jobs, pay, skills</button>`;
+ if(h){const d=document.createElement('div');d.className='m382';d.style.cssText='margin-top:10px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap';d.innerHTML=h;c.appendChild(d)}});return r}});
+f(()=>DEV355.push(['Hit on me',()=>{X8().hit={by:S.crews[0].id,due:S.day+3,str:12};X8().bg=0;$('modal').hidden=true;tab='beef';render()}],['Stolen goods on me',()=>{S.loot=[{k:'phone',v:200,w:'p',d:S.day},{k:'tv',v:300,w:'c',d:S.day}];$('modal').hidden=true;tab='bag';render()}]));
+})();
+</script>
