@@ -3,40 +3,43 @@
    Dev menu only until the pictures are in and he says go. Every button the old trap page had lives in a room here. L385.open(block)
    Pictures: put 'art/h385_<room>.webp' in and add the room to HAVE. Rooms without one draw as plain boxes. */
 (function(){if(window._sk385||!window.L383)return;window._sk385=1;
-const f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){return d}},L=L383,HAVE=[];let bi=0;
+const f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){return d}},L=L383,HAVE='hall front kit bag stash count grow porch up'.split(' ');let bi=0;
 const T=()=>(S.traps||{})[bi]||{},W=()=>S.workers||[],wi=()=>W().findIndex(w=>w.id===T().w),w=()=>W()[wi()],h2=()=>S.h250||{},grow=()=>h2().grow||[],gear=()=>h2().gear||{},held=()=>W().reduce((a,x)=>a+(x.held||0),0),he=x=>f(()=>wHer(x),0)?'She':'He',FC=[3000,8000,20000],kid=()=>S.age&&S.age<16,SZ=['Small','Medium','Big'];
+const DY=()=>f(()=>{const t=l82abs()%1440;return t>=420&&t<1170},true);
 const heat=()=>(S.heat||0)>=75?'Burning':(S.heat||0)>=50?'Hot':(S.heat||0)>=25?'Warm':'Cold';
+const hole=()=>S.fl385=S.fl385||{c:0,cl:0},hcap=()=>2000+(f(()=>skv('smarts'),3)||3)*500+(S.char==='shade'?1500:0)+(f(()=>hasT('locked'),0)?1000:0);
 const ripe=()=>grow().filter(p=>p.st===4).length,thirst=()=>grow().filter(p=>p.st>=1&&p.st<4&&!p.w).length;
-const R=(k,o)=>['tr_'+k,Object.assign({h:'trap',sub:()=>BLOCKS[bi],art:()=>HAVE.includes(k)?`art/h385_${k}.webp`:''},o)];
+const R=(k,o)=>['tr_'+k,Object.assign({h:'trap',sub:()=>BLOCKS[bi],art:()=>HAVE.includes(k)?`art/h385_${k}${/^(hall|front|kit|porch)$/.test(k)&&DY()?'_d':''}.webp`:''},o)];
 const rooms=Object.fromEntries([
 R('hall',{n:'Trap house',s:()=>[
- ['t_steel','Front door',()=>{const u=T().up||0;return u>=3?'Steel, three locks and a bar across it. That is as strong as it gets.':`Level ${u} of 3. Make it stronger so police have a harder time getting in.`},'2,12 27,22 27,82 2,96'],
- ['go:tr_up','Upstairs','The bagging room, the stash and the count room.','36,20 64,20 64,74 36,74'],
- ['go:tr_front','Front room','Where your runner sells from.','73,22 97,10 97,96 73,80']]}),
+ ['t_steel','Front door',()=>{const u=T().up||0;return u>=3?'Steel, three locks and a bar across it. That is as strong as it gets.':`Level ${u} of 3. Make it stronger so police have a harder time getting in.`},'5.5,11.5 22.5,25 22.5,80.5 7.5,94 5.5,95'],
+ ['go:tr_up','Upstairs','The bagging room, the stash and the count room.','28.5,21.5 53,21.5 53,76.5 26,76.5 26,58 24.5,57 35.5,31 35.5,21.5'],
+ ['go:tr_front','Front room','Where your runner sells from.','78.5,25.5 95.5,11.5 95.5,95.5 83,80.5 78.5,80.5']]}),
 R('front',{n:'Front room',b:'tr_hall',x:['tr_kit'],s:()=>[
- ['t_crew','Couch',()=>w()?'Pick who works this house, add helpers, and change how it sells.':'Nobody is working here, so nothing is selling. Put somebody on.','2,54 32,50 42,60 42,74 22,88 2,86'],
- ['t_look','Window',()=>'Look out the gap. You are '+heat().toLowerCase()+' right now.','42,24 62,24 62,54 42,54'],
- ['t_cams','Cameras','See every house you got and what each one needs.','68,40 96,36 96,72 68,70']],
+ ['t_crew','Couch',()=>w()?'Pick who works this house, add helpers, and change how it sells.':'Nobody is working here, so nothing is selling. Put somebody on.','0,56 16,54.5 22,57 23,61.5 34,62 34.5,67 34,76.5 17,92 16,94 12,94 0,92'],
+ ['t_look','Window',()=>'Look out the gap. You are '+heat().toLowerCase()+' right now.','38.5,27.5 62,27.5 63,58 62,60.5 38.5,60.5 37.5,32'],
+ ['t_cams','Cameras','See every house you got and what each one needs.','70,67 72,66 72,52 82,50.5 79,44 84,49 88,43.5 85.5,50.5 94,52.5 96,54 95.5,67 97.5,69 97,80.5 90,82 70,77']],
  ppl:()=>{const x=w();return[x&&!(x.jail&&!x.jail.out)&&['t_run',x.name,x.held?`Got ${money(x.held)} for you.`:f(()=>L371.has(x),'')?`Selling. Has ${L371.has(x)}.`:`${he(x)} got nothing to sell. Give ${f(()=>wHer(x),0)?'her':'him'} something.`,null,[56,66],f(()=>(/src="([^"]+)"/.exec(faceImg(x.name,'c',90))||[])[1],'')]]}}),
 R('kit',{n:'Kitchen',b:'tr_front',x:['tr_grow'],s:()=>[
- ['t_stove','Stove',()=>h2().cookD===S.day?'You cooked today. Let it cool off.':'Cook something up. One batch a day.','3,46 30,44 30,82 3,90'],
- ['t_gear','Counter',()=>gear().press&&gear().glass?'You got everything you need to cook all of it.':'Buy a pill press or lab glass so you can cook more kinds.','34,48 68,48 68,76 34,76'],
- ['go:tr_porch','Back door','Out the back.','78,20 97,14 97,90 78,78']]}),
+ ['t_stove','Stove',()=>h2().cookD===S.day?'You cooked today. Let it cool off.':'Cook something up. One batch a day.','0,53 11,53.5 14,54 18,52 23,54.5 27,61 27.5,65.5 27,86 15,99.5 13,99.5 13,73 0,67.5'],
+ ['t_gear','Counter',()=>gear().press&&gear().glass?'You got everything you need to cook all of it.':'Buy a pill press or lab glass so you can cook more kinds.','24,54 34,53 34,50 43,50 44,56 52,56 53,51 56,51 57,56 69,52.5 72,59 71,79.5 35,79.5 28,84 28,62'],
+ ['go:tr_porch','Back door','Out the back.','73,27 97.5,27 97.5,75 73.5,75']]}),
 R('bag',{n:'Bagging room',b:'tr_up',s:()=>[
- ['bag:trap','Table','Bag up what is on you so it sells faster. Nobody walks in on you here.','30,54 70,54 78,70 72,90 28,90 22,70'],
- ['t_reup','Shelves',()=>'Split what you got between all your runners.'+(f(()=>S.op68.on)?' They do it every morning.':''),'78,24 99,16 99,92 78,78']]}),
+ ['bag:trap','Table','Bag up what is on you so it sells faster. Nobody walks in on you here.','32,59.5 73,59.5 79.5,65.5 79.5,68 77.5,69 77.5,88.5 75,88.5 74,69.5 30.5,69.5 30.5,88.5 28,88.5 27,69 26,68 26,65.5'],
+ ['t_reup','Shelves',()=>'Split what you got between all your runners.'+(f(()=>S.op68.on)?' They do it every morning.':''),'82,33 85,27 93,26 94,21 97,21 98,26 100,26.5 100,46 82,44']]}),
 R('stash',{n:'Stash room',b:'tr_up',s:()=>[
- ['t_safe','Safe',()=>f(()=>shSt().own)?`Your stash house keeps cash and product safe if you get busted. ${money(shSt().cash||0)} put up.`:'Put product and cash up so a bust can\'t take it.','2,40 32,38 32,86 2,92'],
- ['t_give','Shelves',()=>{const x=w();return x?`What ${x.name} got to sell: ${f(()=>L371.has(x),'')||'nothing'}.`:'Empty. Nobody works here yet.'},'68,26 98,18 98,92 68,78']]}),
+ ['t_safe','Safe',()=>f(()=>shSt().own)?`Your stash house keeps cash and product safe if you get busted. ${money(shSt().cash||0)} put up.`:'Put product and cash up so a bust can\'t take it.','4.5,43.5 19,42.5 32.5,44.5 32,74 19,81 4.5,79'],
+ ['t_hole','Hole in the floor',()=>{const n=hole().c||0;return n?`${money(n)} down there. Police never find it.`:'Hide a little cash down there. Free, and police never find it.'},'26,87 47,75.5 56.5,76.5 57,79 72,79 72.5,85.5 72,88.5 57,88.5 55,84 51,83.5 33,89.5 29,89'],
+ ['t_give','Shelves',()=>{const x=w();return x?`What ${x.name} got to sell: ${f(()=>L371.has(x),'')||'nothing'}.`:'Empty. Nobody works here yet.'},'71,33 74,24 83,22 93,20.5 99,22 100,25 100,87 93,89 89.5,89.5 71,73']]}),
 R('count',{n:'Count room',b:'tr_up',s:()=>[
- ['t_money','Money counter',()=>held()?`${money(held())} waiting on you from your runners.`:'Nothing to pick up yet.','3,46 30,46 30,84 3,88'],
- ['t_guns','Gun cabinet',()=>{const n=Object.keys(S.guns||{}).length;return n?`${n} in here. Look at what you got.`:'Empty. You buy guns at the black market.'},'72,16 97,12 97,92 72,82']]}),
+ ['t_money','Money counter',()=>held()?`${money(held())} waiting on you from your runners.`:'Nothing to pick up yet.','1,65 5,61 6,55 8,52 14,51 20,53 22,59 26,61 26,64 25,77 23,77 17,84.5 14.5,84.5 3,84.5 1,68'],
+ ['t_guns','Gun cabinet',()=>{const n=Object.keys(S.guns||{}).length;return n?`${n} in here. Look at what you got.`:'Empty. You buy guns at the black market.'},'74,34 90,29 98.5,29.5 98.5,84.5 90,85 74,76']]}),
 R('grow',{n:'Basement',b:'tr_kit',s:()=>[
- ['t_grow','Plants',()=>!grow().length?'Add a pot and grow your own.':ripe()?`${ripe()} ready to cut down.`:thirst()?`${thirst()} need water.`:`${grow().length} growing. Nothing to do right now.`,'20,44 78,44 84,86 14,86'],
- ['t_water','Water',()=>thirst()?`Water all ${thirst()} that need it.`:'Nothing needs water right now.','82,50 98,48 98,88 82,84']]}),
-R('porch',{n:'Back porch',b:'tr_kit',s:()=>[['leave','Back gate','Leave out the alley.','38,40 62,40 62,76 38,76']]}),
+ ['t_grow','Plants',()=>!grow().length?'Add a pot and grow your own.':ripe()?`${ripe()} ready to cut down.`:thirst()?`${thirst()} need water.`:`${grow().length} growing. Nothing to do right now.`,'20,44 79,44 80,92 22,92'],
+ ['t_water','Water',()=>thirst()?`Water all ${thirst()} that need it.`:'Nothing needs water right now.','83,60 88,58.5 100,56 100,97 90,97.5 84,93 83,76']]}),
+R('porch',{n:'Back porch',b:'tr_kit',s:()=>[['leave','Back gate','Leave out the alley.','41.5,45 58.5,45 69,48 69,64 62,66 64,82 39,82 44,64']]}),
 R('up',{n:'Upstairs',b:'tr_hall',bn:'‹ Downstairs',s:()=>[
- ['go:tr_bag','Bagging room','Weigh it and bag it.','4,18 26,26 26,80 4,94'],['go:tr_stash','Stash room','Product and cash you put up.','39,26 61,26 61,70 39,70'],['go:tr_count','Count room','Your money and your guns.','74,26 96,18 96,94 74,80']]})]);
+ ['go:tr_bag','Bagging room','Weigh it and bag it.','10,11 24.5,24 24.5,79.5 20.5,80 12.5,90 10,91'],['go:tr_stash','Stash room','Product and cash you put up.','41,33 59.5,33 59.5,67.5 41,67.5'],['go:tr_count','Count room','Your money and your guns.','74,24 88.5,11 89,92 86,91 78,79.5 74,79.5']]})]);
 const acts={
  t_steel(){const u=T().up||0;if(u>=3)return L.note('It don\'t get stronger than this');L.list('Front door',`Level ${u} of 3. Paid with clean money`,[['data-h383="t_up"',`🔒 Make it stronger · ${money(FC[u])}`,'Police have a harder time hitting this house',cleanCash()<FC[u]]])},
  t_up(){L.press({a:'tup',i:bi})},
@@ -52,6 +55,7 @@ const acts={
  t_safe(){const H=shSt(),P=(d,t,s,off)=>[`data-h383="t_sz:${d}"`,t,s,off];if(!H.own)return L.list('The safe','Nothing in here yet',[P('szbuy',`🔒 Set up your stash · ${money(SHCOST)}`,'Product and cash you put up stay yours if you get busted. Small chance it gets raided when you are hot',S.cash<SHCOST)]);
   const G=GOODS.filter(g=>(H.inv[g.id]||0)>0||(S.inv[g.id]||0)>=g.step),u=H.up||0,C=[['Bars and a steel door',5000],['Cameras and a lookout',12000],['Hidden room',25000]][u];
   L.list('The safe',`${money(H.cash||0)} put up`,[P('szcash:in','💵 Put up $1,000','',S.cash<1000),P('szcash:inall','💰 Put up all your cash',money(Math.floor(S.cash)),S.cash<1),P('szcash:out','Take your cash out',money(H.cash||0),!(H.cash>=1))].concat(G.flatMap(g=>{const n=H.inv[g.id]||0,m=S.inv[g.id]||0;return[m>0&&P('szg:in:'+g.id,`📦 Put up ${amt(m,g)} of ${g.name}`,n?`${amt(n,g)} in here already`:''),n>0&&P('szg:out:'+g.id,`Take out ${amt(n,g)} of ${g.name}`,'')]}),[C&&P('szup',`🛠️ ${C[0]} · ${money(C[1])}`,'Cuts the chance your stash gets raided',S.cash<C[1])]))},
+ t_hole(){const H=hole(),r=Math.max(0,Math.floor(hcap()-H.c)),n=Math.min(r,Math.floor(S.cash));L.list('Hole in the floor',`${money(H.c)} in here. Holds ${money(hcap())}${S.char==='shade'?'. Shade knows how to hide things':''}`,[['data-h383="t_hi:in"',n>0?`💵 Hide ${money(n)}`:'💵 Hide cash',r<1?'It is full. More Street Smarts holds more':'',n<1],['data-h383="t_hi:out"',`Take it all out`,money(H.c),!(H.c>=1)]])},
  t_give(){const i=wi();if(i<0)return ACTS.t_crew();L.press({r371:'give:'+i})},
  t_money(){const h=held();if(!h)return L.note('Your runners got no money for you yet');L.list('The money counter',`${money(h)} from your runners`,[['data-h383="t_col"',`💵 Take the ${money(h)}`,''],['data-h383="t_count"','🔢 Count it yourself','Get it right and you come out 3% ahead']])},
  t_col(){L.press({a:'wcollectall'})},t_count(){L.press({a:'wcount'})},
@@ -62,9 +66,12 @@ const acts={
  t_water(){const A=grow().map((p,i)=>p.st>=1&&p.st<4&&!p.w?i:-1).filter(i=>i>=0);if(!A.length)return L.note('Nothing needs water right now');A.forEach(i=>L.press({h250:'water',i}));L.note(`Watered ${A.length}`)}};
 const ACTS=acts;
 /* presses that carry a value: t_cook:phones, t_buy:press, t_pl:water:2 */
-const V={t_sz:(v,k,g)=>L.press(Object.assign({a:v},k?{k}:{},g?{g}:{})),t_cook:v=>L.press({h250:'cook',k:v}),t_buy:v=>L.press({h250:'gear',k:v}),t_pl:(v,i)=>v&&L.press({h250:v,i}),t_add:(v,i)=>L.press({h250:'add',k:v,i}),t_cam:v=>{const i=+v;if(i===bi)return L.note('That is the house you are in');const x=W().findIndex(z=>z.id===S.traps[i].w);x>=0?L371.sheet(x):L.note(`Nobody is working ${BLOCKS[i]}. Go over there and put somebody on`)}};
+const V={t_hi:v=>{const H=hole();if(v==='in'){const x=holdIn(H,'c','cl',Math.min(hcap()-H.c,Math.floor(S.cash)));f(()=>save());L.note(`Hid ${money(x)}`)}else{const x=H.c;holdOut(H,'c','cl',x);f(()=>save());L.note(`Took out ${money(x)}`)}},t_sz:(v,k,g)=>L.press(Object.assign({a:v},k?{k}:{},g?{g}:{})),t_cook:v=>L.press({h250:'cook',k:v}),t_buy:v=>L.press({h250:'gear',k:v}),t_pl:(v,i)=>v&&L.press({h250:v,i}),t_add:(v,i)=>L.press({h250:'add',k:v,i}),t_cam:v=>{const i=+v;if(i===bi)return L.note('That is the house you are in');const x=W().findIndex(z=>z.id===S.traps[i].w);x>=0?L371.sheet(x):L.note(`Nobody is working ${BLOCKS[i]}. Go over there and put somebody on`)}};
 Object.keys(V).forEach(k=>acts[k]=(v,i,g)=>V[k](v,i,g));
-L.add(rooms,acts,{tr_bag:()=>f(()=>{const n=L.bags();return[n>=20?['bag3',50,64,20]:n>=6?['bag2',50,63.4,15]:n>0?['bag1',50,62.7,8.5]:0]},[]),tr_count:()=>{const h=held();return[h>=20000?['cash3',50,64,15]:h>=3000?['cash2',50,63.6,12]:h>0?['cash1',50,63,9]:0]},tr_kit:()=>[h2().cookD===S.day&&['pot',14,50,9]]});
+L.add(rooms,acts,{tr_bag:()=>f(()=>{const n=L.bags();return[n>=20?['bag3',50,64,20]:n>=6?['bag2',50,63.4,15]:n>0?['bag1',50,62.7,8.5]:0]},[]),tr_count:()=>{const h=held();return[h>=20000?['cash3',50,64,15]:h>=3000?['cash2',50,63.6,12]:h>0?['cash1',50,63,9]:0]},tr_stash:()=>{const c=hole().c||0;return[c>=1500?['cash2',64.5,86.5,8]:c>0?['cash1',64.5,86,6.5]:0]},
+ /* your own pots, right where you put them. Little ones first, then they fill out */
+ tr_grow:()=>{const P=[[27,85],[68,85],[42,80],[55,80],[33,74],[63,74]];return grow().slice(0,6).map((p,i)=>{const k=[1,1,.82,.82,.68,.68][i],b=P[i];return p.st<=0?['/h385_p0',b[0],b[1],13.5*k,1,'t_grow']:p.st===1?['/h385_p1',b[0],b[1],13.5*k,1,'t_grow']:['/h385_p3',b[0],b[1],(p.st===2?13.5:p.st===3?17:21)*k,1,'t_grow']}).sort((a,b)=>a[2]-b[2])},
+ tr_kit:()=>[h2().cookD===S.day&&['pot',14,50,9]]});
 function open(i){if(!S||kid()||!(S.traps||{})[i])return;bi=+i;L383.open('tr_hall')}
 const dev=(r,g)=>()=>{document.getElementById('modal').hidden=true;S.age=Math.max(S.age||0,18);if((S.lvl||1)<8){S.lvl=8;f(()=>addXP(1))}S.traps=S.traps||{};bi=S.at;S.owner[bi]='me';if(!S.traps[bi])S.traps[bi]={up:0};if(!W().length)f(()=>L371.add({name:'Marcus',trait:'hustler',close:70}));const x=W()[0];if(x&&!w())T().w=x.id;if(g){x.held=4200;x.stash={loud:56};x.sq={loud:80};S.inv.loud=Math.max(S.inv.loud||0,112);S.q.loud=80;S.cash=Math.max(S.cash,60000);S.clean=Math.max(S.clean||0,40000);const H=S.h250=S.h250||{sb:{},grow:[],gear:{},own:{}};H.grow=[{st:2,d:S.day,w:0,a:{}},{st:4,d:S.day,w:0,wt:2,a:{}},{st:0}]}S.en=Math.max(S.en||0,80);L383.open(r)};
 f(()=>DEV355.push(['🏚️ Walk in the trap house',dev('tr_hall',1)],['Trap house: count room',dev('tr_count',1)],['Trap house: basement plants',dev('tr_grow',1)]));

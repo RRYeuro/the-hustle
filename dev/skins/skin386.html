@@ -1,0 +1,93 @@
+<script id="skin386js">
+/* skin386: every other place you can live, in first person. Same rules as skin383. Dev menu only until he says go. L386.open()
+   LAY = which rooms each home has. SP = what you can touch in each picture (outlines in percent). Furniture you buy (skin333 IT) shows up in the room. */
+(function(){if(window._sk386||!window.L383)return;window._sk386=1;
+const f=(a,d)=>{try{const v=a();return v===undefined?d:v}catch(e){return d}},L=L383,has=L.has,D=()=>S.day,cl=(x,a,b)=>Math.max(a,Math.min(b,x)),pk=a=>a[Math.floor(Math.random()*a.length)],now=()=>f(()=>l82abs(),720)%1440,day=()=>now()>=420&&now()<1170,T=k=>f(()=>hasT(k),0);
+const DAY=new Set('tr_liv tr_kit tr_bed low_liv low_kit low_bed couch apt_liv apt_bed con_liv con_bed loft_liv pen_liv pen_bed pen_deck man_hall man_liv man_bed pool'.split(' '));
+const mess=()=>{const q=S.ds386;return q==null?0:D()-q},bedN=()=>['Mattress','Your bed','King size bed'][has('bed')],rel=()=>S.ch386===D();
+const secN=()=>['lock','cam','dog'].filter(k=>has(k)).length+(f(()=>S.hm333.s[S.home],0)?1:0);
+/* name and words for each kind of thing */
+const W={
+ door:['h_door','Front door',()=>`Go outside, or make it harder to get in. ${secN()} of 4 set up.`],win:['look','Window','Peek out. If somebody is watching the place, this is how you know.'],
+ couch:['couch',()=>['Empty spot','Couch','Leather couch'][has('couch')],()=>has('couch')?'Kick back or have somebody over. Takes stress off.':'No couch yet. Buy one so you got somewhere to sit.'],
+ tv:['tv',()=>['Empty corner','TV','Big screen'][has('tv')],()=>has('tv')?'See what the news is saying about your city, or just watch something.':'Nothing here yet. A TV would go good right there.'],
+ fridge:['fridge','Fridge','Grab something quick. Free, once a day.'],stove:['stove','Stove','Cook for yourself to get health back, or cook for somebody to get closer.'],sink:['h_sink','Sink',()=>mess()>=3?'Dishes been sitting there for days. Wash them.':'Wash the dishes. A clean place takes a little stress off.'],
+ drawer:['drawer','Dresser','Your stash. Money, product and guns you don\'t want on you.'],fit:['fit','Closet','Change your clothes.'],sleep:['sleep',bedN,()=>has('bed')?'Sleep to end the day, or take a nap.':'It works. A real bed means you wake up with less stress.'],desk:['desk',()=>has('mic')?'Your mic':'Your setup',()=>has('mic')?'Record a song or get on the laptop.':'Get on the laptop, or buy a mic and record at home.'],
+ flush:['flush','Toilet','Flush what\'s on you if you have to. You don\'t get it back.'],mirror:['mirror','Mirror','See how you holding up.'],shower:['shower','Shower','Takes stress off and gets some of the smell off you.'],
+ csn:['h_csn','Cousin\'s couch','Sleep here tonight, take a nap, or just kick back.'],cst:['tv','TV','See what the news is saying about your city, or just watch something.'],cbag:['drawer','Your bag','Everything you own is in here.'],
+ tub:['h_ch:tub','Hot tub',()=>rel()?'You had your time today.':'Get in. Takes a lot of stress off.'],fire:['h_ch:fire','Fire pit',()=>rel()?'You had your time today.':'Sit down and watch the city.'],bar:['h_host','Bar','Have people over. Everybody gets closer to you.'],hearth:['h_ch:hearth','Fireplace',()=>rel()?'You had your time today.':'Sit by the fire a minute.'],piano:['h_ch:piano','Piano',()=>rel()?'You had your time today.':'Play something.'],
+ ice:['h_ice','Chains and watches','Look at what you got.'],vault:['drawer','Vault','Money, product and guns. Nobody is getting in here.'],cams:['look','Cameras','See if anybody is watching the place.'],swim:['h_ch:swim','Pool',()=>rel()?'You had your time today.':'Go for a swim. Takes a lot of stress off.'],lay:['h_ch:lay','Lounge chairs',()=>rel()?'You had your time today.':'Lay out and do nothing.'],ph:['h_host','Pool house','Throw something. Everybody gets closer to you.']};
+const CO='0,66 9,58 22,60 34,70 34,84 18,96 0,95',TV='68,57 94,57 96,84 68,88',BD='52,76 74,60 98,62 100,86 76,98 54,88',MI='78,34 96,34 96,61 78,61';
+const LIV=[['couch',CO],['tv',TV]],BED=[['sleep',BD]];
+const SP={
+ tr_liv:[['door','23,30.5 43,30.5 43,71 23,71'],['win','52,31 73,31 73.5,55.5 52,55.5'],...LIV],
+ tr_kit:[['fridge','2,40 18,39 28.5,41 29,88 18,95 3,95'],['stove','36,52 51,52 51,59 50,81 33,81 33,59'],['sink','53,55 60,54 62,51 65,51 66,54 71,54 74,60 74,79 51,79 51,60']],
+ tr_bed:[['drawer','2,67.5 14,63 24.5,64.5 24,87 15,95 3,94'],['fit','16,24 28,30 37.5,30 37.5,76 25,75.5 25,64.5 17,63'],['win','54,31 73,31 74,56 53,56'],...BED],
+ low_liv:[['door','20.5,28 43.5,28 43.5,72.5 21,72.5'],['win','52,28 79,28 79.5,60 51.5,60'],...LIV],
+ low_kit:[['fridge','2,36 18,34 28,37 29,88 18,95 2,95'],['stove','35,50 52,50 51,56 50,82 31,82 31,57'],['sink','51,56 67,55 74,50 80,50 83,56 100,57 100,82 51,82']],
+ low_bed:[['drawer','2,66 12,61.5 24,63 23,85 13,93 2,92'],['fit','13.5,22 27,28 36.5,28.5 36.5,77 24,76 24,63 14,62'],['win','53.5,27 75.5,27 76.5,61.5 53,61.5'],...BED],
+ bath:[['flush','14,56 35,55.5 34,71 32,83 28,94 18,94 14,80 16,72'],['mirror','38,22.5 57,22.5 57,47 38,47'],['shower','62,21 84,13 100,6 100,100 62,82']],
+ couch:[['csn','2,62 6,55 30,50 36,54 48,58 49.5,74 47,82 32,90 27,88 26,79 16,78 3,79'],['cst','76,53 83,52 82,46 87,51 92,52 97,57 96,71 98,75 97,86 84,88 74,81 74,67 76,66'],['win','47,23 71.5,23 72,57 46.5,57'],['cbag','1,91 3,82 12,80 18,78 24,82 27,88 26,94 8,97']],
+ apt_liv:[['door','23.5,30.5 32.5,34 32.5,67 24,71.5'],['win','38.5,29.5 79,29.5 79,66 38.5,66'],...LIV],
+ apt_kit:[['fridge','7,36 29.5,36 29.5,76.5 7,79'],['stove','35.5,49 54,49 55.5,60.5 36.5,60.5'],['sink','70,60 78,56 83,47 90,47 92,57 100,60 100,88 86,81 70,75']],
+ apt_bed:[['drawer','0,63 18,58.5 28,59.5 28,76 26,80 9,94 0,90'],['fit','21,26 33,31.5 41.5,31.5 41.5,71 31,70.5 28,69 28,59.5 22,59'],['win','45.5,27 74.5,27 75,60.5 45,60.5'],...BED],
+ con_liv:[['door','24,30.5 32.5,34 32.5,67 24,71'],['win','37.5,25.5 81,25.5 81,66 37.5,66'],...LIV],
+ con_kit:[['fridge','7,35 29.5,35 29.5,76 7,78.5'],['stove','36,48 50,48 56,55 56,59.5 41,59'],['sink','74,57 83,47 89,47 91,56 100,60 100,86 87,80 74,74']],
+ con_bed:[['drawer','0,64 18,60.5 28,61 28,76 27,79.5 9,91 0,87'],['fit','20.5,24.5 39.5,31 39.5,69 28,72.5 28,61 21.5,60'],['win','45.5,26.5 75,26.5 75,59.5 45.5,59.5'],...BED],
+ loft_liv:[['door','0,27 4,28 22.5,34 22.5,74 4,79.5 1,81'],['win','37,23 55,23 55,59 37,59'],...LIV],
+ nbath:[['flush','4.5,61.5 22,60.5 23,74 26,78 25,84 23.5,92 21,97 14,96.5 11,88 9,76 5,74'],['mirror','28,19 50,22.5 50,52 28,51.5'],['shower','61,22 80,16 100,20 100,97 81,88 61,82']],
+ pen_liv:[['door','2.5,29.5 17,36 17,71.5 12,73 2.5,80'],['win','21.5,27.5 78,27.5 78,67.5 21.5,67.5'],...LIV],
+ pen_bed:[['drawer','0,62.5 22,57.5 27.5,59 27.5,72 11,87 10,83 0,83'],['win','30.5,28.5 70.5,28.5 70.5,67.5 30.5,67.5'],...BED],
+ pen_deck:[['tub','0,63 13,60.5 33,62 36.5,65 36,72 28,88 18,88 17,83 12,78 0,77'],['fire','51,73 59,71 64,60 70,70 78,73 78,82 71,88 57,88 51,82'],['bar','80,60 86,57 100,61 100,81 94,80 82,74']],
+ man_liv:[['hearth','38,53 62,53 62,71.5 38,71.5'],['piano','14,60 20,57 30,52 32,60 38,65 37,76 14,75'],['win','64,23 79,23 79,66 64,66'],...LIV],
+ man_bed:[['drawer','3,62 20,59.5 27.5,60.5 27,77 14,86 3,85'],['win','33,30 67,30 67,72 33,72'],...BED],
+ closet:[['fit','28,30 72,30 72,62 65,60 36,60 28,66'],['ice','32,66 37,61 64,61 69,67 69,93 66,95 33,95 31,92']],
+ vault:[['vault','31,30 69,30 70,72 31,72'],['cams','80,68 86,35 100,32 100,97 94,97 94,75 82,74']],
+ pool:[['swim','8,66 43,62 100,75 100,79 65,87'],['lay','0,73 10,69 23,74 42,80 41,89 8,99 0,93'],['ph','58,39 83,25 100,30 100,66 92,65 63,61']]};
+/* where the top of the dresser and the sink are, for the money, the laptop and the dishes */
+const TOP={tr_bed:[13,66],low_bed:[12.5,64.8],apt_bed:[16,62],con_bed:[16,63.4],pen_bed:[16,61],man_bed:[15,62.5]},SK={tr_kit:[62,57.6],low_kit:[77,56.6],apt_kit:[84,57.6],con_kit:[84,57]};
+const NM={liv:'Living room',kit:'Kitchen',bed:'Bedroom',bath:'Bathroom',deck:'Roof',closet:'Closet',vault:'Vault',pool:'Back yard',hall:'Front hall',out:'Your building',couch:'Your cousin\'s place'};
+/* rooms: [which room, picture, goes back to, other rooms you can get to from it] */
+const LAY={
+ trailer:{r:[['liv','tr_liv',0,['kit','bed']],['kit','tr_kit','liv'],['bed','tr_bed','liv',['bath']],['bath','bath','bed']]},
+ low:{s:'out',r:[['out','hallway',0],['liv','low_liv','out',['kit','bed']],['kit','low_kit','liv'],['bed','low_bed','liv',['bath']],['bath','bath','bed']]},
+ couch:{s:'couch',r:[['couch','couch',0,['kit','bath']],['kit','low_kit','couch'],['bath','bath','couch']]},
+ apt:{r:[['liv','apt_liv',0,['kit','bed']],['kit','apt_kit','liv'],['bed','apt_bed','liv',['bath']],['bath','nbath','bed']]},
+ condo:{r:[['liv','con_liv',0,['kit','bed']],['kit','con_kit','liv'],['bed','con_bed','liv',['bath']],['bath','nbath','bed']]},
+ loft:{r:[['liv','loft_liv',0,['kit','bed']],['kit','con_kit','liv'],['bed','con_bed','liv',['bath']],['bath','nbath','bed']]},
+ pent:{r:[['liv','pen_liv',0,['kit','bed','deck']],['kit','con_kit','liv'],['bed','pen_bed','liv',['bath','closet']],['bath','nbath','bed'],['closet','closet','bed'],['deck','pen_deck','liv']]},
+ man:{s:'hall',r:[['hall','man_hall',0,['vault','pool']],['liv','man_liv','hall'],['kit','con_kit','hall'],['bed','man_bed','hall',['bath','closet']],['bath','nbath','bed'],['closet','closet','bed'],['vault','vault','hall'],['pool','pool','hall']]}};
+const HO={trailer:'trailer',sec8:'low',low:'low',duplex:'low',couch:'couch',apt:'apt',townhouse:'apt',gfplace:'apt',house:'apt',condo:'condo',loft:'loft',penthouse:'pent',mansion:'man',compound:'man'};
+const lay=()=>{const h=S.home;if(HO[h])return HO[h];const n=f(()=>HOMES[h].name,'')||'';return /mansion|estate|compound/i.test(n)?'man':/penthouse/i.test(n)?'pent':/condo/i.test(n)?'condo':/loft/i.test(n)?'loft':/trailer/i.test(n)?'trailer':'apt'};
+const AR=a=>a==='nbath'?'nbath':a,v=x=>typeof x==='function'?x():x,mk=(k,o)=>{const w=W[k];return[w[0],v(w[1]),w[2],o,0,0,k==='couch'&&!has('couch')||k==='tv'&&!has('tv')||k==='desk'&&!has('mic')?1:0]};
+const gf=()=>S.home==='gfplace'&&S.gf&&(now()>=1020||now()<540);
+const setup=()=>S.rapOn||has('mic')||(S.scam&&S.scam.laptop);
+const R={},P={};
+Object.keys(LAY).forEach(l=>{LAY[l].r.forEach(([r,a,b,x])=>{const K=q=>`h_${l}_${q}`,key=K(r);
+ R[key]={h:'home',own:l!=='couch',n:NM[r],b:b?K(b):undefined,x:(x||[]).map(K),sub:()=>f(()=>HOMES[S.home].name,'')+(r==='liv'&&gf()?` · ${S.gf.name} is home`:''),art:()=>`art/h386_${AR(a)}${DAY.has(a)&&day()?'_d':''}.webp`,
+  s:()=>{if(r==='out')return[['go:'+K('liv'),'Your door','Home.','38.5,27 61.5,27 61.5,73 38.5,73'],['leave','Elevator','Go back outside. When it works.','8,13 25,24 25,79.5 8,94'],['leave','Stairs','Go back outside.','71,54 100,33 100,100 90,95 74,84 67,70']];
+   if(r==='hall')return[['go:'+K('bed'),'Upstairs','Your bedroom, bathroom and closet.','28,74 31,72 36,60 42,50 58,50 64,60 69,72 72,74 72,78 50,81 28,78'],['go:'+K('liv'),'Living room','Kick back, play the piano, or have people over.','81,40 84,34 90,30.5 95,34 97,42 97,86 95,85 95,74 82,74'],['go:'+K('kit'),'Kitchen','Cook and wash up.','3,42 5,34 10,31 16,35 18,42 18,74 6,74 5,86 3,86'],mk('door','42,31 58,31 58,43 42,43').map((z,i)=>i===1?'Locks and cameras':z)];
+   const o=SP[a].filter(z=>z[0]!=='piano'||!has('couch')).map(z=>mk(z[0],z[1]));if(r==='bed'&&setup())o.push(mk('desk',MI));return o},
+  ppl:()=>r==='liv'&&gf()?[['h_gf',S.gf.name,`Talk to ${f(()=>isF(),false)?'him':'her'}.`,null,[50,74],f(()=>L327.face(S.gf.name),'')||f(()=>(/src="([^"]+)"/.exec(faceImg(S.gf.name,'c',90))||[])[1],'')]]:[]};
+ if(r==='liv')P[key]=()=>[has('couch')&&['/p386_couch'+has('couch'),17,96,has('couch')===2?36:33,1,'couch'],has('tv')===2?['/p386_tv2',80,87,35,1,'tv']:has('tv')?['/p386_tv1',82,86,25,1,'tv']:0,has('game')&&has('tv')<2&&['game',63,88,9]];
+ if(r==='bed')P[key]=()=>{const t=TOP[a],c=S.cash>=50000?3:S.cash>=5000?2:S.cash>=300?1:0;return[has('rug')&&['/p386_rug',50,94,50],has('rug')&&['/p386_lamp',45,75,7],c&&['cash'+c,t[0]-6,t[1]+.4,[0,7,8.5,10.5][c],c===1?.62:1,'drawer'],S.scam&&S.scam.laptop&&['laptop',t[0]+5.5,t[1],9,1,'drawer'],has('mic')&&['/p386_mic',87,61,17,1,'desk'],['/p386_bed'+has('bed'),has('bed')?76:77,has('bed')?97:93,[42,46,50][has('bed')],1,'sleep']]};
+ if(r==='kit')P[key]=()=>{const t=SK[a],m=mess();return t?[m>=6?['dish3',t[0],t[1],11]:m>=3?['dish2',t[0]-3,t[1]-.2,6]:m>=1?['dish1',t[0]-3,t[1]-.2,5.5,.42]:0]:[]}})});
+const row=(k,t,s,off)=>[k,t,s,off],FRd=()=>(S.friends||[]).length;
+const CH={tub:['You sat in the hot tub with the whole city under you',12],fire:['You sat by the fire and let your phone ring',8],hearth:['You sat by the fire a while',7],piano:['You don\'t really know how to play. Felt good anyway',6],swim:['You did a few laps',12],lay:['You laid out and did nothing. First time all week',8]};
+const acts={
+ h_door(){const st=f(()=>S.hm333.s[S.home],0);L.list('Front door',`${secN()} of 4 set up`,[row('data-h383="leave"','🚶 Go outside',''),L.buy('lock'),L.buy('cam'),L.buy('dog'),st?null:L.buy('steel')])},
+ h_sink(){if(!mess()&&S.ds386!=null)return L.note('Sink is clean already');S.ds386=D();f(()=>l82add(10));addStress(-2);L.note(['Washed up','Stress −2','10 min'])},
+ h_csn(){const h=S.hm333||{};L.list('Cousin\'s couch','',[row('data-h383="adv"','😴 Sleep','Ends the day'),row('data-h383="nap"','💤 Nap',''),row('data-h333="kick"','📺 Kick back',h.kb===D()?'You did that today':'45 min',h.kb===D())])},
+ /* one good rest a day, wherever you take it. Lucky and Locked In get more out of it */
+ h_ch(k){if(rel())return L.note('You had your time today. Back to it');const c=CH[k];if(!c)return;S.ch386=D();const v=c[1]+(S.char==='lucky'?3:0)+(T('locked')?2:0)+(k==='piano'&&S.rapOn?3:0);f(()=>l82add(30));addStress(-v);L.note([k==='piano'&&S.rapOn?'You found a melody in there somewhere':c[0],`Stress −${v}`,'30 min'])},
+ h_host(){const h=S.hm333||{},w=(h.pt||-99)+6>D();L.list('Have people over','',[row('data-h333="over"','👋 Have somebody over',h.ov===D()?'You had company today':'90 min',h.ov===D()||!(S.gf||FRd())),row('data-h333="party"','🎉 Get everybody together',FRd()<2?'You need 2 friends for that':w?'Give it a week':'$150 · 3 hr',w||FRd()<2||S.cash<150)])},
+ h_ice(){f(()=>invModal())},
+ h_gf(){L.press({a:'gft288'})}};
+L.add(R,acts,P);
+function open(){if(!S||S.home==='street')return;if(/^(family|granny)$/.test(S.home))return L.open('hall');const l=lay();if(S.ds386==null)S.ds386=D();S.hm383=1;L.open(`h_${l}_${LAY[l].s||'liv'}`)}
+const dev=(h,g)=>()=>{document.getElementById('modal').hidden=true;S.age=Math.max(S.age||0,21);S.home=h;f(()=>{S.at=homeBlock()});const q=S.hm333=S.hm333||{o:{},s:{}};q.o=Object.assign({},g===2?{bed:2,rug:1,couch:2,tv:2,game:1,mic:2,pots:1}:g===1?{bed:1,rug:1,couch:1,tv:1,pots:1}:{});S.cash=g===2?80000:g===1?9000:400;S.ds386=D()-(g?1:7);S.scam=S.scam||{did:{}};S.scam.laptop=g?1:0;if(g===2)S.rapOn=1;S.en=100;open()};
+f(()=>DEV355.push(['🏚️ Trailer, nothing in it',dev('trailer',0)],['Cheap apartment, a little furniture',dev('low',1)],['Cousin\'s couch',dev('couch',0)],['Nice apartment, empty',dev('apt',0)],['Nice apartment, furnished',dev('apt',1)],['Condo, everything bought',dev('condo',2)],['Loft, everything bought',dev('loft',2)],['🌃 Penthouse, everything bought',dev('penthouse',2)],['🏛️ Mansion, everything bought',dev('mansion',2)]));
+window.LIVE386=()=>f(()=>TUT.push(['Your own place','Walk through it. A new place starts out empty. Buy a bed, a couch and a TV by tapping the spot where it goes, and your furniture comes with you when you move. Better places got more rooms: a roof, a walk in closet, a vault, a pool.']));
+window.L386={open,lay,LAY,SP,R};
+})();
+</script>

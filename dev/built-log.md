@@ -789,3 +789,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v238e (silent): House: no icons, point at a thing to light it up, first time tour, clean day yard. Soldier contact opens the right soldier
 - v238f (silent): break-in full screen, real item pictures, safe inside the house; house props
 - v238g (silent): trap house in first person (dev menu only), nothing pops up over a room
+- v238h (silent): trap house pictures, every home in first person, furniture shows when you buy it (dev menu only)
