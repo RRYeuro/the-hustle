@@ -28,7 +28,7 @@ function draw(r){const n=nite(),rich=/condo|loft|house$|penthouse|mansion|compou
 /* ---------- a room ---------- */
 let IN='';
 const row=(k,t,s,off,c)=>`<button class="o326 ${c||''}" data-h333="${k}" ${off?'disabled':''}><span>${t}</span>${s?`<small>${s}</small>`:''}</button>`;
-function room(r,msg){IN=r;const h=H(),A=[];
+function room(r,msg){IN=r;if(window.L383&&L383.on()&&L383.msg(msg))return;const h=H(),A=[];
  if(r==='kit'){const bg=8+lv('pots')*5+lv('stove')*8+(S.char==='val'?5:0);A.push(row('cook','🍳 Cook something',h.ate===D()?'You ate already today':`$12 · 30 min · Health +${bg}`,h.ate===D()||S.cash<12));const w=who();if(w.length)A.push(row('feed','🍽️ Cook for somebody',h.fd===D()?'You did that today':'$30 · 1 hr',h.fd===D()||S.cash<30))}
  if(r==='liv'){A.push(row('kick','📺 Kick back',h.kb===D()?'You did that today':`45 min · Stress −${6+(lv('tv')+lv('couch')+lv('game'))*3}`,h.kb===D()));if(!kid()||S.par.trust>=40){const w=who(1);A.push(row('over','👋 Have somebody over',!w.length?'Nobody to call yet':h.ov===D()?'You had company today':'90 min',!w.length||h.ov===D()))}if(mine()&&(S.friends||[]).length>=2)A.push(row('party','🎉 Get everybody together',(h.pt||-99)+6>D()?'Give it a week':'$150 · 3 hr',(h.pt||-99)+6>D()||S.cash<150))}
  if(r==='bed'){const q=window.L351&&L351.home();if(q)A.push(row('rec351','🎙️ Record a song',q[0],!q[1]));if(S.scam&&S.scam.laptop)A.push(row('lap352','💻 Open the laptop',''));A.push(row('nap','😴 Take a nap',''))}
