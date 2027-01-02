@@ -1,0 +1,148 @@
+Make 7 SEPARATE images, one after another, without stopping to ask me anything. Each image is a grid of 9 equal square pictures, 3 across and 3 down, with thin black borders between them. Make IMAGE 1, then IMAGE 2, and keep going until IMAGE 7 is done. Make each image as big and sharp as you can.
+
+The attached picture is a STYLE, LIGHT AND CAMERA ANGLE REFERENCE ONLY. Do not edit it and do not copy its rooms.
+
+STYLE FOR ALL 7: exactly like the attached picture. 2D hand drawn cartoon comic style, clean dark ink outlines, warm muted colors, soft shading. Not realistic, not 3D.
+
+RULES FOR ALL 7
+- No people, no faces, no hands, no animals.
+- No words, letters, numbers, logos or brand names anywhere. Signs, screens, labels and posters are blank.
+- Every picture fills its whole square. No white edges.
+
+RULES FOR THE ROOMS (IMAGES 2 TO 7)
+- First person view: I am standing in the room at eye height looking in, like I just walked through the door. Wide and straight on, the same camera height as the attached picture.
+- It is night outside every window.
+- Keep every object I name big, easy to see and not covering each other, because the player taps on them.
+- Leave open floor in the middle front.
+
+
+=== IMAGE 1: FURNITURE TO CUT OUT ===
+This image is different. Every picture has a flat, solid, pure bright green background (#00FF00) from edge to edge. No floor, no wall, no shadow on the green, and no green on the furniture. One piece in each picture, centered, the whole piece showing, with empty green all around it. Nothing cut off.
+
+Row 1. These 3 sit against the RIGHT wall at the same angle as the bed in the attached picture (middle row, left picture): the pillow end is farther away and the foot comes toward the camera at the bottom right.
+1. An old bare mattress flat on the floor with one thin pillow and a wrinkled grey blanket.
+2. A nice full size bed: dark wood headboard, two pillows, clean navy and grey blanket.
+3. A king size bed, wider and taller and clearly expensive: tall padded black headboard, four pillows, thick white comforter, dark gold throw blanket across the foot.
+
+Row 2. The couches sit against the LEFT wall at the same angle as the couch in the attached picture (top row, middle picture).
+4. A decent clean couch in dark teal cloth with two pillows.
+5. A big expensive black leather sectional couch.
+6. A round dark red rug lying flat, seen from the same low angle as the floor in the attached picture so it looks like a wide flat oval. Next to it, with a clear gap of green between them, a tall floor lamp with a warm glowing shade.
+
+Row 3. The TVs are seen from the front and slightly from the left, like the TV in the attached picture (top row, middle picture).
+7. A normal flat screen TV on a low dark wood stand, screen off.
+8. A very big flat screen TV on a long low modern black stand, screen off, one tall slim speaker on each side, a black game system and one controller on the shelf.
+9. A home recording setup, all one piece: a studio microphone on a bent desk arm with a round pop filter, black headphones hanging from it, and a square of dark purple sound foam behind it.
+
+
+=== IMAGE 2: THE TRAP HOUSE ===
+All 9 are the SAME run down house: peeling tan paint, scuffed dark wood floor, boarded windows, bare light bulbs. Rough but in use.
+
+Row 1
+1. The front hallway: a heavy steel front door with three locks on the left, a stairway going up in the middle, an open doorway on the right to the front room.
+2. The front room: an old couch on the left, a boarded window in the middle with a gap to look out of, an old TV showing four blank security camera screens on the right.
+3. The kitchen set up for cooking product: a stove with two big pots on the left, a long counter in the middle with a digital scale with a blank screen, glass jars and measuring cups, a back door on the right.
+
+Row 2
+4. The bagging room: a long empty work table in the middle under a hanging bulb, two folding chairs, a box of empty plastic bags on a small side table on the left, shelves on the right.
+5. The stash room: a big metal safe on the left, a loose floorboard pulled up in the middle with a dark empty hole under it, metal shelves with plain wrapped boxes on the right.
+6. The count room: a small table with an empty top in the middle, a money counting machine on a side table on the left, a tall locked metal gun cabinet on the right.
+
+Row 3
+7. The basement grow room: two rows of leafy plants in black pots under purple and white grow lights, a fan on the left, a water barrel on the right.
+8. The back porch at night seen from the back door: wooden steps, a back gate in a broken fence, a trash can on the left, an alley behind the fence.
+9. The upstairs hallway: three closed doors, one on the left, one in the middle and one on the right, a bare bulb above.
+
+
+=== IMAGE 3: CHEAP PLACES TO LIVE ===
+Every bedroom here is EMPTY on the right side, with no bed. Every living room here is EMPTY along the left wall and in the back right corner, with no couch and no TV. The game adds the furniture.
+
+Row 1, the SAME old trailer: thin wood panel walls, low ceiling, worn brown carpet.
+1. The living room: a small window in the middle, the front door on the far left of the back wall, water stain on the ceiling.
+2. The narrow kitchen: a small old fridge on the left, a small stove in the middle, a sink under a little window.
+3. The bedroom: a small dresser on the left, a narrow closet with the door open, a small window in the middle.
+
+Row 2, the SAME low rent apartment: dirty white walls, cracked tile floor, a radiator.
+4. The living room: a big window in the middle with a view of other brick buildings, a radiator under it, the front door with a chain lock on the far left of the back wall.
+5. The kitchen: an old fridge on the left, an old stove in the middle, a sink on the right, one cabinet door hanging crooked.
+6. The bedroom: a small dresser on the left, a closet with the door open, a window with a bent blind in the middle.
+
+Row 3
+7. The small old bathroom for both places: a toilet on the left, a sink with a mirror in the middle, a shower with a plain curtain on the right.
+8. A cousin's crowded living room: a worn out couch with a blanket and pillow on it on the left, a TV on a crate on the right, a duffel bag and shoes on the floor, a window in the middle.
+9. An apartment building hallway: one front door in the middle with a peephole and blank door plate, an elevator on the left, stairs on the right.
+
+
+=== IMAGE 4: NICE PLACES TO LIVE ===
+Same rule: bedrooms are EMPTY on the right side with no bed. Living rooms are EMPTY along the left wall and in the back right corner, with no couch and no TV.
+
+Row 1, the SAME clean modern apartment: light grey walls, light wood floor, white trim.
+1. The living room: glass balcony doors in the middle, a tall plant, the front door on the far left of the back wall.
+2. The kitchen: a steel fridge on the left, a steel stove in the middle, a sink on the right, a small island with two stools.
+3. The bedroom: a modern dresser on the left, a big closet with the door open, a window in the middle.
+
+Row 2, the SAME downtown condo high up: dark grey walls, polished floor, soft hidden lights.
+4. The living room: floor to ceiling windows with a city skyline at night in the middle, the front door on the far left.
+5. The kitchen: black cabinets, a big steel fridge on the left, a stove in the middle, a stone island with stools, a sink on the right.
+6. The bedroom: a low black dresser on the left, a sliding closet half open, a big window with city lights in the middle.
+
+Row 3
+7. A downtown loft living room: brick walls, tall factory windows in the middle, a freight elevator with a metal gate on the far left.
+8. A clean modern bathroom: a toilet on the left, a sink with a big lit mirror in the middle, a glass shower on the right.
+9. A garage at night with one clean plain black car parked on the right, a work bench with tools on the left, a door into the house in the middle.
+
+
+=== IMAGE 5: RICH PLACES TO LIVE ===
+Same rule: bedrooms are EMPTY on the right side with no bed. Living rooms are EMPTY along the left wall and in the back right corner, with no couch and no TV.
+
+Row 1, the SAME penthouse: black marble, gold trim, warm low light.
+1. The living room: a wall of glass with the whole city far below in the middle, private elevator doors on the far left.
+2. The bedroom: a long marble dresser on the left, a wall of glass with the city in the middle.
+3. The roof deck at night: a glowing hot tub on the left, a fire pit in the middle, a small bar on the right, city skyline behind.
+
+Row 2, the SAME mansion: white stone, dark wood, high ceilings.
+4. The front entrance hall: a big curved staircase in the middle, a chandelier, an open doorway on the left, an open doorway on the right.
+5. The living room: a tall fireplace in the middle, big windows, a grand piano far back.
+6. The bedroom: a large dresser on the left, tall curtained balcony doors in the middle.
+
+Row 3, the same mansion
+7. A huge walk in closet: clothes on both sides, a wall of sneakers in the back, a glass case of chains and watches in the middle.
+8. The vault room hidden behind a bookshelf: a round steel vault door standing open in the middle, metal shelves on both sides, a small table of blank security screens on the right.
+9. The back yard at night: a glowing blue pool in the middle, lounge chairs on the left, a pool house on the right, a tall wall with cameras.
+
+
+=== IMAGE 6: SHOPS ===
+Row 1
+1. A barbershop: two red barber chairs facing mirrors on the left, a counter with clippers, a waiting bench on the right, a cash register on a small desk in the back.
+2. A pawn shop: a glass counter in the front full of watches, chains and rings, guitars and TVs on the back wall, a door to the back room on the right.
+3. A black market back room: a long table in the middle with a few plain boxes and phones, a wall rack of guns on the left, a shelf of car keys and tools on the right, one hanging lamp.
+
+Row 2
+4. A music studio control room: a big mixing board in the middle, two speakers, a window looking into the recording booth, a couch on the left.
+5. Inside the recording booth: a studio microphone with a pop filter in the middle, headphones on a hook on the left, a music stand on the right, dark purple foam walls.
+6. A car lot office: a desk with two chairs in the middle, a wall of car keys on the left, a big window on the right showing rows of parked cars with no badges under lights.
+
+Row 3
+7. A pharmacy: a counter in the middle with a register, tall shelves of blank medicine bottles behind it, an aisle of blank boxes on the left, a waiting chair on the right.
+8. A jewelry store: a bright glass case in the middle with chains, rings and grills, a wall display of watches on the left, a mirror on the right.
+9. A laundromat: a row of washers on the left, a row of dryers on the right, a folding table in the middle, a back office door in the back wall.
+
+
+=== IMAGE 7: PLACES IN THE CITY ===
+Row 1
+1. A high school hallway: lockers on the left, a classroom door in the middle, a trophy case on the right.
+2. A classroom: a teacher desk and a blank green board in the back, rows of student desks, a window on the right.
+3. A hospital front desk: a long desk in the middle, waiting chairs on the left, double doors on the right.
+
+Row 2
+4. A hospital room: an empty hospital bed in the middle, a heart monitor with a blank screen on the left, a curtain and a chair on the right.
+5. A lawyer's office: a big wood desk in the middle with a phone and folders, a bookshelf on the left, two leather chairs, a window on the right.
+6. An airport hall: a ticket counter in the middle, a security gate on the left, big windows with a plain white plane outside on the right.
+
+Row 3
+7. A nightclub: a long glowing bar on the left, an empty dance floor in the middle with purple lights, a DJ booth in the back, a velvet rope VIP booth on the right.
+8. The nightclub owner's upstairs office: a black desk in the middle, a big window looking down at the purple dance floor, a safe on the left, a leather couch on the right.
+9. A small family taqueria: an order counter in the middle with a grill behind it, two tables on the left, a door to the back kitchen on the right, colorful paper banners.
+
+
+Before you finish each image, check: 9 pictures, equal size, no people, no words, and the left, middle and right spots match what I wrote. Then go straight to the next image until all 7 are done.
