@@ -47,6 +47,7 @@ Guns|S.at=2|place:tire|^Handguns|Pistol
 Sleep and wait||place:home|Wait|Till
 Trap house|S.at=0;S.traps={0:{d:S.day,w:null}}|block||Eastside trap.*Run it
 Lawyer|S.at=5|place:lawyer||Keep him on call
+Dev menu|setTimeout(devPanel,50)|block||Search (8|9|1\d)\d\d? ?|Set your numbers
 Casino||map||🎰
 Airport||map||✈
 """
