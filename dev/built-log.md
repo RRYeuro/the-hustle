@@ -786,3 +786,4 @@ Build order if Chris says build: 1) Crew Ops screen + ring basics (assign, equip
 - v238b (silent): Put back things the cleanups hid: hits, bodyguard, stolen goods, Last Big Deal, Ball out, friend set ups. New missing stuff check in dev/check
 - v238c (silent): First person family house, dev menu only. Bagging up at home
 - v238d (silent): Dev menu done over
+- v238e (silent): House: no icons, point at a thing to light it up, first time tour, clean day yard. Soldier contact opens the right soldier

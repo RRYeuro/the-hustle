@@ -48,6 +48,7 @@ Sleep and wait||place:home|Wait|Till
 Trap house|S.at=0;S.traps={0:{d:S.day,w:null}}|block||Eastside trap.*Run it
 Lawyer|S.at=5|place:lawyer||Keep him on call
 Dev menu|setTimeout(devPanel,50)|block||Search (8|9|1\d)\d\d? ?|Set your numbers
+House first time|S.home='family';S.hm383=0;setTimeout(()=>L383.open('hall'),60)|block||.
 Casino||map||🎰
 Airport||map||✈
 """
